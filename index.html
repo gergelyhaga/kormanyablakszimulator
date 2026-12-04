@@ -129,7 +129,7 @@
             border-top: 5px solid #004b93;
             border-left: 5px solid #004b93;
             box-shadow: -8px -8px 28px rgba(0, 0, 0, 0.28);
-            z-index: 60;
+            z-index: 30;
             pointer-events: auto;
             display: flex;
             flex-direction: column;
@@ -150,7 +150,7 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="select-none overflow-x-hidden">
+<body class="overflow-x-hidden">
     <div id="root"></div>
 
     <script type="text/babel">
@@ -261,16 +261,76 @@
         ];
 
         const PORTAL_HIGHLIGHTS = [
-          { title: "EPAPÍR szolgáltatás", category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS" },
-          { title: "Vezetői engedély hosszabbítás", category: "OKMÁNYOK" },
-          { title: "Tájékoztatás közúti közlekedési előéleti pontokról", category: "GÉPJÁRMŰ ÜGYINTÉZÉS" },
-          { title: "Időpontfoglalás kormányablakba, Központi Kormányablakba", category: "OKTATÁS, KUTATÁS" },
-          { title: "EESZT - ELEKTRONIKUS EGÉSZSÉGÜGYI SZOLGÁLTATÁSI TÉR", category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS" },
-          { title: "NAV Ügyfélportál szolgáltatások", category: "VÁLLALKOZÁS, PÉNZÜGY" },
-          { title: "JÜB2 - Jogügyletek Biztonságát Erősítő Adatszolgáltatási Keretrendszer", category: "TULAJDON, LAKCÍM" },
-          { title: "Lakcímváltozás bejelentése", category: "TULAJDON, LAKCÍM" },
-          { title: "ADATIGÉNYLÉS A JÁRMŰ SZOLGÁLTATÁSI PLATFORMON", category: "GÉPJÁRMŰ ÜGYINTÉZÉS" },
-          { title: "e-Bejelentő regisztráció", category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS" }
+          {
+            title: "EPAPÍR szolgáltatás",
+            category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
+            icon: "fa-paper-plane",
+            color: "from-mo-cyan to-mo-blue",
+            body: "Az e-Papír egy ingyenes, hitelesített elektronikus levélküldő szolgáltatás, amellyel Ügyfélkapu+ vagy DÁP azonosítást követően közvetlenül nyújthat be beadványokat a közigazgatási szervekhez, önkormányzatokhoz és kormányablakokhoz."
+          },
+          {
+            title: "Vezetői engedély hosszabbítás",
+            category: "OKMÁNYOK",
+            icon: "fa-id-card",
+            color: "from-blue-700 to-slate-800",
+            body: "A lejárt vagy hamarosan lejáró vezetői engedély megújításához érvényes orvosi alkalmassági vélemény szükséges, amelyet a háziorvos elektronikusan továbbít a nyilvántartásba. Az igénylés személyesen a Kormányablakban vagy elektronikusan is elindítható."
+          },
+          {
+            title: "Tájékoztatás közúti közlekedési előéleti pontokról",
+            category: "GÉPJÁRMŰ ÜGYINTÉZÉS",
+            icon: "fa-car",
+            color: "from-indigo-700 to-mo-blue-dark",
+            body: "A közúti közlekedési előéleti pontrendszer nyilvántartásából az ügyfelek Ügyfélkapu+ hozzáféréssel bármikor lekérdezhetik aktuális büntetőpontjaik számát, vagy személyesen a Kormányablakban kérhetnek hatósági tájékoztatást."
+          },
+          {
+            title: "Időpontfoglalás kormányablakba, Központi Kormányablakba",
+            category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
+            icon: "fa-calendar-check",
+            color: "from-mo-blue to-sky-700",
+            body: "Az online időpontfoglaló rendszeren keresztül előre lefoglalhatja az Önnek legmegfelelőbb időpontot az ország 322 Kormányablakának bármelyikébe. A szimulátorban az E-xxx sorszámmal érkező állampolgárok elsőbbséget élveznek és +35% illetéket fizetnek."
+          },
+          {
+            title: "EESZT - ELEKTRONIKUS EGÉSZSÉGÜGYI SZOLGÁLTATÁSI TÉR",
+            category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
+            icon: "fa-notes-medical",
+            color: "from-teal-700 to-mo-blue",
+            body: "Az EESZT Lakossági Portálon megtekintheti e-Receptjeit, beutalóit, leleteit és TB-jogviszonyát. A hozzáféréshez Ügyfélkapu+ vagy DÁP mobilalkalmazás szükséges, amelynek aktiválásában a Kormányablakok munkatársai is segítenek."
+          },
+          {
+            title: "NAV Ügyfélportál szolgáltatások",
+            category: "VÁLLALKOZÁS, PÉNZÜGY",
+            icon: "fa-briefcase",
+            color: "from-emerald-700 to-teal-900",
+            body: "A Nemzeti Adó- és Vámhivatal Ügyfélportálján (ÜPO) lekérdezhető az adószámla-kivonat, igényelhető nullás adóigazolás, valamint egyszerűsített foglalkoztatás és egyéni vállalkozói ügyek is intézhetők."
+          },
+          {
+            title: "JÜB2 - Jogügyletek Biztonságát Erősítő Adatszolgáltatási Keretrendszer",
+            category: "TULAJDON, LAKCÍM",
+            icon: "fa-shield-halved",
+            color: "from-mo-blue to-mo-blue-dark",
+            body: "A JÜB2 rendszer lehetővé teszi az ügyvédek és közjegyzők számára az okmányok érvényességének valós idejű ellenőrzését ingatlan-adásvétel és egyéb jogügyletek során a visszaélések megelőzése érdekében."
+          },
+          {
+            title: "Lakcímváltozás bejelentése",
+            category: "TULAJDON, LAKCÍM",
+            icon: "fa-house",
+            color: "from-mo-blue to-mo-blue-dark",
+            body: "Új lakóhely vagy tartózkodási hely létesítése esetén a beköltözéstől számított 3 munkanapon belül be kell jelenteni a lakcímváltozást a Kormányablakban vagy elektronikusan, a szállásadó hozzájárulásával."
+          },
+          {
+            title: "ADATIGÉNYLÉS A JÁRMŰ SZOLGÁLTATÁSI PLATFORMON",
+            category: "GÉPJÁRMŰ ÜGYINTÉZÉS",
+            icon: "fa-magnifying-glass",
+            color: "from-indigo-700 to-mo-blue-dark",
+            body: "A Jármű Szolgáltatási Platformon (JSZP) rendszám alapján díjmentesen ellenőrizhető a gépjárművek műszaki állapota, futásteljesítménye, eredetiségvizsgálati adatai és esetleges forgalmi korlátozásai vásárlás előtt."
+          },
+          {
+            title: "e-Bejelentő regisztráció",
+            category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
+            icon: "fa-inbox",
+            color: "from-mo-cyan to-mo-blue-dark",
+            body: "Az e-Bejelentő segítségével egyetlen felületen értesítheti közműszolgáltatóit és pénzintézeteit név-, okmány- vagy lakcímváltozásáról, így nem szükséges külön-külön minden szolgáltatónál sorban állnia."
+          }
         ];
 
         const RAW_OFFICES_BY_REGION = [
@@ -925,6 +985,7 @@
           const [ticketModalOpen, setTicketModalOpen] = useState(false);
           const [exitModalOpen, setExitModalOpen] = useState(false);
           const [selectedCategory, setSelectedCategory] = useState(null);
+          const [systemAlert, setSystemAlert] = useState(null);
 
           const [myActiveTicket, setMyActiveTicket] = useState(null);
 
@@ -949,7 +1010,7 @@
             autoCoffeeUnlocked: false,
             currentWave: TRAFFIC_WAVES.CALM,
             waveTimer: 900,
-            forceOvertime: false,
+            endOfDaySummary: null,
             stats: {
               dailyServed: 0,
               dailyIncome: 0,
@@ -971,6 +1032,8 @@
           const notificationsOpenRef = useRef(false);
           const tutorialStepRef = useRef(0);
           const setupConfigRef = useRef(setupConfig);
+          const customerSeqRef = useRef(1);
+          const tickEventsRef = useRef([]);
           const audioCtxRef = useRef(null);
           const bgmRef = useRef(null);
           const fileInputRef = useRef(null);
@@ -985,6 +1048,22 @@
             notificationsOpenRef.current = notificationsOpen;
             if (notificationsOpen) setUnreadNotifications(0);
           }, [notificationsOpen]);
+
+          useEffect(() => {
+            const handleKeyDown = (e) => {
+              if (e.key !== 'Escape') return;
+              if (systemAlert) { setSystemAlert(null); return; }
+              if (selectedNewsArticle) { setSelectedNewsArticle(null); return; }
+              if (loginModalOpen) { setLoginModalOpen(false); return; }
+              if (englishModalOpen) { setEnglishModalOpen(false); return; }
+              if (exitModalOpen) { setExitModalOpen(false); return; }
+              if (ticketModalOpen) { setTicketModalOpen(false); setSelectedCategory(null); return; }
+              if (notificationsOpen) { setNotificationsOpen(false); return; }
+              if (gameMenuOpen) { setGameMenuOpen(false); setInGameGuideOpen(false); return; }
+            };
+            window.addEventListener('keydown', handleKeyDown);
+            return () => window.removeEventListener('keydown', handleKeyDown);
+          }, [systemAlert, selectedNewsArticle, loginModalOpen, englishModalOpen, exitModalOpen, ticketModalOpen, notificationsOpen, gameMenuOpen]);
 
           useEffect(() => {
             if (a11yMode) {
@@ -1085,7 +1164,7 @@
             const maxPatience = hasAppointment ? 480 : (720 + Math.floor(Math.random() * 480));
 
             return {
-              id: `${hasAppointment ? 'E-' : ''}${ticketNum}-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+              id: `${hasAppointment ? 'E-' : ''}${ticketNum}-${Date.now()}-${customerSeqRef.current++}`,
               ticket: hasAppointment ? `E-${ticketNum}` : `${ticketNum}`,
               categoryName: category.name,
               type: {
@@ -1124,6 +1203,8 @@
                 gameMode,
                 gameState: gameState === 'endOfDay' ? 'endOfDay' : 'playing',
                 tutorialStep,
+                sandboxWaveOverride,
+                sandboxSpawnMultiplier,
                 setupConfig,
                 simState
               };
@@ -1157,15 +1238,25 @@
             reader.onload = (ev) => {
               try {
                 const parsed = JSON.parse(ev.target.result);
-                if (!parsed.simState || !parsed.setupConfig || !parsed.gameMode) {
+                const s = parsed.simState;
+                const cfg = parsed.setupConfig;
+                if (
+                  !s || !cfg || !parsed.gameMode ||
+                  !Array.isArray(s.desks) || !Array.isArray(s.queue) ||
+                  typeof s.time !== 'number' || typeof s.day !== 'number' || typeof s.money !== 'number' ||
+                  typeof cfg.openHour !== 'number' || typeof cfg.closeHour !== 'number'
+                ) {
                   throw new Error("Érvénytelen mentésfájl.");
                 }
                 initAudio();
                 setGameMode(parsed.gameMode);
-                setSetupConfig(parsed.setupConfig);
+                setSetupConfig(cfg);
+                setSandboxWaveOverride(parsed.sandboxWaveOverride || 'AUTO');
+                setSandboxSpawnMultiplier(typeof parsed.sandboxSpawnMultiplier === 'number' ? parsed.sandboxSpawnMultiplier : 1.0);
                 setSimState({
-                  ...parsed.simState,
-                  currentWave: parsed.simState.currentWave || TRAFFIC_WAVES.STEADY,
+                  ...s,
+                  endOfDaySummary: s.endOfDaySummary || null,
+                  currentWave: s.currentWave || TRAFFIC_WAVES.STEADY,
                   stats: {
                     dailyServed: 0,
                     dailyIncome: 0,
@@ -1173,7 +1264,7 @@
                     dailyWalkouts: 0,
                     dailyAppointments: 0,
                     totalServed: 0,
-                    ...(parsed.simState.stats || {})
+                    ...(s.stats || {})
                   }
                 });
                 setTutorialStep(parsed.tutorialStep || 0);
@@ -1182,9 +1273,16 @@
                 setLoginModalOpen(false);
                 setGameMenuOpen(false);
                 setMyActiveTicket(null);
-                addNotification(`Mentés betöltve! (${parsed.setupConfig.selectedOffice?.name || 'Kormányablak'} — ${parsed.simState.day}. nap)`, "success");
+                setNotifications([]);
+                setNotificationLog([]);
+                setUnreadNotifications(0);
+                addNotification(`Mentés betöltve! (${cfg.selectedOffice?.name || 'Kormányablak'} — ${s.day}. nap)`, "success");
               } catch (err) {
-                alert("A kiválasztott fájl nem érvényes Kormányablak Szimulátor mentés (.json)!");
+                setSystemAlert({
+                  title: "Hibás mentésfájl",
+                  message: "A kiválasztott fájl nem érvényes Kormányablak Szimulátor mentés (.json)!",
+                  type: "error"
+                });
               }
             };
             reader.readAsText(file);
@@ -1250,7 +1348,7 @@
                 autoCoffeeUnlocked: false,
                 currentWave: TRAFFIC_WAVES.STEADY,
                 waveTimer: 1200,
-                forceOvertime: false,
+                endOfDaySummary: null,
                 stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, totalServed: 0 }
               });
               setMyActiveTicket(null);
@@ -1310,7 +1408,7 @@
               autoCoffeeUnlocked: false,
               currentWave: TRAFFIC_WAVES.CALM,
               waveTimer: 900,
-              forceOvertime: false,
+              endOfDaySummary: null,
               stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, totalServed: 0 }
             });
             setMyActiveTicket(null);
@@ -1334,11 +1432,17 @@
           };
 
           const handleDrawTicket = (category, subCase) => {
+            if (myActiveTicket && myActiveTicket.status !== 'finished') {
+              addNotification(`Már van aktív sorszáma (${myActiveTicket.ticket})!`, "error");
+              setTicketModalOpen(false);
+              setSelectedCategory(null);
+              return;
+            }
             const ticketNum = Math.floor(Math.random() * (category.rangeEnd - category.rangeStart + 1)) + category.rangeStart;
             const baseTimeNeeded = Math.floor(Math.random() * (subCase.maxTime - subCase.minTime + 1)) + subCase.minTime;
 
             const playerCustomer = {
-              id: `player-${ticketNum}-${Date.now()}`,
+              id: `player-${ticketNum}-${Date.now()}-${customerSeqRef.current++}`,
               ticket: `${ticketNum}`,
               categoryName: category.name,
               type: {
@@ -1365,6 +1469,7 @@
             }));
 
             setMyActiveTicket({
+              customerId: playerCustomer.id,
               ticket: `${ticketNum}`,
               categoryName: category.name,
               caseName: subCase.name,
@@ -1381,9 +1486,10 @@
 
           const handleCancelTicket = () => {
             if (!myActiveTicket) return;
+            const targetId = myActiveTicket.customerId;
             setSimState(prev => ({
               ...prev,
-              queue: prev.queue.filter(c => !c.isPlayerTicket)
+              queue: prev.queue.filter(c => targetId ? c.id !== targetId : !c.isPlayerTicket)
             }));
             setMyActiveTicket(null);
             addNotification("Érvénytelenítette sorszámát és elhagyta a várótermet.", "info");
@@ -1391,14 +1497,18 @@
 
           const handleManualServerReboot = () => {
             if (simState.serverStatus === 'online') return;
-            setSimState(prev => ({ ...prev, serverStatus: 'online', serverFixTimer: 0 }));
+            const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 4;
+            setSimState(prev => ({
+              ...prev,
+              serverStatus: 'online',
+              serverFixTimer: 0,
+              queue: advanceTutorial
+                ? enqueueCustomer(prev.queue, generateCustomer({ forceAppointment: true, currentDay: 2 }))
+                : prev.queue
+            }));
             addNotification("KEK KH Központi Szerver sikeresen újraindítva!", "success");
-            if (gameMode === 'tutorial' && tutorialStep === 4) {
+            if (advanceTutorial) {
               setTutorialStep(5);
-              setSimState(prev => ({
-                ...prev,
-                queue: enqueueCustomer(prev.queue, generateCustomer({ forceAppointment: true, currentDay: 2 }))
-              }));
               addNotification("Kiváló! Megérkezett egy E-Időpontos elsőbbségi ügyfél.", "info");
             }
           };
@@ -1409,25 +1519,31 @@
               addNotification(`Nincs elég fedezet a hivatali kávészünethez (${COSTS.COFFEE_BREW.toLocaleString()} Ft).`, "error");
               return;
             }
-            setSimState(prev => ({
-              ...prev,
-              money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.COFFEE_BREW,
-              coffeeBoostLeft: 1800
-            }));
-            addNotification("Hivatali kávészünet elrendelve! (+40% ügyintézési sebesség 30 percre)", "success");
-
-            if (gameMode === 'tutorial' && tutorialStep === 1) {
-              setTutorialStep(2);
-              setSimState(prev => {
-                const desks = prev.desks.map(d => ({ ...d }));
+            const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 1;
+            setSimState(prev => {
+              let desks = prev.desks;
+              let queue = prev.queue;
+              if (advanceTutorial) {
+                desks = prev.desks.map(d => ({ ...d }));
                 const targetDesk = desks.find(d => d.activeCustomer && !d.activeCustomer.docPending);
                 if (targetDesk) {
                   targetDesk.activeCustomer = { ...targetDesk.activeCustomer, hasMissingDoc: true, docPending: true, docTriggered: true };
-                  return { ...prev, desks };
+                } else {
+                  const docCust = generateCustomer({ forceMissingDoc: true, currentDay: 1 });
+                  queue = [docCust, ...prev.queue];
                 }
-                const docCust = generateCustomer({ forceMissingDoc: true, currentDay: 1 });
-                return { ...prev, queue: [docCust, ...prev.queue] };
-              });
+              }
+              return {
+                ...prev,
+                money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.COFFEE_BREW,
+                coffeeBoostLeft: 1800,
+                desks,
+                queue
+              };
+            });
+            addNotification("Hivatali kávészünet elrendelve! (+40% ügyintézési sebesség 30 percre)", "success");
+            if (advanceTutorial) {
+              setTutorialStep(2);
             }
           };
 
@@ -1638,276 +1754,366 @@
 
           // --- FŐ SZIMULÁCIÓS CIKLUS ---
           useEffect(() => {
+            if (tickEventsRef.current.length === 0) return;
+            const events = tickEventsRef.current.splice(0);
+            for (const ev of events) {
+              if (ev.type === 'notify') {
+                addNotification(ev.msg, ev.level);
+              } else if (ev.type === 'chime') {
+                playChime();
+              } else if (ev.type === 'ticket') {
+                setMyActiveTicket(ev.ticket);
+              } else if (ev.type === 'dayEnd') {
+                setSpeed(0);
+                if (ev.isCustomer) {
+                  setSystemAlert({
+                    title: "Hivatali tájékoztatás",
+                    message: "A munkaidő letelt, a Kormányablak mára bezárt.",
+                    type: "info"
+                  });
+                  setGameState('menu');
+                } else {
+                  setGameState('endOfDay');
+                }
+              } else if (ev.type === 'allBroken') {
+                setSpeed(0);
+                setSystemAlert({
+                  title: "Üzemzavar",
+                  message: "Minden működő munkaállomás meghibásodott. A Kormányablak mára bezárt.",
+                  type: "error"
+                });
+                setGameState('menu');
+              }
+            }
+          }, [simState]);
+
+          useEffect(() => {
             if (gameState !== 'playing' || speed === 0) return;
 
             const tickIntervalMs = speed === 60 ? 100 : 1000;
             const gameSecondsPerTick = speed === 60 ? 6 : 1;
 
             const interval = setInterval(() => {
-              const state = simStateRef.current;
-              const cfg = setupConfigRef.current;
-              const closingTime = cfg.closeHour * 3600;
+              setSimState(state => {
+                const cfg = setupConfigRef.current;
+                const closingTime = cfg.closeHour * 3600;
 
-              const isAfterClose = state.time >= closingTime;
-              const isQueueEmpty = state.queue.length === 0;
-              const areDesksEmpty = state.desks.every(d => !d.activeCustomer);
+                const isAfterClose = state.time >= closingTime;
+                const isQueueEmpty = state.queue.length === 0;
+                const areDesksEmpty = state.desks.every(d => !d.activeCustomer);
 
-              if (isAfterClose && isQueueEmpty && areDesksEmpty) {
-                setSpeed(0);
-                if (gameMode === 'customer') {
-                  alert("Hivatali tájékoztatás: A munkaidő letelt, a Kormányablak mára bezárt.");
-                  setGameState('menu');
-                } else {
-                  setGameState('endOfDay');
+                if (isAfterClose && isQueueEmpty && areDesksEmpty) {
+                  const salaries = getExpectedDailySalaries(state.desks);
+                  const guardCosts = state.guards * COSTS.GUARD_HIRE;
+                  const itCosts = state.itAdmins * COSTS.IT_ADMIN_HIRE;
+                  const overtimeSeconds = Math.max(0, state.time - cfg.closeHour * 3600);
+                  const overtimeHours = overtimeSeconds / 3600;
+                  const eligibleClerks = state.desks.filter(d => d.clerk && d.clerk.shiftEnd === cfg.closeHour).length;
+                  const overtimePay = Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
+
+                  tickEventsRef.current.push({ type: 'dayEnd', isCustomer: gameMode === 'customer' });
+                  return {
+                    ...state,
+                    endOfDaySummary: {
+                      salaries,
+                      guardCosts,
+                      itCosts,
+                      overtimePay,
+                      closeHourSnapshot: cfg.closeHour
+                    }
+                  };
                 }
-                return;
-              }
 
-              let newState = {
-                ...state,
-                stats: { ...state.stats },
-                queue: state.queue.map(c => ({ ...c })),
-                desks: state.desks.map(d => ({ ...d, activeCustomer: d.activeCustomer ? { ...d.activeCustomer } : null }))
-              };
+                let newState = {
+                  ...state,
+                  stats: { ...state.stats },
+                  queue: state.queue.map(c => ({ ...c })),
+                  desks: state.desks.map(d => ({ ...d, activeCustomer: d.activeCustomer ? { ...d.activeCustomer } : null }))
+                };
 
-              newState.time += gameSecondsPerTick;
+                newState.time += gameSecondsPerTick;
 
-              // Kávé bónusz visszaszámlálás és Automata Kávégép
-              if (newState.coffeeBoostLeft > 0) {
-                newState.coffeeBoostLeft = Math.max(0, newState.coffeeBoostLeft - gameSecondsPerTick);
-              }
-              if (newState.autoCoffeeUnlocked && newState.coffeeBoostLeft === 0 && !isAfterClose && gameMode !== 'customer') {
-                const discountedCoffee = Math.round(COSTS.COFFEE_BREW * 0.75);
-                if (gameMode === 'sandbox' || newState.money >= discountedCoffee) {
-                  if (gameMode !== 'sandbox') newState.money -= discountedCoffee;
-                  newState.coffeeBoostLeft = 1800;
-                  addNotification(`Automata Kávégép újrafőzte a presszókávét (-${discountedCoffee.toLocaleString()} Ft).`, "info");
+                // Kávé bónusz visszaszámlálás és Automata Kávégép
+                if (newState.coffeeBoostLeft > 0) {
+                  newState.coffeeBoostLeft = Math.max(0, newState.coffeeBoostLeft - gameSecondsPerTick);
                 }
-              }
+                if (newState.autoCoffeeUnlocked && newState.coffeeBoostLeft === 0 && !isAfterClose && gameMode !== 'customer') {
+                  const discountedCoffee = Math.round(COSTS.COFFEE_BREW * 0.75);
+                  if (gameMode === 'sandbox' || newState.money >= discountedCoffee) {
+                    if (gameMode !== 'sandbox') newState.money -= discountedCoffee;
+                    newState.coffeeBoostLeft = 1800;
+                    tickEventsRef.current.push({
+                      type: 'notify',
+                      msg: `Automata Kávégép újrafőzte a presszókávét (-${discountedCoffee.toLocaleString()} Ft).`,
+                      level: 'info'
+                    });
+                  }
+                }
 
-              // KEK KH Szerverleállások
-              if (gameMode !== 'customer') {
-                if (newState.serverStatus === 'online' && !isAfterClose) {
-                  if (gameMode === 'tutorial' && newState.day === 2 && tutorialStepRef.current === 4 && newState.time >= cfg.openHour * 3600 + 300) {
-                    newState.serverStatus = 'offline';
-                    newState.serverFixTimer = 9999;
-                    addNotification("KEK KH Központi Szerver leállt! Kattintson a felső piros gombra!", "error");
-                  } else if (gameMode !== 'tutorial' && newState.day >= 2) {
-                    const outageChance = 0.00018 * gameSecondsPerTick;
-                    if (Math.random() < outageChance) {
+                // KEK KH Szerverleállások
+                if (gameMode !== 'customer') {
+                  if (newState.serverStatus === 'online' && !isAfterClose) {
+                    if (gameMode === 'tutorial' && newState.day === 2 && tutorialStepRef.current === 4 && newState.time >= cfg.openHour * 3600 + 300) {
                       newState.serverStatus = 'offline';
-                      newState.serverFixTimer = newState.itAdmins > 0 ? Math.max(45, 180 - newState.itAdmins * 50) : 600;
-                      addNotification(
-                        newState.itAdmins > 0
-                          ? "KEK KH szerverhiba! Az IT Rendszergazda megkezdte a helyreállítást."
-                          : "KEK KH Központi Szerver hiba! Kattintson a felső piros gombra az újraindításhoz!",
-                        "error"
-                      );
+                      newState.serverFixTimer = 9999;
+                      tickEventsRef.current.push({
+                        type: 'notify',
+                        msg: "KEK KH Központi Szerver leállt! Kattintson a felső piros gombra!",
+                        level: 'error'
+                      });
+                    } else if (gameMode !== 'tutorial' && newState.day >= 2) {
+                      const outageChance = 0.00018 * gameSecondsPerTick;
+                      if (Math.random() < outageChance) {
+                        newState.serverStatus = 'offline';
+                        newState.serverFixTimer = newState.itAdmins > 0 ? Math.max(45, 180 - newState.itAdmins * 50) : 600;
+                        tickEventsRef.current.push({
+                          type: 'notify',
+                          msg: newState.itAdmins > 0
+                            ? "KEK KH szerverhiba! Az IT Rendszergazda megkezdte a helyreállítást."
+                            : "KEK KH Központi Szerver hiba! Kattintson a felső piros gombra az újraindításhoz!",
+                          level: 'error'
+                        });
+                      }
                     }
-                  }
-                } else if (newState.serverStatus === 'offline') {
-                  if (newState.itAdmins > 0 || (gameMode !== 'tutorial')) {
-                    newState.serverFixTimer -= gameSecondsPerTick;
-                    if (newState.serverFixTimer <= 0) {
-                      newState.serverStatus = 'online';
-                      addNotification("KEK KH Központi Szerver helyreállt!", "success");
+                  } else if (newState.serverStatus === 'offline') {
+                    const isTutorialOutage = gameMode === 'tutorial' && tutorialStepRef.current === 4;
+                    if (!isTutorialOutage && (newState.itAdmins > 0 || gameMode !== 'tutorial')) {
+                      newState.serverFixTimer -= gameSecondsPerTick;
+                      if (newState.serverFixTimer <= 0) {
+                        newState.serverStatus = 'online';
+                        tickEventsRef.current.push({
+                          type: 'notify',
+                          msg: "KEK KH Központi Szerver helyreállt!",
+                          level: 'success'
+                        });
+                      }
                     }
                   }
                 }
-              }
 
-              // Hullám-alapú Ügyfél-AI
-              const activeDesks = newState.desks.filter(d => d.clerk && (newState.time >= d.clerk.shiftStart * 3600) && (newState.time < d.clerk.shiftEnd * 3600));
-              const activeDesksCount = activeDesks.length;
-              const secondsLeft = closingTime - newState.time;
+                // Hullám-alapú Ügyfél-AI
+                const activeDesks = newState.desks.filter(d => d.clerk && (newState.time >= d.clerk.shiftStart * 3600) && (newState.time < d.clerk.shiftEnd * 3600));
+                const activeDesksCount = activeDesks.length;
+                const secondsLeft = closingTime - newState.time;
 
-              if (gameMode === 'sandbox' && sandboxOverrideRef.current !== 'AUTO' && TRAFFIC_WAVES[sandboxOverrideRef.current]) {
-                newState.currentWave = TRAFFIC_WAVES[sandboxOverrideRef.current];
-              } else {
-                newState.waveTimer -= gameSecondsPerTick;
-                if (newState.waveTimer <= 0) {
-                  let nextWave = TRAFFIC_WAVES.STEADY;
-                  const roll = Math.random();
-                  if (gameMode === 'tutorial' || newState.day <= 3) {
-                    if (roll < 0.45) nextWave = TRAFFIC_WAVES.CALM;
-                    else if (roll < 0.85) nextWave = TRAFFIC_WAVES.STEADY;
-                    else nextWave = TRAFFIC_WAVES.LULL;
-                    newState.waveTimer = 900 + Math.floor(Math.random() * 900);
+                if (gameMode === 'sandbox' && sandboxOverrideRef.current !== 'AUTO' && TRAFFIC_WAVES[sandboxOverrideRef.current]) {
+                  newState.currentWave = TRAFFIC_WAVES[sandboxOverrideRef.current];
+                } else {
+                  newState.waveTimer -= gameSecondsPerTick;
+                  if (newState.waveTimer <= 0) {
+                    let nextWave = TRAFFIC_WAVES.STEADY;
+                    const roll = Math.random();
+                    if (gameMode === 'tutorial' || newState.day <= 3) {
+                      if (roll < 0.45) nextWave = TRAFFIC_WAVES.CALM;
+                      else if (roll < 0.85) nextWave = TRAFFIC_WAVES.STEADY;
+                      else nextWave = TRAFFIC_WAVES.LULL;
+                      newState.waveTimer = 900 + Math.floor(Math.random() * 900);
+                    } else {
+                      if (roll < 0.16) nextWave = TRAFFIC_WAVES.LULL;
+                      else if (roll < 0.38) nextWave = TRAFFIC_WAVES.CALM;
+                      else if (roll < 0.68) nextWave = TRAFFIC_WAVES.STEADY;
+                      else if (roll < 0.88) nextWave = TRAFFIC_WAVES.RUSH;
+                      else nextWave = TRAFFIC_WAVES.BUS_ARRIVED;
+                      newState.waveTimer = 600 + Math.floor(Math.random() * 1200);
+
+                      if (nextWave.key === 'BUS_ARRIVED' && activeDesksCount > 0 && secondsLeft > 2400 && newState.queue.length < activeDesksCount * 8) {
+                        const burst = Math.min(5, Math.max(2, Math.floor(activeDesksCount * 0.9)));
+                        for (let i = 0; i < burst; i++) {
+                          newState.queue = enqueueCustomer(newState.queue, generateCustomer({ currentDay: newState.day }));
+                        }
+                        tickEventsRef.current.push({
+                          type: 'notify',
+                          msg: `Beérkezett a távolsági busz! (+${burst} állampolgár érkezett egyszerre)`,
+                          level: 'info'
+                        });
+                      }
+                    }
+                    newState.currentWave = nextWave;
+                  }
+                }
+
+                // Ügyfél spawn logika
+                let softCap = Math.max(10, activeDesksCount * 5);
+                let hardCap = Math.max(20, activeDesksCount * 10);
+                if (newState.day <= 3 && gameMode !== 'sandbox' && gameMode !== 'customer') {
+                  softCap = Math.min(softCap, 6 + newState.day * 2);
+                  hardCap = softCap + 4;
+                }
+
+                let spawnChancePerSec = 0;
+                if (secondsLeft > 1800 && activeDesksCount > 0) {
+                  if (gameMode === 'customer') {
+                    spawnChancePerSec = newState.queue.length < activeDesksCount * 2 ? 0.055 : 0.015;
+                  } else if (gameMode === 'tutorial') {
+                    spawnChancePerSec = newState.queue.length < 4 ? 0.032 : 0.008;
+                  } else if (newState.day <= 3 && gameMode === 'normal') {
+                    const baseEarly = 0.012 + newState.day * 0.005 + activeDesksCount * 0.003;
+                    spawnChancePerSec = baseEarly * newState.currentWave.mult;
                   } else {
-                    if (roll < 0.16) nextWave = TRAFFIC_WAVES.LULL;
-                    else if (roll < 0.38) nextWave = TRAFFIC_WAVES.CALM;
-                    else if (roll < 0.68) nextWave = TRAFFIC_WAVES.STEADY;
-                    else if (roll < 0.88) nextWave = TRAFFIC_WAVES.RUSH;
-                    else nextWave = TRAFFIC_WAVES.BUS_ARRIVED;
-                    newState.waveTimer = 600 + Math.floor(Math.random() * 1200);
-
-                    if (nextWave.key === 'BUS_ARRIVED' && secondsLeft > 2400 && newState.queue.length < activeDesksCount * 8) {
-                      const burst = Math.min(5, Math.max(2, Math.floor(activeDesksCount * 0.9)));
-                      for (let i = 0; i < burst; i++) {
-                        newState.queue = enqueueCustomer(newState.queue, generateCustomer({ currentDay: newState.day }));
-                      }
-                      addNotification(`Beérkezett a távolsági busz! (+${burst} állampolgár érkezett egyszerre)`, "info");
-                    }
-                  }
-                  newState.currentWave = nextWave;
-                }
-              }
-
-              // Ügyfél spawn logika
-              let softCap = Math.max(10, activeDesksCount * 5);
-              let hardCap = Math.max(20, activeDesksCount * 10);
-              if (newState.day <= 3 && gameMode !== 'sandbox' && gameMode !== 'customer') {
-                softCap = Math.min(softCap, 6 + newState.day * 2);
-                hardCap = softCap + 4;
-              }
-
-              let spawnChancePerSec = 0;
-              if (secondsLeft > 1800) {
-                if (gameMode === 'customer') {
-                  spawnChancePerSec = newState.queue.length < activeDesksCount * 2 ? 0.055 : 0.015;
-                } else if (gameMode === 'tutorial') {
-                  spawnChancePerSec = newState.queue.length < 4 ? 0.032 : 0.008;
-                } else if (newState.day <= 3 && gameMode === 'normal') {
-                  const baseEarly = 0.012 + newState.day * 0.005 + activeDesksCount * 0.003;
-                  spawnChancePerSec = baseEarly * newState.currentWave.mult;
-                } else {
-                  const baseRate = 0.014 + Math.min(0.03, newState.day * 0.002) + activeDesksCount * 0.0045;
-                  spawnChancePerSec = baseRate * newState.currentWave.mult;
-                  if (gameMode === 'sandbox') {
-                    spawnChancePerSec *= sandboxMultRef.current;
-                  }
-                }
-
-                if (newState.queue.length > softCap) spawnChancePerSec *= 0.25;
-                if (newState.queue.length >= hardCap) spawnChancePerSec = 0;
-              }
-
-              if (spawnChancePerSec > 0 && Math.random() < spawnChancePerSec * gameSecondsPerTick) {
-                const newCust = generateCustomer({ currentDay: newState.day });
-                newState.queue = enqueueCustomer(newState.queue, newCust);
-              }
-
-              // Várakozási idő és türelem / távozás
-              const remainingQueue = [];
-              for (const cust of newState.queue) {
-                cust.waitTime += gameSecondsPerTick;
-                if (!cust.isPlayerTicket && gameMode !== 'customer' && gameMode !== 'tutorial' && cust.waitTime >= cust.maxPatience) {
-                  newState.stats.dailyWalkouts++;
-                  newState.reputation = Math.max(0, newState.reputation - (cust.hasAppointment ? 5 : 2));
-                  addNotification(`A(z) ${cust.ticket}. sz. ügyfél megunta a várakozást és távozott!`, "error");
-                } else {
-                  remainingQueue.push(cust);
-                }
-              }
-              newState.queue = remainingQueue;
-
-              // Saját sorszám időmérője
-              const activeTicket = myActiveTicketRef.current;
-              let updatedActiveTicket = activeTicket ? { ...activeTicket } : null;
-              if (updatedActiveTicket && updatedActiveTicket.status !== 'finished') {
-                updatedActiveTicket.elapsedTime += gameSecondsPerTick;
-              }
-
-              // Munkaállomások feldolgozása
-              let someoneCalled = false;
-              const serverFactor = newState.serverStatus === 'offline' ? 0.3 : 1.0;
-              const coffeeFactor = newState.coffeeBoostLeft > 0 ? 1.4 : 1.0;
-              const repBonus = newState.reputation >= 85 ? 1.15 : 1.0;
-
-              newState.desks = newState.desks.map(desk => {
-                const updatedDesk = { ...desk };
-                const efficiency = 0.5 + (desk.condition / 200);
-                const levelFactor = 1 + ((desk.level || 1) - 1) * 0.2;
-
-                const isClerkOnShift = desk.clerk &&
-                  (newState.time >= desk.clerk.shiftStart * 3600) &&
-                  ((newState.time < desk.clerk.shiftEnd * 3600) || (isAfterClose && desk.clerk.shiftEnd === cfg.closeHour));
-
-                if (updatedDesk.activeCustomer) {
-                  const cust = updatedDesk.activeCustomer;
-
-                  // Hiányzó melléklet felbukkanása ügyintézés közben
-                  if (cust.hasMissingDoc && !cust.docTriggered && !cust.docPending && gameMode !== 'customer') {
-                    const progress = 1 - (cust.timeNeeded / cust.originalTimeNeeded);
-                    if (progress >= 0.4) {
-                      cust.docTriggered = true;
-                      cust.docPending = true;
-                      addNotification(`${updatedDesk.id}. ablak (${cust.ticket}): Hiányzó melléklet! Döntés szükséges.`, "info");
+                    const baseRate = 0.014 + Math.min(0.03, newState.day * 0.002) + activeDesksCount * 0.0045;
+                    spawnChancePerSec = baseRate * newState.currentWave.mult;
+                    if (gameMode === 'sandbox') {
+                      spawnChancePerSec *= sandboxMultRef.current;
                     }
                   }
 
-                  if (!cust.docPending) {
-                    const workDone = gameSecondsPerTick * efficiency * levelFactor * serverFactor * coffeeFactor;
-                    cust.timeNeeded -= workDone;
+                  if (newState.queue.length > softCap) spawnChancePerSec *= 0.25;
+                  if (newState.queue.length >= hardCap) spawnChancePerSec = 0;
+                }
 
-                    if (cust.timeNeeded <= 0) {
-                      const reward = Math.round(cust.type.baseReward * repBonus);
+                if (spawnChancePerSec > 0 && Math.random() < spawnChancePerSec * gameSecondsPerTick) {
+                  const newCust = generateCustomer({ currentDay: newState.day });
+                  newState.queue = enqueueCustomer(newState.queue, newCust);
+                }
 
-                      if (cust.isPlayerTicket && updatedActiveTicket) {
-                        updatedActiveTicket.status = 'finished';
-                        updatedActiveTicket.calledAtDesk = null;
-                        addNotification(`Ügyintézése (${cust.ticket}) sikeresen lezárult!`, "success");
+                // Várakozási idő és türelem / távozás
+                const remainingQueue = [];
+                for (const cust of newState.queue) {
+                  cust.waitTime += gameSecondsPerTick;
+                  if (!cust.isPlayerTicket && gameMode !== 'customer' && gameMode !== 'tutorial' && cust.waitTime >= cust.maxPatience) {
+                    newState.stats.dailyWalkouts++;
+                    newState.reputation = Math.max(0, newState.reputation - (cust.hasAppointment ? 5 : 2));
+                    tickEventsRef.current.push({
+                      type: 'notify',
+                      msg: `A(z) ${cust.ticket}. sz. ügyfél megunta a várakozást és távozott!`,
+                      level: 'error'
+                    });
+                  } else {
+                    remainingQueue.push(cust);
+                  }
+                }
+                newState.queue = remainingQueue;
+
+                // Saját sorszám időmérője
+                const activeTicket = myActiveTicketRef.current;
+                let updatedActiveTicket = activeTicket ? { ...activeTicket } : null;
+                if (updatedActiveTicket && updatedActiveTicket.status !== 'finished') {
+                  updatedActiveTicket.elapsedTime += gameSecondsPerTick;
+                }
+
+                // Munkaállomások feldolgozása
+                let someoneCalled = false;
+                const serverFactor = newState.serverStatus === 'offline' ? 0.3 : 1.0;
+                const coffeeFactor = newState.coffeeBoostLeft > 0 ? 1.4 : 1.0;
+                const repBonus = newState.reputation >= 85 ? 1.15 : 1.0;
+
+                newState.desks = newState.desks.map(desk => {
+                  const updatedDesk = { ...desk };
+                  const efficiency = 0.5 + (desk.condition / 200);
+                  const levelFactor = 1 + ((desk.level || 1) - 1) * 0.2;
+
+                  const isClerkOnShift = desk.clerk &&
+                    (newState.time >= desk.clerk.shiftStart * 3600) &&
+                    ((newState.time < desk.clerk.shiftEnd * 3600) || (isAfterClose && desk.clerk.shiftEnd === cfg.closeHour));
+
+                  if (updatedDesk.activeCustomer) {
+                    const cust = updatedDesk.activeCustomer;
+
+                    // Hiányzó melléklet felbukkanása ügyintézés közben
+                    if (cust.hasMissingDoc && !cust.docTriggered && !cust.docPending && gameMode !== 'customer') {
+                      const progress = 1 - (cust.timeNeeded / cust.originalTimeNeeded);
+                      if (progress >= 0.4) {
+                        cust.docTriggered = true;
+                        cust.docPending = true;
+                        tickEventsRef.current.push({
+                          type: 'notify',
+                          msg: `${updatedDesk.id}. ablak (${cust.ticket}): Hiányzó melléklet! Döntés szükséges.`,
+                          level: 'info'
+                        });
                       }
+                    }
 
-                      if (cust.hasAppointment) newState.stats.dailyAppointments++;
+                    if (!cust.docPending) {
+                      const workDone = gameSecondsPerTick * efficiency * levelFactor * serverFactor * coffeeFactor;
+                      cust.timeNeeded -= workDone;
 
-                      if (cust.isProblematic) {
-                        newState.stats.dailyProblems++;
-                        if (newState.guards > 0) {
-                          addNotification(`A hivatali őrség megfékezett egy randalírozó ügyfelet (${cust.ticket}).`, "success");
+                      if (cust.timeNeeded <= 0) {
+                        const reward = Math.round(cust.type.baseReward * repBonus);
+                        const isThisPlayer = updatedActiveTicket && (updatedActiveTicket.customerId ? cust.id === updatedActiveTicket.customerId : cust.isPlayerTicket);
+
+                        if (isThisPlayer) {
+                          updatedActiveTicket.status = 'finished';
+                          updatedActiveTicket.calledAtDesk = null;
+                          tickEventsRef.current.push({
+                            type: 'notify',
+                            msg: `Ügyintézése (${cust.ticket}) sikeresen lezárult!`,
+                            level: 'success'
+                          });
+                        }
+
+                        if (cust.hasAppointment) newState.stats.dailyAppointments++;
+
+                        if (cust.isProblematic) {
+                          newState.stats.dailyProblems++;
+                          if (newState.guards > 0) {
+                            tickEventsRef.current.push({
+                              type: 'notify',
+                              msg: `A hivatali őrség megfékezett egy randalírozó ügyfelet (${cust.ticket}).`,
+                              level: 'success'
+                            });
+                            newState.money += reward;
+                            newState.stats.dailyIncome += reward;
+                            newState.stats.dailyServed++;
+                            newState.stats.totalServed++;
+                          } else {
+                            tickEventsRef.current.push({
+                              type: 'notify',
+                              msg: `A(z) ${cust.ticket}. sz. ügyfél megrongálta a(z) ${updatedDesk.id}. sz. terminált!`,
+                              level: 'error'
+                            });
+                            updatedDesk.condition = Math.max(0, updatedDesk.condition - Math.floor(Math.random() * 20 + 18));
+                            newState.reputation = Math.max(0, newState.reputation - 3);
+                          }
+                        } else {
                           newState.money += reward;
                           newState.stats.dailyIncome += reward;
                           newState.stats.dailyServed++;
                           newState.stats.totalServed++;
-                        } else {
-                          addNotification(`A(z) ${cust.ticket}. sz. ügyfél megrongálta a(z) ${updatedDesk.id}. sz. terminált!`, "error");
-                          updatedDesk.condition = Math.max(0, updatedDesk.condition - Math.floor(Math.random() * 20 + 18));
-                          newState.reputation = Math.max(0, newState.reputation - 3);
+                          newState.reputation = Math.min(100, newState.reputation + 1);
+                          updatedDesk.condition = Math.max(0, updatedDesk.condition - (Math.random() * 1.2));
                         }
-                      } else {
-                        newState.money += reward;
-                        newState.stats.dailyIncome += reward;
-                        newState.stats.dailyServed++;
-                        newState.stats.totalServed++;
-                        newState.reputation = Math.min(100, newState.reputation + 1);
-                        updatedDesk.condition = Math.max(0, updatedDesk.condition - (Math.random() * 1.2));
+                        updatedDesk.activeCustomer = null;
                       }
-                      updatedDesk.activeCustomer = null;
+                    }
+                  } else {
+                    if (isClerkOnShift && updatedDesk.condition > 0 && newState.queue.length > 0) {
+                      const nextCust = newState.queue.shift();
+                      nextCust.calledAt = newState.time;
+                      updatedDesk.activeCustomer = nextCust;
+                      someoneCalled = true;
+
+                      const isThisPlayer = updatedActiveTicket && (updatedActiveTicket.customerId ? nextCust.id === updatedActiveTicket.customerId : nextCust.isPlayerTicket);
+                      if (isThisPlayer) {
+                        updatedActiveTicket.status = 'called';
+                        updatedActiveTicket.calledAtDesk = updatedDesk.id;
+                        tickEventsRef.current.push({
+                          type: 'notify',
+                          msg: `Kérjük, fáradjon a(z) ${updatedDesk.id}. sz. ablakhoz! (${nextCust.ticket})`,
+                          level: 'info'
+                        });
+                      }
                     }
                   }
-                } else {
-                  if (isClerkOnShift && updatedDesk.condition > 0 && newState.queue.length > 0) {
-                    const nextCust = newState.queue.shift();
-                    nextCust.calledAt = newState.time;
-                    updatedDesk.activeCustomer = nextCust;
-                    someoneCalled = true;
+                  return updatedDesk;
+                });
 
-                    if (nextCust.isPlayerTicket && updatedActiveTicket) {
-                      updatedActiveTicket.status = 'called';
-                      updatedActiveTicket.calledAtDesk = updatedDesk.id;
-                      addNotification(`Kérjük, fáradjon a(z) ${updatedDesk.id}. sz. ablakhoz! (${nextCust.ticket})`, "info");
-                    }
+                if (updatedActiveTicket) {
+                  tickEventsRef.current.push({ type: 'ticket', ticket: updatedActiveTicket });
+                }
+
+                if (gameMode !== 'customer') {
+                  const hiredDesks = newState.desks.filter(d => d.clerk);
+                  if (hiredDesks.length > 0 && hiredDesks.every(d => d.condition === 0)) {
+                    tickEventsRef.current.push({ type: 'allBroken' });
+                    return newState;
                   }
                 }
-                return updatedDesk;
+
+                if (someoneCalled) {
+                  tickEventsRef.current.push({ type: 'chime' });
+                }
+                return newState;
               });
-
-              if (updatedActiveTicket) {
-                setMyActiveTicket(updatedActiveTicket);
-              }
-
-              if (gameMode !== 'customer') {
-                const hiredDesks = newState.desks.filter(d => d.clerk);
-                if (hiredDesks.length > 0 && hiredDesks.every(d => d.condition === 0)) {
-                  alert("Minden működő munkaállomás meghibásodott. A Kormányablak mára bezárt.");
-                  setSpeed(0);
-                  setGameState('menu');
-                  return;
-                }
-              }
-
-              if (someoneCalled) playChime();
-              setSimState(newState);
             }, tickIntervalMs);
 
             return () => clearInterval(interval);
@@ -1922,25 +2128,35 @@
 
           const handleNextDay = () => {
             if (gameMode === 'tutorial' && simState.day >= 2) {
-              alert("Gratulálunk! Sikeresen elvégezte a Hivatalvezetői Betanulást! Most már készen áll a Hivatalvezetői Karrierre.");
+              setSystemAlert({
+                title: "Betanulás Befejezve!",
+                message: "Gratulálunk! Sikeresen elvégezte a Hivatalvezetői Betanulást! Most már készen áll a Hivatalvezetői Karrierre.",
+                type: "success"
+              });
               setGameState('menu');
               return;
             }
 
-            const salaries = getExpectedDailySalaries(simState.desks);
-            const guardCosts = simState.guards * COSTS.GUARD_HIRE;
-            const itCosts = simState.itAdmins * COSTS.IT_ADMIN_HIRE;
-
-            const overtimeSeconds = Math.max(0, simState.time - setupConfig.closeHour * 3600);
-            const overtimeHours = overtimeSeconds / 3600;
-            const eligibleClerks = simState.desks.filter(d => d.clerk && d.clerk.shiftEnd === setupConfig.closeHour).length;
-            const overtimePay = Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
+            const summary = simState.endOfDaySummary;
+            const salaries = summary ? summary.salaries : getExpectedDailySalaries(simState.desks);
+            const guardCosts = summary ? summary.guardCosts : simState.guards * COSTS.GUARD_HIRE;
+            const itCosts = summary ? summary.itCosts : simState.itAdmins * COSTS.IT_ADMIN_HIRE;
+            const overtimePay = summary ? summary.overtimePay : (() => {
+              const overtimeSeconds = Math.max(0, simState.time - setupConfig.closeHour * 3600);
+              const overtimeHours = overtimeSeconds / 3600;
+              const eligibleClerks = simState.desks.filter(d => d.clerk && d.clerk.shiftEnd === setupConfig.closeHour).length;
+              return Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
+            })();
 
             const totalCosts = salaries + guardCosts + itCosts + overtimePay;
             let newMoney = simState.money - totalCosts;
 
             if (gameMode !== 'sandbox' && gameMode !== 'tutorial' && newMoney < 0) {
-              alert("Fizetésképtelenség! A hivatali költségvetés nem fedezte a napi bérköltségeket.");
+              setSystemAlert({
+                title: "Fizetésképtelenség",
+                message: "A hivatali költségvetés nem fedezte a napi bérköltségeket. A hivatal működése felfüggesztésre került.",
+                type: "error"
+              });
               setGameState('menu');
               return;
             }
@@ -1965,6 +2181,7 @@
               coffeeBoostLeft: 0,
               currentWave: TRAFFIC_WAVES.CALM,
               waveTimer: 900,
+              endOfDaySummary: null,
               desks: prev.desks.map(d => ({
                 ...d,
                 activeCustomer: null,
@@ -2072,13 +2289,40 @@
             />
           );
 
+          const SystemAlertModal = () => {
+            if (!systemAlert) return null;
+            const isErr = systemAlert.type === 'error';
+            const isOk = systemAlert.type === 'success';
+            return (
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+                <div className={`bg-white border-t-4 ${isErr ? 'border-red-600' : isOk ? 'border-emerald-600' : 'border-mo-blue'} rounded w-full max-w-md overflow-hidden shadow-2xl`}>
+                  <div className={`p-4 ${isErr ? 'bg-red-50 text-red-700 border-red-200' : isOk ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-blue-50 text-mo-blue border-blue-200'} border-b flex items-center gap-2 font-extrabold text-sm`}>
+                    <i className={`fa-solid ${isErr ? 'fa-triangle-exclamation' : isOk ? 'fa-circle-check' : 'fa-circle-info'}`}></i>
+                    <span>{systemAlert.title}</span>
+                  </div>
+                  <div className="p-5 text-xs text-slate-700 leading-relaxed">
+                    {systemAlert.message}
+                  </div>
+                  <div className="p-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                    <button
+                      onClick={() => setSystemAlert(null)}
+                      className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-5 rounded"
+                    >
+                      Rendben
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          };
+
           const AltCoatOfArmsIcon = () => (
             <svg
               viewBox="0 0 120 230"
               className="w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150"
-              title="Közigazgatási Alternatív Címer"
               aria-label="Alternatív hivatali címer"
             >
+              <title>Közigazgatási Alternatív Címer</title>
               {/* Ferde pecsétnyomó a korona tetején */}
               <g transform="translate(55, 16) rotate(-20)">
                 <path d="M-4,-15 C-4,-19 4,-19 4,-15 L3,-5 L11,-2 L11,2 L-11,2 L-11,-2 L-3,-5 Z" fill="#c81e1e" stroke="#000" strokeWidth="2.5" strokeLinejoin="round"/>
@@ -2378,10 +2622,7 @@
                           {PORTAL_HIGHLIGHTS.map((item, idx) => (
                             <button
                               key={idx}
-                              onClick={() => {
-                                const found = PORTAL_NEWS.find(n => n.category === item.category) || PORTAL_NEWS[0];
-                                setSelectedNewsArticle({ ...found, title: item.title });
-                              }}
+                              onClick={() => setSelectedNewsArticle(item)}
                               className="w-full text-left pl-3 pr-2 py-1.5 border-l-4 border-mo-cyan hover:bg-blue-50 flex items-center justify-between gap-2 transition-colors group"
                             >
                               <span className="text-xs font-extrabold text-slate-800 group-hover:text-mo-blue leading-snug">
@@ -2412,7 +2653,7 @@
 
                 {/* HÍR / CIKK OLVASÓ MODAL */}
                 {selectedNewsArticle && (
-                  <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
                     <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
                       <div className={`p-5 bg-gradient-to-r ${selectedNewsArticle.color} text-white flex justify-between items-start gap-4 shrink-0`}>
                         <div>
@@ -2461,7 +2702,7 @@
 
                 {/* KAÜ BEJELENTKEZÉS / JÁTÉKMÓD VÁLASZTÓ MODAL */}
                 {loginModalOpen && (
-                  <div className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
                     <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
                       <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
                         <div className="flex items-center gap-2.5">
@@ -2547,7 +2788,7 @@
 
                 {/* HUNGLISH EN FIGYELMEZTETŐ MODAL */}
                 {englishModalOpen && (
-                  <div className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
                     <div className="bg-white border-t-4 border-red-600 rounded w-full max-w-md overflow-hidden shadow-2xl">
                       <div className="p-4 bg-red-600 text-white flex justify-between items-center">
                         <div className="flex items-center gap-2 font-extrabold text-sm">
@@ -2582,6 +2823,7 @@
                 )}
 
                 <SzechenyiBadge />
+                <SystemAlertModal />
               </div>
             );
           }
@@ -2600,7 +2842,7 @@
                       <div>
                         <h2 className="text-xl font-extrabold text-mo-blue">Hivatali Helyszín és Működési Rend</h2>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          Válassza ki a 282 valós magyarországi Kormányablak egyikét!
+                          Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
                         </p>
                       </div>
                       <button
@@ -2706,6 +2948,7 @@
                   </div>
                 </div>
                 <SzechenyiBadge />
+                <SystemAlertModal />
               </div>
             );
           }
@@ -2714,13 +2957,16 @@
           // 3. NÉZET: NAP VÉGI ZÁRÁS ÉS FEJLESZTÉSEK (END OF DAY)
           // =========================================================================
           if (gameState === 'endOfDay') {
-            const projectedSalaries = getExpectedDailySalaries(simState.desks);
-            const guardCosts = simState.guards * COSTS.GUARD_HIRE;
-            const itCosts = simState.itAdmins * COSTS.IT_ADMIN_HIRE;
-            const overtimeSeconds = Math.max(0, simState.time - setupConfig.closeHour * 3600);
-            const overtimeHours = overtimeSeconds / 3600;
-            const eligibleClerks = simState.desks.filter(d => d.clerk && d.clerk.shiftEnd === setupConfig.closeHour).length;
-            const overtimePay = Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
+            const summary = simState.endOfDaySummary;
+            const projectedSalaries = summary ? summary.salaries : getExpectedDailySalaries(simState.desks);
+            const guardCosts = summary ? summary.guardCosts : simState.guards * COSTS.GUARD_HIRE;
+            const itCosts = summary ? summary.itCosts : simState.itAdmins * COSTS.IT_ADMIN_HIRE;
+            const overtimePay = summary ? summary.overtimePay : (() => {
+              const overtimeSeconds = Math.max(0, simState.time - setupConfig.closeHour * 3600);
+              const overtimeHours = overtimeSeconds / 3600;
+              const eligibleClerks = simState.desks.filter(d => d.clerk && d.clerk.shiftEnd === setupConfig.closeHour).length;
+              return Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
+            })();
             const repairAllCost = getTotalRepairAllCost();
 
             return (
@@ -2736,9 +2982,12 @@
                           {simState.day}. Munkanap Zárása
                         </h2>
                         <div className="space-y-1.5 text-xs">
-                          <div className="flex justify-between"><span>Lezárt ügyiratok:</span><strong>{simState.stats.dailyServed} db</strong></div>
+                          <div className="flex justify-between"><span>Lezárt ügyiratok (összesen):</span><strong>{simState.stats.dailyServed} db ({simState.stats.totalServed} db)</strong></div>
                           <div className="flex justify-between"><span>E-Időpontos ügyfelek:</span><strong>{simState.stats.dailyAppointments} fő</strong></div>
                           <div className="flex justify-between"><span>Távozott ügyfelek:</span><strong className="text-amber-700">{simState.stats.dailyWalkouts} fő</strong></div>
+                          {simState.stats.dailyProblems > 0 && (
+                            <div className="flex justify-between"><span>Randalírozó ügyfelek:</span><strong className="text-red-700">{simState.stats.dailyProblems} fő</strong></div>
+                          )}
                           <div className="flex justify-between"><span>Elégedettségi Index:</span><strong className="text-emerald-700">{simState.reputation}%</strong></div>
                           <div className="flex justify-between border-t border-slate-200 pt-2">
                             <span>Napi bevétel:</span>
@@ -2781,21 +3030,23 @@
                             <button onClick={hireItAdmin} className="w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold">+</button>
                           </div>
                         </div>
-                        <div className="border-t border-slate-200 pt-2">
-                          {!simState.autoCoffeeUnlocked ? (
-                            <button
-                              onClick={buyAutoCoffeeMachine}
-                              disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
-                              className="w-full bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2 rounded flex items-center justify-center gap-1.5"
-                            >
-                              <i className="fa-solid fa-mug-hot"></i> Automata Kávégép ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)
-                            </button>
-                          ) : (
-                            <div className="bg-amber-50 border border-amber-300 text-amber-900 font-bold py-1.5 px-2 rounded text-center">
-                              <i className="fa-solid fa-check mr-1"></i> Automata Kávégép Aktív
-                            </div>
-                          )}
-                        </div>
+                        {gameMode !== 'tutorial' && (
+                          <div className="border-t border-slate-200 pt-2">
+                            {!simState.autoCoffeeUnlocked ? (
+                              <button
+                                onClick={buyAutoCoffeeMachine}
+                                disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
+                                className="w-full bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2 rounded flex items-center justify-center gap-1.5"
+                              >
+                                <i className="fa-solid fa-mug-hot"></i> Automata Kávégép ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)
+                              </button>
+                            ) : (
+                              <div className="bg-amber-50 border border-amber-300 text-amber-900 font-bold py-1.5 px-2 rounded text-center">
+                                <i className="fa-solid fa-check mr-1"></i> Automata Kávégép Aktív
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       {/* NYITVATARTÁS MÓDOSÍTÁSA A MŰSZAK VÉGÉN */}
@@ -2946,7 +3197,7 @@
 
                 {/* KILÉPÉS MEGERŐSÍTŐ MODAL */}
                 {exitModalOpen && (
-                  <div className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-4 z-50">
+                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-4 z-50">
                     <div className="bg-white border-t-4 border-red-600 rounded w-full max-w-md p-5 shadow-2xl space-y-4">
                       <h3 className="text-base font-extrabold text-red-600">Kilépés a főmenübe</h3>
                       <p className="text-xs text-slate-600">Biztosan vissza kíván lépni a főmenübe? Ha szeretné folytatni később, előbb mentse le a játékállást (.json)!</p>
@@ -2959,6 +3210,7 @@
                 )}
 
                 <SzechenyiBadge />
+                <SystemAlertModal />
               </div>
             );
           }
@@ -2974,7 +3226,7 @@
 
               {/* KILÉPÉS MEGERŐSÍTŐ MODAL */}
               {exitModalOpen && (
-                <div className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
                   <div className="bg-white border-t-4 border-red-600 rounded w-full max-w-md overflow-hidden shadow-2xl">
                     <div className="p-4 bg-red-50 border-b border-red-200 flex items-center gap-2 text-red-700 font-extrabold text-sm">
                       <i className="fa-solid fa-triangle-exclamation"></i>
@@ -2993,7 +3245,7 @@
 
               {/* SORSZÁMHÚZÓ KIOSZK MODAL */}
               {ticketModalOpen && (
-                <div className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
                   <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-3xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
                     <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
                       <div>
@@ -3046,7 +3298,7 @@
 
               {/* ÉRTESÍTÉSI NAPLÓ MODAL */}
               {notificationsOpen && (
-                <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
                   <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
                     <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
                       <div className="flex items-center gap-2.5">
@@ -3098,7 +3350,7 @@
 
               {/* HIVATALI MENÜ MODAL */}
               {gameMenuOpen && (
-                <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
                   <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
                     <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
                       <div className="flex items-center gap-2.5">
@@ -3576,7 +3828,7 @@
                               </button>
                             )}
 
-                            {!simState.autoCoffeeUnlocked ? (
+                            {gameMode !== 'tutorial' && (!simState.autoCoffeeUnlocked ? (
                               <button
                                 onClick={buyAutoCoffeeMachine}
                                 disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
@@ -3589,7 +3841,7 @@
                               <span className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1">
                                 <i className="fa-solid fa-mug-hot text-amber-700"></i> Automata Kávégép Aktív
                               </span>
-                            )}
+                            ))}
                           </div>
 
                           {gameMode === 'sandbox' && (
@@ -3709,11 +3961,6 @@
                                   <i className="fa-solid fa-user-slash text-lg mb-1 opacity-50"></i>
                                   <span className="text-[11px] font-semibold">Betöltetlen álláshely</span>
                                 </div>
-                              ) : !isClerkOnShift ? (
-                                <div className="text-slate-500 flex flex-col items-center text-center">
-                                  <i className="fa-regular fa-clock text-lg mb-1 opacity-50"></i>
-                                  <span className="text-[10px] font-bold uppercase">Műszakon kívül ({desk.clerk.shiftStart}:00–{desk.clerk.shiftEnd}:00)</span>
-                                </div>
                               ) : desk.activeCustomer ? (
                                 <div className="w-full flex flex-col items-center animate-fade-in">
                                   <div className="flex items-center gap-1.5 mb-1">
@@ -3773,6 +4020,11 @@
                                     {isDoingOvertime ? <span className="text-red-600 font-bold">TÚLÓRA</span> : <span>Hátralévő idő:</span>}
                                     <span className="font-mono">{formatTime(Math.max(0, desk.activeCustomer.timeNeeded))}</span>
                                   </div>
+                                </div>
+                              ) : !isClerkOnShift ? (
+                                <div className="text-slate-500 flex flex-col items-center text-center">
+                                  <i className="fa-regular fa-clock text-lg mb-1 opacity-50"></i>
+                                  <span className="text-[10px] font-bold uppercase">Műszakon kívül ({desk.clerk.shiftStart}:00–{desk.clerk.shiftEnd}:00)</span>
                                 </div>
                               ) : (
                                 <div className="text-emerald-600 flex flex-col items-center">
@@ -3862,7 +4114,7 @@
                     <i className="fa-solid fa-tv"></i>
                     <span>Kijelző ({simState.queue.length})</span>
                   </button>
-                  {(gameMode === 'customer' || gameMode === 'sandbox') && (
+                  {(gameMode === 'customer' || gameMode === 'sandbox') && (!myActiveTicket || myActiveTicket.status === 'finished') && (
                     <button onClick={() => setTicketModalOpen(true)} className="bg-mo-blue hover:bg-mo-blue-dark text-white px-3.5 text-xs font-extrabold flex items-center gap-1 shrink-0">
                       <i className="fa-solid fa-ticket"></i>
                       <span>+ Sorszám</span>
@@ -3904,7 +4156,8 @@
                   {(gameMode === 'customer' || gameMode === 'sandbox') && (
                     <button 
                       onClick={() => setTicketModalOpen(true)} 
-                      className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold py-1.5 px-4 rounded flex items-center gap-1.5 shadow-sm text-xs mr-48 shrink-0"
+                      disabled={myActiveTicket && myActiveTicket.status !== 'finished'}
+                      className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold py-1.5 px-4 rounded flex items-center gap-1.5 shadow-sm text-xs mr-48 shrink-0"
                     >
                       <i className="fa-solid fa-ticket"></i> Sorszámhúzás (Kioszk)
                     </button>
@@ -3913,6 +4166,7 @@
               </div>
 
               <SzechenyiBadge />
+              <SystemAlertModal />
             </div>
           );
         }
