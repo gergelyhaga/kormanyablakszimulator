@@ -894,45 +894,53 @@
         const TUTORIAL_STEPS = [
           {
             day: 1,
-            title: "1. Műszak — Üdvözlet a Kormányablakban!",
-            task: "Figyelje meg a bal oldali Központi Ügyfélhívót és a munkaállomásokat! Az első ügyfelek már érkeznek.",
-            detail: "A munkaállomások automatikusan behívják a soron következő sorszámot. A felső sávban láthatja a költségvetést és az elégedettségi indexet.",
+            title: "1. Műszak — A Felhasználói Felület: Kijelző és Felső Sáv",
+            task: "Ismerkedjen meg a felülettel! Balra a Központi Ügyfélhívó és a váróterem látható, felül pedig a hivatali műszerfal.",
+            detail: "A felső sáv mutatja a Költségvetést (Ft), az Elégedettségi Indexet (85% felett +15% jutalék!), a Forgalmi Hullámot, a KEK KH Szervert, az órát és a sebességvezérlőt (⏸ / ▶ / ⏩ 60x).",
             canManualAdvance: true,
-            actionLabel: "Értettem, lépjünk tovább! →"
+            actionLabel: "Tovább a menü és ablakok bemutatására →"
           },
           {
             day: 1,
-            title: "1. Műszak — Hivatali Kávészünet",
+            title: "1. Műszak — Munkaállomások, Napló és Hivatali Menü",
+            task: "Középen a munkaállomásokat látja, jobb felül pedig az Értesítési Naplót (🔔) és a Hivatali Menüt (☰).",
+            detail: "A Hivatali Menüből érhető el a mentés/betöltés (.json), a hang, az akadálymentesített nagy kontrasztú nézet és az Ikon-segédlet. A jobb alsó Széchenyi 2020 sarokív leküldhető.",
+            canManualAdvance: true,
+            actionLabel: "Értettem, kezdjük az ügyintézést! →"
+          },
+          {
+            day: 1,
+            title: "1. Műszak — Hivatali Kávészünet és Forgalmi Hullámok",
             task: "Kattintson a felső sávban a 'Kávé (12e Ft)' gombra a munkatársak felgyorsításához!",
-            detail: "A kávészünet 30 játékpercre +40%-kal megnöveli az összes aktív ablak ügyintézési sebességét.",
+            detail: "A kávészünet 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A forgalmi hullámok jelzik az ügyfélrohamokat; később Automata Kávégép is vásárolható.",
             canManualAdvance: false
           },
           {
             day: 1,
             title: "1. Műszak — Hiányzó Melléklet Kezelése",
             task: "Egy ügyfélnél hiányzik egy melléklet! Válasszon az ablakon a 'Segítség (+1500 Ft)' vagy 'Elküldés' gombok közül.",
-            detail: "Ha segít helyben kitölteni a nyilatkozatot, plusz illetéket és hírnevet szerez; ha elküldi, azonnal felszabadul az ablak.",
+            detail: "Ha segít helyben kitölteni a nyilatkozatot, +1 500 Ft illetéket és +3% elégedettséget kap; ha elküldi, azonnal felszabadul az ablak (-4% elégedettség).",
             canManualAdvance: false
           },
           {
             day: 1,
-            title: "1. Műszak — Műszak Zárása",
-            task: "Remek munka! Engedje lefutni a délutáni műszakot (16:00-ig) — használhatja a gyorsítás (⏩) gombot is!",
-            detail: "16:00 után a napi záróképernyőn áttekintheti a mérleget, szakvizsgáztathat és módosíthatja a nyitvatartást is.",
+            title: "1. Műszak — Műszak Zárása és Nap Végi Fejlesztések",
+            task: "Remek! Engedje lefutni a délutáni műszakot 16:00-ig (használhatja a ⏩ gyorsítást is), majd tekintse át a Nap Végi Zárást!",
+            detail: "16:00 után új ablakot nyithat, szakvizsgáztathat (+20% sebesség/szint), beállíthatja a műszakokat, Automata Kávégépet vehet, valamint Őrséget és IT Rendszergazdát alkalmazhat.",
             canManualAdvance: false
           },
           {
             day: 2,
             title: "2. Műszak — KEK KH Szerverhiba!",
             task: "Vészhelyzet! A központi KEK KH szerver leállt. Kattintson a felső sávban villogó piros 'SZERVER HIBA!' gombra!",
-            detail: "Szerverleállás alatt az ablakok csak 30%-os sebességgel dolgoznak. Később IT Rendszergazda is felvehető az automatikus javításhoz.",
+            detail: "Szerverleállás alatt az ablakok csak 30%-os sebességgel dolgoznak. IT Rendszergazda felvételével a hibák automatikusan helyreállnak.",
             canManualAdvance: false
           },
           {
             day: 2,
-            title: "2. Műszak — E-Időpontos Ügyfelek és Őrség",
-            task: "Figyelje az E-xxx sorszámú elsőbbségi ügyfeleket, majd zárja le a 2. műszakot (16:00)!",
-            detail: "Az E-időpontos ügyfelek +35% illetéket fizetnek és a sor elejére kerülnek. Gratulálunk, minden funkciót elsajátított!",
+            title: "2. Műszak — E-Időpontos Ügyfelek (E-xxx) és Őrség",
+            task: "Figyelje a sor elejére kerülő E-xxx elsőbbségi ügyfelet, majd zárja le a 2. műszakot (16:00)!",
+            detail: "Az E-időpontos ügyfelek +35% illetéket fizetnek, de rövidebb a türelmük. A Hivatali Őrség megvédi a terminálokat a randalírozó (⚡) ügyfelektől. Minden funkciót elsajátított!",
             canManualAdvance: false
           }
         ];
@@ -1497,7 +1505,7 @@
 
           const handleManualServerReboot = () => {
             if (simState.serverStatus === 'online') return;
-            const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 4;
+            const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 5;
             setSimState(prev => ({
               ...prev,
               serverStatus: 'online',
@@ -1508,7 +1516,7 @@
             }));
             addNotification("KEK KH Központi Szerver sikeresen újraindítva!", "success");
             if (advanceTutorial) {
-              setTutorialStep(5);
+              setTutorialStep(6);
               addNotification("Kiváló! Megérkezett egy E-Időpontos elsőbbségi ügyfél.", "info");
             }
           };
@@ -1519,7 +1527,7 @@
               addNotification(`Nincs elég fedezet a hivatali kávészünethez (${COSTS.COFFEE_BREW.toLocaleString()} Ft).`, "error");
               return;
             }
-            const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 1;
+            const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 2;
             setSimState(prev => {
               let desks = prev.desks;
               let queue = prev.queue;
@@ -1543,7 +1551,7 @@
             });
             addNotification("Hivatali kávészünet elrendelve! (+40% ügyintézési sebesség 30 percre)", "success");
             if (advanceTutorial) {
-              setTutorialStep(2);
+              setTutorialStep(3);
             }
           };
 
@@ -1592,14 +1600,14 @@
               addNotification("Ügyfél hiánypótlásra elküldve, ablak felszabadítva (-4% elégedettség).", "info");
             }
 
-            if (gameMode === 'tutorial' && tutorialStep === 2) {
-              setTutorialStep(3);
+            if (gameMode === 'tutorial' && tutorialStep === 3) {
+              setTutorialStep(4);
             }
           };
 
           const advanceTutorialManual = () => {
-            if (tutorialStep === 0) {
-              setTutorialStep(1);
+            if (TUTORIAL_STEPS[tutorialStep]?.canManualAdvance) {
+              setTutorialStep(prev => prev + 1);
             }
           };
 
@@ -1853,7 +1861,7 @@
                 // KEK KH Szerverleállások
                 if (gameMode !== 'customer') {
                   if (newState.serverStatus === 'online' && !isAfterClose) {
-                    if (gameMode === 'tutorial' && newState.day === 2 && tutorialStepRef.current === 4 && newState.time >= cfg.openHour * 3600 + 300) {
+                    if (gameMode === 'tutorial' && newState.day === 2 && tutorialStepRef.current === 5 && newState.time >= cfg.openHour * 3600 + 300) {
                       newState.serverStatus = 'offline';
                       newState.serverFixTimer = 9999;
                       tickEventsRef.current.push({
@@ -1876,7 +1884,7 @@
                       }
                     }
                   } else if (newState.serverStatus === 'offline') {
-                    const isTutorialOutage = gameMode === 'tutorial' && tutorialStepRef.current === 4;
+                    const isTutorialOutage = gameMode === 'tutorial' && tutorialStepRef.current === 5;
                     if (!isTutorialOutage && (newState.itAdmins > 0 || gameMode !== 'tutorial')) {
                       newState.serverFixTimer -= gameSecondsPerTick;
                       if (newState.serverFixTimer <= 0) {
@@ -2167,7 +2175,7 @@
             const nextClose = gameMode === 'tutorial' ? 16 : setupConfig.closeHour;
 
             if (gameMode === 'tutorial' && nextDay === 2) {
-              setTutorialStep(4);
+              setTutorialStep(5);
             }
 
             setSimState(prev => ({
@@ -2974,6 +2982,21 @@
                 <HiddenFileInput />
                 <LeftIconStrip />
                 <div className="flex-1 p-4 md:p-6 overflow-y-auto pb-40">
+                  {gameMode === 'tutorial' && simState.day === 1 && (
+                    <div className="max-w-6xl mx-auto mb-4 bg-emerald-900 text-white border-l-4 border-amber-400 rounded shadow p-3.5 flex items-start gap-3 animate-fade-in">
+                      <div className="w-8 h-8 rounded bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold shrink-0 mt-0.5 text-xs">
+                        <i className="fa-solid fa-graduation-cap"></i>
+                      </div>
+                      <div className="text-xs space-y-1">
+                        <div className="font-extrabold text-amber-300 uppercase tracking-wider">
+                          Betanulás — Nap Végi Irányítópult és Fejlesztések
+                        </div>
+                        <p className="text-emerald-50 leading-relaxed">
+                          Itt láthatja a napi pénzügyi mérleget. Jobbra új ablakot nyithat, <strong>Szakvizsgával</strong> (+20% sebesség) fejlesztheti a tisztviselőket és módosíthatja a műszakbeosztást; balra pedig <strong>Hivatali Őrt</strong>, <strong>IT Rendszergazdát</strong> vagy <strong>Automata Kávégépet</strong> szerezhet be. Ha elkészült, kattintson a <em>Következő Munkanap Indítása</em> gombra!
+                        </p>
+                      </div>
+                    </div>
+                  )}
                   <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 animate-fade-in">
                     {/* BAL OSZLOP: MÉRLEG, SZEMÉLYZET, NYITVATARTÁS */}
                     <div className="space-y-4">
@@ -3030,23 +3053,21 @@
                             <button onClick={hireItAdmin} className="w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold">+</button>
                           </div>
                         </div>
-                        {gameMode !== 'tutorial' && (
-                          <div className="border-t border-slate-200 pt-2">
-                            {!simState.autoCoffeeUnlocked ? (
-                              <button
-                                onClick={buyAutoCoffeeMachine}
-                                disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
-                                className="w-full bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2 rounded flex items-center justify-center gap-1.5"
-                              >
-                                <i className="fa-solid fa-mug-hot"></i> Automata Kávégép ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)
-                              </button>
-                            ) : (
-                              <div className="bg-amber-50 border border-amber-300 text-amber-900 font-bold py-1.5 px-2 rounded text-center">
-                                <i className="fa-solid fa-check mr-1"></i> Automata Kávégép Aktív
-                              </div>
-                            )}
-                          </div>
-                        )}
+                        <div className="border-t border-slate-200 pt-2">
+                          {!simState.autoCoffeeUnlocked ? (
+                            <button
+                              onClick={buyAutoCoffeeMachine}
+                              disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
+                              className="w-full bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2 rounded flex items-center justify-center gap-1.5"
+                            >
+                              <i className="fa-solid fa-mug-hot"></i> Automata Kávégép ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)
+                            </button>
+                          ) : (
+                            <div className="bg-amber-50 border border-amber-300 text-amber-900 font-bold py-1.5 px-2 rounded text-center">
+                              <i className="fa-solid fa-check mr-1"></i> Automata Kávégép Aktív
+                            </div>
+                          )}
+                        </div>
                       </div>
 
                       {/* NYITVATARTÁS MÓDOSÍTÁSA A MŰSZAK VÉGÉN */}
@@ -3682,14 +3703,24 @@
                         </div>
                       </div>
                     </div>
-                    {TUTORIAL_STEPS[tutorialStep].canManualAdvance && (
-                      <button
-                        onClick={advanceTutorialManual}
-                        className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] md:text-xs px-3 py-1.5 rounded shadow transition-transform active:scale-95 shrink-0"
-                      >
-                        {TUTORIAL_STEPS[tutorialStep].actionLabel}
-                      </button>
-                    )}
+                    <div className="flex items-center gap-2 shrink-0">
+                      {tutorialStep <= 1 && (
+                        <button
+                          onClick={() => { setInGameGuideOpen(true); setGameMenuOpen(true); }}
+                          className="bg-emerald-800 hover:bg-emerald-700 text-amber-200 border border-amber-400/50 font-bold text-[11px] md:text-xs px-2.5 py-1.5 rounded flex items-center gap-1.5"
+                        >
+                          <i className="fa-solid fa-icons"></i> Ikon-segédlet
+                        </button>
+                      )}
+                      {TUTORIAL_STEPS[tutorialStep].canManualAdvance && (
+                        <button
+                          onClick={advanceTutorialManual}
+                          className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] md:text-xs px-3 py-1.5 rounded shadow transition-transform active:scale-95"
+                        >
+                          {TUTORIAL_STEPS[tutorialStep].actionLabel}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
 
@@ -3828,7 +3859,7 @@
                               </button>
                             )}
 
-                            {gameMode !== 'tutorial' && (!simState.autoCoffeeUnlocked ? (
+                            {(gameMode !== 'tutorial' || tutorialStep >= 4) && (!simState.autoCoffeeUnlocked ? (
                               <button
                                 onClick={buyAutoCoffeeMachine}
                                 disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
