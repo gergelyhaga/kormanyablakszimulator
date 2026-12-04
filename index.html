@@ -154,15 +154,19 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+        const { useState, useEffect, useRef, useId } = React;
 
         const CATEGORIES = [
           {
             id: 1,
             name: 'OKMÁNYOK',
             code: 'OKM',
-            rangeStart: 100, 
+            rangeStart: 100,
             rangeEnd: 199,
+            defaultUnlocked: true,
+            unlockCost: 0,
+            authorityName: 'Alapfokú Okmányirodai Hatáskör',
+            feeNote: 'Alapértelmezett okmánykiadási illetékek (1 000–4 200 Ft)',
             cases: [
               { name: 'Személyazonosító igazolvány igénylése', minTime: 280, maxTime: 550, baseReward: 2600 },
               { name: 'Útlevél igénylése (normál eljárás)', minTime: 320, maxTime: 650, baseReward: 3200 },
@@ -177,8 +181,12 @@
             id: 2,
             name: 'TULAJDON, LAKCÍM',
             code: 'LAK',
-            rangeStart: 200, 
+            rangeStart: 200,
             rangeEnd: 299,
+            defaultUnlocked: false,
+            unlockCost: 35000,
+            authorityName: 'Népesség- és Ingatlan-nyilvántartási Hatáskör',
+            feeNote: 'Magasabb tulajdoni lap és kényszerkijelentési illetékek (akár 6 200 Ft)',
             cases: [
               { name: 'Lakcímbejelentési eljárás (új lakóhely)', minTime: 200, maxTime: 460, baseReward: 1900 },
               { name: 'Tartózkodási hely létesítése / megújítása', minTime: 180, maxTime: 400, baseReward: 1600 },
@@ -192,8 +200,12 @@
             id: 3,
             name: 'GÉPJÁRMŰ ÜGYINTÉZÉS',
             code: 'GEP',
-            rangeStart: 300, 
+            rangeStart: 300,
             rangeEnd: 399,
+            defaultUnlocked: false,
+            unlockCost: 85000,
+            authorityName: 'Közlekedésigazgatási és Átírási Hatáskör',
+            feeNote: 'Kiemelt gépjármű-átírási és forgalomba helyezési illetékek (akár 6 200 Ft)',
             cases: [
               { name: 'Használt gépjármű átírás (tulajdonosváltás)', minTime: 650, maxTime: 1500, baseReward: 6200 },
               { name: 'Új gépjármű első forgalomba helyezése', minTime: 550, maxTime: 1300, baseReward: 5400 },
@@ -207,8 +219,12 @@
             id: 4,
             name: 'CSALÁD, JUTTATÁS',
             code: 'CSA',
-            rangeStart: 400, 
+            rangeStart: 400,
             rangeEnd: 499,
+            defaultUnlocked: false,
+            unlockCost: 52000,
+            authorityName: 'Családtámogatási és Szociális Hatáskör',
+            feeNote: 'Állami támogatási és ellátási kérelmek (2 500–3 300 Ft)',
             cases: [
               { name: 'Családi pótlék és GYES megállapítási kérelem', minTime: 380, maxTime: 820, baseReward: 3300 },
               { name: 'Anyasági támogatás igénylése', minTime: 280, maxTime: 600, baseReward: 2600 },
@@ -221,8 +237,12 @@
             id: 5,
             name: 'VÁLLALKOZÁS, PÉNZÜGY',
             code: 'VAL',
-            rangeStart: 500, 
+            rangeStart: 500,
             rangeEnd: 599,
+            defaultUnlocked: false,
+            unlockCost: 68000,
+            authorityName: 'Adó- és Vállalkozás-nyilvántartási Hatáskör',
+            feeNote: 'Cégkapus és vállalkozói eljárások (akár 4 600 Ft)',
             cases: [
               { name: 'Egyéni vállalkozás indítása / szüneteltetése', minTime: 350, maxTime: 850, baseReward: 4200 },
               { name: 'NAV Ügyfélportál adóigazolás és nullás igazolás', minTime: 220, maxTime: 500, baseReward: 2600 },
@@ -235,8 +255,12 @@
             id: 6,
             name: 'OKTATÁS, KUTATÁS',
             code: 'OKT',
-            rangeStart: 600, 
+            rangeStart: 600,
             rangeEnd: 699,
+            defaultUnlocked: false,
+            unlockCost: 95000,
+            authorityName: 'Felsőoktatási és Honosítási Hatáskör',
+            feeNote: 'Külföldi diploma honosítási csúcsilleték (akár 7 500 Ft)',
             cases: [
               { name: 'NEK adatlap felvétele diákigazolványhoz', minTime: 120, maxTime: 260, baseReward: 1600 },
               { name: 'Ideiglenes diákigazolvány igazolás kiadása', minTime: 100, maxTime: 220, baseReward: 1200 },
@@ -248,8 +272,12 @@
             id: 7,
             name: 'KÖZIGAZGATÁS, E-ÜGYINTÉZÉS',
             code: 'KOZ',
-            rangeStart: 700, 
+            rangeStart: 700,
             rangeEnd: 799,
+            defaultUnlocked: false,
+            unlockCost: 42000,
+            authorityName: 'Digitális Állampolgársági és Ügyfélkapu Hatáskör',
+            feeNote: 'Gyors e-ügyintézési és DÁP eljárások (1 600–2 800 Ft)',
             cases: [
               { name: 'Ügyfélkapu+ és DÁP mobilalkalmazás regisztráció', minTime: 160, maxTime: 380, baseReward: 2400 },
               { name: 'Ügyfélkapu elfelejtett jelszó visszaállítása', minTime: 110, maxTime: 260, baseReward: 1600 },
@@ -257,6 +285,62 @@
               { name: 'EPAPÍR beadvány hitelesítése és továbbítása', minTime: 200, maxTime: 480, baseReward: 2300 },
               { name: 'Hatósági erkölcsi bizonyítvány igénylése', minTime: 180, maxTime: 400, baseReward: 2100 }
             ]
+          }
+        ];
+
+        const ALL_CATEGORY_IDS = CATEGORIES.map(c => c.id);
+
+        const SPECIAL_CASES = [
+          {
+            id: 'apostille',
+            code: 'KÜL-APO',
+            shortName: 'Apostille',
+            caseName: 'Nemzetközi Apostille felülhitelesítés és diplomáciai pecsét',
+            categoryName: 'KÜLÖNLEGES HATÓSÁGI ELJÁRÁS',
+            devName: 'Külügyi Apostille Szakrendszer és Aranyozott Pecsétnyomó',
+            devCost: 75000,
+            trainingName: 'Külügyi Felülhitelesítési Szakvizsga',
+            trainingCost: 28000,
+            minTime: 420,
+            maxTime: 780,
+            baseReward: 3200,
+            specialBonus: 9500,
+            fallbackReward: 1200,
+            icon: 'fa-stamp'
+          },
+          {
+            id: 'honositas',
+            code: 'KÜL-HON',
+            shortName: 'Honosítás',
+            caseName: 'Egyszerűsített honosítási eskü és állampolgársági díszokirat',
+            categoryName: 'KÜLÖNLEGES HATÓSÁGI ELJÁRÁS',
+            devName: 'Állampolgársági Díszterem és Protokoll-modul',
+            devCost: 90000,
+            trainingName: 'Protokoll- és Honosítási Ügyintézői Képzés',
+            trainingCost: 34000,
+            minTime: 480,
+            maxTime: 860,
+            baseReward: 3800,
+            specialBonus: 11500,
+            fallbackReward: 1400,
+            icon: 'fa-scroll'
+          },
+          {
+            id: 'leveltar',
+            code: 'KÜL-MAT',
+            shortName: 'Levéltár',
+            caseName: '1920 előtti anyakönyvi iratpótlás és mikrofilm-kutatás',
+            categoryName: 'KÜLÖNLEGES HATÓSÁGI ELJÁRÁS',
+            devName: 'Levéltári Mikrofilm-olvasó és Központi Iktatóhíd',
+            devCost: 110000,
+            trainingName: 'Levéltári Paleográfiai és Iktatási Szakképesítés',
+            trainingCost: 38000,
+            minTime: 520,
+            maxTime: 920,
+            baseReward: 4200,
+            specialBonus: 13500,
+            fallbackReward: 1500,
+            icon: 'fa-landmark'
           }
         ];
 
@@ -796,6 +880,8 @@
           { icon: "fa-shield-halved", color: "text-mo-blue", title: "Hivatali Őrszolgálat", desc: "Megvédi a munkaállomásokat a randalírozó, türelmetlen ügyfelek okozta rongálástól." },
           { icon: "fa-stamp", color: "text-amber-700", title: "Hiányzó Melléklet", desc: "Ügyintézés közben megjelenő döntés: segíthet helyben kitölteni (+1 500 Ft és +elégedettség), vagy elküldheti az ügyfelet." },
           { icon: "fa-calendar-check", color: "text-mo-cyan", title: "E-Időpontos Ügyfél (E-xxx)", desc: "Online időponttal érkező elsőbbségi állampolgár: a sor elejére kerül és +35% illetéket fizet." },
+          { icon: "fa-folder-plus", color: "text-indigo-700", title: "Állami Ügykör-engedélyek", desc: "Kezdetben csak az OKMÁNYOK ügykör aktív. A nap végi záráskor új állami hatásköröket válthat ki a magasabb illetékekért." },
+          { icon: "fa-star", color: "text-purple-700", title: "Különleges Eljárás (K-9xx)", desc: "Ritka, kiemelt illetékű ügyirat (pl. Apostille, Honosítás, Levéltár). A teljes díjhoz hivatali szakrendszer-fejlesztés ÉS az ügyintéző képzése is kell!" },
           { icon: "fa-wheelchair", color: "text-slate-800", title: "Akadálymentesített Nézet", desc: "Nagy kontrasztú (fekete alapon élénksárga) és megnövelt betűméretű megjelenítés gyengénlátóknak." }
         ];
 
@@ -852,9 +938,17 @@
             title: "Kormányablak Szimulátor: Hivatalvezetői Kézikönyv és Játékmódok",
             category: "OKTATÁS, KUTATÁS",
             desc: "Ismerje meg a 4 választható játékmódot (Betanulás, Karrier, Rendkívüli Hatáskör, Állampolgári Vizit).",
-            body: "A szimulátorba a bal oldali BEJELENTKEZÉS gombra kattintva tud belépni. A Hivatalvezetői Betanulás (Tutorial) két rövid, 12:00–16:00-s délutáni műszakon keresztül, interaktív feladatokkal mutatja be a rendszer működését. A Hivatalvezetői Karrier módban 2 ablakkal indulva kell egy országos Kormányablak költségvetését, személyzetét és elégedettségi mutatóját irányítania. A Rendkívüli Hatáskör (Sandbox) korlátlan kerettel és szabadon állítható forgalmi hullámokkal várja, míg az Állampolgári Vizit módban vendégként húzhat sorszámot.",
+            body: "A szimulátorba a bal oldali BEJELENTKEZÉS gombra kattintva tud belépni. A Hivatalvezetői Betanulás (Tutorial) két rövid, 12:00–16:00-s délutáni műszakon keresztül, interaktív feladatokkal mutatja be a rendszer működését. A Hivatalvezetői Karrier módban 2 ablakkal és kezdetben csak az OKMÁNYOK ügykörrel indulva kell egy országos Kormányablak költségvetését, hatásköreit és személyzetét irányítania. A Rendkívüli Hatáskör (Sandbox) korlátlan kerettel és azonnal feloldott ügykörökkel várja, míg az Állampolgári Vizit módban vendégként húzhat sorszámot.",
             icon: "fa-book-open",
             color: "from-mo-blue to-sky-700"
+          },
+          {
+            title: "Hatáskör-bővítés és Különleges Hatósági Eljárások (K-9xx)",
+            category: "OKTATÁS, KUTATÁS",
+            desc: "Új állami ügykörök kiváltása, ritka kiemelt eljárások (Apostille, Honosítás, Levéltár) és akkreditáció.",
+            body: "Karrier módban hivatala alapfokú okmányirodai hatáskörrel indul: minden nap végén költségvetésből válthatja ki a további, jövedelmezőbb állami ügyköröket (pl. Gépjármű, Tulajdon, Oktatás). Emellett ritkán különleges (K-9xx) állampolgári beadványok is érkezhetnek. Ezek teljes körű elintézéséhez és a kiemelt illetékhez kettős feltétel szükséges: a hivatalnak ki kell fejlesztenie a szakrendszert, és az adott ablak tisztviselőjének is el kell végeznie a kapcsolódó szakképesítést — ellenkező esetben az ügyirat hatáskör hiányában áttételre kerül.",
+            icon: "fa-star",
+            color: "from-purple-700 to-indigo-900"
           },
           {
             title: "Dinamikus Ügyfélforgalom, E-Időpontok és Hiányzó Mellékletek",
@@ -896,7 +990,7 @@
             day: 1,
             title: "1. Műszak — A Felhasználói Felület: Kijelző és Felső Sáv",
             task: "Ismerkedjen meg a felülettel! Balra a Központi Ügyfélhívó és a váróterem látható, felül pedig a hivatali műszerfal.",
-            detail: "A felső sáv mutatja a Költségvetést (Ft), az Elégedettségi Indexet (85% felett +15% jutalék!), a Forgalmi Hullámot, a KEK KH Szervert, az órát és a sebességvezérlőt (⏸ / ▶ / ⏩ 60x).",
+            detail: "A felső sáv mutatja a Költségvetést (Ft), az Elégedettségi Indexet (85% felett +15% jutalék!), a Forgalmi Hullámot, a KEK KH Szervert, az órát és a sebességvezérlőt (⏸ / ▶ / ⏩ 60x). Kezdetben csak az OKMÁNYOK ügykör aktív!",
             canManualAdvance: true,
             actionLabel: "Tovább a menü és ablakok bemutatására →"
           },
@@ -924,9 +1018,9 @@
           },
           {
             day: 1,
-            title: "1. Műszak — Műszak Zárása és Nap Végi Fejlesztések",
+            title: "1. Műszak — Műszak Zárása, Hatáskör-bővítés és Fejlesztések",
             task: "Remek! Engedje lefutni a délutáni műszakot 16:00-ig (használhatja a ⏩ gyorsítást is), majd tekintse át a Nap Végi Zárást!",
-            detail: "16:00 után új ablakot nyithat, szakvizsgáztathat (+20% sebesség/szint), beállíthatja a műszakokat, Automata Kávégépet vehet, valamint Őrséget és IT Rendszergazdát alkalmazhat.",
+            detail: "16:00 után új állami ügyköröket válthat ki, kifejleszthet különleges szakrendszereket, szakvizsgáztathat és képezheti az ügyintézőket!",
             canManualAdvance: false
           },
           {
@@ -938,9 +1032,9 @@
           },
           {
             day: 2,
-            title: "2. Műszak — E-Időpontos Ügyfelek (E-xxx) és Őrség",
-            task: "Figyelje a sor elejére kerülő E-xxx elsőbbségi ügyfelet, majd zárja le a 2. műszakot (16:00)!",
-            detail: "Az E-időpontos ügyfelek +35% illetéket fizetnek, de rövidebb a türelmük. A Hivatali Őrség megvédi a terminálokat a randalírozó (⚡) ügyfelektől. Minden funkciót elsajátított!",
+            title: "2. Műszak — E-Időpontok, Különleges Eljárások és Őrség",
+            task: "Figyelje az E-xxx elsőbbségi ügyfelet, majd zárja le a 2. műszakot (16:00)!",
+            detail: "Az E-időpontos ügyfelek +35% illetéket fizetnek. A ritka K-9xx különleges eljárásokhoz hivatali fejlesztés és képzett ügyintéző is kell. Minden funkciót elsajátított!",
             canManualAdvance: false
           }
         ];
@@ -1019,12 +1113,15 @@
             currentWave: TRAFFIC_WAVES.CALM,
             waveTimer: 900,
             endOfDaySummary: null,
+            unlockedCategories: [1],
+            unlockedSpecialDevs: [],
             stats: {
               dailyServed: 0,
               dailyIncome: 0,
               dailyProblems: 0,
               dailyWalkouts: 0,
               dailyAppointments: 0,
+              dailySpecialCompleted: 0,
               totalServed: 0
             }
           });
@@ -1150,15 +1247,61 @@
               forceProblematic = false,
               forceAppointment = false,
               forceMissingDoc = false,
+              forceSpecialId = null,
+              allowSpecial = false,
+              unlockedCategories = ALL_CATEGORY_IDS,
               currentDay = 1
             } = options;
 
-            const category = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
+            const isClientMode = gameMode === 'customer';
+            const isTutorial = gameMode === 'tutorial';
+
+            const shouldSpawnSpecial = !!forceSpecialId || (
+              allowSpecial &&
+              !isClientMode &&
+              !isTutorial &&
+              (currentDay >= 2 || gameMode === 'sandbox') &&
+              Math.random() < 0.045
+            );
+
+            if (shouldSpawnSpecial) {
+              const spec = (forceSpecialId && SPECIAL_CASES.find(s => s.id === forceSpecialId))
+                || SPECIAL_CASES[Math.floor(Math.random() * SPECIAL_CASES.length)];
+              const ticketNum = 900 + Math.floor(Math.random() * 99) + 1;
+              const baseTimeNeeded = Math.floor(Math.random() * (spec.maxTime - spec.minTime + 1)) + spec.minTime;
+              return {
+                id: `K-${ticketNum}-${Date.now()}-${customerSeqRef.current++}`,
+                ticket: `K-${ticketNum}`,
+                categoryName: spec.categoryName,
+                type: {
+                  name: spec.caseName,
+                  minTime: spec.minTime,
+                  maxTime: spec.maxTime,
+                  baseReward: spec.baseReward
+                },
+                isSpecial: true,
+                specialId: spec.id,
+                specialBonus: spec.specialBonus,
+                fallbackReward: spec.fallbackReward,
+                timeNeeded: baseTimeNeeded,
+                originalTimeNeeded: baseTimeNeeded,
+                isProblematic: false,
+                hasAppointment: false,
+                hasMissingDoc: false,
+                docPending: false,
+                docTriggered: false,
+                waitTime: 0,
+                maxPatience: 960,
+                isPlayerTicket: false
+              };
+            }
+
+            const allowedCats = CATEGORIES.filter(c => unlockedCategories.includes(c.id));
+            const pool = allowedCats.length > 0 ? allowedCats : [CATEGORIES[0]];
+            const category = pool[Math.floor(Math.random() * pool.length)];
             const subCase = category.cases[Math.floor(Math.random() * category.cases.length)];
             const ticketNum = Math.floor(Math.random() * (category.rangeEnd - category.rangeStart + 1)) + category.rangeStart;
 
-            const isClientMode = gameMode === 'customer';
-            const isTutorial = gameMode === 'tutorial';
             const problemChance = (currentDay <= 2 || isClientMode || isTutorial) ? 0.0 : 0.08;
             const isProblem = forceProblematic || Math.random() < problemChance;
 
@@ -1181,6 +1324,8 @@
                 maxTime: subCase.maxTime,
                 baseReward: Math.round(subCase.baseReward * (hasAppointment ? 1.35 : 1.0))
               },
+              isSpecial: false,
+              specialId: null,
               timeNeeded: baseTimeNeeded,
               originalTimeNeeded: baseTimeNeeded,
               isProblematic: isProblem,
@@ -1206,7 +1351,7 @@
           const handleSaveGameToFile = () => {
             try {
               const payload = {
-                version: 2,
+                version: 3,
                 savedAt: new Date().toISOString(),
                 gameMode,
                 gameState: gameState === 'endOfDay' ? 'endOfDay' : 'playing',
@@ -1263,6 +1408,14 @@
                 setSandboxSpawnMultiplier(typeof parsed.sandboxSpawnMultiplier === 'number' ? parsed.sandboxSpawnMultiplier : 1.0);
                 setSimState({
                   ...s,
+                  desks: s.desks.map(d => ({
+                    ...d,
+                    specialTrainings: Array.isArray(d.specialTrainings) ? d.specialTrainings : []
+                  })),
+                  unlockedCategories: Array.isArray(s.unlockedCategories) && s.unlockedCategories.length > 0
+                    ? s.unlockedCategories
+                    : ALL_CATEGORY_IDS,
+                  unlockedSpecialDevs: Array.isArray(s.unlockedSpecialDevs) ? s.unlockedSpecialDevs : [],
                   endOfDaySummary: s.endOfDaySummary || null,
                   currentWave: s.currentWave || TRAFFIC_WAVES.STEADY,
                   stats: {
@@ -1271,6 +1424,7 @@
                     dailyProblems: 0,
                     dailyWalkouts: 0,
                     dailyAppointments: 0,
+                    dailySpecialCompleted: 0,
                     totalServed: 0,
                     ...(s.stats || {})
                   }
@@ -1333,11 +1487,12 @@
                 activeCustomer: null,
                 condition: 100,
                 level: 1,
+                specialTrainings: SPECIAL_CASES.map(s => s.id),
                 clerk: { shiftStart: 8, shiftEnd: 16 }
               }));
               let initQ = [];
               for (let i = 0; i < 6; i++) {
-                initQ = enqueueCustomer(initQ, generateCustomer({ currentDay: 1 }));
+                initQ = enqueueCustomer(initQ, generateCustomer({ currentDay: 1, unlockedCategories: ALL_CATEGORY_IDS }));
               }
               setGameState('playing');
               setSpeed(1);
@@ -1357,7 +1512,9 @@
                 currentWave: TRAFFIC_WAVES.STEADY,
                 waveTimer: 1200,
                 endOfDaySummary: null,
-                stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, totalServed: 0 }
+                unlockedCategories: ALL_CATEGORY_IDS,
+                unlockedSpecialDevs: SPECIAL_CASES.map(s => s.id),
+                stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
               });
               setMyActiveTicket(null);
               setNotifications([]);
@@ -1377,11 +1534,15 @@
               setTutorialStep(0);
             }
 
+            const initialUnlockedCategories = gameMode === 'sandbox' ? ALL_CATEGORY_IDS : [1];
+            const initialSpecialDevs = gameMode === 'sandbox' ? SPECIAL_CASES.map(s => s.id) : [];
+
             const initialDesks = Array.from({ length: 2 }, (_, i) => ({
               id: i + 1,
               activeCustomer: null,
               condition: 100,
               level: 1,
+              specialTrainings: [],
               clerk: { shiftStart: effectiveOpen, shiftEnd: effectiveClose }
             }));
 
@@ -1392,8 +1553,8 @@
             let initialQueue = [];
             if (gameMode === 'tutorial') {
               initialQueue = [
-                generateCustomer({ currentDay: 1 }),
-                generateCustomer({ currentDay: 1 })
+                generateCustomer({ currentDay: 1, unlockedCategories: initialUnlockedCategories }),
+                generateCustomer({ currentDay: 1, unlockedCategories: initialUnlockedCategories })
               ];
             }
 
@@ -1417,7 +1578,9 @@
               currentWave: TRAFFIC_WAVES.CALM,
               waveTimer: 900,
               endOfDaySummary: null,
-              stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, totalServed: 0 }
+              unlockedCategories: initialUnlockedCategories,
+              unlockedSpecialDevs: initialSpecialDevs,
+              stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
             });
             setMyActiveTicket(null);
             setNotifications([]);
@@ -1425,7 +1588,12 @@
             setUnreadNotifications(0);
             setGameMenuOpen(false);
             setNotificationsOpen(false);
-            addNotification(`${office.name}: Megkezdődött a hivatali ügyfélfogadás (${effectiveOpen}:00–${effectiveClose}:00).`, "info");
+            addNotification(
+              gameMode === 'sandbox'
+                ? `${office.name}: Rendkívüli Hatáskör aktiválva — minden állami ügykör elérhető (${effectiveOpen}:00–${effectiveClose}:00).`
+                : `${office.name}: Megkezdődött az okmányirodai ügyfélfogadás (${effectiveOpen}:00–${effectiveClose}:00). További ügykörök a nap végén válthatók ki.`,
+              "info"
+            );
           };
 
           const confirmExitToMenu = () => {
@@ -1511,7 +1679,7 @@
               serverStatus: 'online',
               serverFixTimer: 0,
               queue: advanceTutorial
-                ? enqueueCustomer(prev.queue, generateCustomer({ forceAppointment: true, currentDay: 2 }))
+                ? enqueueCustomer(prev.queue, generateCustomer({ forceAppointment: true, currentDay: 2, unlockedCategories: prev.unlockedCategories }))
                 : prev.queue
             }));
             addNotification("KEK KH Központi Szerver sikeresen újraindítva!", "success");
@@ -1537,7 +1705,7 @@
                 if (targetDesk) {
                   targetDesk.activeCustomer = { ...targetDesk.activeCustomer, hasMissingDoc: true, docPending: true, docTriggered: true };
                 } else {
-                  const docCust = generateCustomer({ forceMissingDoc: true, currentDay: 1 });
+                  const docCust = generateCustomer({ forceMissingDoc: true, currentDay: 1, unlockedCategories: prev.unlockedCategories });
                   queue = [docCust, ...prev.queue];
                 }
               }
@@ -1630,11 +1798,74 @@
             setSimState(prev => {
               let q = [...prev.queue];
               for (let i = 0; i < count; i++) {
-                q = enqueueCustomer(q, generateCustomer({ currentDay: prev.day }));
+                q = enqueueCustomer(q, generateCustomer({ currentDay: prev.day, unlockedCategories: prev.unlockedCategories, allowSpecial: true }));
               }
               return { ...prev, queue: q };
             });
             addNotification(`+${count} új állampolgár lépett be a váróterembe!`, "info");
+          };
+
+          const triggerSandboxSpecial = () => {
+            const spec = SPECIAL_CASES[Math.floor(Math.random() * SPECIAL_CASES.length)];
+            setSimState(prev => ({
+              ...prev,
+              queue: enqueueCustomer(prev.queue, generateCustomer({ forceSpecialId: spec.id, currentDay: prev.day }))
+            }));
+            addNotification(`Különleges hatósági ügyfél érkezett: ${spec.caseName}!`, "info");
+          };
+
+          const unlockCategory = (categoryId) => {
+            const cat = CATEGORIES.find(c => c.id === categoryId);
+            if (!cat || simState.unlockedCategories.includes(categoryId)) return;
+            if (gameMode !== 'sandbox' && simState.money < cat.unlockCost) {
+              addNotification(`Nincs elegendő költségvetési fedezet a(z) ${cat.name} ügykör kiváltásához (${cat.unlockCost.toLocaleString()} Ft).`, "error");
+              return;
+            }
+            setSimState(prev => ({
+              ...prev,
+              money: gameMode === 'sandbox' ? prev.money : prev.money - cat.unlockCost,
+              unlockedCategories: prev.unlockedCategories.includes(categoryId)
+                ? prev.unlockedCategories
+                : [...prev.unlockedCategories, categoryId]
+            }));
+            addNotification(`Hatáskör-átruházási okirat jóváhagyva: ${cat.name} (${cat.authorityName}) feloldva!`, "success");
+          };
+
+          const developSpecialModule = (specialId) => {
+            const spec = SPECIAL_CASES.find(s => s.id === specialId);
+            if (!spec || simState.unlockedSpecialDevs.includes(specialId)) return;
+            if (gameMode !== 'sandbox' && simState.money < spec.devCost) {
+              addNotification(`Nincs elegendő fedezet a(z) „${spec.devName}” kifejlesztéséhez (${spec.devCost.toLocaleString()} Ft).`, "error");
+              return;
+            }
+            setSimState(prev => ({
+              ...prev,
+              money: gameMode === 'sandbox' ? prev.money : prev.money - spec.devCost,
+              unlockedSpecialDevs: prev.unlockedSpecialDevs.includes(specialId)
+                ? prev.unlockedSpecialDevs
+                : [...prev.unlockedSpecialDevs, specialId]
+            }));
+            addNotification(`Központi szakrendszer akkreditálva: ${spec.devName}! Ne felejtse el az ügyintézők képzését sem!`, "success");
+          };
+
+          const trainClerkSpecial = (deskId, specialId) => {
+            const desk = simState.desks.find(d => d.id === deskId);
+            const spec = SPECIAL_CASES.find(s => s.id === specialId);
+            if (!desk || !desk.clerk || !spec) return;
+            if ((desk.specialTrainings || []).includes(specialId)) return;
+            if (gameMode !== 'sandbox' && simState.money < spec.trainingCost) {
+              addNotification(`Nincs elegendő fedezet a(z) „${spec.trainingName}” elvégzéséhez (${spec.trainingCost.toLocaleString()} Ft).`, "error");
+              return;
+            }
+            setSimState(prev => ({
+              ...prev,
+              money: gameMode === 'sandbox' ? prev.money : prev.money - spec.trainingCost,
+              desks: prev.desks.map(d => d.id === deskId
+                ? { ...d, specialTrainings: [...(d.specialTrainings || []), specialId] }
+                : d
+              )
+            }));
+            addNotification(`${deskId}. sz. ablak tisztviselője megszerezte a(z) „${spec.trainingName}” tanúsítványt!`, "success");
           };
 
           const getDeskRepairCost = (desk) => {
@@ -1719,7 +1950,7 @@
           const fireClerk = (deskId) => {
             setSimState(prev => ({
               ...prev,
-              desks: prev.desks.map(d => d.id === deskId ? { ...d, clerk: null, activeCustomer: null } : d)
+              desks: prev.desks.map(d => d.id === deskId ? { ...d, clerk: null, activeCustomer: null, specialTrainings: [] } : d)
             }));
           };
 
@@ -1752,7 +1983,7 @@
               setSimState(prev => ({
                 ...prev,
                 money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.NEW_DESK,
-                desks: [...prev.desks, { id: newDeskId, activeCustomer: null, condition: 100, level: 1, clerk: null }]
+                desks: [...prev.desks, { id: newDeskId, activeCustomer: null, condition: 100, level: 1, specialTrainings: [], clerk: null }]
               }));
               addNotification(`${newDeskId}. sz. új munkaállomás telepítve.`, "success");
             } else {
@@ -1927,7 +2158,7 @@
                       if (nextWave.key === 'BUS_ARRIVED' && activeDesksCount > 0 && secondsLeft > 2400 && newState.queue.length < activeDesksCount * 8) {
                         const burst = Math.min(5, Math.max(2, Math.floor(activeDesksCount * 0.9)));
                         for (let i = 0; i < burst; i++) {
-                          newState.queue = enqueueCustomer(newState.queue, generateCustomer({ currentDay: newState.day }));
+                          newState.queue = enqueueCustomer(newState.queue, generateCustomer({ currentDay: newState.day, unlockedCategories: newState.unlockedCategories }));
                         }
                         tickEventsRef.current.push({
                           type: 'notify',
@@ -1970,8 +2201,19 @@
                 }
 
                 if (spawnChancePerSec > 0 && Math.random() < spawnChancePerSec * gameSecondsPerTick) {
-                  const newCust = generateCustomer({ currentDay: newState.day });
+                  const newCust = generateCustomer({
+                    currentDay: newState.day,
+                    unlockedCategories: newState.unlockedCategories,
+                    allowSpecial: true
+                  });
                   newState.queue = enqueueCustomer(newState.queue, newCust);
+                  if (newCust.isSpecial) {
+                    tickEventsRef.current.push({
+                      type: 'notify',
+                      msg: `Ritka különleges ügyfél érkezett (${newCust.ticket}): ${newCust.type.name}`,
+                      level: 'info'
+                    });
+                  }
                 }
 
                 // Várakozási idő és türelem / távozás
@@ -2051,7 +2293,43 @@
 
                         if (cust.hasAppointment) newState.stats.dailyAppointments++;
 
-                        if (cust.isProblematic) {
+                        if (cust.isSpecial && cust.specialId) {
+                          const spec = SPECIAL_CASES.find(s => s.id === cust.specialId);
+                          const hasDev = (newState.unlockedSpecialDevs || []).includes(cust.specialId);
+                          const hasTraining = (updatedDesk.specialTrainings || []).includes(cust.specialId);
+
+                          if (hasDev && hasTraining) {
+                            const fullSpecialReward = Math.round((cust.type.baseReward + (cust.specialBonus || 0)) * repBonus);
+                            newState.money += fullSpecialReward;
+                            newState.stats.dailyIncome += fullSpecialReward;
+                            newState.stats.dailyServed++;
+                            newState.stats.dailySpecialCompleted = (newState.stats.dailySpecialCompleted || 0) + 1;
+                            newState.stats.totalServed++;
+                            newState.reputation = Math.min(100, newState.reputation + 2);
+                            updatedDesk.condition = Math.max(0, updatedDesk.condition - (Math.random() * 1.4));
+                            tickEventsRef.current.push({
+                              type: 'notify',
+                              msg: `Különleges eljárás (${cust.ticket} – ${spec?.shortName || cust.type.name}) teljes körűen lezárva a(z) ${updatedDesk.id}. ablaknál! (+${fullSpecialReward.toLocaleString()} Ft kiemelt illeték)`,
+                              level: 'success'
+                            });
+                          } else {
+                            const fallback = cust.fallbackReward || 1200;
+                            const missingParts = [];
+                            if (!hasDev) missingParts.push(`hivatali fejlesztés («${spec?.devName || 'Szakrendszer'}»)`);
+                            if (!hasTraining) missingParts.push(`${updatedDesk.id}. ablak ügyintézői képzése («${spec?.trainingName || 'Szakképesítés'}»)`);
+                            newState.money += fallback;
+                            newState.stats.dailyIncome += fallback;
+                            newState.stats.dailyServed++;
+                            newState.stats.totalServed++;
+                            newState.reputation = Math.max(0, newState.reputation - 2);
+                            updatedDesk.condition = Math.max(0, updatedDesk.condition - (Math.random() * 1.0));
+                            tickEventsRef.current.push({
+                              type: 'notify',
+                              msg: `${updatedDesk.id}. ablak (${cust.ticket}): Hatáskör hiányában áttéve a Járási Kormányhivatalba! Hiányzott: ${missingParts.join(' és ')}. Csak ${fallback.toLocaleString()} Ft iktatási díj járt, a kiemelt illeték elveszett.`,
+                              level: 'error'
+                            });
+                          }
+                        } else if (cust.isProblematic) {
                           newState.stats.dailyProblems++;
                           if (newState.guards > 0) {
                             tickEventsRef.current.push({
@@ -2204,7 +2482,8 @@
                 dailyIncome: 0,
                 dailyProblems: 0,
                 dailyWalkouts: 0,
-                dailyAppointments: 0
+                dailyAppointments: 0,
+                dailySpecialCompleted: 0
               }
             }));
 
@@ -2324,10 +2603,12 @@
             );
           };
 
-          const AltCoatOfArmsIcon = () => (
+          const AltCoatOfArmsIcon = ({ className = "w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150" } = {}) => {
+            const clipId = useId();
+            return (
             <svg
               viewBox="0 0 120 230"
-              className="w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150"
+              className={className}
               aria-label="Alternatív hivatali címer"
             >
               <title>Közigazgatási Alternatív Címer</title>
@@ -2347,12 +2628,12 @@
 
               {/* Pajzs körvonal és vágás */}
               <defs>
-                <clipPath id="mo-shield-clip">
+                <clipPath id={clipId}>
                   <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" />
                 </clipPath>
               </defs>
 
-              <g clipPath="url(#mo-shield-clip)">
+              <g clipPath={`url(#${clipId})`}>
                 {/* Bal oldal: vörös-ezüst dossziésávok */}
                 <rect x="8" y="90" width="52" height="136" fill="#c81e1e" />
                 <path d="M8,107 L32,107 L36,102 L54,102 L58,107 L60,107 L60,124 L8,124 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
@@ -2420,7 +2701,8 @@
               <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" fill="none" stroke="#000" strokeWidth="3.5" strokeLinejoin="round"/>
               <line x1="60" y1="90" x2="60" y2="224" stroke="#000" strokeWidth="3"/>
             </svg>
-          );
+            );
+          };
 
           // Szűrt cikkek a főmenüben
           const filteredNews = PORTAL_NEWS.filter(item => {
@@ -2451,8 +2733,8 @@
                 <aside className="hidden lg:flex w-64 bg-white border-r border-mo-border flex-col shrink-0">
                   <div className="p-4 border-b border-mo-border flex flex-col items-center gap-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 rounded-full bg-red-50 border border-red-200 flex items-center justify-center">
-                        <i className="fa-solid fa-landmark-dome text-red-700"></i>
+                      <div className="w-9 h-9 rounded-full bg-red-50 border border-red-200 flex items-center justify-center shrink-0">
+                        <AltCoatOfArmsIcon className="w-4 h-7 inline-block shrink-0" />
                       </div>
                       <div className="leading-tight">
                         <div className="text-xs font-extrabold text-mo-blue tracking-tight">magyarorszag.hu</div>
@@ -2502,7 +2784,7 @@
                   <header className="bg-white border-b border-mo-border px-3 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
                     <div className="flex items-center gap-2 lg:hidden w-full justify-between pb-1 border-b border-slate-100">
                       <div className="flex items-center gap-2">
-                        <i className="fa-solid fa-landmark-dome text-red-700 text-lg"></i>
+                        <AltCoatOfArmsIcon className="w-4 h-7 inline-block shrink-0" />
                         <span className="font-extrabold text-mo-blue text-sm">magyarorszag.hu</span>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -2989,10 +3271,10 @@
                       </div>
                       <div className="text-xs space-y-1">
                         <div className="font-extrabold text-amber-300 uppercase tracking-wider">
-                          Betanulás — Nap Végi Irányítópult és Fejlesztések
+                          Betanulás — Nap Végi Irányítópult, Hatáskör-bővítés és Fejlesztések
                         </div>
                         <p className="text-emerald-50 leading-relaxed">
-                          Itt láthatja a napi pénzügyi mérleget. Jobbra új ablakot nyithat, <strong>Szakvizsgával</strong> (+20% sebesség) fejlesztheti a tisztviselőket és módosíthatja a műszakbeosztást; balra pedig <strong>Hivatali Őrt</strong>, <strong>IT Rendszergazdát</strong> vagy <strong>Automata Kávégépet</strong> szerezhet be. Ha elkészült, kattintson a <em>Következő Munkanap Indítása</em> gombra!
+                          Itt láthatja a napi pénzügyi mérleget. Jobbra új ablakot nyithat, <strong>Szakvizsgával</strong> (+20% sebesség) és <strong>különleges képzésekkel</strong> fejlesztheti a tisztviselőket, lentebb pedig kiválthatja az új <strong>Állami Ügykör-engedélyeket</strong> (kezdetben csak az OKMÁNYOK aktív!) és a <strong>Különleges Szakrendszereket</strong>. Ha elkészült, kattintson a <em>Következő Munkanap Indítása</em> gombra!
                         </p>
                       </div>
                     </div>
@@ -3007,6 +3289,9 @@
                         <div className="space-y-1.5 text-xs">
                           <div className="flex justify-between"><span>Lezárt ügyiratok (összesen):</span><strong>{simState.stats.dailyServed} db ({simState.stats.totalServed} db)</strong></div>
                           <div className="flex justify-between"><span>E-Időpontos ügyfelek:</span><strong>{simState.stats.dailyAppointments} fő</strong></div>
+                          {(simState.stats.dailySpecialCompleted || 0) > 0 && (
+                            <div className="flex justify-between"><span>Különleges eljárások:</span><strong className="text-purple-700">{simState.stats.dailySpecialCompleted} db</strong></div>
+                          )}
                           <div className="flex justify-between"><span>Távozott ügyfelek:</span><strong className="text-amber-700">{simState.stats.dailyWalkouts} fő</strong></div>
                           {simState.stats.dailyProblems > 0 && (
                             <div className="flex justify-between"><span>Randalírozó ügyfelek:</span><strong className="text-red-700">{simState.stats.dailyProblems} fő</strong></div>
@@ -3115,102 +3400,230 @@
                       </div>
                     </div>
 
-                    {/* JOBB OSZLOP: MUNKAÁLLOMÁSOK ÉS BEOSZTÁSOK */}
-                    <div className="lg:col-span-2 bg-white border border-slate-300 rounded shadow p-4 flex flex-col">
-                      <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3 mb-4">
-                        <h3 className="text-sm font-extrabold text-mo-blue uppercase">
-                          Munkaállomások és Beosztások ({simState.desks.length}/{MAX_DESKS})
-                        </h3>
-                        <div className="flex flex-wrap items-center gap-2">
-                          {simState.desks.length > 5 && (
+                    {/* JOBB OSZLOP: MUNKAÁLLOMÁSOK, HATÁSKÖR-BŐVÍTÉS ÉS KÜLÖNLEGES SZAKRENDSZEREK */}
+                    <div className="lg:col-span-2 space-y-4">
+                      <div className="bg-white border border-slate-300 rounded shadow p-4 flex flex-col">
+                        <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3 mb-4">
+                          <h3 className="text-sm font-extrabold text-mo-blue uppercase">
+                            Munkaállomások és Beosztások ({simState.desks.length}/{MAX_DESKS})
+                          </h3>
+                          <div className="flex flex-wrap items-center gap-2">
+                            {simState.desks.length > 5 && (
+                              <button
+                                onClick={repairAllDesks}
+                                disabled={repairAllCost === 0 || (gameMode !== 'sandbox' && simState.money < repairAllCost)}
+                                className="bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs px-3 py-1.5 rounded"
+                              >
+                                <i className="fa-solid fa-screwdriver-wrench mr-1"></i>
+                                {repairAllCost > 0 ? `Összes javítása (${repairAllCost.toLocaleString()} Ft)` : 'Minden ablak 100%'}
+                              </button>
+                            )}
                             <button
-                              onClick={repairAllDesks}
-                              disabled={repairAllCost === 0 || (gameMode !== 'sandbox' && simState.money < repairAllCost)}
-                              className="bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs px-3 py-1.5 rounded"
+                              onClick={buyNewDesk}
+                              disabled={(gameMode !== 'sandbox' && simState.money < COSTS.NEW_DESK) || simState.desks.length >= MAX_DESKS}
+                              className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs px-3 py-1.5 rounded"
                             >
-                              <i className="fa-solid fa-screwdriver-wrench mr-1"></i>
-                              {repairAllCost > 0 ? `Összes javítása (${repairAllCost.toLocaleString()} Ft)` : 'Minden ablak 100%'}
+                              + Új ablak ({COSTS.NEW_DESK.toLocaleString()} Ft)
                             </button>
-                          )}
-                          <button
-                            onClick={buyNewDesk}
-                            disabled={(gameMode !== 'sandbox' && simState.money < COSTS.NEW_DESK) || simState.desks.length >= MAX_DESKS}
-                            className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs px-3 py-1.5 rounded"
-                          >
-                            + Új ablak ({COSTS.NEW_DESK.toLocaleString()} Ft)
-                          </button>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1 scrollbar-thin">
+                          {simState.desks.map(desk => {
+                            const isHired = !!desk.clerk;
+                            const repairCost = getDeskRepairCost(desk);
+                            const upgradeCost = COSTS.DESK_UPGRADE * (desk.level || 1);
+                            const deskTrainings = desk.specialTrainings || [];
+                            return (
+                              <div key={desk.id} className={`p-3.5 rounded border ${isHired ? 'bg-blue-50/40 border-mo-blue/40' : 'bg-slate-50 border-slate-200'}`}>
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="font-extrabold text-xs text-slate-800">
+                                    {desk.id}. sz. Ablak <span className="text-mo-blue ml-1">(Szint {desk.level || 1})</span>
+                                  </span>
+                                  <div className="flex items-center gap-1.5">
+                                    {desk.condition < 100 && (
+                                      <button
+                                        onClick={() => repairDesk(desk.id)}
+                                        disabled={gameMode !== 'sandbox' && simState.money < repairCost}
+                                        className="text-[10px] bg-amber-500 hover:bg-amber-600 text-white px-2 py-0.5 rounded font-bold"
+                                      >
+                                        Javítás ({repairCost.toLocaleString()} Ft)
+                                      </button>
+                                    )}
+                                    <span className={`text-[11px] font-bold ${desk.condition < 50 ? 'text-red-600' : 'text-emerald-700'}`}>
+                                      {Math.round(desk.condition)}%
+                                    </span>
+                                  </div>
+                                </div>
+
+                                {isHired ? (
+                                  <div className="space-y-2 text-xs">
+                                    <div className="flex justify-between text-[11px]">
+                                      <span className="font-bold text-mo-blue">Műszak: {desk.clerk.shiftStart}:00–{desk.clerk.shiftEnd}:00</span>
+                                      <span className="text-slate-500">{desk.clerk.shiftEnd - desk.clerk.shiftStart} óra</span>
+                                    </div>
+                                    <div className="flex items-center gap-2 text-[10px]">
+                                      <span className="w-12">Kezdés:</span>
+                                      <input type="range" min={setupConfig.openHour} max={setupConfig.closeHour - 1} value={desk.clerk.shiftStart} onChange={(e) => updateShift(desk.id, 'start', parseInt(e.target.value, 10))} className="flex-1 accent-mo-blue" />
+                                    </div>
+                                    <div className="flex items-center gap-2 text-[10px]">
+                                      <span className="w-12">Vége:</span>
+                                      <input type="range" min={setupConfig.openHour + 1} max={setupConfig.closeHour} value={desk.clerk.shiftEnd} onChange={(e) => updateShift(desk.id, 'end', parseInt(e.target.value, 10))} className="flex-1 accent-mo-blue" />
+                                    </div>
+                                    <div className="flex flex-wrap justify-between items-center gap-1 pt-2 border-t border-slate-200">
+                                      {(desk.level || 1) < 3 ? (
+                                        <button
+                                          onClick={() => upgradeDeskLevel(desk.id)}
+                                          disabled={gameMode !== 'sandbox' && simState.money < upgradeCost}
+                                          className="bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-bold px-2 py-1 rounded"
+                                        >
+                                          Szakvizsga ({upgradeCost.toLocaleString()} Ft)
+                                        </button>
+                                      ) : (
+                                        <span className="text-[10px] font-bold text-emerald-700">Max Szakvizsga ✓</span>
+                                      )}
+                                      <button onClick={() => fireClerk(desk.id)} className="text-[10px] bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold px-2 py-1 rounded">
+                                        Felmentés
+                                      </button>
+                                    </div>
+                                    {/* KÜLÖNLEGES ÜGYINTÉZŐI SZAKKÉPESÍTÉSEK */}
+                                    <div className="pt-2 border-t border-slate-200">
+                                      <div className="text-[10px] font-extrabold text-purple-800 uppercase mb-1 flex items-center gap-1">
+                                        <i className="fa-solid fa-star text-[9px]"></i> Különleges szakképesítések
+                                      </div>
+                                      <div className="flex flex-wrap gap-1">
+                                        {SPECIAL_CASES.map(spec => {
+                                          const trained = deskTrainings.includes(spec.id);
+                                          const devReady = (simState.unlockedSpecialDevs || []).includes(spec.id);
+                                          return trained ? (
+                                            <span key={spec.id} className="text-[9px] bg-purple-100 text-purple-900 border border-purple-300 px-1.5 py-0.5 rounded font-bold" title={spec.trainingName}>
+                                              ✓ {spec.shortName}
+                                            </span>
+                                          ) : (
+                                            <button
+                                              key={spec.id}
+                                              onClick={() => trainClerkSpecial(desk.id, spec.id)}
+                                              disabled={gameMode !== 'sandbox' && simState.money < spec.trainingCost}
+                                              title={`${spec.trainingName} (${spec.trainingCost.toLocaleString()} Ft)${!devReady ? ' — Megjegyzés: a hivatali szakrendszer-fejlesztés még nincs akkreditálva!' : ''}`}
+                                              className="text-[9px] bg-white hover:bg-purple-50 disabled:bg-slate-100 disabled:text-slate-400 text-purple-800 border border-purple-300 px-1.5 py-0.5 rounded font-bold"
+                                            >
+                                              + {spec.shortName} ({(spec.trainingCost / 1000).toFixed(0)}e Ft)
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div className="py-5 text-center border border-dashed border-slate-300 rounded bg-white">
+                                    <div className="text-[11px] text-slate-500 mb-2">Betöltetlen munkaállomás</div>
+                                    <button onClick={() => hireClerk(desk.id)} className="bg-mo-blue hover:bg-mo-blue-dark text-white text-xs font-bold px-4 py-1.5 rounded">
+                                      Tisztviselő kinevezése
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1 scrollbar-thin">
-                        {simState.desks.map(desk => {
-                          const isHired = !!desk.clerk;
-                          const repairCost = getDeskRepairCost(desk);
-                          const upgradeCost = COSTS.DESK_UPGRADE * (desk.level || 1);
-                          return (
-                            <div key={desk.id} className={`p-3.5 rounded border ${isHired ? 'bg-blue-50/40 border-mo-blue/40' : 'bg-slate-50 border-slate-200'}`}>
-                              <div className="flex justify-between items-center mb-2">
-                                <span className="font-extrabold text-xs text-slate-800">
-                                  {desk.id}. sz. Ablak <span className="text-mo-blue ml-1">(Szint {desk.level || 1})</span>
-                                </span>
-                                <div className="flex items-center gap-1.5">
-                                  {desk.condition < 100 && (
-                                    <button
-                                      onClick={() => repairDesk(desk.id)}
-                                      disabled={gameMode !== 'sandbox' && simState.money < repairCost}
-                                      className="text-[10px] bg-amber-500 hover:bg-amber-600 text-white px-2 py-0.5 rounded font-bold"
-                                    >
-                                      Javítás ({repairCost.toLocaleString()} Ft)
-                                    </button>
-                                  )}
-                                  <span className={`text-[11px] font-bold ${desk.condition < 50 ? 'text-red-600' : 'text-emerald-700'}`}>
-                                    {Math.round(desk.condition)}%
-                                  </span>
-                                </div>
-                              </div>
-
-                              {isHired ? (
-                                <div className="space-y-2 text-xs">
-                                  <div className="flex justify-between text-[11px]">
-                                    <span className="font-bold text-mo-blue">Műszak: {desk.clerk.shiftStart}:00–{desk.clerk.shiftEnd}:00</span>
-                                    <span className="text-slate-500">{desk.clerk.shiftEnd - desk.clerk.shiftStart} óra</span>
-                                  </div>
-                                  <div className="flex items-center gap-2 text-[10px]">
-                                    <span className="w-12">Kezdés:</span>
-                                    <input type="range" min={setupConfig.openHour} max={setupConfig.closeHour - 1} value={desk.clerk.shiftStart} onChange={(e) => updateShift(desk.id, 'start', parseInt(e.target.value, 10))} className="flex-1 accent-mo-blue" />
-                                  </div>
-                                  <div className="flex items-center gap-2 text-[10px]">
-                                    <span className="w-12">Vége:</span>
-                                    <input type="range" min={setupConfig.openHour + 1} max={setupConfig.closeHour} value={desk.clerk.shiftEnd} onChange={(e) => updateShift(desk.id, 'end', parseInt(e.target.value, 10))} className="flex-1 accent-mo-blue" />
-                                  </div>
-                                  <div className="flex flex-wrap justify-between items-center gap-1 pt-2 border-t border-slate-200">
-                                    {(desk.level || 1) < 3 ? (
-                                      <button
-                                        onClick={() => upgradeDeskLevel(desk.id)}
-                                        disabled={gameMode !== 'sandbox' && simState.money < upgradeCost}
-                                        className="bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-bold px-2 py-1 rounded"
-                                      >
-                                        Szakvizsga ({upgradeCost.toLocaleString()} Ft)
-                                      </button>
+                      {/* ÁLLAMI ÜGYKÖR-ENGEDÉLYEK (HATÁSKÖR-BŐVÍTÉS) */}
+                      <div className="bg-white border border-slate-300 rounded shadow p-4">
+                        <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
+                          <div>
+                            <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
+                              <i className="fa-solid fa-folder-plus text-mo-cyan"></i>
+                              Állami Ügykör-engedélyek (Hatáskör-bővítés)
+                            </h3>
+                            <p className="text-[11px] text-slate-500">
+                              Kormányhivatali hatáskör-átruházási okiratok kiváltása magasabb illetékű állami ügyiratok fogadásához ({(simState.unlockedCategories || [1]).length}/{CATEGORIES.length} aktív).
+                            </p>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {CATEGORIES.map(cat => {
+                            const unlocked = (simState.unlockedCategories || [1]).includes(cat.id);
+                            return (
+                              <div key={cat.id} className={`p-3 rounded border flex flex-col justify-between gap-2 ${unlocked ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'}`}>
+                                <div>
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="text-xs font-extrabold text-slate-800">{cat.name}</span>
+                                    {unlocked ? (
+                                      <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
+                                        ✓ Hatáskör aktív
+                                      </span>
                                     ) : (
-                                      <span className="text-[10px] font-bold text-emerald-700">Max Szakvizsga ✓</span>
+                                      <span className="text-[10px] font-bold text-slate-500 shrink-0">Zárolt</span>
                                     )}
-                                    <button onClick={() => fireClerk(desk.id)} className="text-[10px] bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold px-2 py-1 rounded">
-                                      Felmentés
-                                    </button>
+                                  </div>
+                                  <div className="text-[10px] font-bold text-mo-blue mt-0.5">{cat.authorityName}</div>
+                                  <div className="text-[10px] text-slate-600 mt-0.5">{cat.feeNote}</div>
+                                </div>
+                                {!unlocked && (
+                                  <button
+                                    onClick={() => unlockCategory(cat.id)}
+                                    disabled={gameMode !== 'sandbox' && simState.money < cat.unlockCost}
+                                    className="w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-3 rounded transition-colors"
+                                  >
+                                    Engedély kiváltása ({cat.unlockCost.toLocaleString()} Ft)
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* KÜLÖNLEGES SZAKRENDSZEREK KIFEJLESZTÉSE (AKKREDITÁCIÓ) */}
+                      <div className="bg-white border border-purple-300 rounded shadow p-4">
+                        <div className="border-b border-slate-200 pb-2.5 mb-3">
+                          <h3 className="text-sm font-extrabold text-purple-900 uppercase flex items-center gap-1.5">
+                            <i className="fa-solid fa-star text-purple-600"></i>
+                            Különleges Hatósági Szakrendszerek Kifejlesztése (K-9xx)
+                          </h3>
+                          <p className="text-[11px] text-slate-500">
+                            Ritka, kiemelt illetékű ügyiratok (K-9xx) teljes körű elintézéséhez a hivatali szakrendszer akkreditációja <strong>ÉS</strong> az ablak ügyintézőjének külön képzése is szükséges!
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                          {SPECIAL_CASES.map(spec => {
+                            const developed = (simState.unlockedSpecialDevs || []).includes(spec.id);
+                            const trainedCount = simState.desks.filter(d => d.clerk && (d.specialTrainings || []).includes(spec.id)).length;
+                            return (
+                              <div key={spec.id} className={`p-3 rounded border flex flex-col justify-between gap-2 ${developed ? 'bg-purple-50/60 border-purple-300' : 'bg-slate-50 border-slate-200'}`}>
+                                <div>
+                                  <div className="flex items-center justify-between gap-1.5">
+                                    <span className="text-xs font-extrabold text-purple-950 flex items-center gap-1">
+                                      <i className={`fa-solid ${spec.icon} text-purple-700`}></i> {spec.shortName}
+                                    </span>
+                                    <span className="text-[9px] font-mono font-bold bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded">
+                                      +{(spec.specialBonus / 1000).toFixed(1)}e Ft
+                                    </span>
+                                  </div>
+                                  <div className="text-[10px] font-bold text-slate-700 mt-1 leading-snug">{spec.devName}</div>
+                                  <div className="text-[10px] text-slate-500 mt-0.5 leading-snug">Ügyirat: {spec.caseName}</div>
+                                  <div className="text-[10px] font-bold mt-1.5 text-slate-600">
+                                    Képzett ügyintézők: <span className={trainedCount > 0 ? 'text-emerald-700' : 'text-amber-700'}>{trainedCount} fő</span>
                                   </div>
                                 </div>
-                              ) : (
-                                <div className="py-5 text-center border border-dashed border-slate-300 rounded bg-white">
-                                  <div className="text-[11px] text-slate-500 mb-2">Betöltetlen munkaállomás</div>
-                                  <button onClick={() => hireClerk(desk.id)} className="bg-mo-blue hover:bg-mo-blue-dark text-white text-xs font-bold px-4 py-1.5 rounded">
-                                    Tisztviselő kinevezése
+                                {developed ? (
+                                  <div className="bg-purple-100 border border-purple-300 text-purple-900 text-[10px] font-extrabold py-1.5 px-2 rounded text-center">
+                                    ✓ Szakrendszer Akkreditálva
+                                  </div>
+                                ) : (
+                                  <button
+                                    onClick={() => developSpecialModule(spec.id)}
+                                    disabled={gameMode !== 'sandbox' && simState.money < spec.devCost}
+                                    className="w-full bg-purple-700 hover:bg-purple-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-2 rounded transition-colors"
+                                  >
+                                    Kifejlesztés ({spec.devCost.toLocaleString()} Ft)
                                   </button>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3499,7 +3912,7 @@
                   <div className="flex items-center justify-between gap-2 w-full md:w-auto">
                     <div className="flex items-center gap-2 min-w-0 pr-1 md:pr-2 md:border-r border-slate-200">
                       <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-red-50 border border-red-200 flex items-center justify-center shrink-0">
-                        <i className="fa-solid fa-landmark-dome text-red-700 text-xs md:text-sm"></i>
+                        <AltCoatOfArmsIcon className="w-3.5 h-6 md:w-4 md:h-7 inline-block shrink-0" />
                       </div>
                       <div className="min-w-0">
                         <div className="text-[11px] md:text-xs font-extrabold text-mo-blue uppercase tracking-wide leading-tight truncate">
@@ -3675,6 +4088,7 @@
                       <span><i className="fa-solid fa-folder-open text-mo-cyan mr-1"></i> Lezárt: <strong>{simState.stats.dailyServed}</strong></span>
                       <span><i className="fa-solid fa-calendar-check text-mo-cyan mr-1"></i> E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
                       <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i> Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
+                      <span><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i> Ügykörök: <strong>{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></span>
                       <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i> Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
                     </div>
                     <div className="font-mono text-blue-200 hidden sm:block">
@@ -3750,6 +4164,8 @@
                           <div key={desk.id} className={`flex justify-between items-center rounded px-3 py-2.5 border-l-4 shadow animate-fade-in ${
                             desk.activeCustomer.isPlayerTicket
                               ? 'bg-mo-blue/40 border-emerald-400'
+                              : desk.activeCustomer.isSpecial
+                              ? 'bg-purple-950/70 border-purple-400'
                               : desk.activeCustomer.hasAppointment
                               ? 'bg-sky-950/60 border-mo-cyan'
                               : 'bg-slate-900 border-amber-400'
@@ -3758,6 +4174,8 @@
                               <span className={`text-2xl lg:text-3xl font-mono font-black tracking-wider ${
                                 desk.activeCustomer.isPlayerTicket
                                   ? 'text-emerald-300'
+                                  : desk.activeCustomer.isSpecial
+                                  ? 'text-purple-300'
                                   : desk.activeCustomer.hasAppointment
                                   ? 'text-sky-300'
                                   : 'text-amber-400'
@@ -3791,6 +4209,8 @@
                               const patienceRatio = customer.waitTime / customer.maxPatience;
                               const badgeColor = patienceRatio > 0.75
                                 ? 'border-red-500 bg-red-950/60 text-red-300 animate-pulse'
+                                : customer.isSpecial
+                                ? 'border-purple-400 bg-purple-950/70 text-purple-200'
                                 : customer.hasAppointment
                                 ? 'border-mo-cyan bg-sky-950/60 text-sky-200'
                                 : 'border-slate-700 bg-slate-800 text-slate-200';
@@ -3917,6 +4337,13 @@
                                 >
                                   +5 Ügyfél
                                 </button>
+                                <button
+                                  onClick={triggerSandboxSpecial}
+                                  className="flex-1 md:flex-none bg-purple-700 hover:bg-purple-800 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded shadow-sm transition-colors whitespace-nowrap"
+                                  title="Ritka különleges hatósági ügyfél (K-9xx) beküldése teszteléshez"
+                                >
+                                  +1 Különleges
+                                </button>
                                 <button onClick={buyNewDesk} disabled={simState.desks.length >= MAX_DESKS} className="flex-1 md:flex-none bg-mo-blue hover:bg-mo-blue-dark text-white text-[11px] font-bold py-1.5 px-2.5 rounded shadow-sm disabled:opacity-40 whitespace-nowrap">
                                   + Új Ablak
                                 </button>
@@ -3942,12 +4369,21 @@
                                                ((simState.time < desk.clerk.shiftEnd * 3600) || 
                                                (isOvertimeNow && desk.clerk.shiftEnd === setupConfig.closeHour));
                         const isDoingOvertime = isClerkOnShift && isOvertimeNow;
+                        const deskTrainings = desk.specialTrainings || [];
+                        const activeSpec = desk.activeCustomer?.isSpecial
+                          ? SPECIAL_CASES.find(s => s.id === desk.activeCustomer.specialId)
+                          : null;
+                        const specHasDev = activeSpec ? (simState.unlockedSpecialDevs || []).includes(activeSpec.id) : false;
+                        const specHasTraining = activeSpec ? deskTrainings.includes(activeSpec.id) : false;
+
                         const cardBorder = desk.condition === 0
                           ? 'border-t-red-600 bg-red-50/60'
-                          : (!isHired || !isClerkOnShift)
+                          : (!isHired || (!isClerkOnShift && !desk.activeCustomer))
                           ? 'border-t-slate-400 bg-slate-100/70 opacity-85'
                           : desk.activeCustomer?.docPending
                           ? 'border-t-amber-500 bg-amber-50/40 ring-2 ring-amber-400'
+                          : desk.activeCustomer?.isSpecial
+                          ? 'border-t-purple-600 bg-purple-50/30 shadow-md ring-1 ring-purple-300'
                           : desk.activeCustomer
                           ? 'border-t-mo-blue bg-white shadow-md'
                           : 'border-t-emerald-500 bg-white';
@@ -3965,11 +4401,27 @@
                                     Szint {desk.level}
                                   </span>
                                 )}
+                                {deskTrainings.length > 0 && (
+                                  <span className="text-[9px] bg-purple-100 text-purple-800 px-1 rounded font-bold" title={`Különleges szakképesítések: ${deskTrainings.length} db`}>
+                                    <i className="fa-solid fa-star text-[8px] mr-0.5"></i>{deskTrainings.length}
+                                  </span>
+                                )}
                               </div>
                               <div className="flex items-center gap-1.5 text-[10px] font-bold">
                                 {gameMode === 'sandbox' && (
                                   isHired ? (
-                                    <button onClick={() => fireClerk(desk.id)} className="text-red-600 hover:underline">Felment</button>
+                                    <>
+                                      {deskTrainings.length < SPECIAL_CASES.length && (
+                                        <button
+                                          onClick={() => SPECIAL_CASES.forEach(s => trainClerkSpecial(desk.id, s.id))}
+                                          className="text-purple-700 hover:underline"
+                                          title="Összes különleges szakképesítés megadása"
+                                        >
+                                          Képez
+                                        </button>
+                                      )}
+                                      <button onClick={() => fireClerk(desk.id)} className="text-red-600 hover:underline">Felment</button>
+                                    </>
                                   ) : (
                                     <button onClick={() => hireClerk(desk.id)} className="text-emerald-700 hover:underline">Kinevez</button>
                                   )
@@ -3998,12 +4450,19 @@
                                     <span className={`px-2.5 py-0.5 rounded text-sm font-mono font-black border ${
                                       desk.activeCustomer.isPlayerTicket
                                         ? 'bg-mo-blue text-white border-mo-blue animate-pulse'
+                                        : desk.activeCustomer.isSpecial
+                                        ? 'bg-purple-100 text-purple-900 border-purple-400'
                                         : desk.activeCustomer.hasAppointment
                                         ? 'bg-sky-100 text-mo-blue border-mo-cyan'
                                         : 'bg-amber-100 text-amber-900 border-amber-300'
                                     }`}>
                                       {desk.activeCustomer.ticket} {desk.activeCustomer.isPlayerTicket && "(ÖN)"}
                                     </span>
+                                    {desk.activeCustomer.isSpecial && (
+                                      <span className="bg-purple-700 text-white text-[9px] font-bold px-1.5 py-0.5 rounded" title="Különleges hatósági eljárás">
+                                        <i className="fa-solid fa-star"></i>
+                                      </span>
+                                    )}
                                     {desk.activeCustomer.isProblematic && (
                                       <span className="bg-red-100 text-red-700 text-[9px] font-bold px-1.5 py-0.5 rounded border border-red-300" title="Agresszív ügyfél!">
                                         <i className="fa-solid fa-bolt"></i>
@@ -4011,12 +4470,33 @@
                                     )}
                                   </div>
 
-                                  <div className="text-[9px] uppercase font-extrabold text-mo-blue mb-0.5 text-center truncate w-full">
+                                  <div className={`text-[9px] uppercase font-extrabold mb-0.5 text-center truncate w-full ${desk.activeCustomer.isSpecial ? 'text-purple-800' : 'text-mo-blue'}`}>
                                     {desk.activeCustomer.categoryName}
                                   </div>
                                   <div className="text-[11px] text-center text-slate-600 line-clamp-1 mb-1.5 px-1 w-full truncate font-semibold">
                                     {desk.activeCustomer.type.name}
                                   </div>
+
+                                  {activeSpec && gameMode !== 'customer' && (
+                                    <div className={`w-full text-[9px] font-bold px-1.5 py-1 rounded border mb-1.5 text-center leading-tight ${
+                                      specHasDev && specHasTraining
+                                        ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                                        : 'bg-red-50 border-red-300 text-red-800'
+                                    }`}>
+                                      {specHasDev && specHasTraining ? (
+                                        <span><i className="fa-solid fa-circle-check mr-1"></i>Akkreditált (+{(activeSpec.specialBonus / 1000).toFixed(1)}e Ft)</span>
+                                      ) : (
+                                        <span>
+                                          <i className="fa-solid fa-triangle-exclamation mr-1"></i>
+                                          Hiányzik: {!specHasDev && !specHasTraining
+                                            ? 'hivatali fejlesztés + ügyintézői képzés!'
+                                            : !specHasDev
+                                            ? `fejlesztés (${activeSpec.shortName})`
+                                            : `ügyintézői képzés (${activeSpec.shortName})`}
+                                        </span>
+                                      )}
+                                    </div>
+                                  )}
 
                                   {desk.activeCustomer.docPending && gameMode !== 'customer' ? (
                                     <div className="w-full bg-amber-100 border border-amber-400 rounded p-1.5 mb-1 text-center animate-fade-in">
@@ -4041,7 +4521,7 @@
                                   ) : (
                                     <div className="w-full bg-slate-200 rounded-full h-1.5 mb-1 overflow-hidden a11y-progress-track">
                                       <div 
-                                        className={`h-full transition-all duration-200 ease-linear a11y-progress-fill ${desk.activeCustomer.isProblematic ? 'bg-red-500' : 'bg-mo-blue'}`} 
+                                        className={`h-full transition-all duration-200 ease-linear a11y-progress-fill ${desk.activeCustomer.isSpecial ? 'bg-purple-600' : desk.activeCustomer.isProblematic ? 'bg-red-500' : 'bg-mo-blue'}`} 
                                         style={{ width: `${Math.min(100, Math.max(0, 100 - (desk.activeCustomer.timeNeeded / desk.activeCustomer.originalTimeNeeded * 100)))}%` }}
                                       ></div>
                                     </div>
