@@ -168,6 +168,7 @@
             unlockCost: 0,
             authorityName: 'Alapfokú Okmányirodai Hatáskör',
             feeNote: 'Alapértelmezett okmánykiadási illetékek (1 000–4 200 Ft)',
+            roiNote: 'Alapfelszereltség: megbízható induló forgalom, az államigazgatási alapellátás gerince.',
             cases: [
               { name: 'Személyazonosító igazolvány igénylése', minTime: 280, maxTime: 550, baseReward: 2600 },
               { name: 'Útlevél igénylése (normál eljárás)', minTime: 320, maxTime: 650, baseReward: 3200 },
@@ -189,6 +190,7 @@
             unlockCost: 35000,
             authorityName: 'Népesség- és Ingatlan-nyilvántartási Hatáskör',
             feeNote: 'Magasabb tulajdoni lap és kényszerkijelentési illetékek (akár 6 200 Ft)',
+            roiNote: 'Várható növekedés: +20–35% átlagos ügyirat-bevétel; kb. 12–15 ügy alatt megtérül.',
             cases: [
               { name: 'Lakcímbejelentési eljárás (új lakóhely)', minTime: 200, maxTime: 460, baseReward: 1900 },
               { name: 'Tartózkodási hely létesítése / megújítása', minTime: 180, maxTime: 400, baseReward: 1600 },
@@ -209,6 +211,7 @@
             unlockCost: 85000,
             authorityName: 'Közlekedésigazgatási és Átírási Hatáskör',
             feeNote: 'Kiemelt gépjármű-átírási és forgalomba helyezési illetékek (akár 6 200 Ft)',
+            roiNote: 'Várható növekedés: +50–70% kiemelt átírási bevétel; hosszabb eljárások, de 2–3 műszak alatt megtérül.',
             cases: [
               { name: 'Használt gépjármű átírás (tulajdonosváltás)', minTime: 650, maxTime: 1500, baseReward: 6200 },
               { name: 'Új gépjármű első forgalomba helyezése', minTime: 550, maxTime: 1300, baseReward: 5400 },
@@ -229,6 +232,7 @@
             unlockCost: 52000,
             authorityName: 'Családtámogatási és Szociális Hatáskör',
             feeNote: 'Állami támogatási és ellátási kérelmek (2 500–3 300 Ft)',
+            roiNote: 'Várható növekedés: +25–35% stabil illetékbevétel + a közigazgatási szinergia-index kedvező elmozdulása.',
             cases: [
               { name: 'Családi pótlék és GYES megállapítási kérelem', minTime: 380, maxTime: 820, baseReward: 3300 },
               { name: 'Anyasági támogatás igénylése', minTime: 280, maxTime: 600, baseReward: 2600 },
@@ -248,6 +252,7 @@
             unlockCost: 68000,
             authorityName: 'Adó- és Vállalkozás-nyilvántartási Hatáskör',
             feeNote: 'Cégkapus és vállalkozói eljárások (akár 4 600 Ft)',
+            roiNote: 'Várható növekedés: +35–45% átlagos díjtétel; a cégkapus eljárások 2–3 műszak alatt behozzák az árat.',
             cases: [
               { name: 'Egyéni vállalkozás indítása / szüneteltetése', minTime: 350, maxTime: 850, baseReward: 4200 },
               { name: 'NAV Ügyfélportál adóigazolás és nullás igazolás', minTime: 220, maxTime: 500, baseReward: 2600 },
@@ -267,6 +272,7 @@
             unlockCost: 95000,
             authorityName: 'Felsőoktatási és Honosítási Hatáskör',
             feeNote: 'Külföldi diploma honosítási csúcsilleték (akár 7 500 Ft)',
+            roiNote: 'Várható növekedés: akár 7 500 Ft csúcsilleték/ügy + stratégiai minisztériumi elismerő oklevél (nem beváltható).',
             cases: [
               { name: 'NEK adatlap felvétele diákigazolványhoz', minTime: 120, maxTime: 260, baseReward: 1600 },
               { name: 'Ideiglenes diákigazolvány igazolás kiadása', minTime: 100, maxTime: 220, baseReward: 1200 },
@@ -285,6 +291,7 @@
             unlockCost: 42000,
             authorityName: 'Digitális Állampolgársági és Ügyfélkapu Hatáskör',
             feeNote: 'Gyors e-ügyintézési és DÁP eljárások (1 600–2 800 Ft)',
+            roiNote: 'Várható növekedés: +15–25% gyorsabb átfutású forgalom; a DÁP-regisztrációk emelik a digitális érettségi mutatót.',
             cases: [
               { name: 'Ügyfélkapu+ és DÁP mobilalkalmazás regisztráció', minTime: 160, maxTime: 380, baseReward: 2400 },
               { name: 'Ügyfélkapu elfelejtett jelszó visszaállítása', minTime: 110, maxTime: 260, baseReward: 1600 },
@@ -309,6 +316,7 @@
             devCost: 75000,
             trainingName: 'Külügyi Felülhitelesítési Szakvizsga',
             trainingCost: 28000,
+            roiNote: 'Eredmény: +9 500 Ft extra illeték és +2% elégedettség ügyenként (kb. 8 sikeres ügy alatt megtérül).',
             minTime: 420,
             maxTime: 780,
             baseReward: 3200,
@@ -327,6 +335,7 @@
             devCost: 90000,
             trainingName: 'Protokoll- és Honosítási Ügyintézői Képzés',
             trainingCost: 34000,
+            roiNote: 'Eredmény: +11 500 Ft kiemelt díj és +2% elégedettség; a díszterem akusztikája igazoltan emeli a közszolgálati morált.',
             minTime: 480,
             maxTime: 860,
             baseReward: 3800,
@@ -345,6 +354,7 @@
             devCost: 110000,
             trainingName: 'Levéltári Paleográfiai és Iktatási Szakképesítés',
             trainingCost: 38000,
+            roiNote: 'Eredmény: +13 500 Ft csúcsilleték és +2% elégedettség; a mikrofilm-olvasó zúgása megfelel az MSZ-9901 szabványnak.',
             minTime: 520,
             maxTime: 920,
             baseReward: 4200,
@@ -897,6 +907,40 @@
 
         const PORTAL_NEWS = [
           {
+            title: "Teljes Hivatalvezetői Kódex: A Kormányablak Szimulátor Összes Mechanikája",
+            category: "OKTATÁS, KUTATÁS",
+            desc: "Átfogó minisztériumi kézikönyv: játékmódok, fokozatos fejlesztések, különleges eljárások, forgalmi hullámok, bér- és szervergazdálkodás.",
+            body: "Üdvözöljük a Kormányablak Szimulátor hivatalos államigazgatási kézikönyvében! Az alábbi kódex részletesen összefoglalja a hivatal működésének valamennyi szabályát, jövedelemforrását és buktatóját — az első sorszám kihúzásától a diplomáciai felülhitelesítésig.",
+            icon: "fa-book-atlas",
+            color: "from-mo-blue-dark via-mo-blue to-mo-cyan",
+            sections: [
+              {
+                heading: "1. Választható játékmódok (KAÜ Belépés)",
+                text: "A BEJELENTKEZÉS gomb négy módot kínál: a Hivatalvezetői Betanulás (Tutorial) két 12:00–16:00-s műszakon keresztül vezeti végig a felületen és az alapfunkciókon; a Hivatalvezetői Karrier valódi költségvetési gazdálkodást és fokozatos fejlődést ad 2 induló ablakkal; a Rendkívüli Hatáskör (Sandbox) korlátlan kerettel, azonnal nyitott ügykörökkel és szabadon állítható ügyfélrohammal várja; az Állampolgári Vizitben pedig vendégként húzhat sorszámot."
+              },
+              {
+                heading: "2. Ügykörök fokozatos feloldása és Miniszteri Rendeletek",
+                text: "Karrier és Tutorial módban hivatala alapfokú okmányirodai hatáskörrel (OKMÁNYOK) indul. Az első új fejlesztési lehetőség az 1. munkanap végén jelenik meg. A következő új fejlesztések csak akkor válnak láthatóvá egy nap végén, ha kettőnél kevesebb meg nem vásárolt fejlesztés érhető el (0 vagy 1) — így a fejlődés organikus, nem borítja el egyszerre a felületet, és minden új miniszteri rendeletről értesítést kap! A magasabb ügykörök (pl. Tulajdon, Vállalkozás, Gépjármű, Oktatás) jelentősen magasabb illetékeket hoznak, így hamar megtérülnek."
+              },
+              {
+                heading: "3. Különleges hatósági eljárások (K-9xx) és kettős feltétel",
+                text: "Minden 3. megvásárolt fejlesztés után egy új különleges hatósági szakrendszer (Apostille, Honosítás, Levéltár) válik elérhetővé. A K-9xx sorszámú ritka ügyfelek kiemelt extra illetéket (+9 500–13 500 Ft) és +2% elégedettséget adnak — DE csak akkor, ha a hivatal kifejlesztette a szakrendszert ÉS az ügyet kiszolgáló ablak tisztviselője is elvégezte a hozzá tartozó képzést! Ha bármelyik hiányzik, az ablakon piros figyelmeztetés mutatja a hiányosságot, záráskor pedig az ügyirat hatáskör hiányában áttételre kerül a Járási Kormányhivatalba (csak alap iktatási díj, -2% elégedettség)."
+              },
+              {
+                heading: "4. Forgalmi hullámok, E-Időpontok és Hiányzó Mellékletek",
+                text: "Az ügyfélforgalom hullámokban érkezik (Ebédidő, Csendes, Átlagos, Torlódás, Távolsági busz). Az E-xxx időpontos ügyfelek a sor elejére kerülnek és +35% illetéket fizetnek, de rövidebb a türelmük. Ha egy ügyintézés közben hiányzó melléklet bukkan fel, dönthet: helyszíni segítséggel +1 500 Ft és +3% elégedettség jár (kicsit hosszabb ügyintézéssel), míg az elküldés azonnal felszabadítja az ablakot (-4% elégedettség)."
+              },
+              {
+                heading: "5. Elégedettségi Index, Kávészünet és KEK KH Szerver",
+                text: "85% feletti elégedettségnél +15% állami jutalék jár minden lezárt ügyiratra! A Hivatali Kávészünet (12 000 Ft) 30 játékpercre +40%-kal gyorsítja az ablakokat — Automata Kávégéppel ez 25%-kal olcsóbban (9 000 Ft) és önműködően fut. A 2. naptól a KEK KH szerver túlterhelődhet (30%-os sebesség): manuálisan újraindítható a piros gombbal, vagy IT Rendszergazda felvételével automatikusan helyreáll."
+              },
+              {
+                heading: "6. Személyzet, Szakvizsga, Őrség, Túlóra és Mentés",
+                text: "A tisztviselők órabére 3 500 Ft/óra; záróra után a bennmaradt ügyfelek kiszolgálásáért 2x túlórapótlék jár. A Szakvizsga (+20% sebesség szintenként, max. 3. szint) és az új ablakok gyorsítják a sort. A Hivatali Őrség megvédi a terminálokat a randalírozó (⚡) ügyfelektől. A Hivatali Menüből (☰) bármikor mentheti/betöltheti állását (.json), szabályozhatja a zenét és bekapcsolhatja a nagy kontrasztú akadálymentesített nézetet."
+              }
+            ]
+          },
+          {
             title: "Tulajdoni lap: így kerülhetők el a nem hivatalos oldalak",
             category: "TULAJDON, LAKCÍM",
             desc: "Fontos tájékoztató az ingatlan-nyilvántartási adatok biztonságos, hiteles lekérdezéséről.",
@@ -956,7 +1000,7 @@
             title: "Hatáskör-bővítés és Különleges Hatósági Eljárások (K-9xx)",
             category: "OKTATÁS, KUTATÁS",
             desc: "Új állami ügykörök kiváltása, ritka kiemelt eljárások (Apostille, Honosítás, Levéltár) és akkreditáció.",
-            body: "Karrier módban hivatala alapfokú okmányirodai hatáskörrel indul: minden nap végén költségvetésből válthatja ki a további, jövedelmezőbb állami ügyköröket (pl. Gépjármű, Tulajdon, Oktatás). Emellett ritkán különleges (K-9xx) állampolgári beadványok is érkezhetnek. Ezek teljes körű elintézéséhez és a kiemelt illetékhez kettős feltétel szükséges: a hivatalnak ki kell fejlesztenie a szakrendszert, és az adott ablak tisztviselőjének is el kell végeznie a kapcsolódó szakképesítést — ellenkező esetben az ügyirat hatáskör hiányában áttételre kerül.",
+            body: "Karrier módban hivatala alapfokú okmányirodai hatáskörrel indul: az 1. nap végén megjelenik az első új fejlesztés, a további lehetőségek pedig akkor nyílnak meg, ha kettőnél kevesebb meg nem vásárolt fejlesztés látható. Minden 3. megvásárolt fejlesztés után egy új különleges szakrendszer (Apostille, Honosítás, Levéltár) is elérhetővé válik. A ritka K-9xx ügyiratok kiemelt illetékéhez a hivatali szakrendszer ÉS az ügyintéző külön képzése is szükséges!",
             icon: "fa-star",
             color: "from-purple-700 to-indigo-900"
           },
@@ -1028,9 +1072,9 @@
           },
           {
             day: 1,
-            title: "1. Műszak — Műszak Zárása, Hatáskör-bővítés és Fejlesztések",
-            task: "Remek! Engedje lefutni a délutáni műszakot 16:00-ig (használhatja a ⏩ gyorsítást is), majd tekintse át a Nap Végi Zárást!",
-            detail: "16:00 után új állami ügyköröket válthat ki, kifejleszthet különleges szakrendszereket, szakvizsgáztathat és képezheti az ügyintézőket!",
+            title: "1. Műszak — Miért Éri Meg Fejleszteni? (Műszak Zárása)",
+            task: "Engedje lefutni a délutáni műszakot 16:00-ig (használhatja a ⏩ gyorsítást is), majd tekintse át a Nap Végi Fejlesztéseket!",
+            detail: "Az 1. nap végén megnyílik az első új állami ügykör (+20–35% bevétel). Új fejlesztések akkor jelennek meg, ha 2-nél kevesebb megvásárolatlan opció van, minden 3. megvásárolt fejlesztésnél pedig kiemelt különleges szakrendszer nyílik meg!",
             canManualAdvance: false
           },
           {
@@ -1043,8 +1087,8 @@
           {
             day: 2,
             title: "2. Műszak — E-Időpontok, Különleges Eljárások és Őrség",
-            task: "Figyelje az E-xxx elsőbbségi ügyfelet, majd zárja le a 2. műszakot (16:00)!",
-            detail: "Az E-időpontos ügyfelek +35% illetéket fizetnek. A ritka K-9xx különleges eljárásokhoz hivatali fejlesztés és képzett ügyintéző is kell. Minden funkciót elsajátított!",
+            task: "Figyelje az E-xxx elsőbbségi ügyfelet (+35% illeték), majd zárja le a 2. műszakot (16:00)!",
+            detail: "A fejlesztések megtérülése minden kártyán látható. Karrier módban minden 3. fejlesztés új K-9xx különleges eljárást old fel (amelyhez szakrendszer ÉS képzett ügyintéző kell). Minden funkciót elsajátított!",
             canManualAdvance: false
           }
         ];
@@ -1124,7 +1168,11 @@
             waveTimer: 900,
             endOfDaySummary: null,
             unlockedCategories: [1],
+            revealedCategories: [1],
+            autoCoffeeRevealed: false,
             unlockedSpecialDevs: [],
+            revealedSpecials: [],
+            purchasedDevelopmentsCount: 0,
             stats: {
               dailyServed: 0,
               dailyIncome: 0,
@@ -1271,19 +1319,19 @@
               forceSpecialId = null,
               allowSpecial = false,
               unlockedCategories = ALL_CATEGORY_IDS,
+              revealedSpecials = [],
               currentDay = 1
             } = options;
 
             const isClientMode = gameMode === 'customer';
             const isTutorial = gameMode === 'tutorial';
 
-            const specialPool = SPECIAL_CASES.filter(s => gameMode === 'sandbox' || s.unlockDay <= currentDay);
+            const specialPool = SPECIAL_CASES.filter(s => gameMode === 'sandbox' || revealedSpecials.includes(s.id));
             const shouldSpawnSpecial = !!forceSpecialId || (
               allowSpecial &&
               !isClientMode &&
               !isTutorial &&
               specialPool.length > 0 &&
-              (currentDay >= 2 || gameMode === 'sandbox') &&
               Math.random() < 0.045
             );
 
@@ -1438,7 +1486,15 @@
                   unlockedCategories: Array.isArray(s.unlockedCategories) && s.unlockedCategories.length > 0
                     ? s.unlockedCategories
                     : ALL_CATEGORY_IDS,
+                  revealedCategories: Array.isArray(s.revealedCategories) && s.revealedCategories.length > 0
+                    ? s.revealedCategories
+                    : (Array.isArray(s.unlockedCategories) && s.unlockedCategories.length > 0 ? s.unlockedCategories : ALL_CATEGORY_IDS),
+                  autoCoffeeRevealed: typeof s.autoCoffeeRevealed === 'boolean' ? s.autoCoffeeRevealed : (!!s.autoCoffeeUnlocked || parsed.gameMode === 'sandbox'),
                   unlockedSpecialDevs: Array.isArray(s.unlockedSpecialDevs) ? s.unlockedSpecialDevs : [],
+                  revealedSpecials: Array.isArray(s.revealedSpecials)
+                    ? s.revealedSpecials
+                    : (Array.isArray(s.unlockedSpecialDevs) ? s.unlockedSpecialDevs : []),
+                  purchasedDevelopmentsCount: typeof s.purchasedDevelopmentsCount === 'number' ? s.purchasedDevelopmentsCount : 0,
                   endOfDaySummary: s.endOfDaySummary || null,
                   currentWave: s.currentWave || TRAFFIC_WAVES.STEADY,
                   stats: {
@@ -1540,7 +1596,11 @@
                 waveTimer: 1200,
                 endOfDaySummary: null,
                 unlockedCategories: ALL_CATEGORY_IDS,
+                revealedCategories: ALL_CATEGORY_IDS,
+                autoCoffeeRevealed: true,
                 unlockedSpecialDevs: SPECIAL_CASES.map(s => s.id),
+                revealedSpecials: SPECIAL_CASES.map(s => s.id),
+                purchasedDevelopmentsCount: 0,
                 stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
               });
               setMyActiveTicket(null);
@@ -1562,7 +1622,9 @@
             }
 
             const initialUnlockedCategories = gameMode === 'sandbox' ? ALL_CATEGORY_IDS : [1];
+            const initialRevealedCategories = gameMode === 'sandbox' ? ALL_CATEGORY_IDS : [1];
             const initialSpecialDevs = gameMode === 'sandbox' ? SPECIAL_CASES.map(s => s.id) : [];
+            const initialRevealedSpecials = gameMode === 'sandbox' ? SPECIAL_CASES.map(s => s.id) : [];
 
             const initialDesks = Array.from({ length: 2 }, (_, i) => ({
               id: i + 1,
@@ -1602,11 +1664,15 @@
               serverFixTimer: 0,
               coffeeBoostLeft: 0,
               autoCoffeeUnlocked: false,
+              autoCoffeeRevealed: gameMode === 'sandbox',
               currentWave: TRAFFIC_WAVES.CALM,
               waveTimer: 900,
               endOfDaySummary: null,
               unlockedCategories: initialUnlockedCategories,
+              revealedCategories: initialRevealedCategories,
               unlockedSpecialDevs: initialSpecialDevs,
+              revealedSpecials: initialRevealedSpecials,
+              purchasedDevelopmentsCount: 0,
               stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
             });
             setMyActiveTicket(null);
@@ -1841,6 +1907,23 @@
             addNotification(`Különleges hatósági ügyfél érkezett: ${spec.caseName}!`, "info");
           };
 
+          const applySpecialUnlockMilestone = (prev) => {
+            const newCount = (prev.purchasedDevelopmentsCount || 0) + 1;
+            let revealedSpecials = prev.revealedSpecials || [];
+            if (gameMode !== 'sandbox' && newCount % 3 === 0) {
+              const nextSpec = SPECIAL_CASES.find(s => !revealedSpecials.includes(s.id));
+              if (nextSpec) {
+                revealedSpecials = [...revealedSpecials, nextSpec.id];
+                tickEventsRef.current.push({
+                  type: 'notify',
+                  msg: `Új Különleges Szakrendszer és Képzés nyílt meg (${newCount}. megvásárolt fejlesztés): ${nextSpec.devName}!`,
+                  level: 'success'
+                });
+              }
+            }
+            return { purchasedDevelopmentsCount: newCount, revealedSpecials };
+          };
+
           const unlockCategory = (categoryId) => {
             const cat = CATEGORIES.find(c => c.id === categoryId);
             if (!cat || simState.unlockedCategories.includes(categoryId)) return;
@@ -1848,13 +1931,17 @@
               addNotification(`Nincs elegendő költségvetési fedezet a(z) ${cat.name} ügykör kiváltásához (${cat.unlockCost.toLocaleString()} Ft).`, "error");
               return;
             }
-            setSimState(prev => ({
-              ...prev,
-              money: gameMode === 'sandbox' ? prev.money : prev.money - cat.unlockCost,
-              unlockedCategories: prev.unlockedCategories.includes(categoryId)
-                ? prev.unlockedCategories
-                : [...prev.unlockedCategories, categoryId]
-            }));
+            setSimState(prev => {
+              const milestone = applySpecialUnlockMilestone(prev);
+              return {
+                ...prev,
+                ...milestone,
+                money: gameMode === 'sandbox' ? prev.money : prev.money - cat.unlockCost,
+                unlockedCategories: prev.unlockedCategories.includes(categoryId)
+                  ? prev.unlockedCategories
+                  : [...prev.unlockedCategories, categoryId]
+              };
+            });
             addNotification(`Hatáskör-átruházási okirat jóváhagyva: ${cat.name} (${cat.authorityName}) feloldva!`, "success");
           };
 
@@ -1865,13 +1952,17 @@
               addNotification(`Nincs elegendő fedezet a(z) „${spec.devName}” kifejlesztéséhez (${spec.devCost.toLocaleString()} Ft).`, "error");
               return;
             }
-            setSimState(prev => ({
-              ...prev,
-              money: gameMode === 'sandbox' ? prev.money : prev.money - spec.devCost,
-              unlockedSpecialDevs: prev.unlockedSpecialDevs.includes(specialId)
-                ? prev.unlockedSpecialDevs
-                : [...prev.unlockedSpecialDevs, specialId]
-            }));
+            setSimState(prev => {
+              const milestone = applySpecialUnlockMilestone(prev);
+              return {
+                ...prev,
+                ...milestone,
+                money: gameMode === 'sandbox' ? prev.money : prev.money - spec.devCost,
+                unlockedSpecialDevs: prev.unlockedSpecialDevs.includes(specialId)
+                  ? prev.unlockedSpecialDevs
+                  : [...prev.unlockedSpecialDevs, specialId]
+              };
+            });
             addNotification(`Központi szakrendszer akkreditálva: ${spec.devName}! Ne felejtse el az ügyintézők képzését sem!`, "success");
           };
 
@@ -1942,12 +2033,16 @@
               addNotification(`Nincs elegendő fedezet az Automata Kávégéphez (${COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft).`, "error");
               return;
             }
-            setSimState(prev => ({
-              ...prev,
-              money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.AUTO_COFFEE_UPGRADE,
-              autoCoffeeUnlocked: true,
-              coffeeBoostLeft: Math.max(prev.coffeeBoostLeft, 1800)
-            }));
+            setSimState(prev => {
+              const milestone = applySpecialUnlockMilestone(prev);
+              return {
+                ...prev,
+                ...milestone,
+                money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.AUTO_COFFEE_UPGRADE,
+                autoCoffeeUnlocked: true,
+                coffeeBoostLeft: Math.max(prev.coffeeBoostLeft, 1800)
+              };
+            });
             addNotification("Automata Hivatali Kávégép üzembe helyezve! A rendszer automatikusan újrafőzi a kávét.", "success");
           };
 
@@ -1959,11 +2054,15 @@
               addNotification(`Nincs elég tőke a szakvizsgához (${cost.toLocaleString()} Ft).`, "error");
               return;
             }
-            setSimState(prev => ({
-              ...prev,
-              money: gameMode === 'sandbox' ? prev.money : prev.money - cost,
-              desks: prev.desks.map(d => d.id === deskId ? { ...d, level: (d.level || 1) + 1 } : d)
-            }));
+            setSimState(prev => {
+              const milestone = applySpecialUnlockMilestone(prev);
+              return {
+                ...prev,
+                ...milestone,
+                money: gameMode === 'sandbox' ? prev.money : prev.money - cost,
+                desks: prev.desks.map(d => d.id === deskId ? { ...d, level: (d.level || 1) + 1 } : d)
+              };
+            });
             addNotification(`${deskId}. sz. ablak munkatársa sikeres szakvizsgát tett! (+20% sebesség)`, "success");
           };
 
@@ -2078,24 +2177,48 @@
                   const overtimePay = Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
 
                   const newDecreeItems = [];
+                  let nextRevealedCategories = state.revealedCategories || [1];
+                  let nextAutoCoffeeRevealed = !!state.autoCoffeeRevealed;
+
                   if (gameMode !== 'sandbox' && gameMode !== 'customer') {
-                    CATEGORIES.forEach(c => {
-                      if (c.unlockDay === state.day && !(state.unlockedCategories || [1]).includes(c.id)) {
-                        newDecreeItems.push(`Ügykör-engedély: ${c.name}`);
+                    const unlockedCats = state.unlockedCategories || [1];
+                    const unpurchasedCatCount = nextRevealedCategories.filter(id => !unlockedCats.includes(id)).length;
+                    const unpurchasedCoffeeCount = (nextAutoCoffeeRevealed && !state.autoCoffeeUnlocked) ? 1 : 0;
+                    const unpurchasedVisible = unpurchasedCatCount + unpurchasedCoffeeCount;
+
+                    if (unpurchasedVisible < 2) {
+                      const unrevealedCats = CATEGORIES.filter(c => !nextRevealedCategories.includes(c.id));
+                      const candidates = [];
+
+                      if (state.day === 1) {
+                        // Az 1. nap végén az olcsóbb induló ügykörök közül sorsolunk egyet
+                        unrevealedCats
+                          .filter(c => c.id === 2 || c.id === 7)
+                          .forEach(c => candidates.push({ kind: 'cat', item: c }));
                       }
-                    });
-                    SPECIAL_CASES.forEach(s => {
-                      if (s.unlockDay === state.day && !(state.unlockedSpecialDevs || []).includes(s.id)) {
-                        newDecreeItems.push(`Különleges szakrendszer: ${s.devName}`);
+                      if (candidates.length === 0) {
+                        unrevealedCats.forEach(c => candidates.push({ kind: 'cat', item: c }));
+                        if (!nextAutoCoffeeRevealed && !state.autoCoffeeUnlocked && state.day >= 2) {
+                          candidates.push({ kind: 'autoCoffee' });
+                        }
                       }
-                    });
-                    if (state.day === 2 && !state.autoCoffeeUnlocked) {
-                      newDecreeItems.push("Hivatali beruházás: Automata Kávégép");
+
+                      if (candidates.length > 0) {
+                        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+                        if (pick.kind === 'cat') {
+                          nextRevealedCategories = [...nextRevealedCategories, pick.item.id];
+                          newDecreeItems.push(`Ügykör-engedély: ${pick.item.name} (${pick.item.unlockCost.toLocaleString()} Ft)`);
+                        } else if (pick.kind === 'autoCoffee') {
+                          nextAutoCoffeeRevealed = true;
+                          newDecreeItems.push(`Hivatali beruházás: Automata Kávégép (${COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)`);
+                        }
+                      }
                     }
+
                     if (newDecreeItems.length > 0) {
                       tickEventsRef.current.push({
                         type: 'notify',
-                        msg: `Új miniszteri rendelet! Új fejlesztési lehetőségek nyíltak meg: ${newDecreeItems.join(', ')}.`,
+                        msg: `Új miniszteri rendelet! Új fejlesztési lehetőség nyílt meg: ${newDecreeItems.join(', ')}.`,
                         level: 'info'
                       });
                     }
@@ -2104,6 +2227,8 @@
                   tickEventsRef.current.push({ type: 'dayEnd', isCustomer: gameMode === 'customer' });
                   return {
                     ...state,
+                    revealedCategories: nextRevealedCategories,
+                    autoCoffeeRevealed: nextAutoCoffeeRevealed,
                     endOfDaySummary: {
                       salaries,
                       guardCosts,
@@ -2256,6 +2381,7 @@
                   const newCust = generateCustomer({
                     currentDay: newState.day,
                     unlockedCategories: newState.unlockedCategories,
+                    revealedSpecials: newState.revealedSpecials || [],
                     allowSpecial: true
                   });
                   newState.queue = enqueueCustomer(newState.queue, newCust);
@@ -3013,6 +3139,21 @@
                           {selectedNewsArticle.body}
                         </p>
 
+                        {selectedNewsArticle.sections && (
+                          <div className="space-y-3 pt-1">
+                            {selectedNewsArticle.sections.map((sec, sIdx) => (
+                              <div key={sIdx} className="bg-slate-50 border border-slate-200 border-l-4 border-l-mo-blue rounded p-3.5">
+                                <h4 className="text-xs font-extrabold text-mo-blue uppercase tracking-wide mb-1">
+                                  {sec.heading}
+                                </h4>
+                                <p className="text-xs text-slate-700 leading-relaxed">
+                                  {sec.text}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
                         {selectedNewsArticle.iconGuide && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                             {selectedNewsArticle.iconGuide.map((g, gIdx) => (
@@ -3323,10 +3464,10 @@
                       </div>
                       <div className="text-xs space-y-1">
                         <div className="font-extrabold text-amber-300 uppercase tracking-wider">
-                          Betanulás — Nap Végi Irányítópult, Hatáskör-bővítés és Fejlesztések
+                          Betanulás — Miért éri meg fejleszteni? (Nap Végi Irányítópult)
                         </div>
                         <p className="text-emerald-50 leading-relaxed">
-                          Itt láthatja a napi pénzügyi mérleget. Jobbra új ablakot nyithat, <strong>Szakvizsgával</strong> (+20% sebesség) és <strong>különleges képzésekkel</strong> fejlesztheti a tisztviselőket, lentebb pedig kiválthatja az új <strong>Állami Ügykör-engedélyeket</strong> (kezdetben csak az OKMÁNYOK aktív!) és a <strong>Különleges Szakrendszereket</strong>. Ha elkészült, kattintson a <em>Következő Munkanap Indítása</em> gombra!
+                          Az első nap végén megérkezett az első új <strong>Állami Ügykör-engedély</strong>! A fejlesztések vásárlása azért kulcsfontosságú, mert az új ügykörök <strong>magasabb állami illetéket</strong> fizetnek, és a Minisztérium csak akkor engedélyez újabb fejlesztést a következő nap végén, ha <strong>2-nél kevesebb megvásárolatlan</strong> fejlesztés várakozik. Ráadásul <strong>minden 3. megvásárolt fejlesztés</strong> megnyit egy különleges, kiemelt díjazású <strong>K-9xx szakrendszert</strong>! Nézze meg minden fejlesztés alatt a várható megtérülést, majd kattintson a <em>Következő Munkanap Indítása</em> gombra!
                         </p>
                       </div>
                     </div>
@@ -3341,7 +3482,7 @@
                           Új Miniszteri Rendelet Érkezett! ({simState.day}. nap zárása)
                         </div>
                         <p className="text-slate-700 leading-relaxed">
-                          A Központi Hivatal jóváhagyta az alábbi új fejlesztési és hatáskör-bővítési lehetőségeket a mai naptól:{' '}
+                          A Központi Hivatal jóváhagyta az alábbi új fejlesztési és hatáskör-bővítési lehetőséget a mai naptól:{' '}
                           <strong className="text-slate-900">{summary.newDecreeItems.join(' • ')}</strong>
                         </p>
                       </div>
@@ -3384,30 +3525,40 @@
                       {/* ŐRSÉG, IT ÉS KÁVÉGÉP */}
                       <div className="bg-white border border-slate-300 rounded shadow p-4 space-y-3 text-xs">
                         <h3 className="font-extrabold text-slate-800 uppercase">Hivatali Háttérszolgálat</h3>
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <div className="font-bold"><i className="fa-solid fa-shield-halved text-mo-blue mr-1"></i> Hivatali Őrség</div>
-                            <div className="text-[10px] text-slate-500">{COSTS.GUARD_HIRE.toLocaleString()} Ft / nap / fő</div>
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <div className="font-bold"><i className="fa-solid fa-shield-halved text-mo-blue mr-1"></i> Hivatali Őrség</div>
+                              <div className="text-[10px] text-slate-500">{COSTS.GUARD_HIRE.toLocaleString()} Ft / nap / fő</div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button onClick={fireGuard} className="w-7 h-7 rounded bg-red-100 text-red-700 font-bold">-</button>
+                              <span className="font-mono font-bold w-6 text-center">{simState.guards}</span>
+                              <button onClick={hireGuard} className="w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold">+</button>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <button onClick={fireGuard} className="w-7 h-7 rounded bg-red-100 text-red-700 font-bold">-</button>
-                            <span className="font-mono font-bold w-6 text-center">{simState.guards}</span>
-                            <button onClick={hireGuard} className="w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold">+</button>
-                          </div>
-                        </div>
-                        <div className="flex items-center justify-between border-t border-slate-200 pt-2">
-                          <div>
-                            <div className="font-bold"><i className="fa-solid fa-server text-mo-cyan mr-1"></i> IT Rendszergazda</div>
-                            <div className="text-[10px] text-slate-500">{COSTS.IT_ADMIN_HIRE.toLocaleString()} Ft / nap / fő</div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <button onClick={fireItAdmin} className="w-7 h-7 rounded bg-red-100 text-red-700 font-bold">-</button>
-                            <span className="font-mono font-bold w-6 text-center">{simState.itAdmins}</span>
-                            <button onClick={hireItAdmin} className="w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold">+</button>
+                          <div className="text-[10px] text-slate-600 bg-slate-50 border border-slate-200 rounded px-2 py-1 leading-snug">
+                            <span className="font-bold text-mo-blue">Várható hatás:</span> Automatikus kivezetés randalírozáskor; főként a közbiztonsági tekintély és a nyugodt ügyfélfogadás statisztikai látszatát növeli.
                           </div>
                         </div>
-                        {(gameMode === 'sandbox' || simState.day >= 2 || simState.autoCoffeeUnlocked) && (
-                          <div className="border-t border-slate-200 pt-2">
+                        <div className="space-y-1 border-t border-slate-200 pt-2">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <div className="font-bold"><i className="fa-solid fa-server text-mo-cyan mr-1"></i> IT Rendszergazda</div>
+                              <div className="text-[10px] text-slate-500">{COSTS.IT_ADMIN_HIRE.toLocaleString()} Ft / nap / fő</div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button onClick={fireItAdmin} className="w-7 h-7 rounded bg-red-100 text-red-700 font-bold">-</button>
+                              <span className="font-mono font-bold w-6 text-center">{simState.itAdmins}</span>
+                              <button onClick={hireItAdmin} className="w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold">+</button>
+                            </div>
+                          </div>
+                          <div className="text-[10px] text-slate-600 bg-slate-50 border border-slate-200 rounded px-2 py-1 leading-snug">
+                            <span className="font-bold text-mo-blue">Várható hatás:</span> Központi szerverleálláskor automatikusan újraindítja a rendszert, megelőzve az ügyiratok feltorlódását és a jegyzőkönyvi pánikot.
+                          </div>
+                        </div>
+                        {(gameMode === 'sandbox' || simState.autoCoffeeRevealed || simState.autoCoffeeUnlocked) && (
+                          <div className="border-t border-slate-200 pt-2 space-y-1">
                             {!simState.autoCoffeeUnlocked ? (
                               <button
                                 onClick={buyAutoCoffeeMachine}
@@ -3421,6 +3572,9 @@
                                 <i className="fa-solid fa-check mr-1"></i> Automata Kávégép Aktív
                               </div>
                             )}
+                            <div className="text-[10px] text-slate-600 bg-amber-50/50 border border-amber-200 rounded px-2 py-1 leading-snug">
+                              <span className="font-bold text-amber-800">Várható eredmény:</span> +15–25% egyenletesebb tisztviselői teljesítmény (40% alatt önműködő koffein-utánpótlás, kézi szünetek nélkül). Megtérülés: ~2–3 műszak.
+                            </div>
                           </div>
                         )}
                       </div>
@@ -3474,9 +3628,14 @@
                     <div className="lg:col-span-2 space-y-4">
                       <div className="bg-white border border-slate-300 rounded shadow p-4 flex flex-col">
                         <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3 mb-4">
-                          <h3 className="text-sm font-extrabold text-mo-blue uppercase">
-                            Munkaállomások és Beosztások ({simState.desks.length}/{MAX_DESKS})
-                          </h3>
+                          <div>
+                            <h3 className="text-sm font-extrabold text-mo-blue uppercase">
+                              Munkaállomások és Beosztások ({simState.desks.length}/{MAX_DESKS})
+                            </h3>
+                            <p className="text-[10px] text-slate-500 mt-0.5">
+                              Új ablak várható hatása: +1 párhuzamos ügyfélfogadó kapacitás (~+35–50% napi ügyirat-áteresztőképesség teljes műszakkal).
+                            </p>
+                          </div>
                           <div className="flex flex-wrap items-center gap-2">
                             {simState.desks.length > 5 && (
                               <button
@@ -3545,6 +3704,7 @@
                                         <button
                                           onClick={() => upgradeDeskLevel(desk.id)}
                                           disabled={gameMode !== 'sandbox' && simState.money < upgradeCost}
+                                          title="Várható eredmény: +20% ügyintézési sebesség ezen az ablakon, csökkenő várakozási idő és kevesebb távozó ügyfél."
                                           className="bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-bold px-2 py-1 rounded"
                                         >
                                           Szakvizsga ({upgradeCost.toLocaleString()} Ft)
@@ -3556,10 +3716,15 @@
                                         Felmentés
                                       </button>
                                     </div>
+                                    {(desk.level || 1) < 3 && (
+                                      <div className="text-[9px] text-slate-500 leading-snug">
+                                        Szakvizsga hatása: <strong>+20%</strong> ügyintézési sebesség/szint (beleszámít a 3-as különleges mérföldkőbe).
+                                      </div>
+                                    )}
                                     {/* KÜLÖNLEGES ÜGYINTÉZŐI SZAKKÉPESÍTÉSEK */}
                                     {(() => {
                                       const visibleSpecs = SPECIAL_CASES.filter(spec =>
-                                        gameMode === 'sandbox' || simState.day >= spec.unlockDay || deskTrainings.includes(spec.id)
+                                        gameMode === 'sandbox' || (simState.revealedSpecials || []).includes(spec.id) || (simState.unlockedSpecialDevs || []).includes(spec.id) || deskTrainings.includes(spec.id)
                                       );
                                       if (visibleSpecs.length === 0) return null;
                                       return (
@@ -3609,9 +3774,12 @@
                       {/* ÁLLAMI ÜGYKÖR-ENGEDÉLYEK (HATÁSKÖR-BŐVÍTÉS) */}
                       {(() => {
                         const visibleCats = CATEGORIES.filter(cat =>
-                          gameMode === 'sandbox' || simState.day >= cat.unlockDay || (simState.unlockedCategories || [1]).includes(cat.id)
+                          gameMode === 'sandbox' || (simState.revealedCategories || [1]).includes(cat.id) || (simState.unlockedCategories || [1]).includes(cat.id)
                         );
                         const hiddenCatCount = CATEGORIES.length - visibleCats.length;
+                        const unpurchasedVisibleCats = visibleCats.filter(cat => !(simState.unlockedCategories || [1]).includes(cat.id)).length;
+                        const unpurchasedCoffee = (simState.autoCoffeeRevealed && !simState.autoCoffeeUnlocked) ? 1 : 0;
+                        const totalUnpurchasedVisible = unpurchasedVisibleCats + unpurchasedCoffee;
                         return (
                           <div className="bg-white border border-slate-300 rounded shadow p-4">
                             <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
@@ -3622,7 +3790,11 @@
                                 </h3>
                                 <p className="text-[11px] text-slate-500">
                                   Kormányhivatali hatáskör-átruházási okiratok kiváltása magasabb illetékű állami ügyiratok fogadásához ({(simState.unlockedCategories || [1]).length}/{CATEGORIES.length} aktív).
-                                  {hiddenCatCount > 0 && ` További ${hiddenCatCount} ügykör a következő munkanapokon válik elérhetővé.`}
+                                  {gameMode !== 'sandbox' && hiddenCatCount > 0 && (
+                                    totalUnpurchasedVisible >= 2
+                                      ? ` Jelenleg ${totalUnpurchasedVisible} megvásárolatlan fejlesztés várakozik — újabb rendelet akkor érkezik a nap végén, ha 2-nél kevesebb marad!`
+                                      : ` További ${hiddenCatCount} ügykör válik fokozatosan elérhetővé a következő napok végén.`
+                                  )}
                                 </p>
                               </div>
                             </div>
@@ -3644,6 +3816,11 @@
                                       </div>
                                       <div className="text-[10px] font-bold text-mo-blue mt-0.5">{cat.authorityName}</div>
                                       <div className="text-[10px] text-slate-600 mt-0.5">{cat.feeNote}</div>
+                                      {cat.roiNote && (
+                                        <div className="text-[10px] text-emerald-900 bg-emerald-50/70 border border-emerald-200/80 rounded px-2 py-1 mt-1.5 leading-snug">
+                                          <span className="font-bold">Várható eredmény:</span> {cat.roiNote}
+                                        </div>
+                                      )}
                                     </div>
                                     {!unlocked && (
                                       <button
@@ -3665,22 +3842,32 @@
                       {/* KÜLÖNLEGES SZAKRENDSZEREK KIFEJLESZTÉSE (AKKREDITÁCIÓ) */}
                       {(() => {
                         const visibleSpecs = SPECIAL_CASES.filter(spec =>
-                          gameMode === 'sandbox' || simState.day >= spec.unlockDay || (simState.unlockedSpecialDevs || []).includes(spec.id)
+                          gameMode === 'sandbox' || (simState.revealedSpecials || []).includes(spec.id) || (simState.unlockedSpecialDevs || []).includes(spec.id)
                         );
+                        const purchasedCount = simState.purchasedDevelopmentsCount || 0;
+                        const remainingForNextSpecial = 3 - (purchasedCount % 3);
+                        const allSpecialsRevealed = visibleSpecs.length >= SPECIAL_CASES.length;
                         return (
                           <div className="bg-white border border-purple-300 rounded shadow p-4">
-                            <div className="border-b border-slate-200 pb-2.5 mb-3">
-                              <h3 className="text-sm font-extrabold text-purple-900 uppercase flex items-center gap-1.5">
-                                <i className="fa-solid fa-star text-purple-600"></i>
-                                Különleges Hatósági Szakrendszerek Kifejlesztése (K-9xx)
-                              </h3>
-                              <p className="text-[11px] text-slate-500">
-                                Ritka, kiemelt illetékű ügyiratok (K-9xx) teljes körű elintézéséhez a hivatali szakrendszer akkreditációja <strong>ÉS</strong> az ablak ügyintézőjének külön képzése is szükséges!
-                              </p>
+                            <div className="border-b border-slate-200 pb-2.5 mb-3 flex flex-wrap items-start justify-between gap-2">
+                              <div>
+                                <h3 className="text-sm font-extrabold text-purple-900 uppercase flex items-center gap-1.5">
+                                  <i className="fa-solid fa-star text-purple-600"></i>
+                                  Különleges Hatósági Szakrendszerek Kifejlesztése (K-9xx)
+                                </h3>
+                                <p className="text-[11px] text-slate-500">
+                                  Ritka, kiemelt illetékű ügyiratok (K-9xx) teljes körű elintézéséhez a hivatali szakrendszer akkreditációja <strong>ÉS</strong> az ablak ügyintézőjének külön képzése is szükséges!
+                                </p>
+                              </div>
+                              {gameMode !== 'sandbox' && !allSpecialsRevealed && (
+                                <span className="text-[10px] font-extrabold bg-purple-100 text-purple-900 border border-purple-300 px-2.5 py-1 rounded shrink-0">
+                                  Következő szakrendszerig: {remainingForNextSpecial} fejlesztés (összesen: {purchasedCount} db)
+                                </span>
+                              )}
                             </div>
                             {visibleSpecs.length === 0 ? (
                               <div className="bg-purple-50/50 border border-dashed border-purple-300 rounded p-4 text-center text-xs text-purple-900 font-semibold">
-                                A Minisztérium a 2. munkanap végétől teszi lehetővé az első különleges hatósági szakrendszer akkreditálását.
+                                Minden <strong>3. megvásárolt fejlesztés</strong> (ügykör-engedély, szakvizsga, kávégép) után nyílik meg egy új különleges K-9xx szakrendszer! (Jelenleg: {purchasedCount}/3 fejlesztés)
                               </div>
                             ) : (
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -3700,6 +3887,11 @@
                                         </div>
                                         <div className="text-[10px] font-bold text-slate-700 mt-1 leading-snug">{spec.devName}</div>
                                         <div className="text-[10px] text-slate-500 mt-0.5 leading-snug">Ügyirat: {spec.caseName}</div>
+                                        {spec.roiNote && (
+                                          <div className="text-[10px] text-purple-900 bg-purple-50 border border-purple-200 rounded px-2 py-1 mt-1.5 leading-snug">
+                                            <span className="font-bold">Várható eredmény:</span> {spec.roiNote}
+                                          </div>
+                                        )}
                                         <div className="text-[10px] font-bold mt-1.5 text-slate-600">
                                           Képzett ügyintézők: <span className={trainedCount > 0 ? 'text-emerald-700' : 'text-amber-700'}>{trainedCount} fő</span>
                                         </div>
@@ -4378,10 +4570,11 @@
                               </button>
                             )}
 
-                            {(gameMode === 'sandbox' || simState.day >= 2 || simState.autoCoffeeUnlocked) && (!simState.autoCoffeeUnlocked ? (
+                            {(gameMode === 'sandbox' || simState.autoCoffeeRevealed || simState.autoCoffeeUnlocked) && (!simState.autoCoffeeUnlocked ? (
                               <button
                                 onClick={buyAutoCoffeeMachine}
                                 disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
+                                title="Várható eredmény: +15–25% egyenletesebb tisztviselői teljesítmény (40% alatt önműködő koffein-utánpótlás)."
                                 className="flex-1 md:flex-none bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors"
                               >
                                 <i className="fa-solid fa-mug-hot"></i>
