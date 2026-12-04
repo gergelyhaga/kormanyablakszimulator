@@ -164,6 +164,7 @@
             rangeStart: 100,
             rangeEnd: 199,
             defaultUnlocked: true,
+            unlockDay: 1,
             unlockCost: 0,
             authorityName: 'Alapfokú Okmányirodai Hatáskör',
             feeNote: 'Alapértelmezett okmánykiadási illetékek (1 000–4 200 Ft)',
@@ -184,6 +185,7 @@
             rangeStart: 200,
             rangeEnd: 299,
             defaultUnlocked: false,
+            unlockDay: 1,
             unlockCost: 35000,
             authorityName: 'Népesség- és Ingatlan-nyilvántartási Hatáskör',
             feeNote: 'Magasabb tulajdoni lap és kényszerkijelentési illetékek (akár 6 200 Ft)',
@@ -203,6 +205,7 @@
             rangeStart: 300,
             rangeEnd: 399,
             defaultUnlocked: false,
+            unlockDay: 3,
             unlockCost: 85000,
             authorityName: 'Közlekedésigazgatási és Átírási Hatáskör',
             feeNote: 'Kiemelt gépjármű-átírási és forgalomba helyezési illetékek (akár 6 200 Ft)',
@@ -222,6 +225,7 @@
             rangeStart: 400,
             rangeEnd: 499,
             defaultUnlocked: false,
+            unlockDay: 2,
             unlockCost: 52000,
             authorityName: 'Családtámogatási és Szociális Hatáskör',
             feeNote: 'Állami támogatási és ellátási kérelmek (2 500–3 300 Ft)',
@@ -240,6 +244,7 @@
             rangeStart: 500,
             rangeEnd: 599,
             defaultUnlocked: false,
+            unlockDay: 2,
             unlockCost: 68000,
             authorityName: 'Adó- és Vállalkozás-nyilvántartási Hatáskör',
             feeNote: 'Cégkapus és vállalkozói eljárások (akár 4 600 Ft)',
@@ -258,6 +263,7 @@
             rangeStart: 600,
             rangeEnd: 699,
             defaultUnlocked: false,
+            unlockDay: 4,
             unlockCost: 95000,
             authorityName: 'Felsőoktatási és Honosítási Hatáskör',
             feeNote: 'Külföldi diploma honosítási csúcsilleték (akár 7 500 Ft)',
@@ -275,6 +281,7 @@
             rangeStart: 700,
             rangeEnd: 799,
             defaultUnlocked: false,
+            unlockDay: 1,
             unlockCost: 42000,
             authorityName: 'Digitális Állampolgársági és Ügyfélkapu Hatáskör',
             feeNote: 'Gyors e-ügyintézési és DÁP eljárások (1 600–2 800 Ft)',
@@ -295,6 +302,7 @@
             id: 'apostille',
             code: 'KÜL-APO',
             shortName: 'Apostille',
+            unlockDay: 2,
             caseName: 'Nemzetközi Apostille felülhitelesítés és diplomáciai pecsét',
             categoryName: 'KÜLÖNLEGES HATÓSÁGI ELJÁRÁS',
             devName: 'Külügyi Apostille Szakrendszer és Aranyozott Pecsétnyomó',
@@ -312,6 +320,7 @@
             id: 'honositas',
             code: 'KÜL-HON',
             shortName: 'Honosítás',
+            unlockDay: 3,
             caseName: 'Egyszerűsített honosítási eskü és állampolgársági díszokirat',
             categoryName: 'KÜLÖNLEGES HATÓSÁGI ELJÁRÁS',
             devName: 'Állampolgársági Díszterem és Protokoll-modul',
@@ -329,6 +338,7 @@
             id: 'leveltar',
             code: 'KÜL-MAT',
             shortName: 'Levéltár',
+            unlockDay: 4,
             caseName: '1920 előtti anyakönyvi iratpótlás és mikrofilm-kutatás',
             categoryName: 'KÜLÖNLEGES HATÓSÁGI ELJÁRÁS',
             devName: 'Levéltári Mikrofilm-olvasó és Központi Iktatóhíd',
@@ -1058,7 +1068,7 @@
           const [gameState, setGameState] = useState('menu'); 
           const [gameMode, setGameMode] = useState('normal'); 
           const [speed, setSpeed] = useState(0); 
-          const [audioEnabled, setAudioEnabled] = useState(false);
+          const [audioEnabled, setAudioEnabled] = useState(true);
           const [a11yMode, setA11yMode] = useState(false);
           const [activeTab, setActiveTab] = useState('desks'); 
 
@@ -1179,6 +1189,17 @@
           }, [a11yMode]);
 
           useEffect(() => {
+            const audio = new Audio(BGM_URL);
+            audio.loop = true;
+            audio.volume = 0.08;
+            bgmRef.current = audio;
+            return () => {
+              audio.pause();
+              bgmRef.current = null;
+            };
+          }, []);
+
+          useEffect(() => {
             if (bgmRef.current) {
               if (audioEnabled && gameState !== 'menu' && gameState !== 'setup') {
                 bgmRef.current.volume = 0.08;
@@ -1256,17 +1277,19 @@
             const isClientMode = gameMode === 'customer';
             const isTutorial = gameMode === 'tutorial';
 
+            const specialPool = SPECIAL_CASES.filter(s => gameMode === 'sandbox' || s.unlockDay <= currentDay);
             const shouldSpawnSpecial = !!forceSpecialId || (
               allowSpecial &&
               !isClientMode &&
               !isTutorial &&
+              specialPool.length > 0 &&
               (currentDay >= 2 || gameMode === 'sandbox') &&
               Math.random() < 0.045
             );
 
             if (shouldSpawnSpecial) {
               const spec = (forceSpecialId && SPECIAL_CASES.find(s => s.id === forceSpecialId))
-                || SPECIAL_CASES[Math.floor(Math.random() * SPECIAL_CASES.length)];
+                || specialPool[Math.floor(Math.random() * specialPool.length)];
               const ticketNum = 900 + Math.floor(Math.random() * 99) + 1;
               const baseTimeNeeded = Math.floor(Math.random() * (spec.maxTime - spec.minTime + 1)) + spec.minTime;
               return {
@@ -1478,6 +1501,10 @@
 
           const startGame = () => {
             initAudio();
+            if (audioEnabled && bgmRef.current) {
+              bgmRef.current.volume = 0.08;
+              bgmRef.current.play().catch(() => {});
+            }
             const office = setupConfig.selectedOffice || REAL_OFFICES[0];
 
             if (gameMode === 'customer') {
@@ -2029,8 +2056,8 @@
           useEffect(() => {
             if (gameState !== 'playing' || speed === 0) return;
 
-            const tickIntervalMs = speed === 60 ? 100 : 1000;
-            const gameSecondsPerTick = speed === 60 ? 6 : 1;
+            const tickIntervalMs = speed === 60 ? 250 : 1000;
+            const gameSecondsPerTick = speed === 60 ? 15 : 1;
 
             const interval = setInterval(() => {
               setSimState(state => {
@@ -2050,6 +2077,30 @@
                   const eligibleClerks = state.desks.filter(d => d.clerk && d.clerk.shiftEnd === cfg.closeHour).length;
                   const overtimePay = Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
 
+                  const newDecreeItems = [];
+                  if (gameMode !== 'sandbox' && gameMode !== 'customer') {
+                    CATEGORIES.forEach(c => {
+                      if (c.unlockDay === state.day && !(state.unlockedCategories || [1]).includes(c.id)) {
+                        newDecreeItems.push(`Ügykör-engedély: ${c.name}`);
+                      }
+                    });
+                    SPECIAL_CASES.forEach(s => {
+                      if (s.unlockDay === state.day && !(state.unlockedSpecialDevs || []).includes(s.id)) {
+                        newDecreeItems.push(`Különleges szakrendszer: ${s.devName}`);
+                      }
+                    });
+                    if (state.day === 2 && !state.autoCoffeeUnlocked) {
+                      newDecreeItems.push("Hivatali beruházás: Automata Kávégép");
+                    }
+                    if (newDecreeItems.length > 0) {
+                      tickEventsRef.current.push({
+                        type: 'notify',
+                        msg: `Új miniszteri rendelet! Új fejlesztési lehetőségek nyíltak meg: ${newDecreeItems.join(', ')}.`,
+                        level: 'info'
+                      });
+                    }
+                  }
+
                   tickEventsRef.current.push({ type: 'dayEnd', isCustomer: gameMode === 'customer' });
                   return {
                     ...state,
@@ -2058,7 +2109,8 @@
                       guardCosts,
                       itCosts,
                       overtimePay,
-                      closeHourSnapshot: cfg.closeHour
+                      closeHourSnapshot: cfg.closeHour,
+                      newDecreeItems
                     }
                   };
                 }
@@ -3279,6 +3331,22 @@
                       </div>
                     </div>
                   )}
+                  {summary?.newDecreeItems?.length > 0 && (
+                    <div className="max-w-6xl mx-auto mb-4 bg-amber-50 border-2 border-amber-400 border-l-8 border-l-mo-blue rounded shadow p-3.5 flex items-start gap-3 animate-fade-in">
+                      <div className="w-8 h-8 rounded bg-mo-blue text-white flex items-center justify-center font-extrabold shrink-0 mt-0.5 text-xs">
+                        <i className="fa-solid fa-scroll"></i>
+                      </div>
+                      <div className="text-xs space-y-1">
+                        <div className="font-extrabold text-mo-blue uppercase tracking-wider">
+                          Új Miniszteri Rendelet Érkezett! ({simState.day}. nap zárása)
+                        </div>
+                        <p className="text-slate-700 leading-relaxed">
+                          A Központi Hivatal jóváhagyta az alábbi új fejlesztési és hatáskör-bővítési lehetőségeket a mai naptól:{' '}
+                          <strong className="text-slate-900">{summary.newDecreeItems.join(' • ')}</strong>
+                        </p>
+                      </div>
+                    </div>
+                  )}
                   <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 animate-fade-in">
                     {/* BAL OSZLOP: MÉRLEG, SZEMÉLYZET, NYITVATARTÁS */}
                     <div className="space-y-4">
@@ -3338,21 +3406,23 @@
                             <button onClick={hireItAdmin} className="w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold">+</button>
                           </div>
                         </div>
-                        <div className="border-t border-slate-200 pt-2">
-                          {!simState.autoCoffeeUnlocked ? (
-                            <button
-                              onClick={buyAutoCoffeeMachine}
-                              disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
-                              className="w-full bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2 rounded flex items-center justify-center gap-1.5"
-                            >
-                              <i className="fa-solid fa-mug-hot"></i> Automata Kávégép ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)
-                            </button>
-                          ) : (
-                            <div className="bg-amber-50 border border-amber-300 text-amber-900 font-bold py-1.5 px-2 rounded text-center">
-                              <i className="fa-solid fa-check mr-1"></i> Automata Kávégép Aktív
-                            </div>
-                          )}
-                        </div>
+                        {(gameMode === 'sandbox' || simState.day >= 2 || simState.autoCoffeeUnlocked) && (
+                          <div className="border-t border-slate-200 pt-2">
+                            {!simState.autoCoffeeUnlocked ? (
+                              <button
+                                onClick={buyAutoCoffeeMachine}
+                                disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
+                                className="w-full bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2 rounded flex items-center justify-center gap-1.5"
+                              >
+                                <i className="fa-solid fa-mug-hot"></i> Automata Kávégép ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)
+                              </button>
+                            ) : (
+                              <div className="bg-amber-50 border border-amber-300 text-amber-900 font-bold py-1.5 px-2 rounded text-center">
+                                <i className="fa-solid fa-check mr-1"></i> Automata Kávégép Aktív
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       {/* NYITVATARTÁS MÓDOSÍTÁSA A MŰSZAK VÉGÉN */}
@@ -3487,32 +3557,40 @@
                                       </button>
                                     </div>
                                     {/* KÜLÖNLEGES ÜGYINTÉZŐI SZAKKÉPESÍTÉSEK */}
-                                    <div className="pt-2 border-t border-slate-200">
-                                      <div className="text-[10px] font-extrabold text-purple-800 uppercase mb-1 flex items-center gap-1">
-                                        <i className="fa-solid fa-star text-[9px]"></i> Különleges szakképesítések
-                                      </div>
-                                      <div className="flex flex-wrap gap-1">
-                                        {SPECIAL_CASES.map(spec => {
-                                          const trained = deskTrainings.includes(spec.id);
-                                          const devReady = (simState.unlockedSpecialDevs || []).includes(spec.id);
-                                          return trained ? (
-                                            <span key={spec.id} className="text-[9px] bg-purple-100 text-purple-900 border border-purple-300 px-1.5 py-0.5 rounded font-bold" title={spec.trainingName}>
-                                              ✓ {spec.shortName}
-                                            </span>
-                                          ) : (
-                                            <button
-                                              key={spec.id}
-                                              onClick={() => trainClerkSpecial(desk.id, spec.id)}
-                                              disabled={gameMode !== 'sandbox' && simState.money < spec.trainingCost}
-                                              title={`${spec.trainingName} (${spec.trainingCost.toLocaleString()} Ft)${!devReady ? ' — Megjegyzés: a hivatali szakrendszer-fejlesztés még nincs akkreditálva!' : ''}`}
-                                              className="text-[9px] bg-white hover:bg-purple-50 disabled:bg-slate-100 disabled:text-slate-400 text-purple-800 border border-purple-300 px-1.5 py-0.5 rounded font-bold"
-                                            >
-                                              + {spec.shortName} ({(spec.trainingCost / 1000).toFixed(0)}e Ft)
-                                            </button>
-                                          );
-                                        })}
-                                      </div>
-                                    </div>
+                                    {(() => {
+                                      const visibleSpecs = SPECIAL_CASES.filter(spec =>
+                                        gameMode === 'sandbox' || simState.day >= spec.unlockDay || deskTrainings.includes(spec.id)
+                                      );
+                                      if (visibleSpecs.length === 0) return null;
+                                      return (
+                                        <div className="pt-2 border-t border-slate-200">
+                                          <div className="text-[10px] font-extrabold text-purple-800 uppercase mb-1 flex items-center gap-1">
+                                            <i className="fa-solid fa-star text-[9px]"></i> Különleges szakképesítések
+                                          </div>
+                                          <div className="flex flex-wrap gap-1">
+                                            {visibleSpecs.map(spec => {
+                                              const trained = deskTrainings.includes(spec.id);
+                                              const devReady = (simState.unlockedSpecialDevs || []).includes(spec.id);
+                                              return trained ? (
+                                                <span key={spec.id} className="text-[9px] bg-purple-100 text-purple-900 border border-purple-300 px-1.5 py-0.5 rounded font-bold" title={spec.trainingName}>
+                                                  ✓ {spec.shortName}
+                                                </span>
+                                              ) : (
+                                                <button
+                                                  key={spec.id}
+                                                  onClick={() => trainClerkSpecial(desk.id, spec.id)}
+                                                  disabled={gameMode !== 'sandbox' && simState.money < spec.trainingCost}
+                                                  title={`${spec.trainingName} (${spec.trainingCost.toLocaleString()} Ft)${!devReady ? ' — Megjegyzés: a hivatali szakrendszer-fejlesztés még nincs akkreditálva!' : ''}`}
+                                                  className="text-[9px] bg-white hover:bg-purple-50 disabled:bg-slate-100 disabled:text-slate-400 text-purple-800 border border-purple-300 px-1.5 py-0.5 rounded font-bold"
+                                                >
+                                                  + {spec.shortName} ({(spec.trainingCost / 1000).toFixed(0)}e Ft)
+                                                </button>
+                                              );
+                                            })}
+                                          </div>
+                                        </div>
+                                      );
+                                    })()}
                                   </div>
                                 ) : (
                                   <div className="py-5 text-center border border-dashed border-slate-300 rounded bg-white">
@@ -3529,102 +3607,124 @@
                       </div>
 
                       {/* ÁLLAMI ÜGYKÖR-ENGEDÉLYEK (HATÁSKÖR-BŐVÍTÉS) */}
-                      <div className="bg-white border border-slate-300 rounded shadow p-4">
-                        <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
-                          <div>
-                            <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
-                              <i className="fa-solid fa-folder-plus text-mo-cyan"></i>
-                              Állami Ügykör-engedélyek (Hatáskör-bővítés)
-                            </h3>
-                            <p className="text-[11px] text-slate-500">
-                              Kormányhivatali hatáskör-átruházási okiratok kiváltása magasabb illetékű állami ügyiratok fogadásához ({(simState.unlockedCategories || [1]).length}/{CATEGORIES.length} aktív).
-                            </p>
-                          </div>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          {CATEGORIES.map(cat => {
-                            const unlocked = (simState.unlockedCategories || [1]).includes(cat.id);
-                            return (
-                              <div key={cat.id} className={`p-3 rounded border flex flex-col justify-between gap-2 ${unlocked ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'}`}>
-                                <div>
-                                  <div className="flex items-center justify-between gap-2">
-                                    <span className="text-xs font-extrabold text-slate-800">{cat.name}</span>
-                                    {unlocked ? (
-                                      <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
-                                        ✓ Hatáskör aktív
-                                      </span>
-                                    ) : (
-                                      <span className="text-[10px] font-bold text-slate-500 shrink-0">Zárolt</span>
+                      {(() => {
+                        const visibleCats = CATEGORIES.filter(cat =>
+                          gameMode === 'sandbox' || simState.day >= cat.unlockDay || (simState.unlockedCategories || [1]).includes(cat.id)
+                        );
+                        const hiddenCatCount = CATEGORIES.length - visibleCats.length;
+                        return (
+                          <div className="bg-white border border-slate-300 rounded shadow p-4">
+                            <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
+                              <div>
+                                <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
+                                  <i className="fa-solid fa-folder-plus text-mo-cyan"></i>
+                                  Állami Ügykör-engedélyek (Hatáskör-bővítés)
+                                </h3>
+                                <p className="text-[11px] text-slate-500">
+                                  Kormányhivatali hatáskör-átruházási okiratok kiváltása magasabb illetékű állami ügyiratok fogadásához ({(simState.unlockedCategories || [1]).length}/{CATEGORIES.length} aktív).
+                                  {hiddenCatCount > 0 && ` További ${hiddenCatCount} ügykör a következő munkanapokon válik elérhetővé.`}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                              {visibleCats.map(cat => {
+                                const unlocked = (simState.unlockedCategories || [1]).includes(cat.id);
+                                return (
+                                  <div key={cat.id} className={`p-3 rounded border flex flex-col justify-between gap-2 ${unlocked ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'}`}>
+                                    <div>
+                                      <div className="flex items-center justify-between gap-2">
+                                        <span className="text-xs font-extrabold text-slate-800">{cat.name}</span>
+                                        {unlocked ? (
+                                          <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
+                                            ✓ Hatáskör aktív
+                                          </span>
+                                        ) : (
+                                          <span className="text-[10px] font-bold text-slate-500 shrink-0">Zárolt</span>
+                                        )}
+                                      </div>
+                                      <div className="text-[10px] font-bold text-mo-blue mt-0.5">{cat.authorityName}</div>
+                                      <div className="text-[10px] text-slate-600 mt-0.5">{cat.feeNote}</div>
+                                    </div>
+                                    {!unlocked && (
+                                      <button
+                                        onClick={() => unlockCategory(cat.id)}
+                                        disabled={gameMode !== 'sandbox' && simState.money < cat.unlockCost}
+                                        className="w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-3 rounded transition-colors"
+                                      >
+                                        Engedély kiváltása ({cat.unlockCost.toLocaleString()} Ft)
+                                      </button>
                                     )}
                                   </div>
-                                  <div className="text-[10px] font-bold text-mo-blue mt-0.5">{cat.authorityName}</div>
-                                  <div className="text-[10px] text-slate-600 mt-0.5">{cat.feeNote}</div>
-                                </div>
-                                {!unlocked && (
-                                  <button
-                                    onClick={() => unlockCategory(cat.id)}
-                                    disabled={gameMode !== 'sandbox' && simState.money < cat.unlockCost}
-                                    className="w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-3 rounded transition-colors"
-                                  >
-                                    Engedély kiváltása ({cat.unlockCost.toLocaleString()} Ft)
-                                  </button>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })()}
 
                       {/* KÜLÖNLEGES SZAKRENDSZEREK KIFEJLESZTÉSE (AKKREDITÁCIÓ) */}
-                      <div className="bg-white border border-purple-300 rounded shadow p-4">
-                        <div className="border-b border-slate-200 pb-2.5 mb-3">
-                          <h3 className="text-sm font-extrabold text-purple-900 uppercase flex items-center gap-1.5">
-                            <i className="fa-solid fa-star text-purple-600"></i>
-                            Különleges Hatósági Szakrendszerek Kifejlesztése (K-9xx)
-                          </h3>
-                          <p className="text-[11px] text-slate-500">
-                            Ritka, kiemelt illetékű ügyiratok (K-9xx) teljes körű elintézéséhez a hivatali szakrendszer akkreditációja <strong>ÉS</strong> az ablak ügyintézőjének külön képzése is szükséges!
-                          </p>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                          {SPECIAL_CASES.map(spec => {
-                            const developed = (simState.unlockedSpecialDevs || []).includes(spec.id);
-                            const trainedCount = simState.desks.filter(d => d.clerk && (d.specialTrainings || []).includes(spec.id)).length;
-                            return (
-                              <div key={spec.id} className={`p-3 rounded border flex flex-col justify-between gap-2 ${developed ? 'bg-purple-50/60 border-purple-300' : 'bg-slate-50 border-slate-200'}`}>
-                                <div>
-                                  <div className="flex items-center justify-between gap-1.5">
-                                    <span className="text-xs font-extrabold text-purple-950 flex items-center gap-1">
-                                      <i className={`fa-solid ${spec.icon} text-purple-700`}></i> {spec.shortName}
-                                    </span>
-                                    <span className="text-[9px] font-mono font-bold bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded">
-                                      +{(spec.specialBonus / 1000).toFixed(1)}e Ft
-                                    </span>
-                                  </div>
-                                  <div className="text-[10px] font-bold text-slate-700 mt-1 leading-snug">{spec.devName}</div>
-                                  <div className="text-[10px] text-slate-500 mt-0.5 leading-snug">Ügyirat: {spec.caseName}</div>
-                                  <div className="text-[10px] font-bold mt-1.5 text-slate-600">
-                                    Képzett ügyintézők: <span className={trainedCount > 0 ? 'text-emerald-700' : 'text-amber-700'}>{trainedCount} fő</span>
-                                  </div>
-                                </div>
-                                {developed ? (
-                                  <div className="bg-purple-100 border border-purple-300 text-purple-900 text-[10px] font-extrabold py-1.5 px-2 rounded text-center">
-                                    ✓ Szakrendszer Akkreditálva
-                                  </div>
-                                ) : (
-                                  <button
-                                    onClick={() => developSpecialModule(spec.id)}
-                                    disabled={gameMode !== 'sandbox' && simState.money < spec.devCost}
-                                    className="w-full bg-purple-700 hover:bg-purple-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-2 rounded transition-colors"
-                                  >
-                                    Kifejlesztés ({spec.devCost.toLocaleString()} Ft)
-                                  </button>
-                                )}
+                      {(() => {
+                        const visibleSpecs = SPECIAL_CASES.filter(spec =>
+                          gameMode === 'sandbox' || simState.day >= spec.unlockDay || (simState.unlockedSpecialDevs || []).includes(spec.id)
+                        );
+                        return (
+                          <div className="bg-white border border-purple-300 rounded shadow p-4">
+                            <div className="border-b border-slate-200 pb-2.5 mb-3">
+                              <h3 className="text-sm font-extrabold text-purple-900 uppercase flex items-center gap-1.5">
+                                <i className="fa-solid fa-star text-purple-600"></i>
+                                Különleges Hatósági Szakrendszerek Kifejlesztése (K-9xx)
+                              </h3>
+                              <p className="text-[11px] text-slate-500">
+                                Ritka, kiemelt illetékű ügyiratok (K-9xx) teljes körű elintézéséhez a hivatali szakrendszer akkreditációja <strong>ÉS</strong> az ablak ügyintézőjének külön képzése is szükséges!
+                              </p>
+                            </div>
+                            {visibleSpecs.length === 0 ? (
+                              <div className="bg-purple-50/50 border border-dashed border-purple-300 rounded p-4 text-center text-xs text-purple-900 font-semibold">
+                                A Minisztérium a 2. munkanap végétől teszi lehetővé az első különleges hatósági szakrendszer akkreditálását.
                               </div>
-                            );
-                          })}
-                        </div>
-                      </div>
+                            ) : (
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                                {visibleSpecs.map(spec => {
+                                  const developed = (simState.unlockedSpecialDevs || []).includes(spec.id);
+                                  const trainedCount = simState.desks.filter(d => d.clerk && (d.specialTrainings || []).includes(spec.id)).length;
+                                  return (
+                                    <div key={spec.id} className={`p-3 rounded border flex flex-col justify-between gap-2 ${developed ? 'bg-purple-50/60 border-purple-300' : 'bg-slate-50 border-slate-200'}`}>
+                                      <div>
+                                        <div className="flex items-center justify-between gap-1.5">
+                                          <span className="text-xs font-extrabold text-purple-950 flex items-center gap-1">
+                                            <i className={`fa-solid ${spec.icon} text-purple-700`}></i> {spec.shortName}
+                                          </span>
+                                          <span className="text-[9px] font-mono font-bold bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded">
+                                            +{(spec.specialBonus / 1000).toFixed(1)}e Ft
+                                          </span>
+                                        </div>
+                                        <div className="text-[10px] font-bold text-slate-700 mt-1 leading-snug">{spec.devName}</div>
+                                        <div className="text-[10px] text-slate-500 mt-0.5 leading-snug">Ügyirat: {spec.caseName}</div>
+                                        <div className="text-[10px] font-bold mt-1.5 text-slate-600">
+                                          Képzett ügyintézők: <span className={trainedCount > 0 ? 'text-emerald-700' : 'text-amber-700'}>{trainedCount} fő</span>
+                                        </div>
+                                      </div>
+                                      {developed ? (
+                                        <div className="bg-purple-100 border border-purple-300 text-purple-900 text-[10px] font-extrabold py-1.5 px-2 rounded text-center">
+                                          ✓ Szakrendszer Akkreditálva
+                                        </div>
+                                      ) : (
+                                        <button
+                                          onClick={() => developSpecialModule(spec.id)}
+                                          disabled={gameMode !== 'sandbox' && simState.money < spec.devCost}
+                                          className="w-full bg-purple-700 hover:bg-purple-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-2 rounded transition-colors"
+                                        >
+                                          Kifejlesztés ({spec.devCost.toLocaleString()} Ft)
+                                        </button>
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </div>
                   </div>
                 </div>
@@ -3654,7 +3754,6 @@
           // =========================================================================
           return (
             <div className="min-h-[100dvh] h-[100dvh] bg-mo-bg flex overflow-hidden">
-              <audio ref={bgmRef} src={BGM_URL} loop />
               <HiddenFileInput />
               <LeftIconStrip />
 
@@ -3973,21 +4072,21 @@
                           <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
                         </div>
 
-                        <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 flex items-center gap-1 whitespace-nowrap">
+                        <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 flex items-center justify-end gap-1 whitespace-nowrap min-w-[88px]">
                           <i className="fa-solid fa-coins text-amber-500"></i>
-                          <span className="font-mono font-bold text-slate-800">
+                          <span className="font-mono font-bold text-slate-800 tabular-nums">
                             {gameMode === 'sandbox' ? '∞ Ft' : `${simState.money.toLocaleString()} Ft`}
                           </span>
                         </div>
 
-                        <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 flex items-center gap-1 whitespace-nowrap" title="Hivatali Elégedettségi Index (85% felett +15% jutalék)">
+                        <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 flex items-center justify-center gap-1 whitespace-nowrap min-w-[52px]" title="Hivatali Elégedettségi Index (85% felett +15% jutalék)">
                           <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-emerald-600' : simState.reputation >= 45 ? 'text-amber-500' : 'text-red-600'}`}></i>
-                          <span className="font-bold">{simState.reputation}%</span>
+                          <span className="font-bold tabular-nums">{simState.reputation}%</span>
                         </div>
 
-                        <div className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap ${simState.currentWave.badge}`} title={simState.currentWave.name}>
+                        <div className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap xl:min-w-[195px] ${simState.currentWave.badge}`} title={simState.currentWave.name}>
                           <i className={`fa-solid ${simState.currentWave.icon}`}></i>
-                          <span className="hidden xl:inline">{simState.currentWave.name}</span>
+                          <span className="hidden xl:inline truncate">{simState.currentWave.name}</span>
                         </div>
                       </div>
                     ) : (
@@ -4279,7 +4378,7 @@
                               </button>
                             )}
 
-                            {(gameMode !== 'tutorial' || tutorialStep >= 4) && (!simState.autoCoffeeUnlocked ? (
+                            {(gameMode === 'sandbox' || simState.day >= 2 || simState.autoCoffeeUnlocked) && (!simState.autoCoffeeUnlocked ? (
                               <button
                                 onClick={buyAutoCoffeeMachine}
                                 disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
