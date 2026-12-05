@@ -213,6 +213,12 @@
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        @media (max-width: 767px) {
+            input[type="text"], input[type="search"], select {
+                font-size: 16px !important;
+            }
+        }
     </style>
 </head>
 <body class="overflow-x-hidden">
@@ -1619,6 +1625,107 @@
         const BGM_URL = "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3";
         const MAX_DESKS = 20;
 
+        const AltCoatOfArmsIcon = ({ className = "w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150" } = {}) => {
+          const clipId = useId();
+          return (
+          <svg
+            viewBox="0 0 120 230"
+            className={className}
+            aria-label="Alternatív hivatali címer"
+          >
+            <title>Közigazgatási Alternatív Címer</title>
+            {/* Ferde pecsétnyomó a korona tetején */}
+            <g transform="translate(55, 16) rotate(-20)">
+              <path d="M-4,-15 C-4,-19 4,-19 4,-15 L3,-5 L11,-2 L11,2 L-11,2 L-11,-2 L-3,-5 Z" fill="#c81e1e" stroke="#000" strokeWidth="2.5" strokeLinejoin="round"/>
+              <rect x="-11" y="2" width="22" height="3.5" rx="1" fill="#1e293b" stroke="#000" strokeWidth="2"/>
+            </g>
+            {/* Dossziékból álló korona */}
+            <path d="M18,52 A44,36 0 0,1 102,52 Z" fill="#facc15" stroke="#000" strokeWidth="3"/>
+            <path d="M12,72 L12,48 L22,48 L26,44 L36,44 L36,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
+            <polygon points="36,72 44,44 52,72" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M51,72 L51,40 L57,40 L60,36 L67,36 L67,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
+            <polygon points="67,72 75,44 83,72" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M83,72 L83,48 L92,48 L96,44 L106,44 L106,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M10,70 L18,70 L22,66 L42,66 L46,70 L110,70 L110,87 L10,87 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
+
+            {/* Pajzs körvonal és vágás */}
+            <defs>
+              <clipPath id={clipId}>
+                <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" />
+              </clipPath>
+            </defs>
+
+            <g clipPath={`url(#${clipId})`}>
+              {/* Bal oldal: vörös-ezüst dossziésávok */}
+              <rect x="8" y="90" width="52" height="136" fill="#c81e1e" />
+              <path d="M8,107 L32,107 L36,102 L54,102 L58,107 L60,107 L60,124 L8,124 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
+              <line x1="12" y1="112" x2="56" y2="112" stroke="#c81e1e" strokeWidth="1.5"/>
+              <line x1="12" y1="117" x2="56" y2="117" stroke="#c81e1e" strokeWidth="1.5"/>
+
+              <path d="M8,141 L32,141 L36,136 L54,136 L58,141 L60,141 L60,158 L8,158 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
+              <line x1="12" y1="146" x2="56" y2="146" stroke="#c81e1e" strokeWidth="1.5"/>
+              <line x1="12" y1="151" x2="56" y2="151" stroke="#c81e1e" strokeWidth="1.5"/>
+
+              <path d="M8,175 L32,175 L36,170 L54,170 L58,175 L60,175 L60,192 L8,192 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
+              <line x1="12" y1="180" x2="56" y2="180" stroke="#c81e1e" strokeWidth="1.5"/>
+              <line x1="12" y1="185" x2="56" y2="185" stroke="#c81e1e" strokeWidth="1.5"/>
+
+              <path d="M16,208 L36,208 L40,203 L56,203 L60,208 L60,224 L16,224 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
+              <line x1="22" y1="213" x2="56" y2="213" stroke="#c81e1e" strokeWidth="1.5"/>
+
+              {/* Jobb oldal: vörös mező, irathalmok, korona és csiga */}
+              <rect x="60" y="90" width="52" height="136" fill="#c81e1e" />
+
+              {/* Zöld iratkötegekből álló hármashalom */}
+              <path d="M68,185 C68,162 104,162 104,185 L104,225 L68,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
+              <line x1="72" y1="173" x2="100" y2="173" stroke="#000" strokeWidth="1.5"/>
+              <line x1="70" y1="178" x2="102" y2="178" stroke="#000" strokeWidth="1.5"/>
+              <line x1="69" y1="183" x2="103" y2="183" stroke="#000" strokeWidth="1.5"/>
+
+              <path d="M58,202 C58,182 88,182 88,202 L88,225 L58,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
+              <line x1="61" y1="194" x2="85" y2="194" stroke="#000" strokeWidth="1.5"/>
+              <line x1="59" y1="200" x2="87" y2="200" stroke="#000" strokeWidth="1.5"/>
+              <line x1="59" y1="206" x2="87" y2="206" stroke="#000" strokeWidth="1.5"/>
+              <line x1="59" y1="212" x2="87" y2="212" stroke="#000" strokeWidth="1.5"/>
+
+              <path d="M84,205 C84,186 114,186 114,205 L114,225 L84,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
+              <line x1="86" y1="197" x2="111" y2="197" stroke="#000" strokeWidth="1.5"/>
+              <line x1="85" y1="203" x2="112" y2="203" stroke="#000" strokeWidth="1.5"/>
+              <line x1="85" y1="209" x2="112" y2="209" stroke="#000" strokeWidth="1.5"/>
+              <line x1="85" y1="215" x2="112" y2="215" stroke="#000" strokeWidth="1.5"/>
+
+              {/* Arany korona a középső halmon */}
+              <polygon points="76,166 74,154 81,159 86,151 91,159 98,154 96,166" fill="#facc15" stroke="#000" strokeWidth="2.2" strokeLinejoin="round"/>
+
+              {/* Fehér csiga a koronán */}
+              <path d="M66,147 C64,142 68,139 72,142 L76,145 C80,136 96,136 99,146 L108,151 C104,154 96,155 86,155 C74,155 68,152 66,147 Z" fill="#ffffff" stroke="#000" strokeWidth="2.3" strokeLinejoin="round"/>
+              <circle cx="88" cy="145" r="7.5" fill="#ffffff" stroke="#000" strokeWidth="2"/>
+              <path d="M88,145 C88,143 90,143 90,145 C90,147 86,147 86,144" fill="none" stroke="#000" strokeWidth="1.6"/>
+              {/* Csiga szarvai */}
+              <line x1="68" y1="141" x2="65" y2="134" stroke="#000" strokeWidth="2"/>
+              <circle cx="65" cy="133" r="1.6" fill="#ffffff" stroke="#000" strokeWidth="1.2"/>
+              <line x1="71" y1="141" x2="70" y2="134" stroke="#000" strokeWidth="2"/>
+              <circle cx="70" cy="133" r="1.6" fill="#ffffff" stroke="#000" strokeWidth="1.2"/>
+
+              {/* Iratköteg a csiga házán */}
+              <polygon points="75,135 102,135 105,131 78,131" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
+              <polygon points="74,130 101,130 104,126 77,126" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
+              <polygon points="76,125 103,125 106,121 79,121" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
+              <polygon points="74,120 101,120 104,116 77,116" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
+              <polygon points="76,115 103,115 106,111 79,111" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
+              <polygon points="74,107 95,101 106,109 85,115" fill="#ffffff" stroke="#000" strokeWidth="2" strokeLinejoin="round"/>
+              <line x1="82" y1="107" x2="87" y2="111" stroke="#000" strokeWidth="1.5"/>
+              <line x1="86" y1="106" x2="91" y2="110" stroke="#000" strokeWidth="1.5"/>
+              <line x1="90" y1="105" x2="95" y2="109" stroke="#000" strokeWidth="1.5"/>
+            </g>
+
+            {/* Pajzs külső keret és középső választóvonal */}
+            <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" fill="none" stroke="#000" strokeWidth="3.5" strokeLinejoin="round"/>
+            <line x1="60" y1="90" x2="60" y2="224" stroke="#000" strokeWidth="3"/>
+          </svg>
+          );
+        };
+
         function App() {
           const [gameState, setGameState] = useState('menu'); 
           const [gameMode, setGameMode] = useState('normal'); 
@@ -1757,6 +1864,7 @@
           const citizenPassportRef = useRef(citizenPassport);
           const activeBookingRef = useRef(activeBooking);
           const activeCitizenChainRef = useRef(activeCitizenChain);
+          const ratingTerminalDataRef = useRef(ratingTerminalData);
           const citizenVisitCanceledRef = useRef(false);
           const sandboxOverrideRef = useRef('AUTO');
           const sandboxMultRef = useRef(1.0);
@@ -1776,6 +1884,7 @@
           useEffect(() => { citizenPassportRef.current = citizenPassport; }, [citizenPassport]);
           useEffect(() => { activeBookingRef.current = activeBooking; }, [activeBooking]);
           useEffect(() => { activeCitizenChainRef.current = activeCitizenChain; }, [activeCitizenChain]);
+          useEffect(() => { ratingTerminalDataRef.current = ratingTerminalData; }, [ratingTerminalData]);
           useEffect(() => { sandboxOverrideRef.current = sandboxWaveOverride; }, [sandboxWaveOverride]);
           useEffect(() => { sandboxMultRef.current = sandboxSpawnMultiplier; }, [sandboxSpawnMultiplier]);
           useEffect(() => { tutorialStepRef.current = tutorialStep; }, [tutorialStep]);
@@ -1787,7 +1896,30 @@
 
           useEffect(() => {
             const handleKeyDown = (e) => {
-              if (e.key !== 'Escape') return;
+              if (e.key !== 'Escape') {
+                if (ticketModalOpen && kioskView === 'eAppointment' && !systemAlert && !englishModalOpen) {
+                  const tag = document.activeElement?.tagName;
+                  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                  if (/^[0-9]$/.test(e.key)) {
+                    e.preventDefault();
+                    setKioskPinError('');
+                    setKioskPinInput(prev => ((prev || '').replace(/\D/g, '') + e.key).slice(0, 6));
+                    return;
+                  }
+                  if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    setKioskPinError('');
+                    setKioskPinInput(prev => (prev || '').replace(/\D/g, '').slice(0, -1));
+                    return;
+                  }
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleRedeemEAppointment();
+                    return;
+                  }
+                }
+                return;
+              }
               if (systemAlert) {
                 const cb = systemAlert.onConfirm;
                 setSystemAlert(null);
@@ -1807,7 +1939,7 @@
             };
             window.addEventListener('keydown', handleKeyDown);
             return () => window.removeEventListener('keydown', handleKeyDown);
-          }, [systemAlert, ratingTerminalData, passportModalOpen, achievementsModalOpen, selectedNewsArticle, loginModalOpen, englishModalOpen, exitModalOpen, ticketModalOpen, notificationsOpen, gameMenuOpen]);
+          }, [systemAlert, ratingTerminalData, passportModalOpen, achievementsModalOpen, selectedNewsArticle, loginModalOpen, englishModalOpen, exitModalOpen, ticketModalOpen, kioskView, kioskPinInput, notificationsOpen, gameMenuOpen]);
 
           useEffect(() => {
             if (a11yMode) {
@@ -2909,6 +3041,7 @@
                 lastHandover: completedStep.clerkHandover
               }));
               addNotification(`${completedStep.clerkHandover} Nyissa meg a Kioszkot a(z) ${nextStepIdx + 1}. sorszámhoz!`, 'info');
+              if (window.innerWidth < 768) setActiveTab('ticket');
               return;
             }
 
@@ -3658,6 +3791,10 @@
               } else if (ev.type === 'dayEnd') {
                 setSpeed(0);
                 if (ev.isCustomer) {
+                  setTicketModalOpen(false);
+                  setMyActiveTicket(null);
+                  setActiveCitizenChain(null);
+                  setRatingTerminalData(null);
                   setSystemAlert({
                     title: "Hivatali tájékoztatás",
                     message: "A munkaidő letelt, a Kormányablak mára bezárt.",
@@ -3695,6 +3832,7 @@
                 const isAfterClose = state.time >= closingTime;
                 const isQueueEmpty = state.queue.length === 0;
                 const areDesksEmpty = state.desks.every(d => !d.activeCustomer);
+                const customerBusy = gameMode === 'customer' && (!!activeCitizenChainRef.current || !!ratingTerminalDataRef.current);
 
                 if (gameMode === 'clerk') {
                   const playerDesk = state.desks.find(d => d.isPlayerDesk) || state.desks[0];
@@ -3709,7 +3847,7 @@
                       clerkEvaluation: evaluation
                     };
                   }
-                } else if (isAfterClose && isQueueEmpty && areDesksEmpty) {
+                } else if (isAfterClose && isQueueEmpty && areDesksEmpty && !customerBusy) {
                   const salaries = getExpectedDailySalaries(state.desks);
                   const guardCosts = state.guards * COSTS.GUARD_HIRE;
                   const itCosts = state.itAdmins * COSTS.IT_ADMIN_HIRE;
@@ -4492,18 +4630,49 @@
           };
 
           // --- KÖZÖS KOMPONENSEK ---
-          const LeftIconStrip = () => (
+          const renderLeftIconStrip = () => (
             <div className="hidden md:flex w-11 bg-mo-gray-bar text-white flex-col items-center py-3 justify-between shrink-0 z-30 select-none">
-              <div className="flex flex-col items-center gap-4 text-slate-200/80">
-                <span className="w-8 h-8 flex items-center justify-center cursor-default opacity-80"><i className="fa-solid fa-person-running"></i></span>
-                <span className="w-8 h-8 flex items-center justify-center cursor-default opacity-80"><i className="fa-regular fa-user"></i></span>
-                <span className="w-8 h-8 flex items-center justify-center cursor-default opacity-80"><i className="fa-regular fa-calendar"></i></span>
-                <span className="w-8 h-8 flex items-center justify-center cursor-default opacity-80"><i className="fa-regular fa-envelope"></i></span>
-                <span className="w-8 h-8 flex items-center justify-center cursor-default opacity-80"><i className="fa-solid fa-wrench"></i></span>
-                <span className="w-8 h-8 flex items-center justify-center cursor-default opacity-80"><i className="fa-regular fa-newspaper"></i></span>
-                <span className="w-8 h-8 flex items-center justify-center cursor-default opacity-80"><i className="fa-solid fa-shield-halved"></i></span>
+              <div className="flex flex-col items-center gap-2.5 text-slate-200/80">
+                <button
+                  onClick={() => setAchievementsModalOpen(true)}
+                  title={`Kitüntetések (${unlockedAchievements.length}/${ACHIEVEMENTS.length})`}
+                  aria-label="Kitüntetések megnyitása"
+                  className={`relative w-8 h-8 rounded flex items-center justify-center transition-colors ${
+                    achievementsModalOpen
+                      ? 'bg-amber-400 text-slate-950 shadow-sm a11y-invert'
+                      : 'bg-white/10 hover:bg-amber-400/25 text-amber-300'
+                  }`}
+                >
+                  <i className="fa-solid fa-trophy text-sm"></i>
+                  <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-0.5 rounded-full bg-amber-400 text-slate-950 font-mono text-[9px] font-black flex items-center justify-center border border-mo-gray-bar">
+                    {unlockedAchievements.length}
+                  </span>
+                </button>
+                <button
+                  onClick={() => setPassportModalOpen(true)}
+                  title={`Állampolgári Útlevél (${Object.keys(citizenPassport.stamps || {}).length}/${TOTAL_CITIZEN_STAMPS} pecsét)`}
+                  aria-label="Állampolgári Útlevél megnyitása"
+                  className={`relative w-8 h-8 rounded flex items-center justify-center transition-colors ${
+                    passportModalOpen
+                      ? 'bg-red-600 text-white shadow-sm a11y-invert'
+                      : 'bg-white/10 hover:bg-red-500/35 text-red-200'
+                  }`}
+                >
+                  <i className="fa-solid fa-passport text-sm"></i>
+                  <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-0.5 rounded-full bg-red-600 text-white font-mono text-[9px] font-black flex items-center justify-center border border-mo-gray-bar">
+                    {Object.keys(citizenPassport.stamps || {}).length}
+                  </span>
+                </button>
+                <div className="w-5 h-px bg-white/20 my-0.5"></div>
+                <span className="w-7 h-7 flex items-center justify-center cursor-default opacity-75"><i className="fa-solid fa-person-running text-xs"></i></span>
+                <span className="w-7 h-7 flex items-center justify-center cursor-default opacity-75"><i className="fa-regular fa-user text-xs"></i></span>
+                <span className="w-7 h-7 flex items-center justify-center cursor-default opacity-75"><i className="fa-regular fa-calendar text-xs"></i></span>
+                <span className="w-7 h-7 flex items-center justify-center cursor-default opacity-75"><i className="fa-regular fa-envelope text-xs"></i></span>
+                <span className="w-7 h-7 flex items-center justify-center cursor-default opacity-75"><i className="fa-solid fa-wrench text-xs"></i></span>
+                <span className="w-7 h-7 flex items-center justify-center cursor-default opacity-75"><i className="fa-regular fa-newspaper text-xs"></i></span>
+                <span className="w-7 h-7 flex items-center justify-center cursor-default opacity-75"><i className="fa-solid fa-shield-halved text-xs"></i></span>
               </div>
-              <div className="flex flex-col items-center gap-3">
+              <div className="flex flex-col items-center gap-2.5">
                 <button
                   onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
                   title={audioEnabled ? "Hang némítása" : "Hang bekapcsolása"}
@@ -4522,7 +4691,62 @@
             </div>
           );
 
-          const SzechenyiBadge = () => {
+          const renderMobileGreyStrip = () => (
+            <div className="md:hidden bg-mo-gray-bar text-white px-2.5 py-1.5 flex items-center justify-between gap-2 shrink-0 z-30 select-none border-b border-black/15">
+              <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar">
+                <button
+                  onClick={() => setAchievementsModalOpen(true)}
+                  className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2 py-1 text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  <i className="fa-solid fa-trophy text-amber-300"></i>
+                  <span>Kitüntetések</span>
+                  <span className="bg-amber-400 text-slate-950 font-mono text-[10px] font-black px-1 rounded">
+                    {unlockedAchievements.length}/{ACHIEVEMENTS.length}
+                  </span>
+                </button>
+                <button
+                  onClick={() => setPassportModalOpen(true)}
+                  className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2 py-1 text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  <i className="fa-solid fa-passport text-red-300"></i>
+                  <span>Útlevél</span>
+                  <span className="bg-red-600 text-white font-mono text-[10px] font-black px-1 rounded">
+                    {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
+                  </span>
+                </button>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {gameState === 'menu' && (
+                  <button
+                    onClick={triggerFileLoadDialog}
+                    title="Mentés betöltése (.json)"
+                    aria-label="Mentés betöltése"
+                    className="w-7 h-7 rounded bg-white/10 hover:bg-white/20 flex items-center justify-center text-sky-200"
+                  >
+                    <i className="fa-solid fa-folder-open text-xs"></i>
+                  </button>
+                )}
+                <button
+                  onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
+                  title={audioEnabled ? "Hang némítása" : "Hang bekapcsolása"}
+                  aria-label="Hang kapcsolása"
+                  className="w-7 h-7 rounded bg-white/10 hover:bg-white/20 flex items-center justify-center"
+                >
+                  <i className={`fa-solid text-xs ${audioEnabled ? 'fa-volume-high text-emerald-300' : 'fa-volume-xmark text-slate-300'}`}></i>
+                </button>
+                <button
+                  onClick={() => setA11yMode(prev => !prev)}
+                  title={a11yMode ? "Normál nézet visszaállítása" : "Akadálymentesített nézet"}
+                  aria-label="Akadálymentesített nézet"
+                  className={`w-7 h-7 rounded flex items-center justify-center transition-colors ${a11yMode ? 'bg-yellow-400 text-black font-bold ring-1 ring-white a11y-invert' : 'bg-white/10 hover:bg-white/20 text-white'}`}
+                >
+                  <i className="fa-solid fa-wheelchair text-xs"></i>
+                </button>
+              </div>
+            </div>
+          );
+
+          const renderSzechenyiBadge = () => {
             const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : 'bottom-9';
             if (szechenyiDismissed) {
               return (
@@ -4564,12 +4788,12 @@
             );
           };
 
-          const EnglishEasterEggModal = () => {
+          const renderEnglishEasterEggModal = () => {
             if (!englishModalOpen) return null;
             const isGerman = easterEggLang === 'DE';
             return (
-              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-[60] animate-fade-in">
-                <div className="bg-white border-t-4 border-red-600 rounded w-full max-w-md overflow-hidden shadow-2xl">
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-[60] animate-fade-in">
+                <div className="bg-white border-t-4 border-red-600 rounded w-full max-w-md max-h-[90dvh] overflow-y-auto shadow-2xl">
                   <div className="p-4 bg-red-600 text-white flex justify-between items-center">
                     <div className="flex items-center gap-2 font-extrabold text-sm">
                       <i className="fa-solid fa-language"></i>
@@ -4579,7 +4803,7 @@
                       <i className="fa-solid fa-xmark"></i>
                     </button>
                   </div>
-                  <div className="p-5 space-y-3 text-sm text-slate-700 leading-relaxed">
+                  <div className="p-4 sm:p-5 space-y-3 text-sm text-slate-700 leading-relaxed">
                     <p className="font-bold text-slate-900">
                       {isGerman ? 'Sehr geehrter Staatsbürger!' : 'Dear Citizen!'}
                     </p>
@@ -4609,15 +4833,15 @@
             );
           };
 
-          const CitizenPassportModal = () => {
+          const renderCitizenPassportModal = () => {
             if (!passportModalOpen) return null;
             const stamps = citizenPassport.stamps || {};
             const trophies = citizenPassport.trophies || [];
             const stampEntries = Object.keys(stamps).length;
             return (
-              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-[60] animate-fade-in">
-                <div className="bg-white border-t-4 border-[#7f1d1d] rounded-lg w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
-                  <div className="p-4 bg-gradient-to-r from-[#5c0f1d] via-[#7f1d1d] to-[#991b1b] text-amber-100 flex justify-between items-start gap-3 shrink-0 border-b-2 border-amber-400">
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-[60] animate-fade-in">
+                <div className="bg-white border-t-4 border-[#7f1d1d] rounded-lg w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+                  <div className="p-3 sm:p-4 bg-gradient-to-r from-[#5c0f1d] via-[#7f1d1d] to-[#991b1b] text-amber-100 flex justify-between items-start gap-3 shrink-0 border-b-2 border-amber-400">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center shrink-0 shadow">
                         <AltCoatOfArmsIcon className="w-5 h-8" />
@@ -4638,8 +4862,8 @@
                     </button>
                   </div>
 
-                  <div className="bg-amber-50/70 border-b border-amber-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-                    <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+                  <div className="bg-amber-50/70 border-b border-amber-200 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto sm:flex-1 sm:min-w-[200px]">
                       <span className="font-bold text-slate-600 whitespace-nowrap">Tulajdonos neve:</span>
                       <input
                         type="text"
@@ -4653,7 +4877,7 @@
                             return updated;
                           });
                         }}
-                        className="bg-white border border-slate-300 rounded px-2 py-1 text-xs font-extrabold text-slate-800 flex-1 min-w-0 max-w-[220px]"
+                        className="bg-white border border-slate-300 rounded px-2.5 py-1.5 sm:py-1 text-xs font-extrabold text-slate-800 w-full sm:flex-1 min-w-0 sm:max-w-[220px]"
                       />
                     </div>
                     <div className="flex items-center gap-3 text-[11px] font-mono text-slate-600">
@@ -4662,7 +4886,7 @@
                     </div>
                   </div>
 
-                  <div className="flex-1 overflow-y-auto p-4 bg-[#fcfaf5] space-y-5 scrollbar-thin">
+                  <div className="flex-1 overflow-y-auto p-3 sm:p-4 bg-[#fcfaf5] space-y-5 scrollbar-thin">
                     <div>
                       <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#7f1d1d] mb-2.5 flex items-center justify-between">
                         <span><i className="fa-solid fa-stamp mr-1.5"></i>Gyűjthető Hatósági Pecsétek</span>
@@ -4776,19 +5000,20 @@
             );
           };
 
-          const RatingTerminalModal = () => {
+          const renderRatingTerminalModal = () => {
             if (!ratingTerminalData) return null;
             const d = ratingTerminalData;
+            const officeClosed = simState.time >= setupConfig.closeHour * 3600;
             return (
-              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-[60] animate-fade-in">
-                <div className="kiosk-bezel w-full max-w-lg rounded-2xl p-3 text-slate-100 shadow-2xl">
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 z-[60] animate-fade-in">
+                <div className="kiosk-bezel w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl p-2 sm:p-3 text-slate-100 shadow-2xl">
                   <div className="flex items-center justify-between pb-2 px-1">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-300">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-300 truncate">
                       KORMÁNYABLAK • ÜGYFÉL-ELÉGEDETTSÉGI TERMINÁL
                     </span>
                     <button
                       onClick={() => { setRatingTerminalData(null); setSpeed(1); }}
-                      className="w-6 h-6 rounded-full bg-slate-700 hover:bg-red-600 text-white flex items-center justify-center text-xs"
+                      className="w-6 h-6 rounded-full bg-slate-700 hover:bg-red-600 text-white flex items-center justify-center text-xs shrink-0"
                       title="Kihagyás és folytatás"
                     >
                       <i className="fa-solid fa-xmark"></i>
@@ -4796,19 +5021,19 @@
                   </div>
 
                   <div className="bg-white text-slate-800 rounded-xl border-2 border-slate-900 overflow-hidden">
-                    <div className="bg-gradient-to-r from-mo-blue to-sky-700 text-white px-4 py-3 flex items-center justify-between gap-2">
-                      <div>
+                    <div className="bg-gradient-to-r from-mo-blue to-sky-700 text-white px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="min-w-0">
                         <div className="text-xs font-extrabold uppercase tracking-wide">Ügyintézés Lezárva ({d.ticket})</div>
-                        <div className="text-[11px] text-sky-100 mt-0.5">
+                        <div className="text-[11px] text-sky-100 mt-0.5 truncate">
                           {d.officeName} • {d.deskId}. ablak ({d.clerkName})
                         </div>
                       </div>
-                      <span className="bg-white/15 border border-white/30 px-2.5 py-1 rounded text-xs font-mono font-extrabold">
+                      <span className="bg-white/15 border border-white/30 px-2.5 py-1 rounded text-xs font-mono font-extrabold shrink-0">
                         Hírnév: {simState.reputation}%
                       </span>
                     </div>
 
-                    <div className="p-4 space-y-4">
+                    <div className="p-3 sm:p-4 space-y-3 sm:space-y-4">
                       {(d.newStamps?.length > 0 || d.newTrophies?.length > 0) && (
                         <div className="bg-amber-50 border border-amber-300 rounded-lg p-3 space-y-1.5 text-xs">
                           <div className="font-extrabold text-amber-950 flex items-center gap-1.5">
@@ -4847,32 +5072,32 @@
                             </p>
                           </div>
 
-                          <div className="grid grid-cols-3 gap-2.5 pt-1">
+                          <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-1">
                             <button
                               onClick={() => handleSubmitOfficeRating('happy')}
-                              className="rating-dome-btn bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl p-3 flex flex-col items-center gap-1.5 border-2 border-emerald-700"
+                              className="rating-dome-btn bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-emerald-700"
                             >
-                              <i className="fa-regular fa-face-smile text-3xl sm:text-4xl"></i>
-                              <span className="text-xs font-extrabold">Elégedett</span>
-                              <span className="text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">+4% hírnév</span>
+                              <i className="fa-regular fa-face-smile text-2xl sm:text-4xl"></i>
+                              <span className="text-[11px] sm:text-xs font-extrabold">Elégedett</span>
+                              <span className="text-[9px] sm:text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">+4% hírnév</span>
                             </button>
 
                             <button
                               onClick={() => handleSubmitOfficeRating('neutral')}
-                              className="rating-dome-btn bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-xl p-3 flex flex-col items-center gap-1.5 border-2 border-amber-600"
+                              className="rating-dome-btn bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-xl p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-amber-600"
                             >
-                              <i className="fa-regular fa-face-meh text-3xl sm:text-4xl"></i>
-                              <span className="text-xs font-extrabold">Semleges</span>
-                              <span className="text-[10px] font-mono bg-black/15 px-1.5 py-0.5 rounded">0% / +1%</span>
+                              <i className="fa-regular fa-face-meh text-2xl sm:text-4xl"></i>
+                              <span className="text-[11px] sm:text-xs font-extrabold">Semleges</span>
+                              <span className="text-[9px] sm:text-[10px] font-mono bg-black/15 px-1.5 py-0.5 rounded">0% / +1%</span>
                             </button>
 
                             <button
                               onClick={() => handleSubmitOfficeRating('sad')}
-                              className="rating-dome-btn bg-red-600 hover:bg-red-700 text-white rounded-xl p-3 flex flex-col items-center gap-1.5 border-2 border-red-800"
+                              className="rating-dome-btn bg-red-600 hover:bg-red-700 text-white rounded-xl p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-red-800"
                             >
-                              <i className="fa-regular fa-face-frown text-3xl sm:text-4xl"></i>
-                              <span className="text-xs font-extrabold">Elégedetlen</span>
-                              <span className="text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">-6% hírnév</span>
+                              <i className="fa-regular fa-face-frown text-2xl sm:text-4xl"></i>
+                              <span className="text-[11px] sm:text-xs font-extrabold">Elégedetlen</span>
+                              <span className="text-[9px] sm:text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">-6% hírnév</span>
                             </button>
                           </div>
                         </div>
@@ -4898,10 +5123,11 @@
                               <i className="fa-solid fa-passport mr-1 text-red-700"></i> Útlevél
                             </button>
                             <button
-                              onClick={() => { setRatingTerminalData(null); setSpeed(1); openKiosk('home'); }}
-                              className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-3 rounded"
+                              onClick={() => { if (officeClosed) return; setRatingTerminalData(null); setSpeed(1); openKiosk('home'); }}
+                              disabled={officeClosed}
+                              className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold text-xs py-2 px-3 rounded"
                             >
-                              <i className="fa-solid fa-ticket mr-1"></i> Újabb ügy
+                              <i className="fa-solid fa-ticket mr-1"></i> {officeClosed ? 'A hivatal bezárt' : 'Újabb ügy'}
                             </button>
                             <button
                               onClick={confirmExitToMenu}
@@ -4919,7 +5145,7 @@
             );
           };
 
-          const HiddenFileInput = () => (
+          const renderHiddenFileInput = () => (
             <input
               ref={fileInputRef}
               type="file"
@@ -4929,7 +5155,7 @@
             />
           );
 
-          const PassportFileInput = () => (
+          const renderPassportFileInput = () => (
             <input
               ref={passportFileInputRef}
               type="file"
@@ -4939,7 +5165,7 @@
             />
           );
 
-          const SystemAlertModal = () => {
+          const renderSystemAlertModal = () => {
             if (!systemAlert) return null;
             const isErr = systemAlert.type === 'error';
             const isWarn = systemAlert.type === 'warning';
@@ -4950,16 +5176,16 @@
               if (typeof cb === 'function') cb();
             };
             return (
-              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                <div className={`bg-white border-t-4 ${isErr ? 'border-red-600' : isWarn ? 'border-amber-500' : isOk ? 'border-emerald-600' : 'border-mo-blue'} rounded w-full max-w-md overflow-hidden shadow-2xl`}>
-                  <div className={`p-4 ${isErr ? 'bg-red-50 text-red-700 border-red-200' : isWarn ? 'bg-amber-50 text-amber-900 border-amber-200' : isOk ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-blue-50 text-mo-blue border-blue-200'} border-b flex items-center gap-2 font-extrabold text-sm`}>
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
+                <div className={`bg-white border-t-4 ${isErr ? 'border-red-600' : isWarn ? 'border-amber-500' : isOk ? 'border-emerald-600' : 'border-mo-blue'} rounded w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl`}>
+                  <div className={`p-3.5 sm:p-4 ${isErr ? 'bg-red-50 text-red-700 border-red-200' : isWarn ? 'bg-amber-50 text-amber-900 border-amber-200' : isOk ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-blue-50 text-mo-blue border-blue-200'} border-b flex items-center gap-2 font-extrabold text-sm shrink-0`}>
                     <i className={`fa-solid ${(isErr || isWarn) ? 'fa-triangle-exclamation' : isOk ? 'fa-circle-check' : 'fa-circle-info'}`}></i>
                     <span>{systemAlert.title}</span>
                   </div>
-                  <div className="p-5 text-xs text-slate-700 leading-relaxed">
+                  <div className="p-4 sm:p-5 text-xs text-slate-700 leading-relaxed overflow-y-auto">
                     {systemAlert.message}
                   </div>
-                  <div className="p-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                  <div className="p-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
                     <button
                       onClick={handleConfirm}
                       className={`${isErr ? 'bg-red-600 hover:bg-red-700' : isWarn ? 'bg-amber-600 hover:bg-amber-700' : 'bg-mo-blue hover:bg-mo-blue-dark'} text-white font-bold text-xs py-1.5 px-5 rounded`}
@@ -4972,16 +5198,16 @@
             );
           };
 
-          const AchievementsModal = () => {
+          const renderAchievementsModal = () => {
             if (!achievementsModalOpen) return null;
             return (
-              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                <div className="bg-white border-t-4 border-amber-500 rounded w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-                  <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
-                    <div className="flex items-center gap-2.5">
-                      <i className="fa-solid fa-trophy text-amber-300 text-lg"></i>
-                      <div>
-                        <h3 className="text-sm font-extrabold uppercase tracking-wide">
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
+                <div className="bg-white border-t-4 border-amber-500 rounded w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
+                  <div className="p-3.5 sm:p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <i className="fa-solid fa-trophy text-amber-300 text-lg shrink-0"></i>
+                      <div className="min-w-0">
+                        <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wide truncate">
                           Államigazgatási Kitüntetések és Mérföldkövek
                         </h3>
                         <p className="text-[11px] text-blue-100">
@@ -4994,7 +5220,7 @@
                     </button>
                   </div>
 
-                  <div className="flex-1 overflow-y-auto p-4 bg-mo-bg scrollbar-thin">
+                  <div className="flex-1 overflow-y-auto p-3 sm:p-4 bg-mo-bg scrollbar-thin">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {ACHIEVEMENTS.map(ach => {
                         const unlocked = unlockedAchievements.includes(ach.id);
@@ -5046,107 +5272,6 @@
             );
           };
 
-          const AltCoatOfArmsIcon = ({ className = "w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150" } = {}) => {
-            const clipId = useId();
-            return (
-            <svg
-              viewBox="0 0 120 230"
-              className={className}
-              aria-label="Alternatív hivatali címer"
-            >
-              <title>Közigazgatási Alternatív Címer</title>
-              {/* Ferde pecsétnyomó a korona tetején */}
-              <g transform="translate(55, 16) rotate(-20)">
-                <path d="M-4,-15 C-4,-19 4,-19 4,-15 L3,-5 L11,-2 L11,2 L-11,2 L-11,-2 L-3,-5 Z" fill="#c81e1e" stroke="#000" strokeWidth="2.5" strokeLinejoin="round"/>
-                <rect x="-11" y="2" width="22" height="3.5" rx="1" fill="#1e293b" stroke="#000" strokeWidth="2"/>
-              </g>
-              {/* Dossziékból álló korona */}
-              <path d="M18,52 A44,36 0 0,1 102,52 Z" fill="#facc15" stroke="#000" strokeWidth="3"/>
-              <path d="M12,72 L12,48 L22,48 L26,44 L36,44 L36,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-              <polygon points="36,72 44,44 52,72" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-              <path d="M51,72 L51,40 L57,40 L60,36 L67,36 L67,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-              <polygon points="67,72 75,44 83,72" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-              <path d="M83,72 L83,48 L92,48 L96,44 L106,44 L106,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-              <path d="M10,70 L18,70 L22,66 L42,66 L46,70 L110,70 L110,87 L10,87 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-
-              {/* Pajzs körvonal és vágás */}
-              <defs>
-                <clipPath id={clipId}>
-                  <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" />
-                </clipPath>
-              </defs>
-
-              <g clipPath={`url(#${clipId})`}>
-                {/* Bal oldal: vörös-ezüst dossziésávok */}
-                <rect x="8" y="90" width="52" height="136" fill="#c81e1e" />
-                <path d="M8,107 L32,107 L36,102 L54,102 L58,107 L60,107 L60,124 L8,124 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
-                <line x1="12" y1="112" x2="56" y2="112" stroke="#c81e1e" strokeWidth="1.5"/>
-                <line x1="12" y1="117" x2="56" y2="117" stroke="#c81e1e" strokeWidth="1.5"/>
-
-                <path d="M8,141 L32,141 L36,136 L54,136 L58,141 L60,141 L60,158 L8,158 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
-                <line x1="12" y1="146" x2="56" y2="146" stroke="#c81e1e" strokeWidth="1.5"/>
-                <line x1="12" y1="151" x2="56" y2="151" stroke="#c81e1e" strokeWidth="1.5"/>
-
-                <path d="M8,175 L32,175 L36,170 L54,170 L58,175 L60,175 L60,192 L8,192 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
-                <line x1="12" y1="180" x2="56" y2="180" stroke="#c81e1e" strokeWidth="1.5"/>
-                <line x1="12" y1="185" x2="56" y2="185" stroke="#c81e1e" strokeWidth="1.5"/>
-
-                <path d="M16,208 L36,208 L40,203 L56,203 L60,208 L60,224 L16,224 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
-                <line x1="22" y1="213" x2="56" y2="213" stroke="#c81e1e" strokeWidth="1.5"/>
-
-                {/* Jobb oldal: vörös mező, irathalmok, korona és csiga */}
-                <rect x="60" y="90" width="52" height="136" fill="#c81e1e" />
-
-                {/* Zöld iratkötegekből álló hármashalom */}
-                <path d="M68,185 C68,162 104,162 104,185 L104,225 L68,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
-                <line x1="72" y1="173" x2="100" y2="173" stroke="#000" strokeWidth="1.5"/>
-                <line x1="70" y1="178" x2="102" y2="178" stroke="#000" strokeWidth="1.5"/>
-                <line x1="69" y1="183" x2="103" y2="183" stroke="#000" strokeWidth="1.5"/>
-
-                <path d="M58,202 C58,182 88,182 88,202 L88,225 L58,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
-                <line x1="61" y1="194" x2="85" y2="194" stroke="#000" strokeWidth="1.5"/>
-                <line x1="59" y1="200" x2="87" y2="200" stroke="#000" strokeWidth="1.5"/>
-                <line x1="59" y1="206" x2="87" y2="206" stroke="#000" strokeWidth="1.5"/>
-                <line x1="59" y1="212" x2="87" y2="212" stroke="#000" strokeWidth="1.5"/>
-
-                <path d="M84,205 C84,186 114,186 114,205 L114,225 L84,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
-                <line x1="86" y1="197" x2="111" y2="197" stroke="#000" strokeWidth="1.5"/>
-                <line x1="85" y1="203" x2="112" y2="203" stroke="#000" strokeWidth="1.5"/>
-                <line x1="85" y1="209" x2="112" y2="209" stroke="#000" strokeWidth="1.5"/>
-                <line x1="85" y1="215" x2="112" y2="215" stroke="#000" strokeWidth="1.5"/>
-
-                {/* Arany korona a középső halmon */}
-                <polygon points="76,166 74,154 81,159 86,151 91,159 98,154 96,166" fill="#facc15" stroke="#000" strokeWidth="2.2" strokeLinejoin="round"/>
-
-                {/* Fehér csiga a koronán */}
-                <path d="M66,147 C64,142 68,139 72,142 L76,145 C80,136 96,136 99,146 L108,151 C104,154 96,155 86,155 C74,155 68,152 66,147 Z" fill="#ffffff" stroke="#000" strokeWidth="2.3" strokeLinejoin="round"/>
-                <circle cx="88" cy="145" r="7.5" fill="#ffffff" stroke="#000" strokeWidth="2"/>
-                <path d="M88,145 C88,143 90,143 90,145 C90,147 86,147 86,144" fill="none" stroke="#000" strokeWidth="1.6"/>
-                {/* Csiga szarvai */}
-                <line x1="68" y1="141" x2="65" y2="134" stroke="#000" strokeWidth="2"/>
-                <circle cx="65" cy="133" r="1.6" fill="#ffffff" stroke="#000" strokeWidth="1.2"/>
-                <line x1="71" y1="141" x2="70" y2="134" stroke="#000" strokeWidth="2"/>
-                <circle cx="70" cy="133" r="1.6" fill="#ffffff" stroke="#000" strokeWidth="1.2"/>
-
-                {/* Iratköteg a csiga házán */}
-                <polygon points="75,135 102,135 105,131 78,131" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-                <polygon points="74,130 101,130 104,126 77,126" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-                <polygon points="76,125 103,125 106,121 79,121" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-                <polygon points="74,120 101,120 104,116 77,116" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-                <polygon points="76,115 103,115 106,111 79,111" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-                <polygon points="74,107 95,101 106,109 85,115" fill="#ffffff" stroke="#000" strokeWidth="2" strokeLinejoin="round"/>
-                <line x1="82" y1="107" x2="87" y2="111" stroke="#000" strokeWidth="1.5"/>
-                <line x1="86" y1="106" x2="91" y2="110" stroke="#000" strokeWidth="1.5"/>
-                <line x1="90" y1="105" x2="95" y2="109" stroke="#000" strokeWidth="1.5"/>
-              </g>
-
-              {/* Pajzs külső keret és középső választóvonal */}
-              <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" fill="none" stroke="#000" strokeWidth="3.5" strokeLinejoin="round"/>
-              <line x1="60" y1="90" x2="60" y2="224" stroke="#000" strokeWidth="3"/>
-            </svg>
-            );
-          };
-
           // Szűrt cikkek a főmenüben
           const filteredNews = PORTAL_NEWS.filter(item => {
             const matchesCat = selectedPortalCat === 'ALL' || item.category === selectedPortalCat;
@@ -5168,9 +5293,10 @@
           // =========================================================================
           if (gameState === 'menu') {
             return (
-              <div className="min-h-screen flex bg-white text-slate-800 relative">
-                <HiddenFileInput />
-                <LeftIconStrip />
+              <div className="min-h-screen flex flex-col md:flex-row bg-white text-slate-800 relative">
+                {renderHiddenFileInput()}
+                {renderMobileGreyStrip()}
+                {renderLeftIconStrip()}
 
                 {/* BAL OLDALI FEHÉR KATEGÓRIAMENÜ */}
                 <aside className="hidden lg:flex w-64 bg-white border-r border-mo-border flex-col shrink-0">
@@ -5197,29 +5323,6 @@
                       className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-[11px] py-1.5 px-3 rounded flex items-center justify-center gap-1.5"
                     >
                       <i className="fa-solid fa-folder-open text-mo-blue"></i> Mentés betöltése (.json)
-                    </button>
-
-                    <button
-                      onClick={() => setAchievementsModalOpen(true)}
-                      className="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[11px] py-1.5 px-3 rounded flex items-center justify-between gap-1.5"
-                    >
-                      <span className="flex items-center gap-1.5">
-                        <i className="fa-solid fa-trophy text-amber-600"></i> Kitüntetések
-                      </span>
-                      <span className="font-mono text-[10px] bg-amber-200/70 text-amber-950 px-1.5 py-0.5 rounded font-extrabold">
-                        {unlockedAchievements.length}/{ACHIEVEMENTS.length}
-                      </span>
-                    </button>
-                    <button
-                      onClick={() => setPassportModalOpen(true)}
-                      className="w-full mt-2 bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 font-bold text-xs py-2 px-3 rounded shadow-sm flex items-center justify-between gap-2 transition-colors"
-                    >
-                      <span className="flex items-center gap-1.5">
-                        <i className="fa-solid fa-passport text-red-700"></i> Állampolgári Útlevél
-                      </span>
-                      <span className="font-mono text-[10px] bg-red-200/70 text-red-950 px-1.5 py-0.5 rounded font-extrabold">
-                        {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
-                      </span>
                     </button>
                   </div>
 
@@ -5253,37 +5356,12 @@
                         <AltCoatOfArmsIcon className="w-4 h-7 inline-block shrink-0" />
                         <span className="font-extrabold text-mo-blue text-sm">magyarorszag.hu</span>
                       </div>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          onClick={() => setLoginModalOpen(true)}
-                          className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-1.5 px-3 rounded shadow"
-                        >
-                          BEJELENTKEZÉS
-                        </button>
-                        <button
-                          onClick={() => setAchievementsModalOpen(true)}
-                          title={`Kitüntetések (${unlockedAchievements.length}/${ACHIEVEMENTS.length})`}
-                          className="py-1.5 px-2 rounded text-xs border bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300 font-bold flex items-center gap-1"
-                        >
-                          <i className="fa-solid fa-trophy text-amber-600"></i>
-                          <span className="font-mono text-[10px]">{unlockedAchievements.length}</span>
-                        </button>
-                        <button
-                          onClick={() => setPassportModalOpen(true)}
-                          title={`Állampolgári Útlevél (${Object.keys(citizenPassport.stamps || {}).length}/${TOTAL_CITIZEN_STAMPS})`}
-                          className="py-1.5 px-2 rounded text-xs border bg-red-50 hover:bg-red-100 text-red-900 border-red-300 font-bold flex items-center gap-1"
-                        >
-                          <i className="fa-solid fa-passport text-red-700"></i>
-                          <span className="font-mono text-[10px]">{Object.keys(citizenPassport.stamps || {}).length}</span>
-                        </button>
-                        <button
-                          onClick={() => setA11yMode(prev => !prev)}
-                          title="Akadálymentesített nézet"
-                          className={`py-1.5 px-2.5 rounded text-xs border ${a11yMode ? 'bg-yellow-400 text-black border-black font-bold a11y-invert' : 'bg-slate-100 text-slate-700 border-slate-300'}`}
-                        >
-                          <i className="fa-solid fa-wheelchair"></i>
-                        </button>
-                      </div>
+                      <button
+                        onClick={() => setLoginModalOpen(true)}
+                        className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-1.5 px-3.5 rounded shadow shrink-0"
+                      >
+                        BEJELENTKEZÉS
+                      </button>
                     </div>
 
                     <div className="flex-1 min-w-[160px] max-w-2xl flex items-center border border-slate-400 rounded-sm overflow-hidden bg-white">
@@ -5425,8 +5503,8 @@
 
                 {/* HÍR / CIKK OLVASÓ MODAL */}
                 {selectedNewsArticle && (
-                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                    <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
+                    <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
                       <div className={`p-5 bg-gradient-to-r ${selectedNewsArticle.color} text-white flex justify-between items-start gap-4 shrink-0`}>
                         <div>
                           <span className="text-[10px] font-extrabold uppercase tracking-wider bg-black/25 px-2 py-0.5 rounded">
@@ -5489,8 +5567,8 @@
 
                 {/* KAÜ BEJELENTKEZÉS / JÁTÉKMÓD VÁLASZTÓ MODAL */}
                 {loginModalOpen && (
-                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                    <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
+                    <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
                       <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
                         <div className="flex items-center gap-2.5">
                           <i className="fa-solid fa-key text-mo-cyan"></i>
@@ -5591,12 +5669,12 @@
                   </div>
                 )}
 
-                <PassportFileInput />
-                <SzechenyiBadge />
-                <SystemAlertModal />
-                <AchievementsModal />
-                <CitizenPassportModal />
-                <EnglishEasterEggModal />
+                {renderPassportFileInput()}
+                {renderSzechenyiBadge()}
+                {renderSystemAlertModal()}
+                {renderAchievementsModal()}
+                {renderCitizenPassportModal()}
+                {renderEnglishEasterEggModal()}
               </div>
             );
           }
@@ -5606,11 +5684,12 @@
           // =========================================================================
           if (gameState === 'setup') {
             return (
-              <div className="min-h-screen flex bg-mo-bg text-slate-800">
-                <HiddenFileInput />
-                <LeftIconStrip />
-                <div className="flex-1 p-4 md:p-8 overflow-y-auto pb-36">
-                  <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-5 md:p-7 space-y-6 animate-fade-in">
+              <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
+                {renderHiddenFileInput()}
+                {renderMobileGreyStrip()}
+                {renderLeftIconStrip()}
+                <div className="flex-1 p-2.5 sm:p-4 md:p-8 overflow-y-auto pb-36">
+                  <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3.5 sm:p-5 md:p-7 space-y-6 animate-fade-in">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                       <div>
                         <h2 className="text-xl font-extrabold text-mo-blue">Hivatali Helyszín és Működési Rend</h2>
@@ -5869,19 +5948,19 @@
                     <div className="flex justify-end gap-3 pt-2">
                       <button
                         onClick={startGame}
-                        className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95"
+                        className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95"
                       >
                         {gameMode === 'customer' ? 'Belépés a Kormányablakba →' : 'Hivatal Megnyitása →'}
                       </button>
                     </div>
                   </div>
                 </div>
-                <PassportFileInput />
-                <SzechenyiBadge />
-                <SystemAlertModal />
-                <AchievementsModal />
-                <CitizenPassportModal />
-                <EnglishEasterEggModal />
+                {renderPassportFileInput()}
+                {renderSzechenyiBadge()}
+                {renderSystemAlertModal()}
+                {renderAchievementsModal()}
+                {renderCitizenPassportModal()}
+                {renderEnglishEasterEggModal()}
               </div>
             );
           }
@@ -5896,9 +5975,10 @@
             const repairAllCost = getTotalRepairAllCost();
 
             return (
-              <div className="min-h-screen flex bg-mo-bg text-slate-800">
-                <HiddenFileInput />
-                <LeftIconStrip />
+              <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
+                {renderHiddenFileInput()}
+                {renderMobileGreyStrip()}
+                {renderLeftIconStrip()}
                 <div className="flex-1 p-3 sm:p-4 md:p-6 overflow-y-auto overflow-x-hidden pb-44 md:pb-40">
                   {gameMode === 'tutorial' && simState.day === 1 && (
                     <div className="max-w-6xl mx-auto mb-4 bg-emerald-900 text-white border-l-4 border-amber-400 rounded shadow p-3.5 flex items-start gap-3 animate-fade-in">
@@ -6502,12 +6582,12 @@
                   </div>
                 )}
 
-                <PassportFileInput />
-                <SzechenyiBadge />
-                <SystemAlertModal />
-                <AchievementsModal />
-                <CitizenPassportModal />
-                <EnglishEasterEggModal />
+                {renderPassportFileInput()}
+                {renderSzechenyiBadge()}
+                {renderSystemAlertModal()}
+                {renderAchievementsModal()}
+                {renderCitizenPassportModal()}
+                {renderEnglishEasterEggModal()}
               </div>
             );
           }
@@ -6527,11 +6607,12 @@
               verdict: 'A Járási Hivatalvezető elismerő kézfogással és egy meleg kávéval nyugtázta a szolgálatát.'
             };
             return (
-              <div className="min-h-screen flex bg-mo-bg text-slate-800">
-                <HiddenFileInput />
-                <LeftIconStrip />
-                <div className="flex-1 p-4 md:p-8 overflow-y-auto overflow-x-hidden pb-44 md:pb-40">
-                  <div className="max-w-2xl mx-auto bg-white border-t-4 border-sky-600 rounded shadow-xl p-5 md:p-7 space-y-5 animate-fade-in">
+              <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
+                {renderHiddenFileInput()}
+                {renderMobileGreyStrip()}
+                {renderLeftIconStrip()}
+                <div className="flex-1 p-3 sm:p-4 md:p-8 overflow-y-auto overflow-x-hidden pb-44 md:pb-40">
+                  <div className="max-w-2xl mx-auto bg-white border-t-4 border-sky-600 rounded shadow-xl p-4 sm:p-5 md:p-7 space-y-5 animate-fade-in">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                       <div>
                         <span className="text-[10px] font-extrabold uppercase tracking-wider bg-sky-100 text-sky-900 border border-sky-300 px-2 py-0.5 rounded">
@@ -6606,12 +6687,12 @@
                     </div>
                   </div>
                 </div>
-                <PassportFileInput />
-                <SzechenyiBadge />
-                <SystemAlertModal />
-                <AchievementsModal />
-                <CitizenPassportModal />
-                <EnglishEasterEggModal />
+                {renderPassportFileInput()}
+                {renderSzechenyiBadge()}
+                {renderSystemAlertModal()}
+                {renderAchievementsModal()}
+                {renderCitizenPassportModal()}
+                {renderEnglishEasterEggModal()}
               </div>
             );
           }
@@ -6621,8 +6702,8 @@
           // =========================================================================
           return (
             <div className="min-h-[100dvh] h-[100dvh] bg-mo-bg flex overflow-hidden">
-              <HiddenFileInput />
-              <LeftIconStrip />
+              {renderHiddenFileInput()}
+              {renderLeftIconStrip()}
 
               {/* KILÉPÉS MEGERŐSÍTŐ MODAL */}
               {exitModalOpen && (
@@ -6672,8 +6753,8 @@
                 };
 
                 return (
-                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 z-50 animate-fade-in">
-                    <div className="kiosk-bezel w-full max-w-3xl max-h-[92vh] rounded-2xl flex flex-col overflow-hidden p-2.5 sm:p-3.5 text-slate-100">
+                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-4 z-50 animate-fade-in">
+                    <div className="kiosk-bezel w-full max-w-3xl max-h-[94dvh] rounded-2xl flex flex-col overflow-hidden p-1.5 sm:p-3.5 text-slate-100">
                       {/* FELSŐ FIZIKAI GÉPFEJLÉC + NEMZETISZÍNŰ SÁV + LED */}
                       <div className="flex items-center justify-between gap-2 pb-2 px-1 shrink-0">
                         <div className="flex items-center gap-2 min-w-0">
@@ -6808,7 +6889,7 @@
                                       </div>
                                     </div>
                                     <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
-                                      <i className="fa-solid fa-keypad text-base fa-keyboard"></i>
+                                      <i className="fa-solid fa-keyboard text-base"></i>
                                     </div>
                                   </button>
 
@@ -6998,8 +7079,8 @@
                                 </div>
                               )}
 
-                              <div className="max-w-xs mx-auto bg-white border-2 border-slate-300 rounded-xl p-4 shadow-md space-y-3">
-                                <div className="bg-slate-950 text-emerald-400 font-mono text-2xl font-black text-center tracking-widest py-3 rounded-lg border-2 border-slate-700 shadow-inner">
+                              <div className="max-w-xs mx-auto bg-white border-2 border-slate-300 rounded-xl p-3 sm:p-4 shadow-md space-y-2.5 sm:space-y-3">
+                                <div className="bg-slate-950 text-emerald-400 font-mono text-xl sm:text-2xl font-black text-center tracking-widest py-2.5 sm:py-3 rounded-lg border-2 border-slate-700 shadow-inner">
                                   {formattedLedPin}
                                 </div>
 
@@ -7009,7 +7090,7 @@
                                   </div>
                                 )}
 
-                                <div className="grid grid-cols-3 gap-2">
+                                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                                   {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(digit => (
                                     <button
                                       key={digit}
@@ -7017,14 +7098,14 @@
                                         setKioskPinError('');
                                         setKioskPinInput(prev => ((prev || '').replace(/\D/g, '') + digit).slice(0, 6));
                                       }}
-                                      className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2.5 rounded-lg shadow-sm active:scale-95 transition-colors"
+                                      className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2 sm:py-2.5 rounded-lg shadow-sm active:scale-95 transition-colors"
                                     >
                                       {digit}
                                     </button>
                                   ))}
                                   <button
                                     onClick={() => { setKioskPinInput(''); setKioskPinError(''); }}
-                                    className="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm py-2.5 rounded-lg active:scale-95"
+                                    className="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm py-2 sm:py-2.5 rounded-lg active:scale-95"
                                     title="Törlés"
                                   >
                                     C
@@ -7034,7 +7115,7 @@
                                       setKioskPinError('');
                                       setKioskPinInput(prev => ((prev || '').replace(/\D/g, '') + '0').slice(0, 6));
                                     }}
-                                    className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2.5 rounded-lg shadow-sm active:scale-95 transition-colors"
+                                    className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2 sm:py-2.5 rounded-lg shadow-sm active:scale-95 transition-colors"
                                   >
                                     0
                                   </button>
@@ -7043,7 +7124,7 @@
                                       setKioskPinError('');
                                       setKioskPinInput(prev => (prev || '').replace(/\D/g, '').slice(0, -1));
                                     }}
-                                    className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-extrabold text-sm py-2.5 rounded-lg active:scale-95"
+                                    className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-extrabold text-sm py-2 sm:py-2.5 rounded-lg active:scale-95"
                                     title="Visszatörlés"
                                   >
                                     ⌫
@@ -7063,13 +7144,13 @@
 
                           {/* NÉZET 5: HŐPAPÍR SORSZÁM NYOMTATÁSA */}
                           {kioskView === 'printing' && printedTicketPreview && (
-                            <div className="py-2 flex flex-col items-center space-y-3 animate-fade-in">
+                            <div className="py-1 sm:py-2 flex flex-col items-center space-y-2.5 sm:space-y-3 animate-fade-in">
                               <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-emerald-700 bg-emerald-50 border border-emerald-300 px-3 py-1 rounded-full">
                                 <i className="fa-solid fa-print animate-bounce"></i>
                                 <span>Hőpapír sorszám kiadva — Kérjük, tépje le!</span>
                               </div>
 
-                              <div className="ticket-dispense w-full max-w-xs bg-white border-2 border-dashed border-slate-400 rounded-md p-4 shadow-xl text-center text-slate-800 space-y-2">
+                              <div className="ticket-dispense w-full max-w-xs bg-white border-2 border-dashed border-slate-400 rounded-md p-3 sm:p-4 shadow-xl text-center text-slate-800 space-y-2">
                                 <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">
                                   {setupConfig.selectedOffice?.name || 'Kormányablak'}
                                 </div>
@@ -7079,7 +7160,7 @@
                                   </div>
                                 )}
                                 <div className="text-[10px] uppercase font-bold text-slate-400">Az Ön hívószáma:</div>
-                                <div className="text-5xl font-mono font-black tracking-widest text-slate-900">
+                                <div className="text-4xl sm:text-5xl font-mono font-black tracking-widest text-slate-900">
                                   {printedTicketPreview.ticket}
                                 </div>
                                 <div className="text-xs font-extrabold text-mo-blue">{printedTicketPreview.categoryName}</div>
@@ -7137,8 +7218,8 @@
 
               {/* ÉRTESÍTÉSI NAPLÓ MODAL */}
               {notificationsOpen && (
-                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                  <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
+                  <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
                     <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
                       <div className="flex items-center gap-2.5">
                         <i className="fa-solid fa-bell text-mo-cyan"></i>
@@ -7189,8 +7270,8 @@
 
               {/* HIVATALI MENÜ MODAL */}
               {gameMenuOpen && (
-                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                  <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
+                  <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
                     <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
                       <div className="flex items-center gap-2.5">
                         <i className="fa-solid fa-bars text-mo-cyan"></i>
@@ -7397,9 +7478,9 @@
                   </div>
 
                   {/* 2. SOR MOBILON / KÖZÉPSŐ BLOKK ASZTALIN */}
-                  <div className="flex flex-wrap items-center justify-between md:justify-start gap-1.5 md:gap-2 pb-0.5 md:pb-0 w-full md:w-auto">
+                  <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center justify-between md:justify-start gap-1.5 md:gap-2 pb-0.5 md:pb-0 w-full md:w-auto">
                     {gameMode === 'clerk' ? (
-                      <div className="flex flex-wrap items-center gap-1 md:gap-1.5 min-w-0">
+                      <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 md:gap-1.5 min-w-0 shrink-0 sm:shrink">
                         <div className="bg-sky-100 text-sky-900 text-[10px] md:text-[11px] px-2 py-0.5 md:py-1 rounded border border-sky-300 font-extrabold whitespace-nowrap">
                           <i className="fa-solid fa-stamp mr-1"></i>ÜGYINTÉZŐI SZOLGÁLAT
                         </div>
@@ -7415,7 +7496,7 @@
                         </div>
                       </div>
                     ) : gameMode !== 'customer' ? (
-                      <div className="flex flex-wrap items-center gap-1 md:gap-1.5 min-w-0">
+                      <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 md:gap-1.5 min-w-0 shrink-0 sm:shrink">
                         <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 font-semibold whitespace-nowrap">
                           <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
                         </div>
@@ -7461,9 +7542,9 @@
                         </div>
                       </div>
                     ) : (
-                      <div className="flex flex-wrap items-center gap-1 md:gap-1.5 min-w-0">
+                      <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 md:gap-1.5 min-w-0 shrink-0 sm:shrink">
                         <div className="bg-sky-100 text-sky-900 text-[10px] md:text-[11px] px-2 py-0.5 md:py-1 rounded border border-sky-300 font-extrabold whitespace-nowrap">
-                          <i className="fa-solid fa-user-check mr-1"></i> ÁLLAMPOLGÁRI VIZIT
+                          <i className="fa-solid fa-user-check mr-1"></i><span className="hidden sm:inline">ÁLLAMPOLGÁRI </span>VIZIT
                         </div>
                         <div
                           className={`px-2 py-0.5 md:py-1 rounded text-[10px] md:text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap ${
@@ -7740,7 +7821,7 @@
                         ))}
                     </div>
 
-                    <div className="bg-slate-900 border-t border-slate-800 p-2.5 flex flex-col shrink-0 min-h-[11rem] max-h-56">
+                    <div className="bg-slate-900 border-t border-slate-800 px-2.5 pt-2.5 pb-16 md:pb-2.5 flex flex-col shrink-0 min-h-[11rem] max-h-56">
                       <div className="text-slate-300 text-[10px] font-bold uppercase tracking-wider mb-1.5 flex justify-between items-center">
                         <span>Várakozó Ügyfelek</span>
                         <span className="bg-mo-blue text-white px-2 py-0.5 rounded font-mono">{simState.queue.length} fő</span>
@@ -8347,7 +8428,7 @@
                   {/* JOBB PANEL: SAJÁT ÁLLAMPOLGÁRI SORSZÁM ÉS ÜGYINTÉZÉSI LÁNC */}
                   {(myActiveTicket || activeCitizenChain) && (
                     <section className={`w-full md:w-1/3 lg:w-1/4 shrink-0 flex-col animate-fade-in ${activeTab === 'ticket' ? 'flex h-full' : 'hidden md:flex'}`}>
-                      <div className="bg-white border-t-4 border-mo-blue border border-slate-300 rounded shadow-lg p-4 flex flex-col justify-between h-full overflow-y-auto scrollbar-thin">
+                      <div className="bg-white border-t-4 border-mo-blue border border-slate-300 rounded shadow-lg p-3 sm:p-4 pb-28 md:pb-4 flex flex-col justify-between h-full overflow-y-auto scrollbar-thin">
                         <div className="space-y-3">
                           <div className="border-b border-slate-200 pb-2 flex items-center justify-between">
                             <h3 className="text-xs font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
@@ -8490,25 +8571,25 @@
                 </main>
 
                 {/* MOBIL ALSÓ NAVIGÁCIÓS SÁV */}
-                <div className="md:hidden fixed bottom-0 left-0 right-0 h-12 bg-white border-t border-slate-300 shadow-[0_-2px_10px_rgba(0,0,0,0.08)] flex z-40">
-                  <button onClick={() => setActiveTab('display')} className={`flex-1 flex items-center justify-center gap-1.5 text-xs font-bold ${activeTab === 'display' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
+                <div className="md:hidden fixed bottom-0 left-0 right-0 min-h-[3rem] pb-[env(safe-area-inset-bottom)] bg-white border-t border-slate-300 shadow-[0_-2px_10px_rgba(0,0,0,0.08)] flex z-40">
+                  <button onClick={() => setActiveTab('display')} className={`flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'display' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
                     <i className="fa-solid fa-tv"></i>
-                    <span>Kijelző ({simState.queue.length})</span>
+                    <span className="truncate">Kijelző ({simState.queue.length})</span>
                   </button>
                   {(gameMode === 'customer' || gameMode === 'sandbox') && (!myActiveTicket || myActiveTicket.status === 'finished') && (
-                    <button onClick={() => openKiosk('home')} className={`text-white px-3 text-xs font-extrabold flex items-center gap-1 shrink-0 ${activeCitizenChain ? 'bg-indigo-700 hover:bg-indigo-800 animate-pulse' : 'bg-mo-blue hover:bg-mo-blue-dark'}`}>
+                    <button onClick={() => openKiosk('home')} className={`text-white px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 shrink-0 ${activeCitizenChain ? 'bg-indigo-700 hover:bg-indigo-800 animate-pulse' : 'bg-mo-blue hover:bg-mo-blue-dark'}`}>
                       <i className="fa-solid fa-ticket"></i>
                       <span>{activeCitizenChain ? 'Köv. lépés' : '+ Kioszk'}</span>
                     </button>
                   )}
-                  <button onClick={() => setActiveTab('desks')} className={`flex-1 flex items-center justify-center gap-1.5 text-xs font-bold ${activeTab === 'desks' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
+                  <button onClick={() => setActiveTab('desks')} className={`flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'desks' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
                     <i className={`fa-solid ${gameMode === 'clerk' ? 'fa-stamp' : 'fa-desktop'}`}></i>
-                    <span>{gameMode === 'clerk' ? 'Pultom' : 'Ablakok'}</span>
+                    <span className="truncate">{gameMode === 'clerk' ? 'Pultom' : 'Ablakok'}</span>
                   </button>
                   {(myActiveTicket || activeCitizenChain) && (
-                    <button onClick={() => setActiveTab('ticket')} className={`flex-1 flex items-center justify-center gap-1 text-xs font-bold ${activeTab === 'ticket' ? 'text-emerald-700 border-t-2 border-emerald-600 bg-emerald-50/70 a11y-invert' : 'text-emerald-600'}`}>
+                    <button onClick={() => setActiveTab('ticket')} className={`flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'ticket' ? 'text-emerald-700 border-t-2 border-emerald-600 bg-emerald-50/70 a11y-invert' : 'text-emerald-600'}`}>
                       <i className="fa-solid fa-receipt"></i>
-                      <span>{myActiveTicket?.ticket || 'Lánc'}</span>
+                      <span className="truncate">{myActiveTicket?.ticket || 'Lánc'}</span>
                     </button>
                   )}
                 </div>
@@ -8558,13 +8639,13 @@
                 </footer>
               </div>
 
-              <PassportFileInput />
-              <SzechenyiBadge />
-              <SystemAlertModal />
-              <AchievementsModal />
-              <CitizenPassportModal />
-              <RatingTerminalModal />
-              <EnglishEasterEggModal />
+              {renderPassportFileInput()}
+              {renderSzechenyiBadge()}
+              {renderSystemAlertModal()}
+              {renderAchievementsModal()}
+              {renderCitizenPassportModal()}
+              {renderRatingTerminalModal()}
+              {renderEnglishEasterEggModal()}
             </div>
           );
         }
