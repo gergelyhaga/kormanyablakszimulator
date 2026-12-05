@@ -156,6 +156,14 @@
                 padding: 10px 12px;
             }
         }
+        @media (max-width: 640px) {
+            .szechenyi-corner.szechenyi-playing {
+                width: 210px;
+                height: 120px;
+                border-top-left-radius: 120px;
+                padding: 8px 10px;
+            }
+        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -904,7 +912,7 @@
           { icon: "fa-face-smile", color: "text-emerald-600", title: "Elégedettségi Index (%)", desc: "Az állampolgárok elégedettsége. 85% felett +15% állami jutalék jár minden lezárt ügyirat után!" },
           { icon: "fa-people-group", color: "text-amber-600", title: "Forgalmi Hullám Jelző", desc: "Mutatja a váróterem aktuális terhelését (Csendes, Átlagos, Torlódási hullám, vagy Beérkezett a távolsági busz)." },
           { icon: "fa-server", color: "text-mo-blue", title: "KEK KH Központi Szerver", desc: "Zölden online. Ha pirosan villog (HIBA!), kattintson rá a szerver azonnali újraindításához!" },
-          { icon: "fa-mug-hot", color: "text-amber-700", title: "Hivatali Kávészünet", desc: "12 000 Ft-ért 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. Automata Kávégéppel önműködővé tehető." },
+          { icon: "fa-mug-hot", color: "text-amber-700", title: "Hivatali Kávészünet és Gyakornok", desc: "12 000 Ft-ért 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A 3. naptól feloldható Hivatali Gyakornok roham esetén magától, mindössze 4 500 Ft-ért főzi le." },
           { icon: "fa-bell", color: "text-mo-blue", title: "Értesítési Napló", desc: "Minden hivatali esemény, ügyfélpanasz és rendszerüzenet ide kerül, hogy ne takarja ki a munkaterületet." },
           { icon: "fa-bars", color: "text-slate-700", title: "Hivatali Menü", desc: "Innen érhető el a mentés/betöltés (.json), a hang, az akadálymentesített nézet, az ikon-segédlet és a kilépés." },
           { icon: "fa-shield-halved", color: "text-mo-blue", title: "Hivatali Őrszolgálat", desc: "Megvédi a munkaállomásokat a randalírozó, türelmetlen ügyfelek okozta rongálástól." },
@@ -934,15 +942,15 @@
               },
               {
                 heading: "3. Különleges hatósági eljárások (K-9xx) és kettős feltétel",
-                text: "Minden 3. megvásárolt fejlesztés után egy új különleges hatósági szakrendszer (Apostille, Honosítás, Levéltár) válik elérhetővé. A K-9xx sorszámú ritka ügyfelek kiemelt extra illetéket (+9 500–13 500 Ft) és +2% elégedettséget adnak — DE csak akkor, ha a hivatal kifejlesztette a szakrendszert ÉS az ügyet kiszolgáló ablak tisztviselője is elvégezte a hozzá tartozó képzést! Ha bármelyik hiányzik, az ablakon piros figyelmeztetés mutatja a hiányosságot, záráskor pedig az ügyirat hatáskör hiányában áttételre kerül a Járási Kormányhivatalba (csak alap iktatási díj, -2% elégedettség)."
+                text: "Minden 3. megvásárolt fejlesztés után egy új különleges hatósági szakrendszer (Apostille, Honosítás, Levéltár) válik megvásárolhatóvá. A K-9xx sorszámú ritka ügyfelek csak akkor kezdenek érkezni, ha már kifejlesztette az adott szakrendszert — és a kiemelt extra illeték (+9 500–13 500 Ft) valamint a +2% elégedettség megszerzéséhez az ügyet kiszolgáló ablak tisztviselőjének külön képzése is szükséges! Ha az ablak tisztviselője még nincs kiképezve, piros figyelmeztetés jelzi a hiányosságot, záráskor pedig az ügyirat hatáskör hiányában áttételre kerül a Járási Kormányhivatalba (csak alap iktatási díj, -2% elégedettség)."
               },
               {
                 heading: "4. Forgalmi hullámok, Napszakok, E-Időpontok és Hiányzó Mellékletek",
-                text: "Az ügyfélforgalom hullámokban (Ebédidő, Csendes, Átlagos, Torlódás, Távolsági busz) és valós napszakos ritmusban érkezik: nyitás után (+20%) és a délelőtti/déli csúcsban (10:00–13:00 között +35%) erősebb a roham, zárás előtt pedig csökken. Az újonnan kiváltott ügykörök kiemelt súllyal jelennek meg a váróban, a 60x-os gyorsítás pedig pontosan ugyanannyi ügyfelet hoz, mint az 1x-es tempó. Az E-xxx időpontos ügyfelek előre kerülnek és +35% illetéket fizetnek, de két egymást követő időpontos behívása után egy sima ügyfél is garantáltan sorra jut. Hiányzó mellékletnél a helyszíni segítség +1 500 Ft-ot és +3% elégedettséget ad, míg az elküldés azonnal felszabadítja az ablakot (-4%)."
+                text: "Karrier módban az első 2 munkanap kifejezetten nyugodt tempóval indul, hogy kávé nélkül is kényelmesen gazdálkodhasson; a 3. naptól jelennek meg az első torlódások, a 4. naptól pedig a távolsági busz-rohamok és a fokozatosan sűrűsödő csúcsforgalom. A terhelés valós napszakos ritmust követ (nyitás után +20%, 10:00–13:00 között +35%, zárás előtt -30%), a 60x gyorsítás pontosan ugyanannyi ügyfelet hoz, mint az 1x tempó, és az új ügykörök kiemelt súllyal érkeznek. Két egymást követő E-xxx időpontos (+35% illeték) után garantáltan sorra jut egy sima ügyfél is."
               },
               {
-                heading: "5. Elégedettségi Index, Kávészünet és KEK KH Szerver",
-                text: "85% feletti elégedettségnél +15% állami jutalék jár minden lezárt ügyiratra! A Hivatali Kávészünet (12 000 Ft) 30 játékpercre +40%-kal gyorsítja az ablakokat — Automata Kávégéppel ez 25%-kal olcsóbban (9 000 Ft) és önműködően fut. A 2. naptól a KEK KH szerver túlterhelődhet (30%-os sebesség): manuálisan újraindítható a piros gombbal, vagy IT Rendszergazda felvételével automatikusan helyreáll."
+                heading: "5. Elégedettségi Index, Hivatali Gyakornok és KEK KH Szerver",
+                text: "85% feletti elégedettségnél +15% állami jutalék jár minden lezárt ügyiratra! A Hivatali Kávészünet (12 000 Ft) 30 játékpercre +40%-kal gyorsítja az ablakokat — a 3. naptól feloldható Hivatali Gyakornok (85 000 Ft egyszeri betanítás) pedig csak akkor főzi le a kávét (rohamnál vagy torlódásnál), amikor tényleg szükség van rá, méghozzá 62,5%-os kedvezménnyel (4 500 Ft)! A 2. naptól a KEK KH szerver túlterhelődhet (30%-os sebesség): kézzel a piros gombbal vagy IT Rendszergazdával állítható helyre."
               },
               {
                 heading: "6. Személyzet, Túlköltekezés, Csődvédelem és Mentés",
@@ -1023,10 +1031,10 @@
             color: "from-cyan-700 to-mo-blue-dark"
           },
           {
-            title: "KEK KH Szerverkarbantartás, Szakvizsga és Kávészünet",
+            title: "KEK KH Szerverkarbantartás, Szakvizsga és Hivatali Gyakornok",
             category: "OKTATÁS, KUTATÁS",
-            desc: "Műszaki hibák elhárítása, IT Rendszergazda, Hivatali Őrség és Automata Kávégép.",
-            body: "A nagy ügyfélforgalmú időszakokban a Központi Elektronikus Rendszer (KEK KH) szervere túlterhelődhet, ami lelassítja az ablakok munkáját. A felső sávban található szerver-indikátorra kattintva a kapcsolat manuálisan újraindítható, vagy a napi záráskor IT Rendszergazda alkalmazható az automatikus hibaelhárításra. A Hivatali Őrszolgálat kirendelésével megelőzhető, hogy a türelmetlen ügyfelek kárt tegyenek a munkaállomásokban. A 85% feletti elégedettség +15% állami jutalékot ad, a nap végén pedig Szakvizsgával és nyitvatartás-módosítással optimalizálhatja a hivatalt.",
+            desc: "Műszaki hibák elhárítása, IT Rendszergazda, Hivatali Őrség és Hivatali Gyakornok.",
+            body: "A nagy ügyfélforgalmú időszakokban a Központi Elektronikus Rendszer (KEK KH) szervere túlterhelődhet, ami lelassítja az ablakok munkáját. A felső sávban található szerver-indikátorra kattintva a kapcsolat manuálisan újraindítható, vagy a napi záráskor IT Rendszergazda alkalmazható az automatikus hibaelhárításra. A Hivatali Őrszolgálat kirendelésével megelőzhető, hogy a türelmetlen ügyfelek kárt tegyenek a munkaállomásokban. A 85% feletti elégedettség +15% állami jutalékot ad, a 3. naptól feloldható Hivatali Gyakornok pedig roham idején önműködően, mindössze 4 500 Ft-ért főzi le a gyorsító kávét!",
             icon: "fa-graduation-cap",
             color: "from-teal-900 to-slate-900"
           },
@@ -1070,7 +1078,7 @@
             day: 1,
             title: "1. Műszak — Hivatali Kávészünet és Forgalmi Hullámok",
             task: "Kattintson a felső sávban a 'Kávé (12e Ft)' gombra a munkatársak felgyorsításához!",
-            detail: "A kávészünet 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A forgalmi hullámok jelzik az ügyfélrohamokat; később Automata Kávégép is vásárolható.",
+            detail: "A kávészünet 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A forgalmi hullámok jelzik az ügyfélrohamokat; később Hivatali Gyakornok is felvehető, aki roham idején magától, olcsón főzi a kávét.",
             canManualAdvance: false
           },
           {
@@ -1111,7 +1119,8 @@
           REPAIR_ALL_FEE: 15000,
           NEW_DESK: 145000,
           COFFEE_BREW: 12000,
-          AUTO_COFFEE_UPGRADE: 95000,
+          INTERN_COFFEE_BREW: 4500,
+          AUTO_COFFEE_UPGRADE: 85000,
           DESK_UPGRADE: 45000
         };
 
@@ -1374,14 +1383,14 @@
               forceSpecialId = null,
               allowSpecial = false,
               unlockedCategories = ALL_CATEGORY_IDS,
-              revealedSpecials = [],
+              unlockedSpecialDevs = [],
               currentDay = 1
             } = options;
 
             const isClientMode = gameMode === 'customer';
             const isTutorial = gameMode === 'tutorial';
 
-            const specialPool = SPECIAL_CASES.filter(s => gameMode === 'sandbox' || revealedSpecials.includes(s.id));
+            const specialPool = SPECIAL_CASES.filter(s => gameMode === 'sandbox' || unlockedSpecialDevs.includes(s.id));
             const shouldSpawnSpecial = !!forceSpecialId || (
               allowSpecial &&
               !isClientMode &&
@@ -1864,8 +1873,9 @@
 
           const handleCoffeeBoost = () => {
             if (simState.coffeeBoostLeft > 0) return;
-            if (gameMode !== 'sandbox' && simState.money < COSTS.COFFEE_BREW) {
-              addNotification(`Nincs elég fedezet a hivatali kávészünethez (${COSTS.COFFEE_BREW.toLocaleString()} Ft).`, "error");
+            const brewCost = simState.autoCoffeeUnlocked ? COSTS.INTERN_COFFEE_BREW : COSTS.COFFEE_BREW;
+            if (gameMode !== 'sandbox' && simState.money < brewCost) {
+              addNotification(`Nincs elég fedezet a hivatali kávészünethez (${brewCost.toLocaleString()} Ft).`, "error");
               return;
             }
             const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 2;
@@ -1884,13 +1894,18 @@
               }
               return {
                 ...prev,
-                money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.COFFEE_BREW,
+                money: gameMode === 'sandbox' ? prev.money : prev.money - brewCost,
                 coffeeBoostLeft: 1800,
                 desks,
                 queue
               };
             });
-            addNotification("Hivatali kávészünet elrendelve! (+40% ügyintézési sebesség 30 percre)", "success");
+            addNotification(
+              simState.autoCoffeeUnlocked
+                ? `A Hivatali Gyakornok soron kívül lefőzte a kávét! (-${brewCost.toLocaleString()} Ft, +40% sebesség 30 percre)`
+                : "Hivatali kávészünet elrendelve! (+40% ügyintézési sebesség 30 percre)",
+              "success"
+            );
             if (advanceTutorial) {
               setTutorialStep(3);
             }
@@ -1971,7 +1986,12 @@
             setSimState(prev => {
               let q = [...prev.queue];
               for (let i = 0; i < count; i++) {
-                q = enqueueCustomer(q, generateCustomer({ currentDay: prev.day, unlockedCategories: prev.unlockedCategories, allowSpecial: true }));
+                q = enqueueCustomer(q, generateCustomer({
+                  currentDay: prev.day,
+                  unlockedCategories: prev.unlockedCategories,
+                  unlockedSpecialDevs: prev.unlockedSpecialDevs || [],
+                  allowSpecial: true
+                }));
               }
               return { ...prev, queue: q };
             });
@@ -2132,7 +2152,7 @@
           const buyAutoCoffeeMachine = () => {
             if (simState.autoCoffeeUnlocked) return;
             if (gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE) {
-              addNotification(`Nincs elegendő fedezet az Automata Kávégéphez (${COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft).`, "error");
+              addNotification(`Nincs elegendő fedezet a Hivatali Gyakornok felvételéhez (${COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft).`, "error");
               return;
             }
             const remainingMoney = simState.money - COSTS.AUTO_COFFEE_UPGRADE;
@@ -2146,7 +2166,7 @@
                 coffeeBoostLeft: Math.max(prev.coffeeBoostLeft, 1800)
               };
             });
-            addNotification("Automata Hivatali Kávégép üzembe helyezve! A rendszer automatikusan újrafőzi a kávét.", "success");
+            addNotification(`Hivatali Gyakornok szolgálatba állt! Roham vagy feltorlódott sor esetén automatikusan és kedvezményesen (${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft) főzi a presszót.`, "success");
             warnIfOverspendingAfterPurchase(remainingMoney);
           };
 
@@ -2306,19 +2326,22 @@
                       }
                       if (candidates.length === 0) {
                         unrevealedCats.forEach(c => candidates.push({ kind: 'cat', item: c }));
-                        if (!nextAutoCoffeeRevealed && !state.autoCoffeeUnlocked && state.day >= 2) {
+                        if (!nextAutoCoffeeRevealed && !state.autoCoffeeUnlocked && state.day >= 3) {
                           candidates.push({ kind: 'autoCoffee' });
                         }
                       }
 
                       if (candidates.length > 0) {
-                        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+                        const coffeeCandidate = candidates.find(c => c.kind === 'autoCoffee');
+                        const pick = (state.day >= 4 && coffeeCandidate && Math.random() < 0.5)
+                          ? coffeeCandidate
+                          : candidates[Math.floor(Math.random() * candidates.length)];
                         if (pick.kind === 'cat') {
                           nextRevealedCategories = [...nextRevealedCategories, pick.item.id];
                           newDecreeItems.push(`Ügykör-engedély: ${pick.item.name} (${pick.item.unlockCost.toLocaleString()} Ft)`);
                         } else if (pick.kind === 'autoCoffee') {
                           nextAutoCoffeeRevealed = true;
-                          newDecreeItems.push(`Hivatali beruházás: Automata Kávégép (${COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)`);
+                          newDecreeItems.push(`Hivatali személyzeti bővítés: Hivatali Gyakornok (${COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)`);
                         }
                       }
                     }
@@ -2357,21 +2380,9 @@
 
                 newState.time += gameSecondsPerTick;
 
-                // Kávé bónusz visszaszámlálás és Automata Kávégép
+                // Kávé bónusz visszaszámlálás
                 if (newState.coffeeBoostLeft > 0) {
                   newState.coffeeBoostLeft = Math.max(0, newState.coffeeBoostLeft - gameSecondsPerTick);
-                }
-                if (newState.autoCoffeeUnlocked && newState.coffeeBoostLeft === 0 && !isAfterClose && gameMode !== 'customer') {
-                  const discountedCoffee = Math.round(COSTS.COFFEE_BREW * 0.75);
-                  if (gameMode === 'sandbox' || newState.money >= discountedCoffee) {
-                    if (gameMode !== 'sandbox') newState.money -= discountedCoffee;
-                    newState.coffeeBoostLeft = 1800;
-                    tickEventsRef.current.push({
-                      type: 'notify',
-                      msg: `Automata Kávégép újrafőzte a presszókávét (-${discountedCoffee.toLocaleString()} Ft).`,
-                      level: 'info'
-                    });
-                  }
                 }
 
                 // KEK KH Szerverleállások
@@ -2427,16 +2438,22 @@
                   if (newState.waveTimer <= 0) {
                     let nextWave = TRAFFIC_WAVES.STEADY;
                     const roll = Math.random();
-                    if (gameMode === 'tutorial' || newState.day <= 3) {
-                      if (roll < 0.45) nextWave = TRAFFIC_WAVES.CALM;
+                    if (gameMode === 'tutorial' || newState.day <= 2) {
+                      if (roll < 0.50) nextWave = TRAFFIC_WAVES.CALM;
                       else if (roll < 0.85) nextWave = TRAFFIC_WAVES.STEADY;
                       else nextWave = TRAFFIC_WAVES.LULL;
                       newState.waveTimer = 900 + Math.floor(Math.random() * 900);
+                    } else if (newState.day === 3) {
+                      if (roll < 0.12) nextWave = TRAFFIC_WAVES.LULL;
+                      else if (roll < 0.45) nextWave = TRAFFIC_WAVES.CALM;
+                      else if (roll < 0.88) nextWave = TRAFFIC_WAVES.STEADY;
+                      else nextWave = TRAFFIC_WAVES.RUSH;
+                      newState.waveTimer = 750 + Math.floor(Math.random() * 900);
                     } else {
-                      if (roll < 0.16) nextWave = TRAFFIC_WAVES.LULL;
-                      else if (roll < 0.38) nextWave = TRAFFIC_WAVES.CALM;
-                      else if (roll < 0.68) nextWave = TRAFFIC_WAVES.STEADY;
-                      else if (roll < 0.88) nextWave = TRAFFIC_WAVES.RUSH;
+                      if (roll < 0.15) nextWave = TRAFFIC_WAVES.LULL;
+                      else if (roll < 0.37) nextWave = TRAFFIC_WAVES.CALM;
+                      else if (roll < 0.69) nextWave = TRAFFIC_WAVES.STEADY;
+                      else if (roll < 0.89) nextWave = TRAFFIC_WAVES.RUSH;
                       else nextWave = TRAFFIC_WAVES.BUS_ARRIVED;
                       newState.waveTimer = 600 + Math.floor(Math.random() * 1200);
 
@@ -2446,7 +2463,7 @@
                           const busCust = generateCustomer({
                             currentDay: newState.day,
                             unlockedCategories: newState.unlockedCategories,
-                            revealedSpecials: newState.revealedSpecials || [],
+                            unlockedSpecialDevs: newState.unlockedSpecialDevs || [],
                             allowSpecial: true
                           });
                           newState.queue = enqueueCustomer(newState.queue, busCust);
@@ -2469,11 +2486,11 @@
                   }
                 }
 
-                // Ügyfél spawn logika (napszak-görbe + Poisson többes érkezés)
+                // Ügyfél spawn logika (napszak-görbe + Poisson többes érkezés + progresszív Karrier-skála)
                 let softCap = Math.max(10, activeDesksCount * 5);
                 let hardCap = Math.max(20, activeDesksCount * 10);
-                if (newState.day <= 3 && gameMode !== 'sandbox' && gameMode !== 'customer') {
-                  softCap = Math.min(softCap, 6 + newState.day * 2);
+                if (newState.day <= 2 && gameMode !== 'sandbox' && gameMode !== 'customer') {
+                  softCap = Math.min(softCap, 4 + newState.day * 2);
                   hardCap = softCap + 4;
                 }
 
@@ -2486,15 +2503,22 @@
                     spawnChancePerSec = newState.queue.length < activeDesksCount * 2 ? 0.055 : 0.015;
                   } else if (gameMode === 'tutorial') {
                     spawnChancePerSec = newState.queue.length < 4 ? 0.032 : 0.008;
-                  } else if (newState.day <= 3 && gameMode === 'normal') {
-                    const baseEarly = 0.012 + newState.day * 0.005 + activeDesksCount * 0.003;
-                    spawnChancePerSec = baseEarly * newState.currentWave.mult * todProfile.mult;
-                  } else {
-                    const baseRate = 0.014 + Math.min(0.03, newState.day * 0.002) + activeDesksCount * 0.0045;
-                    spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult;
-                    if (gameMode === 'sandbox') {
-                      spawnChancePerSec *= sandboxMultRef.current;
+                  } else if (gameMode === 'normal') {
+                    let baseRate;
+                    if (newState.day === 1) {
+                      baseRate = 0.0012 + activeDesksCount * 0.0016;
+                    } else if (newState.day === 2) {
+                      baseRate = 0.0016 + activeDesksCount * 0.0020;
+                    } else if (newState.day === 3) {
+                      baseRate = 0.0015 + activeDesksCount * 0.0019;
+                    } else {
+                      const dayScale = 1 + Math.min(0.85, (newState.day - 4) * 0.11);
+                      baseRate = (0.0014 + activeDesksCount * 0.00175) * dayScale;
                     }
+                    spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult;
+                  } else {
+                    const baseRate = 0.006 + activeDesksCount * 0.0032;
+                    spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * sandboxMultRef.current;
                   }
 
                   if (newState.queue.length > softCap) spawnChancePerSec *= 0.25;
@@ -2509,7 +2533,7 @@
                     const newCust = generateCustomer({
                       currentDay: newState.day,
                       unlockedCategories: newState.unlockedCategories,
-                      revealedSpecials: newState.revealedSpecials || [],
+                      unlockedSpecialDevs: newState.unlockedSpecialDevs || [],
                       allowSpecial: true
                     });
                     newState.queue = enqueueCustomer(newState.queue, newCust);
@@ -2520,6 +2544,31 @@
                         level: 'info'
                       });
                     }
+                  }
+                }
+
+                // Hivatali Gyakornok okos kávéfőzése roham vagy torlódás esetén
+                if (
+                  newState.autoCoffeeUnlocked &&
+                  newState.coffeeBoostLeft === 0 &&
+                  !isAfterClose &&
+                  gameMode !== 'customer' &&
+                  activeDesksCount > 0 &&
+                  (
+                    newState.queue.length >= Math.max(2, activeDesksCount) ||
+                    newState.currentWave.key === 'RUSH' ||
+                    newState.currentWave.key === 'BUS_ARRIVED'
+                  )
+                ) {
+                  const internCoffeeCost = COSTS.INTERN_COFFEE_BREW;
+                  if (gameMode === 'sandbox' || newState.money >= internCoffeeCost) {
+                    if (gameMode !== 'sandbox') newState.money -= internCoffeeCost;
+                    newState.coffeeBoostLeft = 1800;
+                    tickEventsRef.current.push({
+                      type: 'notify',
+                      msg: `A Hivatali Gyakornok rohamot észlelt és lefőzte a friss presszót (-${internCoffeeCost.toLocaleString()} Ft, +40% sebesség 30 percig).`,
+                      level: 'info'
+                    });
                   }
                 }
 
@@ -3178,13 +3227,13 @@
                       </div>
                     </div>
 
-                    <div className="flex-1 max-w-2xl flex items-center border border-slate-400 rounded-sm overflow-hidden bg-white">
+                    <div className="flex-1 min-w-[160px] max-w-2xl flex items-center border border-slate-400 rounded-sm overflow-hidden bg-white">
                       <input
                         type="text"
                         value={portalSearch}
                         onChange={(e) => setPortalSearch(e.target.value)}
                         placeholder="KERESÉS A TARTALOMBAN"
-                        className="flex-1 px-3 py-1.5 text-xs outline-none"
+                        className="flex-1 min-w-0 px-3 py-1.5 text-xs outline-none"
                       />
                       <span className="px-3 py-1.5 text-mo-blue border-l border-slate-300 bg-slate-50">
                         <i className="fa-solid fa-magnifying-glass text-xs"></i>
@@ -3645,7 +3694,7 @@
               <div className="min-h-screen flex bg-mo-bg text-slate-800">
                 <HiddenFileInput />
                 <LeftIconStrip />
-                <div className="flex-1 p-4 md:p-6 overflow-y-auto pb-40">
+                <div className="flex-1 p-3 sm:p-4 md:p-6 overflow-y-auto overflow-x-hidden pb-44 md:pb-40">
                   {gameMode === 'tutorial' && simState.day === 1 && (
                     <div className="max-w-6xl mx-auto mb-4 bg-emerald-900 text-white border-l-4 border-amber-400 rounded shadow p-3.5 flex items-start gap-3 animate-fade-in">
                       <div className="w-8 h-8 rounded bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold shrink-0 mt-0.5 text-xs">
@@ -3679,7 +3728,7 @@
                   )}
                   <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 animate-fade-in">
                     {/* BAL OSZLOP: MÉRLEG, SZEMÉLYZET, NYITVATARTÁS */}
-                    <div className="space-y-4">
+                    <div className="space-y-4 min-w-0">
                       <div className="bg-white border-t-4 border-mo-blue rounded shadow p-4">
                         <h2 className="text-base font-extrabold text-mo-blue uppercase mb-3">
                           {simState.day}. Munkanap Zárása
@@ -3709,9 +3758,9 @@
                             {gameMode === 'sandbox' ? '∞ Ft' : `${simState.money.toLocaleString()} Ft`}
                           </div>
                           {gameMode !== 'sandbox' && gameMode !== 'customer' && (
-                            <div className="text-[11px] mt-1.5 pt-1.5 border-t border-slate-300/70 flex justify-between items-center">
+                            <div className="text-[11px] mt-1.5 pt-1.5 border-t border-slate-300/70 flex justify-between items-center gap-2 text-left">
                               <span className="text-slate-600 font-semibold">Bérfizetés utáni várható egyenleg:</span>
-                              <strong className={`font-mono ${projectedAfterWages < 0 ? 'text-red-700' : 'text-emerald-700'}`}>
+                              <strong className={`font-mono shrink-0 ${projectedAfterWages < 0 ? 'text-red-700' : 'text-emerald-700'}`}>
                                 {projectedAfterWages.toLocaleString()} Ft
                               </strong>
                             </div>
@@ -3749,7 +3798,7 @@
                         )}
                       </div>
 
-                      {/* ŐRSÉG, IT ÉS KÁVÉGÉP */}
+                      {/* ŐRSÉG, IT ÉS HIVATALI GYAKORNOK */}
                       <div className="bg-white border border-slate-300 rounded shadow p-4 space-y-3 text-xs">
                         <h3 className="font-extrabold text-slate-800 uppercase">Hivatali Háttérszolgálat</h3>
                         <div className="space-y-1">
@@ -3790,17 +3839,17 @@
                               <button
                                 onClick={buyAutoCoffeeMachine}
                                 disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
-                                className="w-full bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2 rounded flex items-center justify-center gap-1.5"
+                                className="w-full bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold py-2 px-3 rounded flex items-center justify-center gap-1.5"
                               >
-                                <i className="fa-solid fa-mug-hot"></i> Automata Kávégép ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)
+                                <i className="fa-solid fa-user-graduate"></i> Hivatali Gyakornok felvétele ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)
                               </button>
                             ) : (
                               <div className="bg-amber-50 border border-amber-300 text-amber-900 font-bold py-1.5 px-2 rounded text-center">
-                                <i className="fa-solid fa-check mr-1"></i> Automata Kávégép Aktív
+                                <i className="fa-solid fa-check mr-1"></i> Hivatali Gyakornok Szolgálatban
                               </div>
                             )}
                             <div className="text-[10px] text-slate-600 bg-amber-50/50 border border-amber-200 rounded px-2 py-1 leading-snug">
-                              <span className="font-bold text-amber-800">Várható eredmény:</span> +15–25% egyenletesebb tisztviselői teljesítmény (40% alatt önműködő koffein-utánpótlás, kézi szünetek nélkül). Megtérülés: ~2–3 műszak.
+                              <span className="font-bold text-amber-800">Várható eredmény:</span> Ha torlódik a sor vagy roham jön, önműködően lefőzi a kávét (+40% tempó) mindössze <strong>{COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft</strong>-ért (62,5% megtakarítás a 12 000 Ft-os kávéhoz képest; a 4–5. napi csúcsokban ~2–3 műszak alatt megtérül + ingyen előmelegíti a bélyegzőt és fénymásol).
                             </div>
                           </div>
                         )}
@@ -3857,10 +3906,10 @@
                     </div>
 
                     {/* JOBB OSZLOP: MUNKAÁLLOMÁSOK, HATÁSKÖR-BŐVÍTÉS ÉS KÜLÖNLEGES SZAKRENDSZEREK */}
-                    <div className="lg:col-span-2 space-y-4">
+                    <div className="lg:col-span-2 space-y-4 min-w-0">
                       <div className="bg-white border border-slate-300 rounded shadow p-4 flex flex-col">
                         <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3 mb-4">
-                          <div>
+                          <div className="min-w-0">
                             <h3 className="text-sm font-extrabold text-mo-blue uppercase">
                               Munkaállomások és Beosztások ({simState.desks.length}/{MAX_DESKS})
                             </h3>
@@ -3900,7 +3949,7 @@
                             const deskTrainings = desk.specialTrainings || [];
                             return (
                               <div key={desk.id} className={`p-3.5 rounded border ${isHired ? 'bg-blue-50/40 border-mo-blue/40' : 'bg-slate-50 border-slate-200'}`}>
-                                <div className="flex justify-between items-center mb-2">
+                                <div className="flex flex-wrap justify-between items-center gap-1.5 mb-2">
                                   <span className="font-extrabold text-xs text-slate-800">
                                     {desk.id}. sz. Ablak <span className="text-mo-blue ml-1">(Szint {desk.level || 1})</span>
                                   </span>
@@ -4018,7 +4067,7 @@
                         return (
                           <div className="bg-white border border-slate-300 rounded shadow p-4">
                             <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
-                              <div>
+                              <div className="min-w-0">
                                 <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
                                   <i className="fa-solid fa-folder-plus text-mo-cyan"></i>
                                   Állami Ügykör-engedélyek (Hatáskör-bővítés)
@@ -4039,8 +4088,8 @@
                                 return (
                                   <div key={cat.id} className={`p-3 rounded border flex flex-col justify-between gap-2 ${unlocked ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'}`}>
                                     <div>
-                                      <div className="flex items-center justify-between gap-2">
-                                        <span className="text-xs font-extrabold text-slate-800">{cat.name}</span>
+                                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                        <span className="text-xs font-extrabold text-slate-800 min-w-0">{cat.name}</span>
                                         {unlocked ? (
                                           <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
                                             ✓ Hatáskör aktív
@@ -4085,24 +4134,24 @@
                         return (
                           <div className="bg-white border border-purple-300 rounded shadow p-4">
                             <div className="border-b border-slate-200 pb-2.5 mb-3 flex flex-wrap items-start justify-between gap-2">
-                              <div>
+                              <div className="min-w-0">
                                 <h3 className="text-sm font-extrabold text-purple-900 uppercase flex items-center gap-1.5">
                                   <i className="fa-solid fa-star text-purple-600"></i>
                                   Különleges Hatósági Szakrendszerek Kifejlesztése (K-9xx)
                                 </h3>
                                 <p className="text-[11px] text-slate-500">
-                                  Ritka, kiemelt illetékű ügyiratok (K-9xx) teljes körű elintézéséhez a hivatali szakrendszer akkreditációja <strong>ÉS</strong> az ablak ügyintézőjének külön képzése is szükséges!
+                                  Ritka, kiemelt illetékű ügyfelek (K-9xx) csak az adott szakrendszer kifejlesztése után érkeznek, teljes körű elintézésükhöz pedig az ablak ügyintézőjének külön képzése is szükséges!
                                 </p>
                               </div>
                               {gameMode !== 'sandbox' && !allSpecialsRevealed && (
-                                <span className="text-[10px] font-extrabold bg-purple-100 text-purple-900 border border-purple-300 px-2.5 py-1 rounded shrink-0">
+                                <span className="text-[10px] font-extrabold bg-purple-100 text-purple-900 border border-purple-300 px-2.5 py-1 rounded max-w-full whitespace-normal leading-snug">
                                   Következő szakrendszerig: {remainingForNextSpecial} fejlesztés (összesen: {purchasedCount} db)
                                 </span>
                               )}
                             </div>
                             {visibleSpecs.length === 0 ? (
                               <div className="bg-purple-50/50 border border-dashed border-purple-300 rounded p-4 text-center text-xs text-purple-900 font-semibold">
-                                Minden <strong>3. megvásárolt fejlesztés</strong> (ügykör-engedély, szakvizsga, kávégép) után nyílik meg egy új különleges K-9xx szakrendszer! (Jelenleg: {purchasedCount}/3 fejlesztés)
+                                Minden <strong>3. megvásárolt fejlesztés</strong> (ügykör-engedély, szakvizsga, gyakornok) után nyílik meg egy új különleges K-9xx szakrendszer! (Jelenleg: {purchasedCount}/3 fejlesztés)
                               </div>
                             ) : (
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -4492,14 +4541,14 @@
                   </div>
 
                   {/* 2. SOR MOBILON / KÖZÉPSŐ BLOKK ASZTALIN */}
-                  <div className="flex items-center justify-between md:justify-start gap-1.5 md:gap-2 overflow-x-auto no-scrollbar pb-0.5 md:pb-0 w-full md:w-auto">
+                  <div className="flex flex-wrap items-center justify-between md:justify-start gap-1.5 md:gap-2 pb-0.5 md:pb-0 w-full md:w-auto">
                     {gameMode !== 'customer' ? (
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex flex-wrap items-center gap-1 md:gap-1.5 min-w-0">
                         <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 font-semibold whitespace-nowrap">
                           <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
                         </div>
 
-                        <div className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border flex items-center justify-end gap-1 whitespace-nowrap min-w-[88px] ${
+                        <div className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border flex items-center justify-end gap-1 whitespace-nowrap min-w-0 sm:min-w-[88px] ${
                           gameMode !== 'sandbox' && (simState.money < 0 || (simState.insolvencyDays || 0) > 0)
                             ? 'bg-red-50 border-red-400 text-red-700'
                             : 'bg-slate-100 border-slate-300'
@@ -4526,7 +4575,7 @@
                           </div>
                         )}
 
-                        <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 flex items-center justify-center gap-1 whitespace-nowrap min-w-[52px]" title="Hivatali Elégedettségi Index (85% felett +15% jutalék)">
+                        <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 flex items-center justify-center gap-1 whitespace-nowrap min-w-0 sm:min-w-[52px]" title="Hivatali Elégedettségi Index (85% felett +15% jutalék)">
                           <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-emerald-600' : simState.reputation >= 45 ? 'text-amber-500' : 'text-red-600'}`}></i>
                           <span className="font-bold tabular-nums">{simState.reputation}%</span>
                         </div>
@@ -4545,7 +4594,7 @@
                       </div>
                     )}
 
-                    <div className="flex items-center gap-1 md:gap-2 shrink-0 md:ml-auto">
+                    <div className="flex items-center gap-1 md:gap-2 shrink-0 ml-auto">
                       {gameMode !== 'customer' && (
                         <>
                           <button
@@ -4567,7 +4616,9 @@
                           <button
                             onClick={handleCoffeeBoost}
                             disabled={simState.coffeeBoostLeft > 0}
-                            title={simState.autoCoffeeUnlocked ? 'Automata Hivatali Kávégép aktív' : `Hivatali presszókávé (${COSTS.COFFEE_BREW.toLocaleString()} Ft) - 30 percre +40% sebesség`}
+                            title={simState.autoCoffeeUnlocked
+                              ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért főz kávét (+40% sebesség 30 percre).`
+                              : `Hivatali presszókávé (${COSTS.COFFEE_BREW.toLocaleString()} Ft) - 30 percre +40% sebesség`}
                             className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] font-bold border flex items-center gap-1 transition-all whitespace-nowrap ${
                               simState.coffeeBoostLeft > 0
                                 ? 'bg-amber-100 text-amber-900 border-amber-400'
@@ -4577,8 +4628,8 @@
                             <i className="fa-solid fa-mug-hot text-amber-700"></i>
                             <span className="hidden lg:inline">
                               {simState.coffeeBoostLeft > 0
-                                ? `${simState.autoCoffeeUnlocked ? 'Auto-Kávé' : 'Kávé'} (+40%): ${Math.ceil(simState.coffeeBoostLeft / 60)}p`
-                                : 'Kávé (12e Ft)'}
+                                ? `${simState.autoCoffeeUnlocked ? 'Gyakornok' : 'Kávé'} (+40%): ${Math.ceil(simState.coffeeBoostLeft / 60)}p`
+                                : (simState.autoCoffeeUnlocked ? 'Gyakornok (4.5e Ft)' : 'Kávé (12e Ft)')}
                             </span>
                             {simState.coffeeBoostLeft > 0 && <span className="lg:hidden text-[10px]">{Math.ceil(simState.coffeeBoostLeft / 60)}p</span>}
                           </button>
@@ -4633,18 +4684,18 @@
                 {/* MÁSODLAGOS INFORMÁCIÓS SÁV */}
                 {gameMode !== 'customer' && (
                   <div className="bg-mo-blue text-white px-3 md:px-4 py-1 text-[10px] md:text-[11px] flex items-center justify-between gap-3 shrink-0 overflow-x-auto no-scrollbar whitespace-nowrap">
-                    <div className="flex items-center gap-3 md:gap-4">
+                    <div className="flex items-center gap-2.5 md:gap-4">
                       <span><i className="fa-solid fa-folder-open text-mo-cyan mr-1"></i> Lezárt: <strong>{simState.stats.dailyServed}</strong></span>
+                      {(gameMode === 'normal' || gameMode === 'sandbox') && (
+                        <span>
+                          <i className="fa-solid fa-clock text-amber-300 mr-1"></i>
+                          <strong>{getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).shortLabel}</strong>
+                        </span>
+                      )}
                       <span><i className="fa-solid fa-calendar-check text-mo-cyan mr-1"></i> E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
                       <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i> Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
                       <span><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i> Ügykörök: <strong>{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></span>
                       <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i> Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
-                      {(gameMode === 'normal' || gameMode === 'sandbox') && (
-                        <span>
-                          <i className="fa-solid fa-clock text-amber-300 mr-1"></i>
-                          Napszak: <strong>{getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).shortLabel}</strong>
-                        </span>
-                      )}
                     </div>
                     <div className="font-mono text-blue-200 hidden sm:block">
                       Nyitvatartás: <strong className="text-white mr-3">{setupConfig.openHour}:00–{setupConfig.closeHour}:00</strong>
@@ -4838,15 +4889,15 @@
                               <button
                                 onClick={buyAutoCoffeeMachine}
                                 disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
-                                title="Várható eredmény: +15–25% egyenletesebb tisztviselői teljesítmény (40% alatt önműködő koffein-utánpótlás)."
+                                title={`Várható eredmény: +15–25% teljesítmény; rohamkor önműködően főz kávét ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért.`}
                                 className="flex-1 md:flex-none bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors"
                               >
-                                <i className="fa-solid fa-mug-hot"></i>
-                                <span>Automata Kávégép ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)</span>
+                                <i className="fa-solid fa-user-graduate"></i>
+                                <span>Hivatali Gyakornok ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)</span>
                               </button>
                             ) : (
                               <span className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1">
-                                <i className="fa-solid fa-mug-hot text-amber-700"></i> Automata Kávégép Aktív
+                                <i className="fa-solid fa-user-graduate text-amber-700"></i> Hivatali Gyakornok Aktív
                               </span>
                             ))}
                           </div>
@@ -4886,7 +4937,7 @@
                                 </select>
                               </div>
 
-                              <div className="flex items-center gap-1.5 sm:col-span-2 md:col-span-1">
+                              <div className="flex flex-wrap items-center gap-1.5 sm:col-span-2 md:col-span-1">
                                 <button
                                   onClick={() => triggerSandboxBurst(5)}
                                   className="flex-1 md:flex-none bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded shadow-sm transition-colors whitespace-nowrap"
@@ -4916,7 +4967,7 @@
                       )}
                     </div>
                     
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 md:gap-3 pb-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 md:gap-3 pb-36 md:pb-6">
                       {simState.desks.map(desk => {
                         const isHired = !!desk.clerk;
                         const isOvertimeNow = simState.time >= setupConfig.closeHour * 3600;
