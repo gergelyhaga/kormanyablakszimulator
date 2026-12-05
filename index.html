@@ -146,6 +146,16 @@
                 padding: 10px 14px;
             }
         }
+        @media (max-width: 767px) {
+            .szechenyi-corner.szechenyi-playing {
+                bottom: 3rem;
+                z-index: 35;
+                width: 235px;
+                height: 136px;
+                border-top-left-radius: 136px;
+                padding: 10px 12px;
+            }
+        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -927,16 +937,16 @@
                 text: "Minden 3. megvásárolt fejlesztés után egy új különleges hatósági szakrendszer (Apostille, Honosítás, Levéltár) válik elérhetővé. A K-9xx sorszámú ritka ügyfelek kiemelt extra illetéket (+9 500–13 500 Ft) és +2% elégedettséget adnak — DE csak akkor, ha a hivatal kifejlesztette a szakrendszert ÉS az ügyet kiszolgáló ablak tisztviselője is elvégezte a hozzá tartozó képzést! Ha bármelyik hiányzik, az ablakon piros figyelmeztetés mutatja a hiányosságot, záráskor pedig az ügyirat hatáskör hiányában áttételre kerül a Járási Kormányhivatalba (csak alap iktatási díj, -2% elégedettség)."
               },
               {
-                heading: "4. Forgalmi hullámok, E-Időpontok és Hiányzó Mellékletek",
-                text: "Az ügyfélforgalom hullámokban érkezik (Ebédidő, Csendes, Átlagos, Torlódás, Távolsági busz). Az E-xxx időpontos ügyfelek a sor elejére kerülnek és +35% illetéket fizetnek, de rövidebb a türelmük. Ha egy ügyintézés közben hiányzó melléklet bukkan fel, dönthet: helyszíni segítséggel +1 500 Ft és +3% elégedettség jár (kicsit hosszabb ügyintézéssel), míg az elküldés azonnal felszabadítja az ablakot (-4% elégedettség)."
+                heading: "4. Forgalmi hullámok, Napszakok, E-Időpontok és Hiányzó Mellékletek",
+                text: "Az ügyfélforgalom hullámokban (Ebédidő, Csendes, Átlagos, Torlódás, Távolsági busz) és valós napszakos ritmusban érkezik: nyitás után (+20%) és a délelőtti/déli csúcsban (10:00–13:00 között +35%) erősebb a roham, zárás előtt pedig csökken. Az újonnan kiváltott ügykörök kiemelt súllyal jelennek meg a váróban, a 60x-os gyorsítás pedig pontosan ugyanannyi ügyfelet hoz, mint az 1x-es tempó. Az E-xxx időpontos ügyfelek előre kerülnek és +35% illetéket fizetnek, de két egymást követő időpontos behívása után egy sima ügyfél is garantáltan sorra jut. Hiányzó mellékletnél a helyszíni segítség +1 500 Ft-ot és +3% elégedettséget ad, míg az elküldés azonnal felszabadítja az ablakot (-4%)."
               },
               {
                 heading: "5. Elégedettségi Index, Kávészünet és KEK KH Szerver",
                 text: "85% feletti elégedettségnél +15% állami jutalék jár minden lezárt ügyiratra! A Hivatali Kávészünet (12 000 Ft) 30 játékpercre +40%-kal gyorsítja az ablakokat — Automata Kávégéppel ez 25%-kal olcsóbban (9 000 Ft) és önműködően fut. A 2. naptól a KEK KH szerver túlterhelődhet (30%-os sebesség): manuálisan újraindítható a piros gombbal, vagy IT Rendszergazda felvételével automatikusan helyreáll."
               },
               {
-                heading: "6. Személyzet, Szakvizsga, Őrség, Túlóra és Mentés",
-                text: "A tisztviselők órabére 3 500 Ft/óra; záróra után a bennmaradt ügyfelek kiszolgálásáért 2x túlórapótlék jár. A Szakvizsga (+20% sebesség szintenként, max. 3. szint) és az új ablakok gyorsítják a sort. A Hivatali Őrség megvédi a terminálokat a randalírozó (⚡) ügyfelektől. A Hivatali Menüből (☰) bármikor mentheti/betöltheti állását (.json), szabályozhatja a zenét és bekapcsolhatja a nagy kontrasztú akadálymentesített nézetet."
+                heading: "6. Személyzet, Túlköltekezés, Csődvédelem és Mentés",
+                text: "A tisztviselők órabére 3 500 Ft/óra; záróra után a bennmaradt ügyfelek kiszolgálásáért 2x túlórapótlék jár. Ha fejlesztésekre túlköltekezik és a napi bérek levonása után mínuszba csúszik a kassza, az Államkincstár először figyelmeztetést és 2 munkanapos konszolidációs haladékot ad — csak akkor zárják be csődeljárással a hivatalt, ha sorozatban a 3. napot is hiánnyal fejezi be! A Szakvizsga (+20% sebesség/szint), az új ablakok és a Hivatali Őrség védik a működést, a Hivatali Menüből (☰) pedig bármikor mentheti/betöltheti állását (.json)."
               }
             ]
           },
@@ -1173,6 +1183,8 @@
             unlockedSpecialDevs: [],
             revealedSpecials: [],
             purchasedDevelopmentsCount: 0,
+            consecutiveAppointmentCalls: 0,
+            insolvencyDays: 0,
             stats: {
               dailyServed: 0,
               dailyIncome: 0,
@@ -1215,7 +1227,12 @@
           useEffect(() => {
             const handleKeyDown = (e) => {
               if (e.key !== 'Escape') return;
-              if (systemAlert) { setSystemAlert(null); return; }
+              if (systemAlert) {
+                const cb = systemAlert.onConfirm;
+                setSystemAlert(null);
+                if (typeof cb === 'function') cb();
+                return;
+              }
               if (selectedNewsArticle) { setSelectedNewsArticle(null); return; }
               if (loginModalOpen) { setLoginModalOpen(false); return; }
               if (englishModalOpen) { setEnglishModalOpen(false); return; }
@@ -1311,6 +1328,44 @@
             }
           };
 
+          const samplePoisson = (lambda) => {
+            if (lambda <= 0) return 0;
+            let total = 0;
+            let remaining = Math.min(lambda, 50);
+            while (remaining > 0) {
+              const chunk = Math.min(remaining, 10);
+              const L = Math.exp(-chunk);
+              let k = 0;
+              let p = 1;
+              do {
+                k++;
+                p *= Math.random();
+              } while (p > L);
+              total += (k - 1);
+              remaining -= chunk;
+            }
+            return total;
+          };
+
+          const getTimeOfDayTrafficProfile = (timeSeconds, openHour, closeHour) => {
+            const hour = timeSeconds / 3600;
+            const hoursSinceOpen = hour - openHour;
+            const hoursUntilClose = closeHour - hour;
+            if (hoursUntilClose <= 1.0) {
+              return { mult: 0.7, label: 'Zárás előtti lecsengés (-30%)', shortLabel: 'Zárás előtt (-30%)' };
+            }
+            if (hour >= 10 && hour < 13) {
+              return { mult: 1.35, label: 'Délelőtti / déli csúcsforgalom (+35%)', shortLabel: 'Déli csúcs (+35%)' };
+            }
+            if (hoursSinceOpen < 1.0) {
+              return { mult: 1.2, label: 'Nyitási hullám (+20%)', shortLabel: 'Nyitási roham (+20%)' };
+            }
+            if (hour >= 13) {
+              return { mult: 0.9, label: 'Délutáni ügymenet (-10%)', shortLabel: 'Délutáni (-10%)' };
+            }
+            return { mult: 1.0, label: 'Szokásos délelőtti forgalom', shortLabel: 'Normál napszak' };
+          };
+
           const generateCustomer = (options = {}) => {
             const {
               forceProblematic = false,
@@ -1369,7 +1424,26 @@
 
             const allowedCats = CATEGORIES.filter(c => unlockedCategories.includes(c.id));
             const pool = allowedCats.length > 0 ? allowedCats : [CATEGORIES[0]];
-            const category = pool[Math.floor(Math.random() * pool.length)];
+            const newestCatId = unlockedCategories.length > 1 ? unlockedCategories[unlockedCategories.length - 1] : null;
+            const secondNewestCatId = unlockedCategories.length > 2 ? unlockedCategories[unlockedCategories.length - 2] : null;
+            const weightedPool = pool.map(cat => {
+              let weight = 1.0 + (cat.unlockCost / 100000) * 0.6;
+              if (gameMode !== 'sandbox' && gameMode !== 'customer') {
+                if (cat.id === newestCatId) weight += 0.8;
+                else if (cat.id === secondNewestCatId) weight += 0.35;
+              }
+              return { cat, weight };
+            });
+            const totalWeight = weightedPool.reduce((sum, item) => sum + item.weight, 0);
+            let rollWeight = Math.random() * totalWeight;
+            let category = weightedPool[weightedPool.length - 1].cat;
+            for (const item of weightedPool) {
+              rollWeight -= item.weight;
+              if (rollWeight <= 0) {
+                category = item.cat;
+                break;
+              }
+            }
             const subCase = category.cases[Math.floor(Math.random() * category.cases.length)];
             const ticketNum = Math.floor(Math.random() * (category.rangeEnd - category.rangeStart + 1)) + category.rangeStart;
 
@@ -1495,6 +1569,8 @@
                     ? s.revealedSpecials
                     : (Array.isArray(s.unlockedSpecialDevs) ? s.unlockedSpecialDevs : []),
                   purchasedDevelopmentsCount: typeof s.purchasedDevelopmentsCount === 'number' ? s.purchasedDevelopmentsCount : 0,
+                  consecutiveAppointmentCalls: typeof s.consecutiveAppointmentCalls === 'number' ? s.consecutiveAppointmentCalls : 0,
+                  insolvencyDays: typeof s.insolvencyDays === 'number' ? s.insolvencyDays : 0,
                   endOfDaySummary: s.endOfDaySummary || null,
                   currentWave: s.currentWave || TRAFFIC_WAVES.STEADY,
                   stats: {
@@ -1601,6 +1677,8 @@
                 unlockedSpecialDevs: SPECIAL_CASES.map(s => s.id),
                 revealedSpecials: SPECIAL_CASES.map(s => s.id),
                 purchasedDevelopmentsCount: 0,
+                consecutiveAppointmentCalls: 0,
+                insolvencyDays: 0,
                 stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
               });
               setMyActiveTicket(null);
@@ -1673,6 +1751,8 @@
               unlockedSpecialDevs: initialSpecialDevs,
               revealedSpecials: initialRevealedSpecials,
               purchasedDevelopmentsCount: 0,
+              consecutiveAppointmentCalls: 0,
+              insolvencyDays: 0,
               stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
             });
             setMyActiveTicket(null);
@@ -1924,6 +2004,18 @@
             return { purchasedDevelopmentsCount: newCount, revealedSpecials };
           };
 
+          const warnIfOverspendingAfterPurchase = (remainingMoney) => {
+            if (gameMode !== 'normal' || gameState !== 'endOfDay') return;
+            const { totalCosts } = getPendingEndOfDayCosts(simState, setupConfig);
+            const projected = remainingMoney - totalCosts;
+            if (projected < 0) {
+              addNotification(
+                `Kincstári figyelmeztetés: Túlköltekezte magát a fejlesztésekkel! A mai bérkifizetés után a hivatal egyenlege mínuszba (${projected.toLocaleString()} Ft) fordul.`,
+                "error"
+              );
+            }
+          };
+
           const unlockCategory = (categoryId) => {
             const cat = CATEGORIES.find(c => c.id === categoryId);
             if (!cat || simState.unlockedCategories.includes(categoryId)) return;
@@ -1931,6 +2023,7 @@
               addNotification(`Nincs elegendő költségvetési fedezet a(z) ${cat.name} ügykör kiváltásához (${cat.unlockCost.toLocaleString()} Ft).`, "error");
               return;
             }
+            const remainingMoney = simState.money - cat.unlockCost;
             setSimState(prev => {
               const milestone = applySpecialUnlockMilestone(prev);
               return {
@@ -1943,6 +2036,7 @@
               };
             });
             addNotification(`Hatáskör-átruházási okirat jóváhagyva: ${cat.name} (${cat.authorityName}) feloldva!`, "success");
+            warnIfOverspendingAfterPurchase(remainingMoney);
           };
 
           const developSpecialModule = (specialId) => {
@@ -1952,6 +2046,7 @@
               addNotification(`Nincs elegendő fedezet a(z) „${spec.devName}” kifejlesztéséhez (${spec.devCost.toLocaleString()} Ft).`, "error");
               return;
             }
+            const remainingMoney = simState.money - spec.devCost;
             setSimState(prev => {
               const milestone = applySpecialUnlockMilestone(prev);
               return {
@@ -1964,6 +2059,7 @@
               };
             });
             addNotification(`Központi szakrendszer akkreditálva: ${spec.devName}! Ne felejtse el az ügyintézők képzését sem!`, "success");
+            warnIfOverspendingAfterPurchase(remainingMoney);
           };
 
           const trainClerkSpecial = (deskId, specialId) => {
@@ -1975,6 +2071,7 @@
               addNotification(`Nincs elegendő fedezet a(z) „${spec.trainingName}” elvégzéséhez (${spec.trainingCost.toLocaleString()} Ft).`, "error");
               return;
             }
+            const remainingMoney = simState.money - spec.trainingCost;
             setSimState(prev => ({
               ...prev,
               money: gameMode === 'sandbox' ? prev.money : prev.money - spec.trainingCost,
@@ -1984,6 +2081,7 @@
               )
             }));
             addNotification(`${deskId}. sz. ablak tisztviselője megszerezte a(z) „${spec.trainingName}” tanúsítványt!`, "success");
+            warnIfOverspendingAfterPurchase(remainingMoney);
           };
 
           const getDeskRepairCost = (desk) => {
@@ -2003,12 +2101,14 @@
             if (!desk || desk.condition >= 100) return;
             const repairCost = getDeskRepairCost(desk);
             if (simState.money >= repairCost || gameMode === 'sandbox') {
+              const remainingMoney = simState.money - repairCost;
               setSimState(prev => ({
                 ...prev,
                 money: gameMode === 'sandbox' ? prev.money : prev.money - repairCost,
                 desks: prev.desks.map(d => d.id === deskId ? { ...d, condition: 100 } : d)
               }));
               addNotification(`${deskId}. sz. ablak restaurálva (${repairCost.toLocaleString()} Ft).`, "success");
+              warnIfOverspendingAfterPurchase(remainingMoney);
             }
           };
 
@@ -2019,12 +2119,14 @@
               addNotification(`Nincs elegendő tőke a csoportos karbantartáshoz (${totalCost.toLocaleString()} Ft szükséges).`, "error");
               return;
             }
+            const remainingMoney = simState.money - totalCost;
             setSimState(prev => ({
               ...prev,
               money: gameMode === 'sandbox' ? prev.money : prev.money - totalCost,
               desks: prev.desks.map(d => ({ ...d, condition: 100 }))
             }));
             addNotification(`Összes munkaállomás karbantartva! (${totalCost.toLocaleString()} Ft)`, "success");
+            warnIfOverspendingAfterPurchase(remainingMoney);
           };
 
           const buyAutoCoffeeMachine = () => {
@@ -2033,6 +2135,7 @@
               addNotification(`Nincs elegendő fedezet az Automata Kávégéphez (${COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft).`, "error");
               return;
             }
+            const remainingMoney = simState.money - COSTS.AUTO_COFFEE_UPGRADE;
             setSimState(prev => {
               const milestone = applySpecialUnlockMilestone(prev);
               return {
@@ -2044,6 +2147,7 @@
               };
             });
             addNotification("Automata Hivatali Kávégép üzembe helyezve! A rendszer automatikusan újrafőzi a kávét.", "success");
+            warnIfOverspendingAfterPurchase(remainingMoney);
           };
 
           const upgradeDeskLevel = (deskId) => {
@@ -2054,6 +2158,7 @@
               addNotification(`Nincs elég tőke a szakvizsgához (${cost.toLocaleString()} Ft).`, "error");
               return;
             }
+            const remainingMoney = simState.money - cost;
             setSimState(prev => {
               const milestone = applySpecialUnlockMilestone(prev);
               return {
@@ -2064,6 +2169,7 @@
               };
             });
             addNotification(`${deskId}. sz. ablak munkatársa sikeres szakvizsgát tett! (+20% sebesség)`, "success");
+            warnIfOverspendingAfterPurchase(remainingMoney);
           };
 
           const hireClerk = (deskId) => {
@@ -2105,6 +2211,7 @@
               return;
             }
             if (simState.money >= COSTS.NEW_DESK || gameMode === 'sandbox') {
+              const remainingMoney = simState.money - COSTS.NEW_DESK;
               const newDeskId = simState.desks.length > 0 ? Math.max(...simState.desks.map(d => d.id)) + 1 : 1;
               setSimState(prev => ({
                 ...prev,
@@ -2112,6 +2219,7 @@
                 desks: [...prev.desks, { id: newDeskId, activeCustomer: null, condition: 100, level: 1, specialTrainings: [], clerk: null }]
               }));
               addNotification(`${newDeskId}. sz. új munkaállomás telepítve.`, "success");
+              warnIfOverspendingAfterPurchase(remainingMoney);
             } else {
               addNotification(`Nincs elég tőke! (${COSTS.NEW_DESK.toLocaleString()} Ft szükséges)`, "error");
             }
@@ -2335,7 +2443,20 @@
                       if (nextWave.key === 'BUS_ARRIVED' && activeDesksCount > 0 && secondsLeft > 2400 && newState.queue.length < activeDesksCount * 8) {
                         const burst = Math.min(5, Math.max(2, Math.floor(activeDesksCount * 0.9)));
                         for (let i = 0; i < burst; i++) {
-                          newState.queue = enqueueCustomer(newState.queue, generateCustomer({ currentDay: newState.day, unlockedCategories: newState.unlockedCategories }));
+                          const busCust = generateCustomer({
+                            currentDay: newState.day,
+                            unlockedCategories: newState.unlockedCategories,
+                            revealedSpecials: newState.revealedSpecials || [],
+                            allowSpecial: true
+                          });
+                          newState.queue = enqueueCustomer(newState.queue, busCust);
+                          if (busCust.isSpecial) {
+                            tickEventsRef.current.push({
+                              type: 'notify',
+                              msg: `Ritka különleges ügyfél érkezett a busszal (${busCust.ticket}): ${busCust.type.name}`,
+                              level: 'info'
+                            });
+                          }
                         }
                         tickEventsRef.current.push({
                           type: 'notify',
@@ -2348,13 +2469,16 @@
                   }
                 }
 
-                // Ügyfél spawn logika
+                // Ügyfél spawn logika (napszak-görbe + Poisson többes érkezés)
                 let softCap = Math.max(10, activeDesksCount * 5);
                 let hardCap = Math.max(20, activeDesksCount * 10);
                 if (newState.day <= 3 && gameMode !== 'sandbox' && gameMode !== 'customer') {
                   softCap = Math.min(softCap, 6 + newState.day * 2);
                   hardCap = softCap + 4;
                 }
+
+                const todProfile = getTimeOfDayTrafficProfile(newState.time, cfg.openHour, cfg.closeHour);
+                const startedBelowSoftCap = newState.queue.length <= softCap;
 
                 let spawnChancePerSec = 0;
                 if (secondsLeft > 1800 && activeDesksCount > 0) {
@@ -2364,10 +2488,10 @@
                     spawnChancePerSec = newState.queue.length < 4 ? 0.032 : 0.008;
                   } else if (newState.day <= 3 && gameMode === 'normal') {
                     const baseEarly = 0.012 + newState.day * 0.005 + activeDesksCount * 0.003;
-                    spawnChancePerSec = baseEarly * newState.currentWave.mult;
+                    spawnChancePerSec = baseEarly * newState.currentWave.mult * todProfile.mult;
                   } else {
                     const baseRate = 0.014 + Math.min(0.03, newState.day * 0.002) + activeDesksCount * 0.0045;
-                    spawnChancePerSec = baseRate * newState.currentWave.mult;
+                    spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult;
                     if (gameMode === 'sandbox') {
                       spawnChancePerSec *= sandboxMultRef.current;
                     }
@@ -2377,20 +2501,25 @@
                   if (newState.queue.length >= hardCap) spawnChancePerSec = 0;
                 }
 
-                if (spawnChancePerSec > 0 && Math.random() < spawnChancePerSec * gameSecondsPerTick) {
-                  const newCust = generateCustomer({
-                    currentDay: newState.day,
-                    unlockedCategories: newState.unlockedCategories,
-                    revealedSpecials: newState.revealedSpecials || [],
-                    allowSpecial: true
-                  });
-                  newState.queue = enqueueCustomer(newState.queue, newCust);
-                  if (newCust.isSpecial) {
-                    tickEventsRef.current.push({
-                      type: 'notify',
-                      msg: `Ritka különleges ügyfél érkezett (${newCust.ticket}): ${newCust.type.name}`,
-                      level: 'info'
+                if (spawnChancePerSec > 0) {
+                  const spawnCount = samplePoisson(spawnChancePerSec * gameSecondsPerTick);
+                  for (let i = 0; i < spawnCount; i++) {
+                    if (newState.queue.length >= hardCap) break;
+                    if (startedBelowSoftCap && newState.queue.length > softCap && Math.random() >= 0.25) continue;
+                    const newCust = generateCustomer({
+                      currentDay: newState.day,
+                      unlockedCategories: newState.unlockedCategories,
+                      revealedSpecials: newState.revealedSpecials || [],
+                      allowSpecial: true
                     });
+                    newState.queue = enqueueCustomer(newState.queue, newCust);
+                    if (newCust.isSpecial) {
+                      tickEventsRef.current.push({
+                        type: 'notify',
+                        msg: `Ritka különleges ügyfél érkezett (${newCust.ticket}): ${newCust.type.name}`,
+                        level: 'info'
+                      });
+                    }
                   }
                 }
 
@@ -2541,7 +2670,22 @@
                     }
                   } else {
                     if (isClerkOnShift && updatedDesk.condition > 0 && newState.queue.length > 0) {
-                      const nextCust = newState.queue.shift();
+                      let nextCust;
+                      if (newState.queue[0].hasAppointment && (newState.consecutiveAppointmentCalls || 0) >= 2) {
+                        const walkInIdx = newState.queue.findIndex(c => !c.hasAppointment);
+                        if (walkInIdx !== -1) {
+                          nextCust = newState.queue.splice(walkInIdx, 1)[0];
+                          newState.consecutiveAppointmentCalls = 0;
+                        } else {
+                          nextCust = newState.queue.shift();
+                          newState.consecutiveAppointmentCalls = (newState.consecutiveAppointmentCalls || 0) + 1;
+                        }
+                      } else {
+                        nextCust = newState.queue.shift();
+                        newState.consecutiveAppointmentCalls = nextCust.hasAppointment
+                          ? (newState.consecutiveAppointmentCalls || 0) + 1
+                          : 0;
+                      }
                       nextCust.calledAt = newState.time;
                       updatedDesk.activeCustomer = nextCust;
                       someoneCalled = true;
@@ -2590,6 +2734,21 @@
             }, 0);
           };
 
+          const getPendingEndOfDayCosts = (state = simState, cfg = setupConfig) => {
+            const summary = state.endOfDaySummary;
+            const salaries = summary ? summary.salaries : getExpectedDailySalaries(state.desks);
+            const guardCosts = summary ? summary.guardCosts : state.guards * COSTS.GUARD_HIRE;
+            const itCosts = summary ? summary.itCosts : state.itAdmins * COSTS.IT_ADMIN_HIRE;
+            const overtimePay = summary ? summary.overtimePay : (() => {
+              const overtimeSeconds = Math.max(0, state.time - cfg.closeHour * 3600);
+              const overtimeHours = overtimeSeconds / 3600;
+              const eligibleClerks = state.desks.filter(d => d.clerk && d.clerk.shiftEnd === cfg.closeHour).length;
+              return Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
+            })();
+            const totalCosts = salaries + guardCosts + itCosts + overtimePay;
+            return { salaries, guardCosts, itCosts, overtimePay, totalCosts };
+          };
+
           const handleNextDay = () => {
             if (gameMode === 'tutorial' && simState.day >= 2) {
               setSystemAlert({
@@ -2601,30 +2760,51 @@
               return;
             }
 
-            const summary = simState.endOfDaySummary;
-            const salaries = summary ? summary.salaries : getExpectedDailySalaries(simState.desks);
-            const guardCosts = summary ? summary.guardCosts : simState.guards * COSTS.GUARD_HIRE;
-            const itCosts = summary ? summary.itCosts : simState.itAdmins * COSTS.IT_ADMIN_HIRE;
-            const overtimePay = summary ? summary.overtimePay : (() => {
-              const overtimeSeconds = Math.max(0, simState.time - setupConfig.closeHour * 3600);
-              const overtimeHours = overtimeSeconds / 3600;
-              const eligibleClerks = simState.desks.filter(d => d.clerk && d.clerk.shiftEnd === setupConfig.closeHour).length;
-              return Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
-            })();
-
-            const totalCosts = salaries + guardCosts + itCosts + overtimePay;
+            const { totalCosts } = getPendingEndOfDayCosts(simState, setupConfig);
             let newMoney = simState.money - totalCosts;
+            let nextInsolvencyDays = simState.insolvencyDays || 0;
+            let insolvencyAlert = null;
+            let recoveredFromInsolvency = false;
 
-            if (gameMode !== 'sandbox' && gameMode !== 'tutorial' && newMoney < 0) {
-              setSystemAlert({
-                title: "Fizetésképtelenség",
-                message: "A hivatali költségvetés nem fedezte a napi bérköltségeket. A hivatal működése felfüggesztésre került.",
-                type: "error"
-              });
-              setGameState('menu');
-              return;
+            if (gameMode === 'normal') {
+              if (newMoney < 0) {
+                nextInsolvencyDays += 1;
+                if (nextInsolvencyDays >= 3) {
+                  setSystemAlert({
+                    title: "Tartós Fizetésképtelenség — Csődeljárás",
+                    message: `A hivatal immár 3. egymást követő munkanapon zárt költségvetési hiánnyal (${newMoney.toLocaleString()} Ft). A Magyar Államkincstár zárolta a pecséteket és felfüggesztette a Kormányablak működését.`,
+                    type: "error"
+                  });
+                  setSpeed(0);
+                  setGameState('menu');
+                  return;
+                } else if (nextInsolvencyDays === 1) {
+                  insolvencyAlert = {
+                    title: "Államkincstári Figyelmeztetés — Túlköltekezés!",
+                    message: `Túlköltekezte magát a fejlesztésekkel és beruházásokkal: a bérek kifizetése után a hivatal egyenlege ${newMoney.toLocaleString()} Ft-ra csökkent! A Magyar Államkincstár első fokon rendkívüli folyószámlahitelt és konszolidációs haladékot engedélyezett — de ha a hiány tartósan fennmarad, a hivatal csődbe megy!`,
+                    type: "warning",
+                    confirmLabel: "Értettem, megkezdem a konszolidációt",
+                    onConfirm: () => setSpeed(1)
+                  };
+                } else {
+                  insolvencyAlert = {
+                    title: "UTOLSÓ KINCSTÁRI FELSZÓLÍTÁS — Csődbiztos Kirendelve!",
+                    message: `A Kormányablak sorozatban a 2. munkanapot zárja mínuszos egyenleggel (${newMoney.toLocaleString()} Ft)! A Kincstár költségvetési csődbiztost rendelt ki. Ha a következő munkanap zárása után is negatívban marad a mérleg, a hivatalt végleg bezárják!`,
+                    type: "error",
+                    confirmLabel: "Értettem, utolsó esély",
+                    onConfirm: () => setSpeed(1)
+                  };
+                }
+              } else if (nextInsolvencyDays > 0) {
+                nextInsolvencyDays = 0;
+                recoveredFromInsolvency = true;
+              }
+            } else if (gameMode === 'sandbox') {
+              newMoney = 999999999;
+              nextInsolvencyDays = 0;
+            } else {
+              nextInsolvencyDays = 0;
             }
-            if (gameMode === 'sandbox') newMoney = 999999999;
 
             const nextDay = simState.day + 1;
             const nextOpen = gameMode === 'tutorial' ? 12 : setupConfig.openHour;
@@ -2639,6 +2819,8 @@
               time: nextOpen * 3600,
               day: nextDay,
               money: newMoney,
+              insolvencyDays: nextInsolvencyDays,
+              consecutiveAppointmentCalls: 0,
               queue: [],
               serverStatus: 'online',
               serverFixTimer: 0,
@@ -2667,7 +2849,15 @@
 
             setMyActiveTicket(null);
             setGameState('playing');
-            setSpeed(1);
+            if (insolvencyAlert) {
+              setSpeed(0);
+              setSystemAlert(insolvencyAlert);
+            } else {
+              setSpeed(1);
+            }
+            if (recoveredFromInsolvency) {
+              addNotification("Költségvetési konszolidáció sikeres! A Magyar Államkincstár megszüntette a fokozott felügyeletet.", "success");
+            }
             addNotification(`Új munkanap indult (${nextDay}. nap, ${nextOpen}:00–${nextClose}:00).`, "info");
           };
 
@@ -2716,7 +2906,7 @@
               );
             }
             return (
-              <div className="szechenyi-corner">
+              <div className={`szechenyi-corner ${gameState === 'playing' ? 'szechenyi-playing' : ''}`}>
                 <button
                   onClick={() => setSzechenyiDismissed(true)}
                   className="absolute top-3 right-3 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 border border-slate-300 rounded-full px-2 py-0.5 text-[10px] font-extrabold shadow-sm"
@@ -2757,12 +2947,18 @@
           const SystemAlertModal = () => {
             if (!systemAlert) return null;
             const isErr = systemAlert.type === 'error';
+            const isWarn = systemAlert.type === 'warning';
             const isOk = systemAlert.type === 'success';
+            const handleConfirm = () => {
+              const cb = systemAlert.onConfirm;
+              setSystemAlert(null);
+              if (typeof cb === 'function') cb();
+            };
             return (
               <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                <div className={`bg-white border-t-4 ${isErr ? 'border-red-600' : isOk ? 'border-emerald-600' : 'border-mo-blue'} rounded w-full max-w-md overflow-hidden shadow-2xl`}>
-                  <div className={`p-4 ${isErr ? 'bg-red-50 text-red-700 border-red-200' : isOk ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-blue-50 text-mo-blue border-blue-200'} border-b flex items-center gap-2 font-extrabold text-sm`}>
-                    <i className={`fa-solid ${isErr ? 'fa-triangle-exclamation' : isOk ? 'fa-circle-check' : 'fa-circle-info'}`}></i>
+                <div className={`bg-white border-t-4 ${isErr ? 'border-red-600' : isWarn ? 'border-amber-500' : isOk ? 'border-emerald-600' : 'border-mo-blue'} rounded w-full max-w-md overflow-hidden shadow-2xl`}>
+                  <div className={`p-4 ${isErr ? 'bg-red-50 text-red-700 border-red-200' : isWarn ? 'bg-amber-50 text-amber-900 border-amber-200' : isOk ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-blue-50 text-mo-blue border-blue-200'} border-b flex items-center gap-2 font-extrabold text-sm`}>
+                    <i className={`fa-solid ${(isErr || isWarn) ? 'fa-triangle-exclamation' : isOk ? 'fa-circle-check' : 'fa-circle-info'}`}></i>
                     <span>{systemAlert.title}</span>
                   </div>
                   <div className="p-5 text-xs text-slate-700 leading-relaxed">
@@ -2770,10 +2966,10 @@
                   </div>
                   <div className="p-3 bg-slate-50 border-t border-slate-200 flex justify-end">
                     <button
-                      onClick={() => setSystemAlert(null)}
-                      className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-5 rounded"
+                      onClick={handleConfirm}
+                      className={`${isErr ? 'bg-red-600 hover:bg-red-700' : isWarn ? 'bg-amber-600 hover:bg-amber-700' : 'bg-mo-blue hover:bg-mo-blue-dark'} text-white font-bold text-xs py-1.5 px-5 rounded`}
                     >
-                      Rendben
+                      {systemAlert.confirmLabel || 'Rendben'}
                     </button>
                   </div>
                 </div>
@@ -3441,15 +3637,8 @@
           // =========================================================================
           if (gameState === 'endOfDay') {
             const summary = simState.endOfDaySummary;
-            const projectedSalaries = summary ? summary.salaries : getExpectedDailySalaries(simState.desks);
-            const guardCosts = summary ? summary.guardCosts : simState.guards * COSTS.GUARD_HIRE;
-            const itCosts = summary ? summary.itCosts : simState.itAdmins * COSTS.IT_ADMIN_HIRE;
-            const overtimePay = summary ? summary.overtimePay : (() => {
-              const overtimeSeconds = Math.max(0, simState.time - setupConfig.closeHour * 3600);
-              const overtimeHours = overtimeSeconds / 3600;
-              const eligibleClerks = simState.desks.filter(d => d.clerk && d.clerk.shiftEnd === setupConfig.closeHour).length;
-              return Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
-            })();
+            const { salaries: projectedSalaries, guardCosts, itCosts, overtimePay, totalCosts: totalDailyCosts } = getPendingEndOfDayCosts(simState, setupConfig);
+            const projectedAfterWages = simState.money - totalDailyCosts;
             const repairAllCost = getTotalRepairAllCost();
 
             return (
@@ -3514,12 +3703,50 @@
                           {overtimePay > 0 && <div className="flex justify-between"><span>Rendkívüli túlóra:</span><strong className="text-red-600">-{overtimePay.toLocaleString()} Ft</strong></div>}
                           <div className="flex justify-between"><span>Őrség és IT díj:</span><strong className="text-red-600">-{(guardCosts + itCosts).toLocaleString()} Ft</strong></div>
                         </div>
-                        <div className="mt-4 bg-slate-100 border border-slate-300 rounded p-3 text-center">
+                        <div className={`mt-4 border rounded p-3 text-center ${gameMode === 'normal' && projectedAfterWages < 0 ? 'bg-red-50 border-red-300' : 'bg-slate-100 border-slate-300'}`}>
                           <div className="text-[10px] uppercase font-bold text-slate-500">Jelenlegi tőkeállomány</div>
-                          <div className="text-2xl font-mono font-extrabold text-mo-blue mt-0.5">
+                          <div className={`text-2xl font-mono font-extrabold mt-0.5 ${gameMode !== 'sandbox' && simState.money < 0 ? 'text-red-700' : 'text-mo-blue'}`}>
                             {gameMode === 'sandbox' ? '∞ Ft' : `${simState.money.toLocaleString()} Ft`}
                           </div>
+                          {gameMode !== 'sandbox' && gameMode !== 'customer' && (
+                            <div className="text-[11px] mt-1.5 pt-1.5 border-t border-slate-300/70 flex justify-between items-center">
+                              <span className="text-slate-600 font-semibold">Bérfizetés utáni várható egyenleg:</span>
+                              <strong className={`font-mono ${projectedAfterWages < 0 ? 'text-red-700' : 'text-emerald-700'}`}>
+                                {projectedAfterWages.toLocaleString()} Ft
+                              </strong>
+                            </div>
+                          )}
+                          {gameMode === 'normal' && (simState.insolvencyDays || 0) > 0 && (
+                            <div className="mt-2 inline-block bg-amber-100 text-amber-900 border border-amber-400 text-[10px] font-extrabold px-2 py-0.5 rounded">
+                              Kincstári felügyelet aktív: {simState.insolvencyDays}/2 haladék felhasználva
+                            </div>
+                          )}
                         </div>
+                        {gameMode === 'normal' && projectedAfterWages < 0 && (
+                          <div className={`mt-2.5 p-2.5 rounded border text-[11px] leading-snug ${
+                            (simState.insolvencyDays || 0) >= 2
+                              ? 'bg-red-100 border-red-400 text-red-900'
+                              : 'bg-amber-50 border-amber-400 text-amber-950'
+                          }`}>
+                            <div className="font-extrabold flex items-center gap-1.5 mb-0.5">
+                              <i className="fa-solid fa-triangle-exclamation text-red-600"></i>
+                              <span>
+                                {(simState.insolvencyDays || 0) >= 2
+                                  ? 'KRITIKUS CSŐDVESZÉLY!'
+                                  : (simState.insolvencyDays || 0) === 1
+                                  ? '2. (UTOLSÓ) FIGYELMEZTETÉS VÁRHATÓ!'
+                                  : 'Túlköltekezés a fejlesztésekkel!'}
+                              </span>
+                            </div>
+                            <p>
+                              {(simState.insolvencyDays || 0) >= 2
+                                ? `Már mindkét kincstári haladékát felhasználta! Ha ${projectedAfterWages.toLocaleString()} Ft hiánnyal zárja le a napot, a hivatal végleg csődbe megy!`
+                                : (simState.insolvencyDays || 0) === 1
+                                ? `A bérek levonása után tartós marad a hiány (${projectedAfterWages.toLocaleString()} Ft) — ez már az utolsó figyelmeztetés lesz csődbiztos kirendelésével!`
+                                : `Nem maradt elég fedezet a mai bérköltségre (${projectedAfterWages.toLocaleString()} Ft). Az Államkincstár első körben figyelmeztetést és folyószámla-haladékot ad, de tartós hiány esetén csődbe jut a hivatal!`}
+                            </p>
+                          </div>
+                        )}
                       </div>
 
                       {/* ŐRSÉG, IT ÉS KÁVÉGÉP */}
@@ -3604,6 +3831,11 @@
 
                       {/* TOVÁBBLÉPÉS ÉS MENTÉS */}
                       <div className="space-y-2">
+                        {gameMode === 'normal' && projectedAfterWages < 0 && (
+                          <div className="bg-red-50 border border-red-300 text-red-800 text-[10px] font-bold px-2.5 py-1.5 rounded text-center">
+                            Figyelem: A bérköltség levonása után {projectedAfterWages.toLocaleString()} Ft egyenleggel indul a holnapi nap!
+                          </div>
+                        )}
                         <button
                           onClick={handleNextDay}
                           className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded shadow text-sm"
@@ -3634,6 +3866,9 @@
                             </h3>
                             <p className="text-[10px] text-slate-500 mt-0.5">
                               Új ablak várható hatása: +1 párhuzamos ügyfélfogadó kapacitás (~+35–50% napi ügyirat-áteresztőképesség teljes műszakkal).
+                            </p>
+                            <p className="text-[10px] text-mo-blue font-semibold mt-0.5">
+                              Forgalmi tipp: Nyitás után (+20%) és 10:00–13:00 között (+35%) erősebb a roham — érdemes erre időzíteni a több műszakot!
                             </p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
@@ -4264,19 +4499,42 @@
                           <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
                         </div>
 
-                        <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 flex items-center justify-end gap-1 whitespace-nowrap min-w-[88px]">
-                          <i className="fa-solid fa-coins text-amber-500"></i>
-                          <span className="font-mono font-bold text-slate-800 tabular-nums">
+                        <div className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border flex items-center justify-end gap-1 whitespace-nowrap min-w-[88px] ${
+                          gameMode !== 'sandbox' && (simState.money < 0 || (simState.insolvencyDays || 0) > 0)
+                            ? 'bg-red-50 border-red-400 text-red-700'
+                            : 'bg-slate-100 border-slate-300'
+                        }`}>
+                          <i className={`fa-solid fa-coins ${gameMode !== 'sandbox' && (simState.money < 0 || (simState.insolvencyDays || 0) > 0) ? 'text-red-600' : 'text-amber-500'}`}></i>
+                          <span className={`font-mono font-bold tabular-nums ${gameMode !== 'sandbox' && simState.money < 0 ? 'text-red-700' : 'text-slate-800'}`}>
                             {gameMode === 'sandbox' ? '∞ Ft' : `${simState.money.toLocaleString()} Ft`}
                           </span>
                         </div>
+
+                        {gameMode === 'normal' && (simState.insolvencyDays || 0) > 0 && (
+                          <div
+                            className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[10px] md:text-[11px] font-extrabold border flex items-center gap-1 whitespace-nowrap ${
+                              simState.insolvencyDays >= 2
+                                ? 'bg-red-600 text-white border-red-800 animate-pulse a11y-invert'
+                                : 'bg-amber-100 text-amber-900 border-amber-400'
+                            }`}
+                            title={simState.insolvencyDays >= 2
+                              ? 'UTOLSÓ KINCSTÁRI HALADÉK! Ha a mai bérkifizetés után is mínuszban marad a hivatal, végleg csődbe megy!'
+                              : 'Államkincstári túlköltekezési figyelmeztetés aktív (1/2 haladék). A nap végéig hozza nullára vagy pozitívba a mérleget!'}
+                          >
+                            <i className="fa-solid fa-triangle-exclamation"></i>
+                            <span>{simState.insolvencyDays >= 2 ? 'CSŐDVESZÉLY!' : `HIÁNY ${simState.insolvencyDays}/2`}</span>
+                          </div>
+                        )}
 
                         <div className="bg-slate-100 px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] md:text-xs border border-slate-300 flex items-center justify-center gap-1 whitespace-nowrap min-w-[52px]" title="Hivatali Elégedettségi Index (85% felett +15% jutalék)">
                           <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-emerald-600' : simState.reputation >= 45 ? 'text-amber-500' : 'text-red-600'}`}></i>
                           <span className="font-bold tabular-nums">{simState.reputation}%</span>
                         </div>
 
-                        <div className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap xl:min-w-[195px] ${simState.currentWave.badge}`} title={simState.currentWave.name}>
+                        <div
+                          className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap xl:min-w-[195px] ${simState.currentWave.badge}`}
+                          title={`${simState.currentWave.name}${(gameMode === 'normal' || gameMode === 'sandbox') ? ` • Napszak: ${getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).label}` : ''}`}
+                        >
                           <i className={`fa-solid ${simState.currentWave.icon}`}></i>
                           <span className="hidden xl:inline truncate">{simState.currentWave.name}</span>
                         </div>
@@ -4381,6 +4639,12 @@
                       <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i> Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
                       <span><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i> Ügykörök: <strong>{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></span>
                       <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i> Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
+                      {(gameMode === 'normal' || gameMode === 'sandbox') && (
+                        <span>
+                          <i className="fa-solid fa-clock text-amber-300 mr-1"></i>
+                          Napszak: <strong>{getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).shortLabel}</strong>
+                        </span>
+                      )}
                     </div>
                     <div className="font-mono text-blue-200 hidden sm:block">
                       Nyitvatartás: <strong className="text-white mr-3">{setupConfig.openHour}:00–{setupConfig.closeHour}:00</strong>
