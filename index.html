@@ -117,6 +117,53 @@
             color: #000000 !important;
         }
 
+        /* Kormányablak Kioszk, Hőpapír nyomtatás, Állampolgári Útlevél és Értékelő terminál */
+        .kiosk-bezel {
+            background: linear-gradient(145deg, #334155 0%, #1e293b 48%, #0f172a 100%);
+            border: 3px solid #475569;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.14);
+        }
+        .kiosk-lcd {
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+            box-shadow: inset 0 0 18px rgba(0, 53, 107, 0.16), inset 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+        .kiosk-lcd-glare {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 42%);
+            z-index: 5;
+        }
+        .kiosk-printer-slot {
+            background: linear-gradient(180deg, #020617 0%, #1e293b 100%);
+            border: 1px solid #475569;
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.85);
+        }
+        @keyframes ticketPrint {
+            0% { transform: translateY(-28px) scaleY(0.7); opacity: 0; }
+            60% { transform: translateY(3px) scaleY(1.02); opacity: 1; }
+            100% { transform: translateY(0) scaleY(1); opacity: 1; }
+        }
+        .ticket-dispense {
+            transform-origin: top center;
+            animation: ticketPrint 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .passport-stamp {
+            transform: rotate(-7deg);
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+        }
+        .rating-dome-btn {
+            box-shadow: 0 5px 0 rgba(15, 23, 42, 0.25), 0 8px 16px rgba(15, 23, 42, 0.18);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .rating-dome-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25);
+        }
+        html.a11y-mode .kiosk-lcd-glare {
+            display: none !important;
+        }
+
         /* Széchenyi 2020 sarokív - mobilon és gépen is megjelenik, de leküldhető */
         .szechenyi-corner {
             position: fixed;
@@ -959,6 +1006,10 @@
               {
                 heading: "7. Miniszteri Események, Személyiségek, Kitüntetések és Ügyintézői Szolgálat",
                 text: "Karrier módban a 2. naptól váratlan egynapos miniszteri körlevelek (Lejárt okmányok hete, Hőhullám, ÁSZ Központi Ellenőrzés, Éjszakai rendszerfrissítés) színezik a napokat. Minden felvett tisztviselő egyéni névvel és hivatali személyiségjeggyel (Gyorsgépelő, Kávéfüggő, Nyugodt természet, Bürokrata) dolgozik, a legjobbat pedig A Nap Dolgozója címmel tüntetjük ki; a régóta várakozó ügyfelek szóbeli morgolódással jelzik türelmetlenségüket. A hosszú távú mérföldköveket a Kitüntetések táblán gyűjtheti, az Ügyintézői Szolgálat módban pedig személyesen Ön végezheti az iratellenőrzést, pecsételést és ügyfélkezelést az 1. ablaknál!"
+              },
+              {
+                heading: "8. Hivatali Sorszámkiadó Kioszk és Állampolgári Útlevél",
+                text: "Állampolgári Vizit módban egy valósághű, nyomtatónyílással és nyelvválasztó easter-eggekkel (HU / EN / DE) ellátott érintőképernyős Kioszk fogadja! Belépés előtt választhat helyszíni beeső érkezést vagy előzetes E-Időpontot 6 jegyű KAÜ PIN-kóddal; a többablakos ügyintézési láncoknál az egyik ablak átirányítja a másikhoz új sorszámért. Minden lezárt ügy után pecsét és bravúr-trófea kerül az Állampolgári Útlevelébe (exportálható .json-ként is), a kijáratnál pedig a 3 gombos elégedettségmérő terminállal közvetlenül módosíthatja az adott hivatal hírnevét!"
               }
             ]
           },
@@ -1307,6 +1358,197 @@
           };
         };
 
+        const generateBookingPin = () => {
+          const partA = Math.floor(100 + Math.random() * 900);
+          const partB = Math.floor(100 + Math.random() * 900);
+          return `${partA}-${partB}`;
+        };
+
+        const CITIZEN_CASE_CHAINS = [
+          {
+            id: 'car_import',
+            title: 'Külföldi gépjármű honosítása',
+            desc: 'Illetékfizetés → Műszaki-törzskönyv iktatás → Magyar forgalmi átvétele',
+            icon: 'fa-car-side',
+            steps: [
+              {
+                categoryId: 5,
+                stepTitle: '1. Illeték- és vagyonszerzési adó',
+                subCaseName: 'Honosítási vám- és vagyonszerzési illeték befizetése',
+                clerkHandover: 'Az illetékbélyegeket lepecsételtük! Most fáradjon vissza a Kioszkhoz, és húzzon sorszámot a Gépjármű Ügyintézés ablakba!',
+                minTime: 160,
+                maxTime: 260,
+                baseReward: 3800
+              },
+              {
+                categoryId: 3,
+                stepTitle: '2. Forgalmi és eredetiség iktatás',
+                subCaseName: 'Külföldi törzskönyv és műszaki adatlap záradékolása',
+                clerkHandover: 'Az alvázszám bekerült a KEK KH-ba! Utolsó körként húzzon sorszámot az OKMÁNYOK pulthoz az új forgalmiért!',
+                minTime: 200,
+                maxTime: 320,
+                baseReward: 4600
+              },
+              {
+                categoryId: 1,
+                stepTitle: '3. Új okmányok átvétele',
+                subCaseName: 'Magyar forgalmi engedély és rendszámigazolás kiadása',
+                clerkHandover: 'Gratulálunk, külföldi járműve sikeresen magyar rendszámot kapott!',
+                minTime: 130,
+                maxTime: 220,
+                baseReward: 2900
+              }
+            ]
+          },
+          {
+            id: 'business_launch',
+            title: 'Egyéni vállalkozás és Ügyfélkapu+ indítása',
+            desc: 'Ügyfélkapu+ → EV adószám & TEÁOR → Székhely tulajdoni záradék',
+            icon: 'fa-briefcase',
+            steps: [
+              {
+                categoryId: 7,
+                stepTitle: '1. E-Ügyintézés aktiválása',
+                subCaseName: 'Ügyfélkapu+ és digitális tárhely-azonosítás',
+                clerkHandover: 'Az e-hozzáférése élesítve! Most irány a Kioszk és kérjen sorszámot a Vállalkozás, Pénzügy pulthoz!',
+                minTime: 150,
+                maxTime: 240,
+                baseReward: 2500
+              },
+              {
+                categoryId: 5,
+                stepTitle: '2. EV nyilvántartásba vétel',
+                subCaseName: 'TEÁOR-kódok, adószám és kamarai iktatás',
+                clerkHandover: 'Megszületett az adószáma! Utoljára még egy sorszámot kérjen a Tulajdon, Lakcím pultba a székhely-igazoláshoz!',
+                minTime: 210,
+                maxTime: 340,
+                baseReward: 5100
+              },
+              {
+                categoryId: 2,
+                stepTitle: '3. Székhely-igazolás hitelesítése',
+                subCaseName: 'Tulajdoni lap és székhelyhozzájárulás záradékolása',
+                clerkHandover: 'Minden pecsét a helyén: egyéni vállalkozása jogerősen elindult!',
+                minTime: 150,
+                maxTime: 240,
+                baseReward: 3200
+              }
+            ]
+          },
+          {
+            id: 'family_home',
+            title: 'Újszülött-ellátás és lakcímrendezés',
+            desc: 'Első okmány → Lakcímkártya → Anyasági és családi támogatás',
+            icon: 'fa-house-user',
+            steps: [
+              {
+                categoryId: 1,
+                stepTitle: '1. Gyermek első okmányai',
+                subCaseName: 'Újszülött anyakönyvi és azonosító okmánykérelme',
+                clerkHandover: 'Az alapadatok bent vannak! Kérjen következő sorszámot a Tulajdon, Lakcím ablakba a lakcímkártyáért!',
+                minTime: 150,
+                maxTime: 240,
+                baseReward: 2400
+              },
+              {
+                categoryId: 2,
+                stepTitle: '2. Lakcímkártya kiállítása',
+                subCaseName: 'Újszülött első állandó lakóhelyének rögzítése',
+                clerkHandover: 'A lakcímkártya kinyomtatva! Utolsó lépésként húzzon sorszámot a Család, Juttatás pulthoz!',
+                minTime: 140,
+                maxTime: 230,
+                baseReward: 2200
+              },
+              {
+                categoryId: 4,
+                stepTitle: '3. Családi támogatás iktatása',
+                subCaseName: 'Anyasági támogatás és CSED/GYED kérelem beadása',
+                clerkHandover: 'Gratulálunk, minden családi ellátási és okmányügy lezárult!',
+                minTime: 170,
+                maxTime: 280,
+                baseReward: 3400
+              }
+            ]
+          }
+        ];
+
+        const CITIZEN_E_APPOINTMENT_SLOTS = [
+          { label: '08:30', hour: 8, minute: 30, desc: 'Reggeli indulás' },
+          { label: '10:00', hour: 10, minute: 0, desc: 'Délelőtti csúcs' },
+          { label: '11:30', hour: 11, minute: 30, desc: 'Déli műszak' },
+          { label: '13:30', hour: 13, minute: 30, desc: 'Délutáni idősáv' },
+          { label: '15:00', hour: 15, minute: 0, desc: 'Késő délután' }
+        ];
+
+        const CITIZEN_WALKIN_PRESETS = [
+          { id: '08:05', label: 'Hétfő reggeli nyitás', timeLabel: '08:05', hour: 8, minute: 5, waveKey: 'RUSH', hint: 'Nagy tömeg, roham-trófea esély!' },
+          { id: '10:15', label: 'Délelőtti csúcsforgalom', timeLabel: '10:15', hour: 10, minute: 15, waveKey: 'RUSH', hint: 'Sűrű sorok, pörgős ablakok' },
+          { id: '13:15', label: 'Délutáni ügymenet', timeLabel: '13:15', hour: 13, minute: 15, waveKey: 'STEADY', hint: 'Kiegyensúlyozott várakozás' },
+          { id: '15:35', label: 'Zárás előtti percek', timeLabel: '15:35', hour: 15, minute: 35, waveKey: 'CALM', hint: 'Siessen a „befért zárás előtt” trófeáért!' }
+        ];
+
+        const CITIZEN_STAMP_META = [
+          { key: 'cat_1', shortCode: 'OKM', title: 'Okmányirodai Pecsét', icon: 'fa-id-card', color: 'blue' },
+          { key: 'cat_2', shortCode: 'LAK', title: 'Ingatlan & Lakcím', icon: 'fa-house-chimney', color: 'emerald' },
+          { key: 'cat_3', shortCode: 'GEP', title: 'Közlekedésigazgatás', icon: 'fa-car', color: 'blue' },
+          { key: 'cat_4', shortCode: 'CSA', title: 'Családtámogatási', icon: 'fa-children', color: 'emerald' },
+          { key: 'cat_5', shortCode: 'VAL', title: 'Cég- és Adóügyi', icon: 'fa-briefcase', color: 'blue' },
+          { key: 'cat_6', shortCode: 'OKT', title: 'Oktatási & Diák', icon: 'fa-graduation-cap', color: 'emerald' },
+          { key: 'cat_7', shortCode: 'KOZ', title: 'E-Ügyintézési', icon: 'fa-landmark', color: 'blue' },
+          { key: 'chain_car_import', shortCode: 'LÁNC-1', title: 'Gépjármű Honosító', icon: 'fa-car-side', color: 'indigo' },
+          { key: 'chain_business_launch', shortCode: 'LÁNC-2', title: 'Vállalkozás Alapító', icon: 'fa-briefcase', color: 'indigo' },
+          { key: 'chain_family_home', shortCode: 'LÁNC-3', title: 'Családi Ügyintéző', icon: 'fa-house-user', color: 'indigo' }
+        ];
+        const TOTAL_CITIZEN_STAMPS = CITIZEN_STAMP_META.length;
+
+        const CITIZEN_TROPHIES = [
+          {
+            id: 'last_minute_entry',
+            title: 'Zárás előtti utolsó percben még befért',
+            desc: 'Sikeresen lezárt egy ügyet a 16:00-s hivatali záróra előtti utolsó félórában.',
+            icon: 'fa-hourglass-end'
+          },
+          {
+            id: 'paperwork_perfection',
+            title: 'Minden papír elsőre rendben volt',
+            desc: 'Sorszám-eldobás és megszakítás nélkül vitt végig egy teljes ügyintézést.',
+            icon: 'fa-file-circle-check'
+          },
+          {
+            id: 'monday_rush_survivor',
+            title: 'Túlélte a hétfő reggeli rohamot',
+            desc: 'Torlódási hullám vagy távolsági buszroham közben jutott sorra és végzett.',
+            icon: 'fa-people-group'
+          },
+          {
+            id: 'e_appointment_pro',
+            title: 'Pontos KAÜ Ügyfél',
+            desc: 'Előzetesen foglalt E-Időpontját sikeresen aktiválta a kioszkban PIN-kóddal.',
+            icon: 'fa-calendar-check'
+          },
+          {
+            id: 'chain_master',
+            title: 'Ablaktól Ablakig Túlélő',
+            desc: 'Végigvitt egy teljes 3 lépcsős többlépcsős ügyintézési láncot.',
+            icon: 'fa-diagram-project'
+          },
+          {
+            id: 'terminal_rater',
+            title: 'Aktív Értékelő Állampolgár',
+            desc: 'Használta a kijárati 3 gombos elégedettségmérő terminált.',
+            icon: 'fa-face-smile-beam'
+          }
+        ];
+
+        const createDefaultCitizenPassport = () => ({
+          passportId: `HU-${Math.floor(100000 + Math.random() * 899999)}`,
+          holderName: 'Minta János (Állampolgár)',
+          stamps: {},
+          trophies: [],
+          totalVisits: 0,
+          ratingsGiven: 0
+        });
+
         const TUTORIAL_STEPS = [
           {
             day: 1,
@@ -1391,6 +1633,7 @@
           const [selectedNewsArticle, setSelectedNewsArticle] = useState(null);
           const [loginModalOpen, setLoginModalOpen] = useState(false);
           const [englishModalOpen, setEnglishModalOpen] = useState(false);
+          const [easterEggLang, setEasterEggLang] = useState('EN');
 
           // Kormányablak választó szűrők
           const [officeRegionFilter, setOfficeRegionFilter] = useState('ALL');
@@ -1410,6 +1653,12 @@
           const [ticketModalOpen, setTicketModalOpen] = useState(false);
           const [exitModalOpen, setExitModalOpen] = useState(false);
           const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
+          const [passportModalOpen, setPassportModalOpen] = useState(false);
+          const [ratingTerminalData, setRatingTerminalData] = useState(null);
+          const [kioskView, setKioskView] = useState('home');
+          const [kioskPinInput, setKioskPinInput] = useState('');
+          const [kioskPinError, setKioskPinError] = useState('');
+          const [printedTicketPreview, setPrintedTicketPreview] = useState(null);
           const [dailyEventBannerDismissed, setDailyEventBannerDismissed] = useState(false);
           const [unlockedAchievements, setUnlockedAchievements] = useState(() => {
             try {
@@ -1420,6 +1669,34 @@
               return [];
             }
           });
+          const [citizenPassport, setCitizenPassport] = useState(() => {
+            try {
+              const saved = localStorage.getItem('kormanyablak_citizen_passport_v1');
+              if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed && typeof parsed === 'object') {
+                  return {
+                    ...createDefaultCitizenPassport(),
+                    ...parsed,
+                    stamps: parsed.stamps || {},
+                    trophies: Array.isArray(parsed.trophies) ? parsed.trophies : []
+                  };
+                }
+              }
+            } catch (err) {}
+            return createDefaultCitizenPassport();
+          });
+          const [citizenSetupConfig, setCitizenSetupConfig] = useState(() => ({
+            mode: 'walkin',
+            walkinPreset: '08:05',
+            slotIndex: 0,
+            bookingKind: 'category',
+            bookingCategoryId: 1,
+            bookingChainId: 'car_import',
+            pin: generateBookingPin()
+          }));
+          const [activeBooking, setActiveBooking] = useState(null);
+          const [activeCitizenChain, setActiveCitizenChain] = useState(null);
           const [selectedCategory, setSelectedCategory] = useState(null);
           const [systemAlert, setSystemAlert] = useState(null);
 
@@ -1477,6 +1754,10 @@
           const simStateRef = useRef(simState);
           const myActiveTicketRef = useRef(myActiveTicket);
           const unlockedAchRef = useRef(unlockedAchievements);
+          const citizenPassportRef = useRef(citizenPassport);
+          const activeBookingRef = useRef(activeBooking);
+          const activeCitizenChainRef = useRef(activeCitizenChain);
+          const citizenVisitCanceledRef = useRef(false);
           const sandboxOverrideRef = useRef('AUTO');
           const sandboxMultRef = useRef(1.0);
           const notificationsOpenRef = useRef(false);
@@ -1487,10 +1768,14 @@
           const audioCtxRef = useRef(null);
           const bgmRef = useRef(null);
           const fileInputRef = useRef(null);
+          const passportFileInputRef = useRef(null);
 
           useEffect(() => { simStateRef.current = simState; }, [simState]);
           useEffect(() => { myActiveTicketRef.current = myActiveTicket; }, [myActiveTicket]);
           useEffect(() => { unlockedAchRef.current = unlockedAchievements; }, [unlockedAchievements]);
+          useEffect(() => { citizenPassportRef.current = citizenPassport; }, [citizenPassport]);
+          useEffect(() => { activeBookingRef.current = activeBooking; }, [activeBooking]);
+          useEffect(() => { activeCitizenChainRef.current = activeCitizenChain; }, [activeCitizenChain]);
           useEffect(() => { sandboxOverrideRef.current = sandboxWaveOverride; }, [sandboxWaveOverride]);
           useEffect(() => { sandboxMultRef.current = sandboxSpawnMultiplier; }, [sandboxSpawnMultiplier]);
           useEffect(() => { tutorialStepRef.current = tutorialStep; }, [tutorialStep]);
@@ -1509,18 +1794,20 @@
                 if (typeof cb === 'function') cb();
                 return;
               }
+              if (englishModalOpen) { setEnglishModalOpen(false); return; }
+              if (ratingTerminalData) { setRatingTerminalData(null); setSpeed(1); return; }
+              if (passportModalOpen) { setPassportModalOpen(false); return; }
               if (achievementsModalOpen) { setAchievementsModalOpen(false); return; }
               if (selectedNewsArticle) { setSelectedNewsArticle(null); return; }
               if (loginModalOpen) { setLoginModalOpen(false); return; }
-              if (englishModalOpen) { setEnglishModalOpen(false); return; }
               if (exitModalOpen) { setExitModalOpen(false); return; }
-              if (ticketModalOpen) { setTicketModalOpen(false); setSelectedCategory(null); return; }
+              if (ticketModalOpen) { setTicketModalOpen(false); setSelectedCategory(null); setPrintedTicketPreview(null); setKioskView('home'); return; }
               if (notificationsOpen) { setNotificationsOpen(false); return; }
               if (gameMenuOpen) { setGameMenuOpen(false); setInGameGuideOpen(false); return; }
             };
             window.addEventListener('keydown', handleKeyDown);
             return () => window.removeEventListener('keydown', handleKeyDown);
-          }, [systemAlert, achievementsModalOpen, selectedNewsArticle, loginModalOpen, englishModalOpen, exitModalOpen, ticketModalOpen, notificationsOpen, gameMenuOpen]);
+          }, [systemAlert, ratingTerminalData, passportModalOpen, achievementsModalOpen, selectedNewsArticle, loginModalOpen, englishModalOpen, exitModalOpen, ticketModalOpen, notificationsOpen, gameMenuOpen]);
 
           useEffect(() => {
             if (a11yMode) {
@@ -1825,7 +2112,8 @@
                 sandboxWaveOverride,
                 sandboxSpawnMultiplier,
                 setupConfig,
-                simState
+                simState,
+                citizenPassport
               };
               const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
               const url = URL.createObjectURL(blob);
@@ -1897,6 +2185,21 @@
                     specialTrainings: Array.isArray(d.specialTrainings) ? d.specialTrainings : []
                   };
                 });
+                if (parsed.citizenPassport && typeof parsed.citizenPassport === 'object') {
+                  const pStamps = parsed.citizenPassport.stamps || {};
+                  const pTrophies = Array.isArray(parsed.citizenPassport.trophies) ? parsed.citizenPassport.trophies : [];
+                  const curPass = citizenPassportRef.current || createDefaultCitizenPassport();
+                  const nextPass = {
+                    ...curPass,
+                    stamps: { ...(curPass.stamps || {}), ...pStamps },
+                    trophies: [...new Set([...(curPass.trophies || []), ...pTrophies])],
+                    totalVisits: Math.max(curPass.totalVisits || 0, parsed.citizenPassport.totalVisits || 0),
+                    ratingsGiven: Math.max(curPass.ratingsGiven || 0, parsed.citizenPassport.ratingsGiven || 0)
+                  };
+                  citizenPassportRef.current = nextPass;
+                  setCitizenPassport(nextPass);
+                  try { localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(nextPass)); } catch (err) {}
+                }
                 setGameMode(parsed.gameMode);
                 setSetupConfig(cfg);
                 setSandboxWaveOverride(parsed.sandboxWaveOverride || 'AUTO');
@@ -2008,18 +2311,57 @@
                   clerk: { shiftStart: 8, shiftEnd: 16, ...prof, dailyServed: 0 }
                 };
               });
+
+              let startSec = 8 * 3600 + 300;
+              let bookingObj = null;
+              let initCount = 6;
+              let initWave = TRAFFIC_WAVES.STEADY;
+
+              if (citizenSetupConfig.mode === 'eAppointment') {
+                const slot = CITIZEN_E_APPOINTMENT_SLOTS[citizenSetupConfig.slotIndex] || CITIZEN_E_APPOINTMENT_SLOTS[0];
+                const slotSeconds = slot.hour * 3600 + slot.minute * 60;
+                startSec = Math.max(8 * 3600, slotSeconds - 720);
+                bookingObj = {
+                  pin: citizenSetupConfig.pin,
+                  slotLabel: slot.label,
+                  slotSeconds,
+                  kind: citizenSetupConfig.bookingKind,
+                  categoryId: citizenSetupConfig.bookingCategoryId,
+                  chainId: citizenSetupConfig.bookingChainId,
+                  redeemed: false
+                };
+              } else {
+                const preset = CITIZEN_WALKIN_PRESETS.find(p => p.id === citizenSetupConfig.walkinPreset) || CITIZEN_WALKIN_PRESETS[0];
+                startSec = preset.hour * 3600 + preset.minute * 60;
+                if (preset.waveKey === 'RUSH') {
+                  initCount = 9;
+                  initWave = TRAFFIC_WAVES.RUSH;
+                } else if (preset.waveKey === 'CALM') {
+                  initCount = 4;
+                  initWave = TRAFFIC_WAVES.CALM;
+                }
+              }
+
               let initQ = [];
-              for (let i = 0; i < 6; i++) {
+              for (let i = 0; i < initCount; i++) {
                 initQ = enqueueCustomer(initQ, generateCustomer({ currentDay: 1, unlockedCategories: ALL_CATEGORY_IDS }));
               }
+              const savedOfficeRep = getSavedOfficeReputation(office.id);
+
+              setActiveBooking(bookingObj);
+              setActiveCitizenChain(null);
+              setRatingTerminalData(null);
+              setPrintedTicketPreview(null);
+              setKioskView('home');
+              citizenVisitCanceledRef.current = false;
               setDailyEventBannerDismissed(false);
               setGameState('playing');
               setSpeed(1);
               setSimState({
-                time: 8 * 3600,
+                time: startSec,
                 day: 1,
                 money: 0,
-                reputation: 90,
+                reputation: savedOfficeRep,
                 desks: generatedDesks,
                 queue: initQ,
                 guards: 1,
@@ -2028,7 +2370,7 @@
                 serverFixTimer: 0,
                 coffeeBoostLeft: 0,
                 autoCoffeeUnlocked: false,
-                currentWave: TRAFFIC_WAVES.STEADY,
+                currentWave: initWave,
                 waveTimer: 1200,
                 endOfDaySummary: null,
                 dailyEvent: null,
@@ -2052,7 +2394,12 @@
               setGameMenuOpen(false);
               setNotificationsOpen(false);
               setSetupConfig(prev => ({ ...prev, openHour: 8, closeHour: 16 }));
-              addNotification(`Üdvözöljük! Helyszín: ${office.name} (${office.address}).`, "info");
+              addNotification(
+                bookingObj
+                  ? `Üdvözöljük (${office.name})! Nyissa meg a Kioszkot és üsse be az E-Időpont PIN-kódját (${bookingObj.pin})!`
+                  : `Üdvözöljük (${office.name})! Nyissa meg a Sorszámhúzó Kioszkot és válasszon ügyet vagy többablakos láncot!`,
+                "info"
+              );
               return;
             }
 
@@ -2225,6 +2572,13 @@
             setGameState('menu');
             setSpeed(0);
             setMyActiveTicket(null);
+            setActiveCitizenChain(null);
+            setActiveBooking(null);
+            setRatingTerminalData(null);
+            setPassportModalOpen(false);
+            setPrintedTicketPreview(null);
+            setKioskView('home');
+            citizenVisitCanceledRef.current = false;
             setExitModalOpen(false);
             setGameMenuOpen(false);
             setNotificationsOpen(false);
@@ -2232,7 +2586,154 @@
             if (bgmRef.current) bgmRef.current.pause();
           };
 
-          const handleDrawTicket = (category, subCase) => {
+          const getSavedOfficeReputation = (officeId) => {
+            if (!officeId) return 90;
+            try {
+              const raw = localStorage.getItem('kormanyablak_office_ratings_v1');
+              const parsed = raw ? JSON.parse(raw) : {};
+              if (parsed && typeof parsed[officeId] === 'number') {
+                return Math.max(0, Math.min(100, Math.round(parsed[officeId])));
+              }
+            } catch (err) {}
+            return 90;
+          };
+
+          const saveOfficeReputation = (officeId, rep) => {
+            if (!officeId) return;
+            try {
+              const raw = localStorage.getItem('kormanyablak_office_ratings_v1');
+              const parsed = (raw ? JSON.parse(raw) : {}) || {};
+              parsed[officeId] = Math.max(0, Math.min(100, Math.round(rep)));
+              localStorage.setItem('kormanyablak_office_ratings_v1', JSON.stringify(parsed));
+            } catch (err) {}
+          };
+
+          const openLanguageEasterEgg = (lang = 'EN') => {
+            setEasterEggLang(lang);
+            setEnglishModalOpen(true);
+          };
+
+          const openKiosk = (initialView = 'home') => {
+            setSelectedCategory(null);
+            setKioskPinInput('');
+            setKioskPinError('');
+            setPrintedTicketPreview(null);
+            setKioskView(initialView);
+            setTicketModalOpen(true);
+          };
+
+          const awardCitizenProgress = ({ stampsToAward = [], trophyIds = [], addVisit = false, addRating = false, officeName = '' }) => {
+            const current = citizenPassportRef.current || createDefaultCitizenPassport();
+            const nextStamps = { ...(current.stamps || {}) };
+            const nextTrophies = [...(current.trophies || [])];
+            const newStampTitles = [];
+            const newTrophyTitles = [];
+
+            for (const sKey of stampsToAward) {
+              const prevEntry = nextStamps[sKey];
+              if (!prevEntry) {
+                const meta = CITIZEN_STAMP_META.find(m => m.key === sKey);
+                if (meta) newStampTitles.push(meta.title);
+              }
+              nextStamps[sKey] = {
+                count: (prevEntry?.count || 0) + 1,
+                firstAt: prevEntry?.firstAt || new Date().toISOString(),
+                lastOffice: officeName || prevEntry?.lastOffice || ''
+              };
+            }
+
+            for (const tId of trophyIds) {
+              if (!nextTrophies.includes(tId)) {
+                nextTrophies.push(tId);
+                const tMeta = CITIZEN_TROPHIES.find(t => t.id === tId);
+                if (tMeta) newTrophyTitles.push(tMeta.title);
+              }
+            }
+
+            const nextPassport = {
+              ...current,
+              stamps: nextStamps,
+              trophies: nextTrophies,
+              totalVisits: (current.totalVisits || 0) + (addVisit ? 1 : 0),
+              ratingsGiven: (current.ratingsGiven || 0) + (addRating ? 1 : 0)
+            };
+            citizenPassportRef.current = nextPassport;
+            setCitizenPassport(nextPassport);
+            try {
+              localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(nextPassport));
+            } catch (err) {}
+            return { newStampTitles, newTrophyTitles };
+          };
+
+          const handleExportPassportJson = () => {
+            try {
+              let officeRatings = {};
+              try {
+                const rawRatings = localStorage.getItem('kormanyablak_office_ratings_v1');
+                if (rawRatings) officeRatings = JSON.parse(rawRatings) || {};
+              } catch (e) {}
+              const payload = {
+                type: 'kormanyablak_citizen_passport',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                citizenPassport,
+                officeRatings
+              };
+              const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `allampolgari_utlevel_${(citizenPassport.passportId || 'hu').toLowerCase().replace(/[^a-z0-9]/g, '_')}.json`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+              addNotification('Állampolgári Útlevél exportálva (.json).', 'success');
+            } catch (err) {
+              addNotification('Hiba történt az Útlevél mentésekor!', 'error');
+            }
+          };
+
+          const handleImportPassportJson = (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              try {
+                const parsed = JSON.parse(ev.target.result);
+                const incoming = parsed.citizenPassport || parsed;
+                if (!incoming || typeof incoming !== 'object' || typeof incoming.stamps !== 'object') {
+                  throw new Error('Érvénytelen útlevél fájl.');
+                }
+                const merged = {
+                  ...createDefaultCitizenPassport(),
+                  ...incoming,
+                  stamps: incoming.stamps || {},
+                  trophies: Array.isArray(incoming.trophies) ? incoming.trophies : []
+                };
+                citizenPassportRef.current = merged;
+                setCitizenPassport(merged);
+                localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(merged));
+                if (parsed.officeRatings && typeof parsed.officeRatings === 'object') {
+                  try {
+                    const prevRatings = JSON.parse(localStorage.getItem('kormanyablak_office_ratings_v1') || '{}') || {};
+                    localStorage.setItem('kormanyablak_office_ratings_v1', JSON.stringify({ ...prevRatings, ...parsed.officeRatings }));
+                  } catch (err) {}
+                }
+                addNotification('Állampolgári Útlevél sikeresen betöltve!', 'success');
+              } catch (err) {
+                setSystemAlert({
+                  title: 'Hibás Útlevél-fájl',
+                  message: 'A kiválasztott fájl nem érvényes Állampolgári Útlevél (.json)!',
+                  type: 'error'
+                });
+              }
+            };
+            reader.readAsText(file);
+          };
+
+          const handleDrawTicket = (category, subCase, options = {}) => {
+            const { hasAppointment = false, chainId = null, chainStepIndex = null } = options;
             if (myActiveTicket && myActiveTicket.status !== 'finished') {
               addNotification(`Már van aktív sorszáma (${myActiveTicket.ticket})!`, "error");
               setTicketModalOpen(false);
@@ -2240,22 +2741,24 @@
               return;
             }
             const ticketNum = Math.floor(Math.random() * (category.rangeEnd - category.rangeStart + 1)) + category.rangeStart;
+            const ticketStr = hasAppointment ? `E-${ticketNum}` : `${ticketNum}`;
             const baseTimeNeeded = Math.floor(Math.random() * (subCase.maxTime - subCase.minTime + 1)) + subCase.minTime;
 
             const playerCustomer = {
-              id: `player-${ticketNum}-${Date.now()}-${customerSeqRef.current++}`,
-              ticket: `${ticketNum}`,
+              id: `player-${ticketStr}-${Date.now()}-${customerSeqRef.current++}`,
+              ticket: ticketStr,
+              categoryId: category.id,
               categoryName: category.name,
               type: {
                 name: subCase.name,
                 minTime: subCase.minTime,
                 maxTime: subCase.maxTime,
-                baseReward: subCase.baseReward
+                baseReward: Math.round(subCase.baseReward * (hasAppointment ? 1.35 : 1.0))
               },
               timeNeeded: baseTimeNeeded,
               originalTimeNeeded: baseTimeNeeded,
               isProblematic: false,
-              hasAppointment: false,
+              hasAppointment,
               hasMissingDoc: false,
               docPending: false,
               docTriggered: false,
@@ -2264,36 +2767,240 @@
               isPlayerTicket: true
             };
 
+            const queueBefore = hasAppointment
+              ? simStateRef.current.queue.filter(c => c.hasAppointment).length
+              : simStateRef.current.queue.length;
+            const currentWaveKey = simStateRef.current.currentWave?.key || 'STEADY';
+            const nowTime = simStateRef.current.time;
+
             setSimState(prev => ({
               ...prev,
-              queue: [...prev.queue, playerCustomer]
+              queue: enqueueCustomer(prev.queue, playerCustomer)
             }));
+
+            citizenVisitCanceledRef.current = false;
 
             setMyActiveTicket({
               customerId: playerCustomer.id,
-              ticket: `${ticketNum}`,
+              ticket: ticketStr,
+              categoryId: category.id,
               categoryName: category.name,
               caseName: subCase.name,
-              joinedTime: simState.time,
+              joinedTime: nowTime,
               elapsedTime: 0,
               status: 'waiting',
-              calledAtDesk: null
+              calledAtDesk: null,
+              servedByClerk: null,
+              hasAppointment,
+              chainId,
+              chainStepIndex,
+              drawnWaveKey: currentWaveKey
             });
 
-            setTicketModalOpen(false);
             setSelectedCategory(null);
-            addNotification(`Sorszám sikeresen kihúzva: ${ticketNum}. Kérjük, várakozzon!`, 'success');
+            setPrintedTicketPreview({
+              ticket: ticketStr,
+              categoryName: category.name,
+              caseName: subCase.name,
+              joinedTime: nowTime,
+              queueBefore,
+              hasAppointment
+            });
+            setKioskView('printing');
+            playChime();
+            addNotification(`Sorszám kiadva: ${ticketStr} (${hasAppointment ? 'E-Időpont elsőbbségi' : 'Helyszíni várakozás'}).`, 'success');
+          };
+
+          const handleStartChain = (chain, hasAppointment = false) => {
+            if (!chain || !chain.steps?.length) return;
+            const step = chain.steps[0];
+            const cat = CATEGORIES.find(c => c.id === step.categoryId) || CATEGORIES[0];
+            const subCase = {
+              name: step.subCaseName,
+              minTime: step.minTime || 180,
+              maxTime: step.maxTime || 320,
+              baseReward: step.baseReward || 2400
+            };
+            setActiveCitizenChain({
+              chainId: chain.id,
+              stepIndex: 0,
+              usedAppointment: hasAppointment,
+              lastHandover: null
+            });
+            handleDrawTicket(cat, subCase, { hasAppointment, chainId: chain.id, chainStepIndex: 0 });
+          };
+
+          const handleContinueChain = () => {
+            const chainState = activeCitizenChainRef.current;
+            if (!chainState) return;
+            const chain = CITIZEN_CASE_CHAINS.find(c => c.id === chainState.chainId);
+            if (!chain) return;
+            const stepIdx = chainState.stepIndex || 0;
+            const step = chain.steps[stepIdx];
+            if (!step) return;
+            const cat = CATEGORIES.find(c => c.id === step.categoryId) || CATEGORIES[0];
+            const subCase = {
+              name: step.subCaseName,
+              minTime: step.minTime || 180,
+              maxTime: step.maxTime || 320,
+              baseReward: step.baseReward || 2400
+            };
+            handleDrawTicket(cat, subCase, { hasAppointment: false, chainId: chain.id, chainStepIndex: stepIdx });
+          };
+
+          const handleRedeemEAppointment = () => {
+            const booking = activeBookingRef.current;
+            const enteredDigits = (kioskPinInput || '').replace(/\D/g, '');
+            const expectedDigits = (booking?.pin || '').replace(/\D/g, '');
+            if (!booking || booking.redeemed) {
+              setKioskPinError('Nincs aktív, még be nem váltott E-Időpont foglalás ehhez a látogatáshoz.');
+              return;
+            }
+            if (enteredDigits.length !== 6 || enteredDigits !== expectedDigits) {
+              setKioskPinError(`Érvénytelen PIN-kód! Kérjük, pontosan üsse be a 6 jegyű KAÜ kódot (${booking.pin}).`);
+              return;
+            }
+            const nowTime = simStateRef.current.time;
+            const diffSec = nowTime - booking.slotSeconds;
+            if (diffSec < -1800) {
+              setKioskPinError(`Még korán érkezett! A(z) ${booking.slotLabel} idősáv leghamarabb 30 perccel előtte aktiválható.`);
+              return;
+            }
+            const isOnTime = diffSec <= 1200;
+            setActiveBooking(prev => prev ? { ...prev, redeemed: true } : prev);
+            setKioskPinError('');
+
+            if (!isOnTime) {
+              addNotification('Több mint 20 percet késett: az E-Időpont elsőbbsége lejárt, normál sorszámot kapott!', 'error');
+            }
+
+            if (booking.kind === 'chain') {
+              const chain = CITIZEN_CASE_CHAINS.find(c => c.id === booking.chainId) || CITIZEN_CASE_CHAINS[0];
+              handleStartChain(chain, isOnTime);
+            } else {
+              const cat = CATEGORIES.find(c => c.id === booking.categoryId) || CATEGORIES[0];
+              const subCase = cat.cases[Math.floor(Math.random() * cat.cases.length)];
+              handleDrawTicket(cat, subCase, { hasAppointment: isOnTime });
+            }
+          };
+
+          const handlePlayerTicketFinished = (finishedTicket) => {
+            if (!finishedTicket || gameMode !== 'customer') return;
+            const officeName = setupConfigRef.current.selectedOffice?.name || 'Kormányablak';
+            const closeHourSec = (setupConfigRef.current.closeHour || 16) * 3600;
+            const stampsToAward = [];
+            if (finishedTicket.categoryId) {
+              stampsToAward.push(`cat_${finishedTicket.categoryId}`);
+            }
+
+            const chain = finishedTicket.chainId
+              ? CITIZEN_CASE_CHAINS.find(c => c.id === finishedTicket.chainId)
+              : null;
+            const stepIdx = finishedTicket.chainStepIndex || 0;
+
+            if (chain && stepIdx < chain.steps.length - 1) {
+              const completedStep = chain.steps[stepIdx];
+              const nextStepIdx = stepIdx + 1;
+              awardCitizenProgress({ stampsToAward, officeName });
+              setActiveCitizenChain(prev => ({
+                chainId: chain.id,
+                stepIndex: nextStepIdx,
+                usedAppointment: prev?.usedAppointment || !!finishedTicket.hasAppointment,
+                lastHandover: completedStep.clerkHandover
+              }));
+              addNotification(`${completedStep.clerkHandover} Nyissa meg a Kioszkot a(z) ${nextStepIdx + 1}. sorszámhoz!`, 'info');
+              return;
+            }
+
+            const trophyIds = [];
+            if (chain && stepIdx >= chain.steps.length - 1) {
+              stampsToAward.push(`chain_${chain.id}`);
+              trophyIds.push('chain_master');
+            }
+            if ((finishedTicket.finishedAt || 0) >= closeHourSec - 1800 || (finishedTicket.joinedTime || 0) >= closeHourSec - 2400) {
+              trophyIds.push('last_minute_entry');
+            }
+            if (!citizenVisitCanceledRef.current) {
+              trophyIds.push('paperwork_perfection');
+            }
+            if (
+              finishedTicket.finishedWaveKey === 'RUSH' ||
+              finishedTicket.finishedWaveKey === 'BUS_ARRIVED' ||
+              finishedTicket.drawnWaveKey === 'RUSH' ||
+              finishedTicket.drawnWaveKey === 'BUS_ARRIVED'
+            ) {
+              trophyIds.push('monday_rush_survivor');
+            }
+            if (finishedTicket.hasAppointment || activeCitizenChainRef.current?.usedAppointment) {
+              trophyIds.push('e_appointment_pro');
+            }
+
+            const rewardRes = awardCitizenProgress({ stampsToAward, trophyIds, addVisit: true, officeName });
+            setActiveCitizenChain(null);
+            setSpeed(0);
+            setRatingTerminalData({
+              ticket: finishedTicket.ticket,
+              officeId: setupConfigRef.current.selectedOffice?.id || null,
+              officeName,
+              deskId: finishedTicket.finishedAtDesk || 1,
+              clerkName: finishedTicket.finishedClerk || 'Ügyintéző',
+              newStamps: rewardRes.newStampTitles,
+              newTrophies: rewardRes.newTrophyTitles,
+              submitted: false
+            });
+          };
+
+          const handleSubmitOfficeRating = (ratingType) => {
+            if (!ratingTerminalData || ratingTerminalData.submitted) return;
+            const beforeRep = Math.round(simStateRef.current.reputation || 90);
+            const delta = ratingType === 'happy'
+              ? 4
+              : ratingType === 'sad'
+              ? -6
+              : (beforeRep < 70 ? 1 : 0);
+            const afterRep = Math.max(0, Math.min(100, beforeRep + delta));
+
+            setSimState(prev => ({
+              ...prev,
+              reputation: afterRep
+            }));
+            saveOfficeReputation(ratingTerminalData.officeId, afterRep);
+            const tRes = awardCitizenProgress({
+              trophyIds: ['terminal_rater'],
+              addRating: true,
+              officeName: ratingTerminalData.officeName
+            });
+            setRatingTerminalData(prev => prev ? {
+              ...prev,
+              submitted: true,
+              beforeRep,
+              afterRep,
+              delta,
+              newTrophies: [...new Set([...(prev.newTrophies || []), ...(tRes.newTrophyTitles || [])])]
+            } : null);
+            addNotification(
+              `Értékelése rögzítve! ${ratingTerminalData.officeName} hírneve: ${beforeRep}% → ${afterRep}% (${delta >= 0 ? `+${delta}%` : `${delta}%`}).`,
+              delta < 0 ? 'error' : 'success'
+            );
           };
 
           const handleCancelTicket = () => {
             if (!myActiveTicket) return;
             const targetId = myActiveTicket.customerId;
+            citizenVisitCanceledRef.current = true;
+            const wasChain = !!myActiveTicket.chainId;
             setSimState(prev => ({
               ...prev,
               queue: prev.queue.filter(c => targetId ? c.id !== targetId : !c.isPlayerTicket)
             }));
             setMyActiveTicket(null);
-            addNotification("Érvénytelenítette sorszámát és elhagyta a várótermet.", "info");
+            if (wasChain) setActiveCitizenChain(null);
+            addNotification(
+              wasChain
+                ? 'Megszakította a többlépcsős ügyintézési láncot és elhagyta a várótermet.'
+                : 'Érvénytelenítette sorszámát és elhagyta a várótermet.',
+              'info'
+            );
           };
 
           const buildClerkEvaluation = (cStats) => {
@@ -2941,6 +3648,8 @@
                 playChime();
               } else if (ev.type === 'ticket') {
                 setMyActiveTicket(ev.ticket);
+              } else if (ev.type === 'playerTicketFinished') {
+                handlePlayerTicketFinished(ev.ticket);
               } else if (ev.type === 'unlockAchievement') {
                 unlockAchievement(ev.id);
               } else if (ev.type === 'clerkShiftEnd') {
@@ -3448,10 +4157,21 @@
                         if (isThisPlayer) {
                           updatedActiveTicket.status = 'finished';
                           updatedActiveTicket.calledAtDesk = null;
+                          const clerkLabel = updatedDesk.clerk?.name || `${updatedDesk.id}. sz. Ügyintéző`;
                           tickEventsRef.current.push({
                             type: 'notify',
-                            msg: `Ügyintézése (${cust.ticket}) sikeresen lezárult!`,
+                            msg: `Ügyintézése (${cust.ticket}) sikeresen lezárult a(z) ${updatedDesk.id}. sz. ablaknál (${clerkLabel})!`,
                             level: 'success'
+                          });
+                          tickEventsRef.current.push({
+                            type: 'playerTicketFinished',
+                            ticket: {
+                              ...updatedActiveTicket,
+                              finishedAt: newState.time,
+                              finishedAtDesk: updatedDesk.id,
+                              finishedClerk: clerkLabel,
+                              finishedWaveKey: newState.currentWave?.key || 'STEADY'
+                            }
                           });
                         }
 
@@ -3570,6 +4290,7 @@
                       if (isThisPlayer) {
                         updatedActiveTicket.status = 'called';
                         updatedActiveTicket.calledAtDesk = updatedDesk.id;
+                        updatedActiveTicket.servedByClerk = updatedDesk.clerk?.name || `${updatedDesk.id}. sz. Ügyintéző`;
                         tickEventsRef.current.push({
                           type: 'notify',
                           msg: `Kérjük, fáradjon a(z) ${updatedDesk.id}. sz. ablakhoz! (${nextCust.ticket})`,
@@ -3843,12 +4564,377 @@
             );
           };
 
+          const EnglishEasterEggModal = () => {
+            if (!englishModalOpen) return null;
+            const isGerman = easterEggLang === 'DE';
+            return (
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-[60] animate-fade-in">
+                <div className="bg-white border-t-4 border-red-600 rounded w-full max-w-md overflow-hidden shadow-2xl">
+                  <div className="p-4 bg-red-600 text-white flex justify-between items-center">
+                    <div className="flex items-center gap-2 font-extrabold text-sm">
+                      <i className="fa-solid fa-language"></i>
+                      <span>{isGerman ? 'FEHLER 404 — KEIN NÉMET AVAILABLE' : 'ERROR 404 — NO ÁNGOL AVAILABLE'}</span>
+                    </div>
+                    <button onClick={() => setEnglishModalOpen(false)} className="text-white hover:opacity-80">
+                      <i className="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                  <div className="p-5 space-y-3 text-sm text-slate-700 leading-relaxed">
+                    <p className="font-bold text-slate-900">
+                      {isGerman ? 'Sehr geehrter Staatsbürger!' : 'Dear Citizen!'}
+                    </p>
+                    <p>
+                      {isGerman ? (
+                        <>Das deutsche Sprachmodul ist <em>momentan nem üzemel</em>, weil der einzige Kollege mit német nyelvvizsga hat <strong>továbbképzés</strong> (oder sucht az alagsorban bélyegzőpárnát).</>
+                      ) : (
+                        <>The English language module is <em>momentan under konstruksön</em>, because the only colleague who speaks ángol is currently on <strong>betegszabadság</strong> (or went to the posta for illetékbélyeg).</>
+                      )}
+                    </p>
+                    <p className="text-xs bg-amber-50 border border-amber-300 p-2.5 rounded text-amber-900">
+                      {isGerman
+                        ? 'Bitte kommen Sie vissza jövő kedden zwischen 08:15 und 08:20 mit einem magyar tolmács! Danke schön a megértést!'
+                        : 'Please bring a Hungarian-speaking rokon, or try again next kedd between 08:15 and 08:20! Köszönjük the understanding!'}
+                    </p>
+                    <div className="pt-2 flex justify-end">
+                      <button
+                        onClick={() => setEnglishModalOpen(false)}
+                        className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-4 rounded"
+                      >
+                        {isGerman ? 'Rendben, maradok a Magyarnál' : 'Okay, maradok a Magyarnál'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          };
+
+          const CitizenPassportModal = () => {
+            if (!passportModalOpen) return null;
+            const stamps = citizenPassport.stamps || {};
+            const trophies = citizenPassport.trophies || [];
+            const stampEntries = Object.keys(stamps).length;
+            return (
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-[60] animate-fade-in">
+                <div className="bg-white border-t-4 border-[#7f1d1d] rounded-lg w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+                  <div className="p-4 bg-gradient-to-r from-[#5c0f1d] via-[#7f1d1d] to-[#991b1b] text-amber-100 flex justify-between items-start gap-3 shrink-0 border-b-2 border-amber-400">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center shrink-0 shadow">
+                        <AltCoatOfArmsIcon className="w-5 h-8" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-amber-300">
+                          Állampolgári Útlevél és Pecsétfüzet
+                        </h3>
+                        <div className="text-[11px] text-amber-100/90 flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 font-mono">
+                          <span>Okmányszám: <strong className="text-white">{citizenPassport.passportId}</strong></span>
+                          <span>• Pecsétek: <strong className="text-white">{stampEntries}/{TOTAL_CITIZEN_STAMPS}</strong></span>
+                          <span>• Trófeák: <strong className="text-white">{trophies.length}/{CITIZEN_TROPHIES.length}</strong></span>
+                        </div>
+                      </div>
+                    </div>
+                    <button onClick={() => setPassportModalOpen(false)} className="w-8 h-8 rounded hover:bg-white/15 flex items-center justify-center text-amber-100 shrink-0">
+                      <i className="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+
+                  <div className="bg-amber-50/70 border-b border-amber-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+                    <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+                      <span className="font-bold text-slate-600 whitespace-nowrap">Tulajdonos neve:</span>
+                      <input
+                        type="text"
+                        maxLength={40}
+                        value={citizenPassport.holderName || ''}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setCitizenPassport(prev => {
+                            const updated = { ...prev, holderName: val };
+                            try { localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(updated)); } catch (err) {}
+                            return updated;
+                          });
+                        }}
+                        className="bg-white border border-slate-300 rounded px-2 py-1 text-xs font-extrabold text-slate-800 flex-1 min-w-0 max-w-[220px]"
+                      />
+                    </div>
+                    <div className="flex items-center gap-3 text-[11px] font-mono text-slate-600">
+                      <span>Lezárt ügy: <strong>{citizenPassport.totalVisits || 0}</strong></span>
+                      <span>Értékelés: <strong>{citizenPassport.ratingsGiven || 0}</strong></span>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 overflow-y-auto p-4 bg-[#fcfaf5] space-y-5 scrollbar-thin">
+                    <div>
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#7f1d1d] mb-2.5 flex items-center justify-between">
+                        <span><i className="fa-solid fa-stamp mr-1.5"></i>Gyűjthető Hatósági Pecsétek</span>
+                        <span className="font-mono">{stampEntries} / {TOTAL_CITIZEN_STAMPS}</span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                        {CITIZEN_STAMP_META.map(meta => {
+                          const rec = stamps[meta.key];
+                          const colorMap = {
+                            blue: 'border-mo-blue text-mo-blue bg-blue-50/80',
+                            emerald: 'border-emerald-700 text-emerald-800 bg-emerald-50/80',
+                            indigo: 'border-indigo-700 text-indigo-800 bg-indigo-50/80'
+                          };
+                          return (
+                            <div
+                              key={meta.key}
+                              className={`rounded-lg border p-2.5 flex flex-col items-center justify-center text-center min-h-[104px] transition-all ${
+                                rec
+                                  ? 'bg-white border-amber-400 shadow-sm'
+                                  : 'bg-slate-100/80 border-dashed border-slate-300 opacity-65'
+                              }`}
+                            >
+                              {rec ? (
+                                <div className={`passport-stamp w-14 h-14 rounded-full border-2 flex flex-col items-center justify-center p-1 mb-1 ${colorMap[meta.color] || colorMap.blue}`}>
+                                  <i className={`fa-solid ${meta.icon} text-xs`}></i>
+                                  <span className="text-[8px] font-black uppercase leading-none mt-0.5">{meta.shortCode}</span>
+                                  <span className="text-[7px] font-mono font-bold mt-0.5">{rec.count}×</span>
+                                </div>
+                              ) : (
+                                <div className="w-12 h-12 rounded-full border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400 mb-1">
+                                  <i className="fa-solid fa-lock text-xs"></i>
+                                </div>
+                              )}
+                              <div className="text-[10px] font-extrabold text-slate-800 leading-tight">{meta.title}</div>
+                              {rec?.lastOffice && (
+                                <div className="text-[8px] text-slate-500 truncate max-w-full mt-0.5">{rec.lastOffice}</div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-amber-200">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-2.5 flex items-center justify-between">
+                        <span><i className="fa-solid fa-medal mr-1.5 text-amber-600"></i>Ügyfélszolgálati Bravúr-Trófeák</span>
+                        <span className="font-mono">{trophies.length} / {CITIZEN_TROPHIES.length}</span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {CITIZEN_TROPHIES.map(tr => {
+                          const hasIt = trophies.includes(tr.id);
+                          return (
+                            <div
+                              key={tr.id}
+                              className={`p-2.5 rounded-lg border flex items-start gap-2.5 ${
+                                hasIt
+                                  ? 'bg-gradient-to-br from-amber-50 to-emerald-50 border-amber-400 shadow-sm'
+                                  : 'bg-white border-slate-200 opacity-70'
+                              }`}
+                            >
+                              <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
+                                hasIt ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-slate-100 text-slate-400 border-slate-300'
+                              }`}>
+                                <i className={`fa-solid ${hasIt ? tr.icon : 'fa-lock'} text-sm`}></i>
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="text-xs font-extrabold text-slate-900 truncate">{tr.title}</span>
+                                  <span className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${hasIt ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
+                                    {hasIt ? '✓ Megvan' : 'Zárolt'}
+                                  </span>
+                                </div>
+                                <p className="text-[10px] text-slate-600 mt-0.5 leading-snug">{tr.desc}</p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-3 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        onClick={handleExportPassportJson}
+                        className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-3 rounded flex items-center gap-1.5"
+                      >
+                        <i className="fa-solid fa-download"></i> Útlevél mentése (.json)
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (passportFileInputRef.current) {
+                            passportFileInputRef.current.value = '';
+                            passportFileInputRef.current.click();
+                          }
+                        }}
+                        className="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs py-1.5 px-3 rounded flex items-center gap-1.5"
+                      >
+                        <i className="fa-solid fa-upload"></i> Betöltés (.json)
+                      </button>
+                    </div>
+                    <button
+                      onClick={() => setPassportModalOpen(false)}
+                      className="bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs py-1.5 px-4 rounded"
+                    >
+                      Bezárás
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          };
+
+          const RatingTerminalModal = () => {
+            if (!ratingTerminalData) return null;
+            const d = ratingTerminalData;
+            return (
+              <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-[60] animate-fade-in">
+                <div className="kiosk-bezel w-full max-w-lg rounded-2xl p-3 text-slate-100 shadow-2xl">
+                  <div className="flex items-center justify-between pb-2 px-1">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-300">
+                      KORMÁNYABLAK • ÜGYFÉL-ELÉGEDETTSÉGI TERMINÁL
+                    </span>
+                    <button
+                      onClick={() => { setRatingTerminalData(null); setSpeed(1); }}
+                      className="w-6 h-6 rounded-full bg-slate-700 hover:bg-red-600 text-white flex items-center justify-center text-xs"
+                      title="Kihagyás és folytatás"
+                    >
+                      <i className="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+
+                  <div className="bg-white text-slate-800 rounded-xl border-2 border-slate-900 overflow-hidden">
+                    <div className="bg-gradient-to-r from-mo-blue to-sky-700 text-white px-4 py-3 flex items-center justify-between gap-2">
+                      <div>
+                        <div className="text-xs font-extrabold uppercase tracking-wide">Ügyintézés Lezárva ({d.ticket})</div>
+                        <div className="text-[11px] text-sky-100 mt-0.5">
+                          {d.officeName} • {d.deskId}. ablak ({d.clerkName})
+                        </div>
+                      </div>
+                      <span className="bg-white/15 border border-white/30 px-2.5 py-1 rounded text-xs font-mono font-extrabold">
+                        Hírnév: {simState.reputation}%
+                      </span>
+                    </div>
+
+                    <div className="p-4 space-y-4">
+                      {(d.newStamps?.length > 0 || d.newTrophies?.length > 0) && (
+                        <div className="bg-amber-50 border border-amber-300 rounded-lg p-3 space-y-1.5 text-xs">
+                          <div className="font-extrabold text-amber-950 flex items-center gap-1.5">
+                            <i className="fa-solid fa-passport text-red-700"></i>
+                            <span>Új bejegyzések az Állampolgári Útlevélbe!</span>
+                          </div>
+                          {d.newStamps?.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                              {d.newStamps.map((st, idx) => (
+                                <span key={idx} className="bg-white border border-amber-300 text-mo-blue font-extrabold text-[10px] px-2 py-0.5 rounded-full">
+                                  ✓ Pecsét: {st}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {d.newTrophies?.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                              {d.newTrophies.map((tr, idx) => (
+                                <span key={idx} className="bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold text-[10px] px-2 py-0.5 rounded-full">
+                                  ★ Trófea: {tr}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {!d.submitted ? (
+                        <div className="space-y-3 text-center">
+                          <div>
+                            <h4 className="text-sm font-extrabold text-slate-900 uppercase">
+                              Hogyan értékelné a mai kiszolgálást?
+                            </h4>
+                            <p className="text-[11px] text-slate-500 mt-0.5">
+                              Szavazata közvetlenül módosítja ezen Kormányablak országos hírnevét!
+                            </p>
+                          </div>
+
+                          <div className="grid grid-cols-3 gap-2.5 pt-1">
+                            <button
+                              onClick={() => handleSubmitOfficeRating('happy')}
+                              className="rating-dome-btn bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl p-3 flex flex-col items-center gap-1.5 border-2 border-emerald-700"
+                            >
+                              <i className="fa-regular fa-face-smile text-3xl sm:text-4xl"></i>
+                              <span className="text-xs font-extrabold">Elégedett</span>
+                              <span className="text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">+4% hírnév</span>
+                            </button>
+
+                            <button
+                              onClick={() => handleSubmitOfficeRating('neutral')}
+                              className="rating-dome-btn bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-xl p-3 flex flex-col items-center gap-1.5 border-2 border-amber-600"
+                            >
+                              <i className="fa-regular fa-face-meh text-3xl sm:text-4xl"></i>
+                              <span className="text-xs font-extrabold">Semleges</span>
+                              <span className="text-[10px] font-mono bg-black/15 px-1.5 py-0.5 rounded">0% / +1%</span>
+                            </button>
+
+                            <button
+                              onClick={() => handleSubmitOfficeRating('sad')}
+                              className="rating-dome-btn bg-red-600 hover:bg-red-700 text-white rounded-xl p-3 flex flex-col items-center gap-1.5 border-2 border-red-800"
+                            >
+                              <i className="fa-regular fa-face-frown text-3xl sm:text-4xl"></i>
+                              <span className="text-xs font-extrabold">Elégedetlen</span>
+                              <span className="text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">-6% hírnév</span>
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="space-y-3 text-center animate-fade-in">
+                          <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-3">
+                            <div className="text-xs font-extrabold uppercase text-emerald-900">
+                              <i className="fa-solid fa-check-circle mr-1.5"></i>Köszönjük állampolgári visszajelzését!
+                            </div>
+                            <div className="text-sm font-mono font-black text-slate-800 mt-1">
+                              Hivatal hírneve: {d.beforeRep}% →{' '}
+                              <span className={d.delta > 0 ? 'text-emerald-700' : d.delta < 0 ? 'text-red-600' : 'text-amber-700'}>
+                                {d.afterRep}% ({d.delta >= 0 ? `+${d.delta}%` : `${d.delta}%`})
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <button
+                              onClick={() => { setRatingTerminalData(null); setPassportModalOpen(true); }}
+                              className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded"
+                            >
+                              <i className="fa-solid fa-passport mr-1 text-red-700"></i> Útlevél
+                            </button>
+                            <button
+                              onClick={() => { setRatingTerminalData(null); setSpeed(1); openKiosk('home'); }}
+                              className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-3 rounded"
+                            >
+                              <i className="fa-solid fa-ticket mr-1"></i> Újabb ügy
+                            </button>
+                            <button
+                              onClick={confirmExitToMenu}
+                              className="bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs py-2 px-3 rounded"
+                            >
+                              <i className="fa-solid fa-door-open mr-1"></i> Kilépés
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          };
+
           const HiddenFileInput = () => (
             <input
               ref={fileInputRef}
               type="file"
               accept=".json,application/json"
               onChange={handleLoadGameFromFile}
+              className="hidden"
+            />
+          );
+
+          const PassportFileInput = () => (
+            <input
+              ref={passportFileInputRef}
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImportPassportJson}
               className="hidden"
             />
           );
@@ -4124,6 +5210,17 @@
                         {unlockedAchievements.length}/{ACHIEVEMENTS.length}
                       </span>
                     </button>
+                    <button
+                      onClick={() => setPassportModalOpen(true)}
+                      className="w-full mt-2 bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 font-bold text-xs py-2 px-3 rounded shadow-sm flex items-center justify-between gap-2 transition-colors"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <i className="fa-solid fa-passport text-red-700"></i> Állampolgári Útlevél
+                      </span>
+                      <span className="font-mono text-[10px] bg-red-200/70 text-red-950 px-1.5 py-0.5 rounded font-extrabold">
+                        {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
+                      </span>
+                    </button>
                   </div>
 
                   <nav className="flex-1 overflow-y-auto py-2 px-3 space-y-0.5 text-[11px] font-extrabold text-slate-700">
@@ -4172,6 +5269,14 @@
                           <span className="font-mono text-[10px]">{unlockedAchievements.length}</span>
                         </button>
                         <button
+                          onClick={() => setPassportModalOpen(true)}
+                          title={`Állampolgári Útlevél (${Object.keys(citizenPassport.stamps || {}).length}/${TOTAL_CITIZEN_STAMPS})`}
+                          className="py-1.5 px-2 rounded text-xs border bg-red-50 hover:bg-red-100 text-red-900 border-red-300 font-bold flex items-center gap-1"
+                        >
+                          <i className="fa-solid fa-passport text-red-700"></i>
+                          <span className="font-mono text-[10px]">{Object.keys(citizenPassport.stamps || {}).length}</span>
+                        </button>
+                        <button
                           onClick={() => setA11yMode(prev => !prev)}
                           title="Akadálymentesített nézet"
                           className={`py-1.5 px-2.5 rounded text-xs border ${a11yMode ? 'bg-yellow-400 text-black border-black font-bold a11y-invert' : 'bg-slate-100 text-slate-700 border-slate-300'}`}
@@ -4199,7 +5304,7 @@
                       <div className="flex items-center gap-1">
                         <span className="w-7 h-7 rounded-full bg-mo-blue text-white flex items-center justify-center text-[11px] a11y-invert">HU</span>
                         <button
-                          onClick={() => setEnglishModalOpen(true)}
+                          onClick={() => openLanguageEasterEgg('EN')}
                           className="w-7 h-7 rounded-full hover:bg-slate-200 text-slate-600 flex items-center justify-center text-[11px] transition-colors"
                           title="English version"
                         >
@@ -4449,7 +5554,7 @@
                               <span>Állampolgári Vizit</span>
                             </div>
                             <p className="text-xs text-slate-600 leading-relaxed">
-                              Belépés látogatóként egy működő Kormányablakba: húzzon sorszámot és kövesse végig a várakozást!
+                              Lépjen be látogatóként: foglaljon E-Időpontot, végigvihet 3-ablakos ügyintézési láncokat, gyűjtsön Útlevél-pecséteket és értékeljen kilépéskor!
                             </p>
                           </button>
 
@@ -4486,45 +5591,12 @@
                   </div>
                 )}
 
-                {/* HUNGLISH EN FIGYELMEZTETŐ MODAL */}
-                {englishModalOpen && (
-                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                    <div className="bg-white border-t-4 border-red-600 rounded w-full max-w-md overflow-hidden shadow-2xl">
-                      <div className="p-4 bg-red-600 text-white flex justify-between items-center">
-                        <div className="flex items-center gap-2 font-extrabold text-sm">
-                          <i className="fa-solid fa-language"></i>
-                          <span>ERROR 404 — NO ÁNGOL AVAILABLE</span>
-                        </div>
-                        <button onClick={() => setEnglishModalOpen(false)} className="text-white hover:opacity-80">
-                          <i className="fa-solid fa-xmark"></i>
-                        </button>
-                      </div>
-                      <div className="p-5 space-y-3 text-sm text-slate-700 leading-relaxed">
-                        <p className="font-bold text-slate-900">
-                          Dear Citizen!
-                        </p>
-                        <p>
-                          The English language module is <em>momentan under konstruksön</em>, because the only colleague who speaks ángol is currently on <strong>betegszabadság</strong> (or went to the posta for illetékbélyeg).
-                        </p>
-                        <p className="text-xs bg-amber-50 border border-amber-300 p-2.5 rounded text-amber-900">
-                          Please bring a Hungarian-speaking rokon, or try again next kedd between 08:15 and 08:20! Köszönjük the understanding!
-                        </p>
-                        <div className="pt-2 flex justify-end">
-                          <button
-                            onClick={() => setEnglishModalOpen(false)}
-                            className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-4 rounded"
-                          >
-                            Okay, maradok a Magyarnál
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
+                <PassportFileInput />
                 <SzechenyiBadge />
                 <SystemAlertModal />
                 <AchievementsModal />
+                <CitizenPassportModal />
+                <EnglishEasterEggModal />
               </div>
             );
           }
@@ -4644,19 +5716,172 @@
                       </div>
                     )}
 
+                    {gameMode === 'customer' && (() => {
+                      const savedRep = getSavedOfficeReputation(setupConfig.selectedOffice?.id);
+                      return (
+                        <div className="bg-sky-50/70 border-2 border-mo-cyan rounded-lg p-4 space-y-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2.5">
+                            <div>
+                              <div className="text-xs font-extrabold text-mo-blue uppercase tracking-wide flex items-center gap-1.5">
+                                <i className="fa-solid fa-calendar-days text-mo-cyan"></i>
+                                <span>Belépési Mód — Helyszíni Sorszám vagy E-Időpont</span>
+                              </div>
+                              <div className="text-[11px] text-slate-600 mt-0.5">
+                                Kiválasztott hivatal hírneve: <strong className={`font-mono ${savedRep >= 75 ? 'text-emerald-700' : savedRep >= 45 ? 'text-amber-700' : 'text-red-700'}`}>{savedRep}%</strong>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setPassportModalOpen(true)}
+                              className="bg-white hover:bg-red-50 text-red-900 border border-red-300 px-2.5 py-1.5 rounded text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm"
+                            >
+                              <i className="fa-solid fa-passport text-red-700"></i>
+                              <span>Útlevél ({Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS} pecsét)</span>
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button
+                              type="button"
+                              onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'walkin' }))}
+                              className={`p-3 rounded-lg border-2 text-left transition-all ${
+                                citizenSetupConfig.mode === 'walkin'
+                                  ? 'bg-white border-mo-blue shadow-md a11y-invert'
+                                  : 'bg-white/60 border-slate-300 hover:border-mo-blue/60'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2 font-extrabold text-xs text-slate-800">
+                                <span><i className="fa-solid fa-person-walking mr-1.5 text-mo-blue"></i>Helyszíni „Beeső” Ügyfél</span>
+                                {citizenSetupConfig.mode === 'walkin' && <i className="fa-solid fa-circle-check text-mo-blue"></i>}
+                              </div>
+                              <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                                Szabadon választott érkezési napszak és bármilyen helyszíni ügykör vagy többablakos lánc (normál várakozási idővel).
+                              </p>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'eAppointment' }))}
+                              className={`p-3 rounded-lg border-2 text-left transition-all ${
+                                citizenSetupConfig.mode === 'eAppointment'
+                                  ? 'bg-white border-mo-cyan shadow-md a11y-invert'
+                                  : 'bg-white/60 border-slate-300 hover:border-mo-cyan/60'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2 font-extrabold text-xs text-slate-800">
+                                <span><i className="fa-solid fa-calendar-check mr-1.5 text-mo-cyan"></i>Előzetes E-Időpontfoglalás</span>
+                                {citizenSetupConfig.mode === 'eAppointment' && <i className="fa-solid fa-circle-check text-mo-cyan"></i>}
+                              </div>
+                              <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                                Kap egy 6 jegyű KAÜ PIN-kódot egy fix idősávra: a kioszkban beütve <strong>E-xxx elsőbbségi</strong> sorszámot kap!
+                              </p>
+                            </button>
+                          </div>
+
+                          {citizenSetupConfig.mode === 'walkin' ? (
+                            <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-2">
+                              <label className="text-[11px] font-extrabold text-slate-700 uppercase block">
+                                Érkezési időpont / Várótermi hangulat:
+                              </label>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {CITIZEN_WALKIN_PRESETS.map(preset => (
+                                  <button
+                                    key={preset.id}
+                                    type="button"
+                                    onClick={() => setCitizenSetupConfig(prev => ({ ...prev, walkinPreset: preset.id }))}
+                                    className={`px-3 py-2 rounded border text-left text-xs transition-all ${
+                                      citizenSetupConfig.walkinPreset === preset.id
+                                        ? 'bg-blue-50 border-mo-blue font-extrabold text-mo-blue a11y-invert'
+                                        : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
+                                    }`}
+                                  >
+                                    <div className="flex items-center justify-between">
+                                      <span>{preset.label}</span>
+                                      <span className="font-mono text-[10px] opacity-80">{preset.timeLabel}</span>
+                                    </div>
+                                    <div className="text-[10px] font-normal text-slate-500 mt-0.5">{preset.hint}</div>
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="bg-white border border-mo-cyan/60 rounded-lg p-3.5 space-y-3">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                  <label className="text-[11px] font-extrabold text-slate-700 uppercase block mb-1">Lefoglalt idősáv:</label>
+                                  <select
+                                    value={citizenSetupConfig.slotIndex}
+                                    onChange={(e) => setCitizenSetupConfig(prev => ({ ...prev, slotIndex: parseInt(e.target.value, 10) }))}
+                                    className="w-full border border-slate-300 rounded px-2.5 py-2 text-xs font-bold bg-slate-50"
+                                  >
+                                    {CITIZEN_E_APPOINTMENT_SLOTS.map((slot, idx) => (
+                                      <option key={idx} value={idx}>{slot.label} ({slot.desc})</option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-[11px] font-extrabold text-slate-700 uppercase block mb-1">Ügyintézés tárgya:</label>
+                                  <select
+                                    value={citizenSetupConfig.bookingKind === 'chain' ? `chain:${citizenSetupConfig.bookingChainId}` : `cat:${citizenSetupConfig.bookingCategoryId}`}
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      if (val.startsWith('chain:')) {
+                                        setCitizenSetupConfig(prev => ({ ...prev, bookingKind: 'chain', bookingChainId: val.slice(6) }));
+                                      } else {
+                                        setCitizenSetupConfig(prev => ({ ...prev, bookingKind: 'category', bookingCategoryId: parseInt(val.slice(4), 10) }));
+                                      }
+                                    }}
+                                    className="w-full border border-slate-300 rounded px-2.5 py-2 text-xs font-bold bg-slate-50"
+                                  >
+                                    <optgroup label="Normál hatósági ügykörök">
+                                      {CATEGORIES.map(c => (
+                                        <option key={c.id} value={`cat:${c.id}`}>{c.code} — {c.name}</option>
+                                      ))}
+                                    </optgroup>
+                                    <optgroup label="Többlépcsős ügyintézési láncok (1. lépés)">
+                                      {CITIZEN_CASE_CHAINS.map(ch => (
+                                        <option key={ch.id} value={`chain:${ch.id}`}>LÁNC — {ch.title}</option>
+                                      ))}
+                                    </optgroup>
+                                  </select>
+                                </div>
+                              </div>
+
+                              <div className="bg-amber-50 border border-amber-300 rounded px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div>
+                                  <span className="text-amber-900 font-bold">KAÜ Foglalási PIN-kódja:</span>{' '}
+                                  <strong className="font-mono text-base text-slate-900 bg-white px-2 py-0.5 rounded border border-amber-300 ml-1">{citizenSetupConfig.pin}</strong>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => setCitizenSetupConfig(prev => ({ ...prev, pin: generateBookingPin() }))}
+                                  className="text-[11px] font-bold text-mo-blue hover:underline flex items-center gap-1"
+                                >
+                                  <i className="fa-solid fa-rotate"></i> Új PIN generálása
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+
                     <div className="flex justify-end gap-3 pt-2">
                       <button
                         onClick={startGame}
                         className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95"
                       >
-                        Hivatal Megnyitása →
+                        {gameMode === 'customer' ? 'Belépés a Kormányablakba →' : 'Hivatal Megnyitása →'}
                       </button>
                     </div>
                   </div>
                 </div>
+                <PassportFileInput />
                 <SzechenyiBadge />
                 <SystemAlertModal />
                 <AchievementsModal />
+                <CitizenPassportModal />
+                <EnglishEasterEggModal />
               </div>
             );
           }
@@ -5277,9 +6502,12 @@
                   </div>
                 )}
 
+                <PassportFileInput />
                 <SzechenyiBadge />
                 <SystemAlertModal />
                 <AchievementsModal />
+                <CitizenPassportModal />
+                <EnglishEasterEggModal />
               </div>
             );
           }
@@ -5378,9 +6606,12 @@
                     </div>
                   </div>
                 </div>
+                <PassportFileInput />
                 <SzechenyiBadge />
                 <SystemAlertModal />
                 <AchievementsModal />
+                <CitizenPassportModal />
+                <EnglishEasterEggModal />
               </div>
             );
           }
@@ -5412,58 +6643,497 @@
                 </div>
               )}
 
-              {/* SORSZÁMHÚZÓ KIOSZK MODAL */}
-              {ticketModalOpen && (
-                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-                  <div className="bg-white border-t-4 border-mo-blue rounded w-full max-w-3xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
-                    <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
-                      <div>
-                        <h3 className="text-sm font-extrabold uppercase">Ügyfélirányító Sorszámkiadó Kioszk</h3>
-                        <p className="text-[11px] text-blue-100">Válasszon ügycsoportot, majd konkrét ügytípust!</p>
-                      </div>
-                      <button onClick={() => { setTicketModalOpen(false); setSelectedCategory(null); }} className="w-8 h-8 rounded hover:bg-white/15 flex items-center justify-center">
-                        <i className="fa-solid fa-xmark"></i>
-                      </button>
-                    </div>
-                    <div className="p-4 overflow-y-auto flex-1 bg-mo-bg">
-                      {!selectedCategory ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          {CATEGORIES.map(cat => (
-                            <button
-                              key={cat.id}
-                              onClick={() => setSelectedCategory(cat)}
-                              className="bg-white hover:bg-blue-50 border border-slate-300 hover:border-mo-blue rounded p-4 text-left font-extrabold text-xs text-slate-800 hover:text-mo-blue flex items-center justify-between shadow-sm"
-                            >
-                              <span>{cat.name}</span>
-                              <i className="fa-solid fa-chevron-right text-slate-400"></i>
-                            </button>
-                          ))}
+              {/* KORMÁNYABLAK ÜGYFÉLIRÁNYÍTÓ SORSZÁMKIADÓ KIOSZK GÉP */}
+              {ticketModalOpen && (() => {
+                const activeClerkDesksCount = Math.max(1, simState.desks.filter(d => d.clerk && d.condition > 0).length);
+                const estWaitMin = Math.max(2, Math.round(((simState.queue.length + 1) * 3.5) / activeClerkDesksCount));
+                const catIcons = {
+                  1: 'fa-id-card',
+                  2: 'fa-house-chimney',
+                  3: 'fa-car',
+                  4: 'fa-children',
+                  5: 'fa-briefcase',
+                  6: 'fa-graduation-cap',
+                  7: 'fa-landmark'
+                };
+                const rawDigits = (kioskPinInput || '').replace(/\D/g, '').slice(0, 6);
+                const paddedDigits = rawDigits.padEnd(6, '_');
+                const formattedLedPin = `${paddedDigits.slice(0, 3)} - ${paddedDigits.slice(3, 6)}`;
+                const pendingChain = activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished')
+                  ? CITIZEN_CASE_CHAINS.find(c => c.id === activeCitizenChain.chainId)
+                  : null;
+                const pendingChainStep = pendingChain ? pendingChain.steps[activeCitizenChain.stepIndex || 0] : null;
+                const closeKioskModal = () => {
+                  setTicketModalOpen(false);
+                  setSelectedCategory(null);
+                  setPrintedTicketPreview(null);
+                  setKioskPinError('');
+                  setKioskView('home');
+                };
+
+                return (
+                  <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 z-50 animate-fade-in">
+                    <div className="kiosk-bezel w-full max-w-3xl max-h-[92vh] rounded-2xl flex flex-col overflow-hidden p-2.5 sm:p-3.5 text-slate-100">
+                      {/* FELSŐ FIZIKAI GÉPFEJLÉC + NEMZETISZÍNŰ SÁV + LED */}
+                      <div className="flex items-center justify-between gap-2 pb-2 px-1 shrink-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="w-2.5 h-2.5 rounded-full bg-slate-950 border border-slate-600 shadow-inner hidden sm:inline-block" title="Közelségérzékelő szenzor"></span>
+                          <span className="inline-flex flex-col w-6 h-2 rounded-sm overflow-hidden border border-slate-500/60 shrink-0">
+                            <span className="h-1/3 bg-red-600"></span>
+                            <span className="h-1/3 bg-white"></span>
+                            <span className="h-1/3 bg-emerald-600"></span>
+                          </span>
+                          <span className="text-[10px] font-mono font-bold tracking-widest text-slate-300 uppercase truncate">
+                            KORMÁNYABLAK • KIOSZK TERMINÁL KABL-T01
+                          </span>
                         </div>
-                      ) : (
-                        <div className="space-y-3">
-                          <button onClick={() => setSelectedCategory(null)} className="text-xs font-bold text-mo-blue hover:underline flex items-center gap-1">
-                            <i className="fa-solid fa-arrow-left"></i> Vissza a kategóriákhoz ({selectedCategory.name})
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-emerald-400">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+                            ONLINE
+                          </span>
+                          <button
+                            onClick={closeKioskModal}
+                            className="w-7 h-7 rounded-full bg-slate-700/80 hover:bg-red-600 text-slate-200 hover:text-white flex items-center justify-center text-xs transition-colors"
+                            title="Kioszk bezárása"
+                          >
+                            <i className="fa-solid fa-xmark"></i>
                           </button>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            {selectedCategory.cases.map((subCase, idx) => (
+                        </div>
+                      </div>
+
+                      {/* BESÜLLYESZTETT ÉRINTŐKÉPERNYŐS LCD KIJELZŐ */}
+                      <div className="kiosk-lcd rounded-xl border-2 border-slate-950 flex-1 flex flex-col overflow-hidden relative text-slate-800">
+                        <div className="kiosk-lcd-glare"></div>
+
+                        {/* LCD FELSŐ ÁLLAPOTSOR + NYELVVÁLASZTÓ EASTER-EGG */}
+                        <div className="bg-gradient-to-r from-mo-blue-dark via-mo-blue to-sky-700 text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 border-b-2 border-mo-cyan relative z-10">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <div className="w-7 h-7 rounded bg-white/95 flex items-center justify-center shrink-0 shadow-sm">
+                              <AltCoatOfArmsIcon className="w-4 h-6" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wide truncate">
+                                {setupConfig.selectedOffice?.name || 'Kormányablak Ügyfélszolgálat'}
+                              </div>
+                              <div className="text-[10px] text-sky-100 flex items-center gap-2 font-mono">
+                                <span><i className="fa-regular fa-clock mr-1"></i>{formatTime(simState.time)}</span>
+                                <span>•</span>
+                                <span><i className="fa-solid fa-users mr-1"></i>{simState.queue.length} fő várakozik (~{estWaitMin}p)</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <div className="flex items-center bg-slate-950/35 border border-white/25 rounded-md p-0.5 text-[10px] font-extrabold">
                               <button
-                                key={idx}
-                                onClick={() => handleDrawTicket(selectedCategory, subCase)}
-                                className="bg-white hover:bg-emerald-50 border border-slate-300 hover:border-emerald-500 rounded p-3 text-left transition-all shadow-sm"
+                                onClick={() => addNotification('Ügyfélirányító terminál: Magyar nyelv aktív.', 'info')}
+                                className="px-2 py-1 rounded bg-white text-mo-blue shadow-sm a11y-invert"
+                                title="Magyar nyelv (Aktív)"
                               >
-                                <div className="text-xs font-extrabold text-slate-800">{subCase.name}</div>
-                                <div className="text-[10px] text-slate-500 mt-1">
-                                  Várható idő: {Math.floor(subCase.minTime / 60)}–{Math.floor(subCase.maxTime / 60)} perc
-                                </div>
+                                HU
                               </button>
-                            ))}
+                              <button
+                                onClick={() => openLanguageEasterEgg('EN')}
+                                className="px-2 py-1 rounded text-blue-100 hover:bg-white/15 transition-colors"
+                                title="English interface"
+                              >
+                                EN
+                              </button>
+                              <button
+                                onClick={() => openLanguageEasterEgg('DE')}
+                                className="px-2 py-1 rounded text-blue-100 hover:bg-white/15 transition-colors"
+                                title="Deutsche Oberfläche"
+                              >
+                                DE
+                              </button>
+                            </div>
+                            <button
+                              onClick={() => setA11yMode(prev => !prev)}
+                              className={`w-7 h-7 rounded flex items-center justify-center border transition-colors ${a11yMode ? 'bg-yellow-400 text-black border-black a11y-invert' : 'bg-white/15 hover:bg-white/25 text-white border-white/25'}`}
+                              title="Akadálymentesített nagykontrasztú kijelző"
+                            >
+                              <i className="fa-solid fa-wheelchair text-xs"></i>
+                            </button>
                           </div>
                         </div>
-                      )}
+
+                        {/* LCD ÉRINTŐFELÜLET TARTALOM */}
+                        <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 scrollbar-thin relative z-10">
+                          {/* AKTÍV ÜGYINTÉZÉSI LÁNC ÁTIRÁNYÍTÓ BANNER */}
+                          {pendingChain && pendingChainStep && kioskView !== 'printing' && (
+                            <div className="bg-indigo-50 border-2 border-indigo-500 rounded-lg p-3 shadow-sm space-y-2 animate-fade-in">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-[11px] font-extrabold uppercase text-indigo-900 flex items-center gap-1.5">
+                                  <i className="fa-solid fa-arrows-turn-to-dots text-indigo-700 animate-pulse"></i>
+                                  Folyamatban lévő ügyintézési lánc — {(activeCitizenChain.stepIndex || 0) + 1}/{pendingChain.steps.length}. lépés
+                                </span>
+                                <span className="text-[10px] font-bold bg-indigo-200 text-indigo-950 px-2 py-0.5 rounded">
+                                  {pendingChain.title}
+                                </span>
+                              </div>
+                              {activeCitizenChain.lastHandover && (
+                                <p className="text-xs text-slate-700 bg-white border border-indigo-200 rounded px-2.5 py-1.5 italic">
+                                  „{activeCitizenChain.lastHandover}”
+                                </p>
+                              )}
+                              <button
+                                onClick={handleContinueChain}
+                                className="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-xs py-2.5 px-4 rounded-lg shadow flex items-center justify-center gap-2 transition-transform active:scale-[0.99]"
+                              >
+                                <i className="fa-solid fa-print"></i>
+                                <span>{pendingChainStep.stepTitle} ({pendingChainStep.subCaseName}) — Sorszám nyomtatása →</span>
+                              </button>
+                            </div>
+                          )}
+
+                          {/* NÉZET 1: KIOSZK FŐKÉPERNYŐ */}
+                          {kioskView === 'home' && (
+                            <div className="space-y-3">
+                              {gameMode === 'customer' && (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                  <button
+                                    onClick={() => { setKioskPinError(''); setKioskView('eAppointment'); }}
+                                    className="bg-gradient-to-br from-sky-600 to-mo-blue hover:from-sky-700 hover:to-mo-blue-dark text-white rounded-lg p-3.5 text-left shadow-md border border-sky-400/50 transition-all active:scale-[0.99] flex items-center justify-between gap-3"
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide">
+                                        <i className="fa-solid fa-calendar-check text-amber-300"></i>
+                                        <span>E-Időpont Aktiválása</span>
+                                      </div>
+                                      <div className="text-[11px] text-sky-100 mt-1 leading-snug">
+                                        {activeBooking && !activeBooking.redeemed
+                                          ? <>Aktív kód: <strong className="font-mono text-amber-200">{activeBooking.pin}</strong> ({activeBooking.slotLabel})</>
+                                          : 'Előzetes időpontfoglalás 6 jegyű KAÜ PIN-kóddal'}
+                                      </div>
+                                    </div>
+                                    <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                                      <i className="fa-solid fa-keypad text-base fa-keyboard"></i>
+                                    </div>
+                                  </button>
+
+                                  <button
+                                    onClick={() => setKioskView('chains')}
+                                    className="bg-gradient-to-br from-indigo-700 to-purple-800 hover:from-indigo-800 hover:to-purple-900 text-white rounded-lg p-3.5 text-left shadow-md border border-indigo-400/50 transition-all active:scale-[0.99] flex items-center justify-between gap-3"
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide">
+                                        <i className="fa-solid fa-diagram-project text-amber-300"></i>
+                                        <span>Ügyintézési Láncok</span>
+                                      </div>
+                                      <div className="text-[11px] text-indigo-100 mt-1 leading-snug">
+                                        Összetett, 3 ablakon átívelő eljárások (+különleges pecsét)
+                                      </div>
+                                    </div>
+                                    <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                                      <i className="fa-solid fa-route text-base"></i>
+                                    </div>
+                                  </button>
+                                </div>
+                              )}
+
+                              <div>
+                                <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2 flex items-center justify-between">
+                                  <span>Érintse meg a kívánt ügycsoportot:</span>
+                                  <span className="font-mono text-mo-blue">Helyszíni sorszámhúzás</span>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                  {CATEGORIES.map(cat => {
+                                    const hasStamp = gameMode === 'customer' && !!citizenPassport.stamps?.[`cat_${cat.id}`];
+                                    return (
+                                      <button
+                                        key={cat.id}
+                                        onClick={() => { setSelectedCategory(cat); setKioskView('category'); }}
+                                        className="bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-mo-blue rounded-lg p-3 text-left transition-all shadow-sm active:scale-[0.99] flex items-center justify-between gap-2.5 group"
+                                      >
+                                        <div className="flex items-center gap-2.5 min-w-0">
+                                          <div className="w-10 h-10 rounded-lg bg-blue-50 group-hover:bg-mo-blue text-mo-blue group-hover:text-white border border-blue-200 flex items-center justify-center shrink-0 transition-colors">
+                                            <i className={`fa-solid ${catIcons[cat.id] || 'fa-folder'} text-base`}></i>
+                                          </div>
+                                          <div className="min-w-0">
+                                            <div className="flex flex-wrap items-center gap-1.5">
+                                              <span className="text-[9px] font-mono font-extrabold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{cat.code}</span>
+                                              <span className="text-xs font-extrabold text-slate-800 group-hover:text-mo-blue truncate">{cat.name}</span>
+                                            </div>
+                                            <div className="text-[10px] text-slate-500 mt-0.5 flex items-center gap-2">
+                                              <span>~{estWaitMin} perc várakozás</span>
+                                              {hasStamp && (
+                                                <span className="text-emerald-700 font-extrabold">✓ Pecsét</span>
+                                              )}
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <i className="fa-solid fa-chevron-right text-slate-400 group-hover:text-mo-blue shrink-0"></i>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* NÉZET 2: KONKRÉT ÜGYTÍPUS KIVÁLASZTÁSA */}
+                          {kioskView === 'category' && selectedCategory && (
+                            <div className="space-y-3 animate-fade-in">
+                              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 pb-2">
+                                <button
+                                  onClick={() => { setSelectedCategory(null); setKioskView('home'); }}
+                                  className="text-xs font-extrabold text-mo-blue hover:underline flex items-center gap-1.5"
+                                >
+                                  <i className="fa-solid fa-arrow-left"></i> Vissza a főképernyőre
+                                </button>
+                                <span className="text-xs font-extrabold text-slate-700 bg-white border border-slate-300 px-2.5 py-1 rounded">
+                                  {selectedCategory.code} — {selectedCategory.name}
+                                </span>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                {selectedCategory.cases.map((subCase, idx) => (
+                                  <button
+                                    key={idx}
+                                    onClick={() => handleDrawTicket(selectedCategory, subCase)}
+                                    className="bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-500 rounded-lg p-3.5 text-left transition-all shadow-sm active:scale-[0.99]"
+                                  >
+                                    <div className="text-xs font-extrabold text-slate-800">{subCase.name}</div>
+                                    <div className="flex items-center justify-between text-[10px] text-slate-500 mt-1.5 pt-1.5 border-t border-slate-100">
+                                      <span>Ügyintézés: ~{Math.max(2, Math.round(subCase.minTime / 60))}–{Math.max(3, Math.round(subCase.maxTime / 60))} perc</span>
+                                      <span className="font-mono font-bold text-mo-blue">{subCase.baseReward.toLocaleString()} Ft illeték</span>
+                                    </div>
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* NÉZET 3: TÖBBLÉPCSŐS ÜGYINTÉZÉSI LÁNCOK */}
+                          {kioskView === 'chains' && (
+                            <div className="space-y-3 animate-fade-in">
+                              <div className="flex items-center justify-between border-b border-slate-300 pb-2">
+                                <button
+                                  onClick={() => setKioskView('home')}
+                                  className="text-xs font-extrabold text-mo-blue hover:underline flex items-center gap-1.5"
+                                >
+                                  <i className="fa-solid fa-arrow-left"></i> Vissza a főképernyőre
+                                </button>
+                                <span className="text-[11px] font-extrabold text-indigo-800 uppercase">Összetett Ügyintézési Láncok</span>
+                              </div>
+
+                              <div className="space-y-2.5">
+                                {CITIZEN_CASE_CHAINS.map(chain => {
+                                  const hasChainStamp = !!citizenPassport.stamps?.[`chain_${chain.id}`];
+                                  return (
+                                    <div key={chain.id} className="bg-white border-2 border-indigo-200 rounded-lg p-3.5 shadow-sm space-y-2.5">
+                                      <div className="flex flex-wrap items-start justify-between gap-2">
+                                        <div className="flex items-center gap-2.5">
+                                          <div className="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0">
+                                            <i className={`fa-solid ${chain.icon} text-base`}></i>
+                                          </div>
+                                          <div>
+                                            <div className="text-xs font-extrabold text-slate-900">{chain.title}</div>
+                                            <div className="text-[11px] text-slate-500">{chain.desc}</div>
+                                          </div>
+                                        </div>
+                                        {hasChainStamp && (
+                                          <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full">
+                                            ✓ Lánc-pecsét megszerezve
+                                          </span>
+                                        )}
+                                      </div>
+
+                                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[10px]">
+                                        {chain.steps.map((st, sIdx) => {
+                                          const stCat = CATEGORIES.find(c => c.id === st.categoryId);
+                                          return (
+                                            <div key={sIdx} className="bg-slate-50 border border-slate-200 rounded p-2">
+                                              <div className="font-extrabold text-indigo-800">{sIdx + 1}. {st.stepTitle}</div>
+                                              <div className="text-slate-600 truncate mt-0.5">{stCat?.name}</div>
+                                            </div>
+                                          );
+                                        })}
+                                      </div>
+
+                                      <button
+                                        onClick={() => handleStartChain(chain)}
+                                        disabled={!!activeCitizenChain || (myActiveTicket && myActiveTicket.status !== 'finished')}
+                                        className="w-full bg-indigo-700 hover:bg-indigo-800 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-xs py-2 px-4 rounded shadow-sm flex items-center justify-center gap-2"
+                                      >
+                                        <i className="fa-solid fa-play"></i>
+                                        <span>{activeCitizenChain ? 'Már van folyamatban lévő lánca' : 'Ügyintézési lánc indítása (1. sorszám húzása) →'}</span>
+                                      </button>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* NÉZET 4: E-IDŐPONT PIN BILLENTYŰZET */}
+                          {kioskView === 'eAppointment' && (
+                            <div className="space-y-3 animate-fade-in">
+                              <div className="flex items-center justify-between border-b border-slate-300 pb-2">
+                                <button
+                                  onClick={() => { setKioskView('home'); setKioskPinError(''); }}
+                                  className="text-xs font-extrabold text-mo-blue hover:underline flex items-center gap-1.5"
+                                >
+                                  <i className="fa-solid fa-arrow-left"></i> Vissza a főképernyőre
+                                </button>
+                                <span className="text-[11px] font-extrabold text-sky-900 uppercase">KAÜ E-Időpont Bejelentkezés</span>
+                              </div>
+
+                              {activeBooking && !activeBooking.redeemed ? (
+                                <div className="bg-amber-50 border border-amber-300 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                  <div className="text-amber-950">
+                                    <i className="fa-solid fa-ticket text-amber-700 mr-1.5"></i>
+                                    Előzetes foglalása: <strong className="font-mono text-sm">{activeBooking.pin}</strong> • Idősáv: <strong>{activeBooking.slotLabel}</strong>
+                                  </div>
+                                  <button
+                                    onClick={() => { setKioskPinInput(activeBooking.pin.replace(/\D/g, '')); setKioskPinError(''); }}
+                                    className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2.5 py-1 rounded text-[11px]"
+                                  >
+                                    Kód beillesztése
+                                  </button>
+                                </div>
+                              ) : (
+                                <div className="bg-slate-100 border border-slate-300 rounded-lg p-2.5 text-[11px] text-slate-600">
+                                  Nincs aktív előzetes E-Időpont foglalása erre a látogatásra — új E-Időpontot a belépés előtti képernyőn foglalhat!
+                                </div>
+                              )}
+
+                              <div className="max-w-xs mx-auto bg-white border-2 border-slate-300 rounded-xl p-4 shadow-md space-y-3">
+                                <div className="bg-slate-950 text-emerald-400 font-mono text-2xl font-black text-center tracking-widest py-3 rounded-lg border-2 border-slate-700 shadow-inner">
+                                  {formattedLedPin}
+                                </div>
+
+                                {kioskPinError && (
+                                  <div className="bg-red-50 border border-red-300 text-red-700 text-[11px] font-bold px-2.5 py-1.5 rounded text-center">
+                                    {kioskPinError}
+                                  </div>
+                                )}
+
+                                <div className="grid grid-cols-3 gap-2">
+                                  {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(digit => (
+                                    <button
+                                      key={digit}
+                                      onClick={() => {
+                                        setKioskPinError('');
+                                        setKioskPinInput(prev => ((prev || '').replace(/\D/g, '') + digit).slice(0, 6));
+                                      }}
+                                      className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2.5 rounded-lg shadow-sm active:scale-95 transition-colors"
+                                    >
+                                      {digit}
+                                    </button>
+                                  ))}
+                                  <button
+                                    onClick={() => { setKioskPinInput(''); setKioskPinError(''); }}
+                                    className="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm py-2.5 rounded-lg active:scale-95"
+                                    title="Törlés"
+                                  >
+                                    C
+                                  </button>
+                                  <button
+                                    onClick={() => {
+                                      setKioskPinError('');
+                                      setKioskPinInput(prev => ((prev || '').replace(/\D/g, '') + '0').slice(0, 6));
+                                    }}
+                                    className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2.5 rounded-lg shadow-sm active:scale-95 transition-colors"
+                                  >
+                                    0
+                                  </button>
+                                  <button
+                                    onClick={() => {
+                                      setKioskPinError('');
+                                      setKioskPinInput(prev => (prev || '').replace(/\D/g, '').slice(0, -1));
+                                    }}
+                                    className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-extrabold text-sm py-2.5 rounded-lg active:scale-95"
+                                    title="Visszatörlés"
+                                  >
+                                    ⌫
+                                  </button>
+                                </div>
+
+                                <button
+                                  onClick={handleRedeemEAppointment}
+                                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-lg shadow flex items-center justify-center gap-2"
+                                >
+                                  <i className="fa-solid fa-check-double"></i>
+                                  <span>E-Időpont Ellenőrzése és Nyomtatása</span>
+                                </button>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* NÉZET 5: HŐPAPÍR SORSZÁM NYOMTATÁSA */}
+                          {kioskView === 'printing' && printedTicketPreview && (
+                            <div className="py-2 flex flex-col items-center space-y-3 animate-fade-in">
+                              <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-emerald-700 bg-emerald-50 border border-emerald-300 px-3 py-1 rounded-full">
+                                <i className="fa-solid fa-print animate-bounce"></i>
+                                <span>Hőpapír sorszám kiadva — Kérjük, tépje le!</span>
+                              </div>
+
+                              <div className="ticket-dispense w-full max-w-xs bg-white border-2 border-dashed border-slate-400 rounded-md p-4 shadow-xl text-center text-slate-800 space-y-2">
+                                <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">
+                                  {setupConfig.selectedOffice?.name || 'Kormányablak'}
+                                </div>
+                                {printedTicketPreview.hasAppointment && (
+                                  <div className="inline-block bg-sky-100 text-mo-blue border border-mo-cyan px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase">
+                                    E-IDŐPONT • ELSŐBBSÉGI
+                                  </div>
+                                )}
+                                <div className="text-[10px] uppercase font-bold text-slate-400">Az Ön hívószáma:</div>
+                                <div className="text-5xl font-mono font-black tracking-widest text-slate-900">
+                                  {printedTicketPreview.ticket}
+                                </div>
+                                <div className="text-xs font-extrabold text-mo-blue">{printedTicketPreview.categoryName}</div>
+                                <div className="text-[11px] text-slate-600 leading-snug">{printedTicketPreview.caseName}</div>
+                                <div className="text-[10px] font-mono text-slate-500 pt-1 border-t border-slate-200 flex justify-between">
+                                  <span>Idő: {formatTime(printedTicketPreview.joinedTime)}</span>
+                                  <span>Előtte: {printedTicketPreview.queueBefore} fő</span>
+                                </div>
+                                <div className="pt-1 flex justify-center gap-0.5 h-6 items-end opacity-75" aria-hidden="true">
+                                  {[3, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 3, 1, 2, 2, 1].map((w, bIdx) => (
+                                    <span key={bIdx} className="bg-slate-900 h-full inline-block" style={{ width: `${w * 2}px` }} />
+                                  ))}
+                                </div>
+                              </div>
+
+                              <button
+                                onClick={() => {
+                                  closeKioskModal();
+                                  if (window.innerWidth < 768) setActiveTab('ticket');
+                                }}
+                                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-6 rounded-lg shadow-md flex items-center gap-2"
+                              >
+                                <i className="fa-solid fa-hand-holding-hand"></i>
+                                <span>Sorszám eltépése és várakozás →</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* LCD ALSÓ TECHNIKAI SÁV */}
+                        <div className="bg-slate-200 border-t border-slate-300 px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[9px] sm:text-[10px] font-mono text-slate-600 shrink-0 relative z-10">
+                          <span>Papírszalag: 94% (OK) • Nyomtató: KÉSZENLÉT • KEK KH: ONLINE</span>
+                          <span>Sorszámkiadás: 08:00–15:55</span>
+                        </div>
+                      </div>
+
+                      {/* ALSÓ FIZIKAI NYOMTATÓRÉS ÉS NFC OLVASÓ */}
+                      <div className="pt-2.5 px-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                        <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400">
+                          <span className="border border-slate-600 bg-slate-800/80 px-2 py-0.5 rounded flex items-center gap-1.5">
+                            <i className="fa-solid fa-wifi rotate-90 text-mo-cyan"></i> eSzemélyi / NFC (hamarosan)
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className={`w-2 h-2 rounded-full ${kioskView === 'printing' ? 'bg-emerald-400 animate-ping shadow-[0_0_8px_#34d399]' : 'bg-slate-500'}`}></span>
+                          <div className={`kiosk-printer-slot w-36 sm:w-44 h-3 rounded-sm flex items-center justify-center ${kioskView === 'printing' ? 'ring-1 ring-emerald-400/80' : ''}`}>
+                            <div className={`w-28 sm:w-36 h-0.5 ${kioskView === 'printing' ? 'bg-emerald-300' : 'bg-slate-900'}`}></div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
               {/* ÉRTESÍTÉSI NAPLÓ MODAL */}
               {notificationsOpen && (
@@ -5630,6 +7300,17 @@
                             </span>
                           </button>
                           <button
+                            onClick={() => { setGameMenuOpen(false); setPassportModalOpen(true); }}
+                            className="w-full bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2"
+                          >
+                            <span className="flex items-center gap-2">
+                              <i className="fa-solid fa-passport text-red-700"></i> Állampolgári Útlevél
+                            </span>
+                            <span className="font-mono text-[11px] bg-red-200/70 text-red-950 px-2 py-0.5 rounded font-extrabold">
+                              {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
+                            </span>
+                          </button>
+                          <button
                             onClick={() => setInGameGuideOpen(true)}
                             className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
                           >
@@ -5780,8 +7461,42 @@
                         </div>
                       </div>
                     ) : (
-                      <div className="bg-sky-100 text-sky-900 text-[10px] md:text-[11px] px-2.5 py-0.5 md:py-1 rounded border border-sky-300 font-bold whitespace-nowrap">
-                        <i className="fa-solid fa-user-check mr-1"></i> ÁLLAMPOLGÁRI VIZIT
+                      <div className="flex flex-wrap items-center gap-1 md:gap-1.5 min-w-0">
+                        <div className="bg-sky-100 text-sky-900 text-[10px] md:text-[11px] px-2 py-0.5 md:py-1 rounded border border-sky-300 font-extrabold whitespace-nowrap">
+                          <i className="fa-solid fa-user-check mr-1"></i> ÁLLAMPOLGÁRI VIZIT
+                        </div>
+                        <div
+                          className={`px-2 py-0.5 md:py-1 rounded text-[10px] md:text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap ${
+                            simState.reputation >= 75
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                              : simState.reputation >= 45
+                              ? 'bg-amber-50 text-amber-900 border-amber-300'
+                              : 'bg-red-50 text-red-800 border-red-300'
+                          }`}
+                          title="Ezen Kormányablak aktuális állampolgári hírneve"
+                        >
+                          <i className="fa-solid fa-star"></i>
+                          <span>Hírnév: <strong className="font-mono">{simState.reputation}%</strong></span>
+                        </div>
+                        {activeBooking && !activeBooking.redeemed && (
+                          <button
+                            onClick={() => openKiosk('eAppointment')}
+                            className="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 px-2 py-0.5 md:py-1 rounded text-[10px] md:text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1 shadow-sm animate-pulse"
+                            title="Kattintson az E-Időpont kioszkos aktiválásához!"
+                          >
+                            <i className="fa-solid fa-key text-amber-700"></i>
+                            <span>E-Időpont: <span className="font-mono">{activeBooking.pin}</span> ({activeBooking.slotLabel})</span>
+                          </button>
+                        )}
+                        <button
+                          onClick={() => setPassportModalOpen(true)}
+                          className="bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 px-2 py-0.5 md:py-1 rounded text-[10px] md:text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1"
+                          title="Állampolgári Útlevél és gyűjtött pecsétek"
+                        >
+                          <i className="fa-solid fa-passport text-red-700"></i>
+                          <span className="hidden sm:inline">Útlevél:</span>
+                          <strong className="font-mono">{Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}</strong>
+                        </button>
                       </div>
                     )}
 
@@ -6629,43 +8344,107 @@
                     </div>
                   </section>
 
-                  {/* JOBB PANEL: SAJÁT ÁLLAMPOLGÁRI SORSZÁM */}
-                  {myActiveTicket && (
+                  {/* JOBB PANEL: SAJÁT ÁLLAMPOLGÁRI SORSZÁM ÉS ÜGYINTÉZÉSI LÁNC */}
+                  {(myActiveTicket || activeCitizenChain) && (
                     <section className={`w-full md:w-1/3 lg:w-1/4 shrink-0 flex-col animate-fade-in ${activeTab === 'ticket' ? 'flex h-full' : 'hidden md:flex'}`}>
-                      <div className="bg-white border-t-4 border-mo-blue border border-slate-300 rounded shadow-lg p-4 flex flex-col justify-between h-full">
-                        <div>
-                          <div className="border-b border-slate-200 pb-2 mb-3 flex items-center justify-between">
+                      <div className="bg-white border-t-4 border-mo-blue border border-slate-300 rounded shadow-lg p-4 flex flex-col justify-between h-full overflow-y-auto scrollbar-thin">
+                        <div className="space-y-3">
+                          <div className="border-b border-slate-200 pb-2 flex items-center justify-between">
                             <h3 className="text-xs font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
                               <i className="fa-solid fa-receipt"></i> Állampolgári Sorszám
                             </h3>
-                            {myActiveTicket.status === 'finished' && (
+                            {myActiveTicket?.status === 'finished' && !activeCitizenChain && (
                               <button onClick={() => setMyActiveTicket(null)} className="text-[10px] text-slate-500 hover:text-slate-800 font-bold">
                                 Bezárás ✕
                               </button>
                             )}
                           </div>
 
-                          {myActiveTicket.status === 'waiting' && (
-                            <div className="bg-slate-50 border border-slate-200 rounded p-4 text-center space-y-3">
-                              <span className="text-[10px] uppercase font-bold text-slate-500">Az Ön sorszáma:</span>
-                              <div className="text-4xl font-mono font-black text-mo-blue tracking-widest">
-                                {myActiveTicket.ticket}
+                          {activeCitizenChain && (() => {
+                            const chain = CITIZEN_CASE_CHAINS.find(c => c.id === activeCitizenChain.chainId);
+                            if (!chain) return null;
+                            const stepIdx = activeCitizenChain.stepIndex || 0;
+                            const currentStep = chain.steps[stepIdx];
+                            const waitingForNextDraw = !myActiveTicket || myActiveTicket.status === 'finished';
+                            return (
+                              <div className="bg-indigo-50 border border-indigo-300 rounded p-2.5 space-y-2 text-left">
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="text-[10px] font-extrabold text-indigo-900 uppercase tracking-wide flex items-center gap-1">
+                                    <i className="fa-solid fa-diagram-project"></i> Ügyintézési Lánc
+                                  </span>
+                                  <span className="text-[10px] font-mono font-bold bg-indigo-200 text-indigo-950 px-1.5 py-0.5 rounded">
+                                    {stepIdx + 1} / {chain.steps.length}
+                                  </span>
+                                </div>
+                                <div className="text-[11px] font-extrabold text-slate-800 leading-tight">{chain.title}</div>
+                                <div className="flex items-center gap-1 pt-0.5">
+                                  {chain.steps.map((st, idx) => {
+                                    const done = idx < stepIdx || (idx === stepIdx && myActiveTicket?.status === 'finished');
+                                    const current = idx === stepIdx && myActiveTicket && myActiveTicket.status !== 'finished';
+                                    return (
+                                      <div
+                                        key={idx}
+                                        className={`flex-1 h-2 rounded-full ${
+                                          done ? 'bg-emerald-500' : current ? 'bg-mo-blue animate-pulse' : (idx === stepIdx && waitingForNextDraw) ? 'bg-amber-500 animate-pulse' : 'bg-slate-300'
+                                        }`}
+                                        title={st.stepTitle}
+                                      />
+                                    );
+                                  })}
+                                </div>
+                                {waitingForNextDraw && currentStep && (
+                                  <div className="space-y-2 pt-1">
+                                    {activeCitizenChain.lastHandover && (
+                                      <div className="text-[10px] bg-white border border-indigo-200 rounded p-2 text-slate-700 italic leading-snug">
+                                        „{activeCitizenChain.lastHandover}”
+                                      </div>
+                                    )}
+                                    <div className="text-[10px] font-bold text-indigo-950">
+                                      Következő állomás: <span className="underline">{currentStep.stepTitle}</span>
+                                    </div>
+                                    <button
+                                      onClick={() => openKiosk('home')}
+                                      className="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-2 px-3 rounded text-[11px] shadow flex items-center justify-center gap-1.5"
+                                    >
+                                      <i className="fa-solid fa-ticket"></i> Vissza a Kioszkhoz (Következő sorszám →)
+                                    </button>
+                                  </div>
+                                )}
                               </div>
-                              <div className="bg-blue-100 text-mo-blue text-[11px] px-3 py-1 rounded font-bold inline-block">
-                                Várakozás behívásra...
-                              </div>
-                              <div className="text-left text-xs space-y-1 pt-2 border-t border-slate-200">
-                                <div className="flex justify-between"><span className="text-slate-500">Kategória:</span><span className="font-bold">{myActiveTicket.categoryName}</span></div>
-                                <div className="flex justify-between"><span className="text-slate-500">Várakozási idő:</span><span className="font-mono font-bold text-mo-blue">{formatElapsedTime(myActiveTicket.elapsedTime)}</span></div>
-                              </div>
-                              <button onClick={handleCancelTicket} className="w-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold py-1.5 rounded text-xs transition-colors">
-                                Sorszám eldobása és távozás
-                              </button>
-                            </div>
-                          )}
+                            );
+                          })()}
 
-                          {myActiveTicket.status === 'called' && (
-                            <div className="bg-emerald-50 border-2 border-emerald-500 rounded p-4 text-center space-y-3 animate-bounce-gentle">
+                          {myActiveTicket?.status === 'waiting' && (() => {
+                            const queuePos = simState.queue.findIndex(c => c.id === myActiveTicket.customerId);
+                            return (
+                              <div className="bg-slate-50 border border-slate-200 rounded p-4 text-center space-y-2.5">
+                                {myActiveTicket.hasAppointment && (
+                                  <div className="inline-flex items-center gap-1 bg-sky-100 text-mo-blue border border-mo-cyan px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase">
+                                    <i className="fa-solid fa-calendar-check"></i> E-Időpont • Elsőbbségi
+                                  </div>
+                                )}
+                                <div className="text-[10px] uppercase font-bold text-slate-500">Az Ön sorszáma:</div>
+                                <div className={`text-4xl font-mono font-black tracking-widest ${myActiveTicket.hasAppointment ? 'text-sky-700' : 'text-mo-blue'}`}>
+                                  {myActiveTicket.ticket}
+                                </div>
+                                <div className="bg-blue-100 text-mo-blue text-[11px] px-3 py-1 rounded font-bold inline-block">
+                                  Várakozás behívásra...
+                                </div>
+                                <div className="text-left text-xs space-y-1 pt-2 border-t border-slate-200">
+                                  <div className="flex justify-between gap-2"><span className="text-slate-500">Ügytípus:</span><span className="font-bold text-right truncate">{myActiveTicket.caseName}</span></div>
+                                  <div className="flex justify-between gap-2"><span className="text-slate-500">Ügykör:</span><span className="font-bold text-right">{myActiveTicket.categoryName}</span></div>
+                                  <div className="flex justify-between gap-2"><span className="text-slate-500">Sorban Ön előtt:</span><span className="font-mono font-bold text-slate-800">{queuePos >= 0 ? `${queuePos} fő` : 'Hamarosan'}</span></div>
+                                  <div className="flex justify-between gap-2"><span className="text-slate-500">Várakozási idő:</span><span className="font-mono font-bold text-mo-blue">{formatElapsedTime(myActiveTicket.elapsedTime)}</span></div>
+                                </div>
+                                <button onClick={handleCancelTicket} className="w-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold py-1.5 rounded text-xs transition-colors">
+                                  Sorszám eldobása és távozás
+                                </button>
+                              </div>
+                            );
+                          })()}
+
+                          {myActiveTicket?.status === 'called' && (
+                            <div className="bg-emerald-50 border-2 border-emerald-500 rounded p-4 text-center space-y-2.5 animate-bounce-gentle">
                               <span className="text-[10px] uppercase font-extrabold text-emerald-800">Most hívják!</span>
                               <div className="text-5xl font-mono font-black text-emerald-700">
                                 {myActiveTicket.ticket}
@@ -6673,24 +8452,36 @@
                               <div className="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded font-extrabold uppercase">
                                 Fáradjon a(z) {myActiveTicket.calledAtDesk}. sz. ablakhoz!
                               </div>
+                              {myActiveTicket.servedByClerk && (
+                                <div className="text-[11px] font-bold text-emerald-900">
+                                  <i className="fa-solid fa-user-tie mr-1"></i> Ügyintéző: {myActiveTicket.servedByClerk}
+                                </div>
+                              )}
                             </div>
                           )}
 
-                          {myActiveTicket.status === 'finished' && (
-                            <div className="bg-blue-50 border-2 border-mo-blue rounded p-4 text-center space-y-3">
-                              <div className="w-12 h-12 bg-mo-blue text-white rounded-full flex items-center justify-center mx-auto">
+                          {myActiveTicket?.status === 'finished' && !activeCitizenChain && (
+                            <div className="bg-blue-50 border-2 border-mo-blue rounded p-4 text-center space-y-2.5">
+                              <div className="w-11 h-11 bg-mo-blue text-white rounded-full flex items-center justify-center mx-auto">
                                 <i className="fa-solid fa-check text-xl"></i>
                               </div>
                               <div className="text-xs font-extrabold uppercase text-mo-blue">Ügyintézés Sikeresen Lezárva!</div>
                               <div className="text-3xl font-mono font-black text-slate-800">{myActiveTicket.ticket}</div>
-                              <button onClick={() => setTicketModalOpen(true)} className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white font-bold py-2 rounded text-xs">
-                                Új sorszám húzása
-                              </button>
+                              <div className="space-y-1.5 pt-1">
+                                <button onClick={() => openKiosk('home')} className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white font-bold py-2 rounded text-xs">
+                                  Új sorszám húzása (Kioszk)
+                                </button>
+                                {gameMode === 'customer' && (
+                                  <button onClick={() => setPassportModalOpen(true)} className="w-full bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-1.5 rounded text-xs flex items-center justify-center gap-1.5">
+                                    <i className="fa-solid fa-passport text-red-700"></i> Állampolgári Útlevél
+                                  </button>
+                                )}
+                              </div>
                             </div>
                           )}
                         </div>
 
-                        <div className="text-[10px] text-slate-400 text-center pt-2 border-t border-slate-100">
+                        <div className="text-[10px] text-slate-400 text-center pt-2 border-t border-slate-100 mt-3">
                           Központi Ügyfélirányító Rendszer • magyarorszag.hu
                         </div>
                       </div>
@@ -6705,19 +8496,19 @@
                     <span>Kijelző ({simState.queue.length})</span>
                   </button>
                   {(gameMode === 'customer' || gameMode === 'sandbox') && (!myActiveTicket || myActiveTicket.status === 'finished') && (
-                    <button onClick={() => setTicketModalOpen(true)} className="bg-mo-blue hover:bg-mo-blue-dark text-white px-3.5 text-xs font-extrabold flex items-center gap-1 shrink-0">
+                    <button onClick={() => openKiosk('home')} className={`text-white px-3 text-xs font-extrabold flex items-center gap-1 shrink-0 ${activeCitizenChain ? 'bg-indigo-700 hover:bg-indigo-800 animate-pulse' : 'bg-mo-blue hover:bg-mo-blue-dark'}`}>
                       <i className="fa-solid fa-ticket"></i>
-                      <span>+ Sorszám</span>
+                      <span>{activeCitizenChain ? 'Köv. lépés' : '+ Kioszk'}</span>
                     </button>
                   )}
                   <button onClick={() => setActiveTab('desks')} className={`flex-1 flex items-center justify-center gap-1.5 text-xs font-bold ${activeTab === 'desks' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
                     <i className={`fa-solid ${gameMode === 'clerk' ? 'fa-stamp' : 'fa-desktop'}`}></i>
                     <span>{gameMode === 'clerk' ? 'Pultom' : 'Ablakok'}</span>
                   </button>
-                  {myActiveTicket && (
+                  {(myActiveTicket || activeCitizenChain) && (
                     <button onClick={() => setActiveTab('ticket')} className={`flex-1 flex items-center justify-center gap-1 text-xs font-bold ${activeTab === 'ticket' ? 'text-emerald-700 border-t-2 border-emerald-600 bg-emerald-50/70 a11y-invert' : 'text-emerald-600'}`}>
                       <i className="fa-solid fa-receipt"></i>
-                      <span>{myActiveTicket.ticket}</span>
+                      <span>{myActiveTicket?.ticket || 'Lánc'}</span>
                     </button>
                   )}
                 </div>
@@ -6744,20 +8535,36 @@
                     </span>
                   </button>
                   {(gameMode === 'customer' || gameMode === 'sandbox') && (
-                    <button 
-                      onClick={() => setTicketModalOpen(true)} 
-                      disabled={myActiveTicket && myActiveTicket.status !== 'finished'}
-                      className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold py-1.5 px-4 rounded flex items-center gap-1.5 shadow-sm text-xs mr-48 shrink-0"
-                    >
-                      <i className="fa-solid fa-ticket"></i> Sorszámhúzás (Kioszk)
-                    </button>
+                    <div className="flex items-center gap-2 mr-48 shrink-0">
+                      {gameMode === 'customer' && (
+                        <button
+                          onClick={() => setPassportModalOpen(true)}
+                          className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-1.5 px-3 rounded flex items-center gap-1.5 text-xs shadow-sm"
+                        >
+                          <i className="fa-solid fa-passport text-red-700"></i>
+                          <span>Útlevél ({Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS})</span>
+                        </button>
+                      )}
+                      <button
+                        onClick={() => openKiosk('home')}
+                        disabled={myActiveTicket && myActiveTicket.status !== 'finished'}
+                        className={`${activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'bg-indigo-700 hover:bg-indigo-800 animate-pulse' : 'bg-mo-blue hover:bg-mo-blue-dark'} disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold py-1.5 px-4 rounded flex items-center gap-1.5 shadow-sm text-xs`}
+                      >
+                        <i className="fa-solid fa-ticket"></i>
+                        <span>{activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'Kioszk (Következő lépés)' : 'Sorszámhúzás (Kioszk)'}</span>
+                      </button>
+                    </div>
                   )}
                 </footer>
               </div>
 
+              <PassportFileInput />
               <SzechenyiBadge />
               <SystemAlertModal />
               <AchievementsModal />
+              <CitizenPassportModal />
+              <RatingTerminalModal />
+              <EnglishEasterEggModal />
             </div>
           );
         }
