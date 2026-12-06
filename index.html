@@ -3273,7 +3273,7 @@
           );
         };
 
-        const DapFooterBar = memo(({ onShowInfo }) => (
+        const DapFooterBar = memo(({ onShowInfo, onOpenPrivacy }) => (
           <footer className="w-full bg-[#e9edf3] border-t border-slate-300/70 py-3 px-4 sm:px-8 shrink-0">
             <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-600">
               <div className="flex items-center gap-2.5 text-slate-500">
@@ -3286,10 +3286,10 @@
               <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
                 <button
                   type="button"
-                  onClick={() => onShowInfo('Adatkezelési tájékoztató', 'Ez a Kormányablak Szimulátor beépített DÁP azonosítási demófelülete: valós személyes adat vagy hitelesítés nem történik, semmilyen adat nem hagyja el az Ön böngészőjét.')}
+                  onClick={onOpenPrivacy}
                   className="underline hover:text-[#3c54f0] transition-colors"
                 >
-                  Adatkezelési tájékoztató
+                  Adatkezelési és Cookie-tájékoztató
                 </button>
                 <span aria-hidden="true">•</span>
                 <button
@@ -3395,7 +3395,7 @@
           'Engedélyezze a bejelentkezést.'
         ];
 
-        const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onScanSuccessSound }) => {
+        const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onOpenPrivacy, onScanSuccessSound }) => {
           const [phase, setPhase] = useState('redirect_in');
           const [scanStage, setScanStage] = useState(0);
           const [qrZoomed, setQrZoomed] = useState(false);
@@ -3440,7 +3440,7 @@
                     {phase === 'redirect_out' ? 'Sikeres DÁP azonosítás! Átirányítás...' : 'Átirányítás...'}
                   </p>
                 </main>
-                <DapFooterBar onShowInfo={onShowInfo} />
+                <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
               </div>
             );
           }
@@ -3549,7 +3549,7 @@
                     </div>
                   </div>
                 </main>
-                <DapFooterBar onShowInfo={onShowInfo} />
+                <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
               </div>
             );
           }
@@ -3722,7 +3722,101 @@
                   </div>
                 </div>
               </main>
-              <DapFooterBar onShowInfo={onShowInfo} />
+              <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
+            </div>
+          );
+        });
+
+        const PrivacyCookieModal = memo(({ isOpen, onClose }) => {
+          if (!isOpen) return null;
+          return (
+            <div role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[70] animate-fade-in">
+              <div className="modal-panel bg-white border-t-4 border-mo-blue rounded-lg w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+                <div className="p-3.5 sm:p-4 bg-mo-blue text-white flex justify-between items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <i className="fa-solid fa-shield-halved text-mo-cyan text-lg shrink-0"></i>
+                    <div className="min-w-0">
+                      <h3 id="privacy-modal-title" className="text-xs sm:text-sm font-extrabold uppercase tracking-wide truncate">
+                        Cookie- és helyi adattárolási tájékoztató
+                      </h3>
+                      <p className="text-[11px] text-blue-100 truncate">
+                        Kormányablak Szimulátor • Átlátható, sütimentes működés
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Tájékoztató bezárása"
+                    className="w-8 h-8 rounded hover:bg-white/10 flex items-center justify-center text-white shrink-0"
+                  >
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 bg-mo-bg space-y-3 text-xs text-slate-700 leading-relaxed scrollbar-thin">
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded p-3.5 space-y-1.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-server text-emerald-700"></i>
+                      <span>1. Üzemeltetési környezet és sütik (cookie-k) hiánya</span>
+                    </div>
+                    <p>
+                      A <strong>Kormányablak Szimulátor</strong> statikus webalkalmazásként a <strong>Netlify</strong> rendszerén fut. A weboldal <strong>nem használ</strong> látogatottságelemző (analitikai), hirdetési, marketing- vagy profilalkotó sütiket és követőkódokat. Az üzemeltető semmilyen felhasználói vagy játékbeli adatot nem gyűjt, nem tárol és nem továbbít külső szerverre vagy adatbázisba.
+                    </p>
+                  </div>
+
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-mo-blue rounded p-3.5 space-y-1.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-floppy-disk text-mo-blue"></i>
+                      <span>2. Helyi adattárolás a saját böngészőjében és .json fájlokban</span>
+                    </div>
+                    <p>
+                      A játék közben keletkező adatok — így a napi ügyintézési és pénzügyi mutatók, a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), a helyi hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>), valamint a felületi beállítások — <strong>kizárólag az Ön kényelmét és a haladás megjelenítését szolgálják</strong> a saját böngészője helyi tárhelyén (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>).
+                    </p>
+                    <p>
+                      Az Ön által kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok szintén kizárólag az Ön eszközén maradnak, azokra az üzemeltetőnek semmilyen rálátása nincs.
+                    </p>
+                  </div>
+
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-mo-cyan rounded p-3.5 space-y-1.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-globe text-mo-cyan"></i>
+                      <span>3. Külső erőforrások és technikai hálózati kérések</span>
+                    </div>
+                    <p>
+                      A Netlify-os kiszolgáláshoz, valamint a felület megjelenítéséhez és hanghatásaihoz külső erőforrások (például betűtípusok a Google Fonts-ról, ikonok, stílus- és keretrendszer-könyvtárak, képek, illetve háttérzene) töltődnek be. Ezek eléréséhez a böngésző szabványos technikai hálózati kéréseket indít az adott szolgáltató felé (amelyhez technikai alapadatok, például IP-cím társulhatnak), azonban <strong>az üzemeltető ezekhez sem gyűjt vagy kapcsol semmilyen analitikai adatot</strong>.
+                    </p>
+                  </div>
+
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-slate-500 rounded p-3.5 space-y-1.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-user-shield text-slate-600"></i>
+                      <span>4. Szimulációs jelleg és teljes adattörlés</span>
+                    </div>
+                    <p>
+                      A beépített KAÜ / DÁP bejelentkezés és az Állampolgári Útlevél kizárólag szimuláció: valódi személyazonosítás vagy hivatalos adatkezelés nem történik. A böngészőben tárolt adatokat bármikor véglegesen törölheti a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>) kiürítésével, vagy privát/inkognitó módban játszva.
+                    </p>
+                  </div>
+
+                  <div className="bg-amber-50 border border-amber-300 rounded p-3 text-amber-950 font-semibold italic flex items-start gap-2">
+                    <i className="fa-solid fa-mug-hot text-amber-700 mt-0.5 shrink-0"></i>
+                    <span>
+                      Megjegyzés: a játékban lefőzött hivatali kávé kizárólag digitális, így valódi koffeint és kalóriát nem tartalmaz — az ügyfelek türelmét viszont így is csak ez menti meg, ráadásul még sorszámot sem kell húznia ahhoz, hogy elolvassa ezt a tájékoztatót!
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+                  <span className="text-[10px] text-slate-500 hidden sm:inline">Billentyűzetről az <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-[10px]">Esc</kbd> gombbal is bezárható.</span>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-5 rounded ml-auto"
+                  >
+                    Bezárás
+                  </button>
+                </div>
+              </div>
             </div>
           );
         });
@@ -3761,6 +3855,7 @@
           const [ticketModalOpen, setTicketModalOpen] = useState(false);
           const [exitModalOpen, setExitModalOpen] = useState(false);
           const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
+          const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
           const [passportModalOpen, setPassportModalOpen] = useState(false);
           const [ratingTerminalData, setRatingTerminalData] = useState(null);
           const [kioskInitialView, setKioskInitialView] = useState('home');
@@ -3894,6 +3989,7 @@
             ratingTerminalData,
             passportModalOpen,
             achievementsModalOpen,
+            privacyModalOpen,
             selectedNewsArticle,
             loginModalOpen,
             englishModalOpen,
@@ -3920,6 +4016,7 @@
               }
               if (st.englishModalOpen) { setEnglishModalOpen(false); return; }
               if (st.ratingTerminalData) { setRatingTerminalData(null); setSpeed(1); return; }
+              if (st.privacyModalOpen) { setPrivacyModalOpen(false); return; }
               if (st.passportModalOpen) { setPassportModalOpen(false); return; }
               if (st.achievementsModalOpen) { setAchievementsModalOpen(false); return; }
               if (st.selectedNewsArticle) { setSelectedNewsArticle(null); return; }
@@ -3935,6 +4032,8 @@
           }, []);
 
           const closeAchievementsModalCb = useCallback(() => actionsRef.current.setAchievementsModalOpen?.(false), []);
+          const openPrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(true), []);
+          const closePrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(false), []);
           const closePassportModalCb = useCallback(() => actionsRef.current.setPassportModalOpen?.(false), []);
           const changePassportHolderNameCb = useCallback((val) => actionsRef.current.updatePassportHolderName?.(val), []);
           const handleExportPassportJsonCb = useCallback(() => actionsRef.current.handleExportPassportJson?.(), []);
@@ -6652,6 +6751,7 @@
 
           actionsRef.current = {
             setAchievementsModalOpen,
+            setPrivacyModalOpen,
             setPassportModalOpen,
             updatePassportHolderName: handlePassportHolderNameChange,
             handleExportPassportJson,
@@ -7165,16 +7265,44 @@
                   </div>
 
                   {/* ALSÓ PORTÁL LÁBLÉC AZ APRÓ ALTERNATÍV CÍMERREL */}
-                  <footer className="bg-white border-t border-mo-border px-4 md:px-6 py-1.5 flex items-center justify-between text-[11px] text-slate-600 shrink-0 z-20">
-                    <div className="font-semibold truncate">© Kormányablak Szimulátor</div>
-                    <div className="flex items-center justify-center">
+                  <footer className="bg-white border-t border-mo-border px-3 sm:px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0 z-20">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-semibold truncate">© Kormányablak Szimulátor</span>
+                      <span className="sm:hidden text-slate-300" aria-hidden="true">|</span>
+                      <button
+                        type="button"
+                        onClick={() => setPrivacyModalOpen(true)}
+                        className="sm:hidden font-bold text-mo-blue hover:underline truncate"
+                      >
+                        Cookie & Adatkezelés
+                      </button>
+                    </div>
+                    <div className="hidden sm:flex items-center justify-center">
                       <AltCoatOfArmsIcon />
                     </div>
                     <div className="hidden sm:flex items-center gap-3 font-semibold text-slate-500">
-                      <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-mo-blue">Vissza az oldal tetejére</button>
-                      <span>Kapcsolat</span>
-                      <span>Impresszum</span>
-                      <span>ÁSZF</span>
+                      <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-mo-blue">Vissza az oldal tetejére</button>
+                      <button
+                        type="button"
+                        onClick={() => setPrivacyModalOpen(true)}
+                        className="hover:text-mo-blue underline text-mo-blue font-bold"
+                      >
+                        Cookie- és adatkezelési tájékoztató
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSystemAlert({ title: 'Impresszum', message: 'Kormányablak Szimulátor — rajongói közigazgatási szimulációs webjáték (Netlify statikus kiszolgálás).', type: 'info' })}
+                        className="hover:text-mo-blue"
+                      >
+                        Impresszum
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSystemAlert({ title: 'ÁSZF', message: 'A szimulátor ingyenesen, szórakoztató céllal használható; valós hatósági ügyintézésre nem alkalmas.', type: 'info' })}
+                        className="hover:text-mo-blue"
+                      >
+                        ÁSZF
+                      </button>
                     </div>
                   </footer>
                 </div>
@@ -7360,6 +7488,10 @@
                   unlockedAchievements={unlockedAchievements}
                   onClose={closeAchievementsModalCb}
                 />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
+                />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
                   passport={citizenPassport}
@@ -7384,7 +7516,12 @@
                   onCancel={cancelKauLoginCb}
                   onAuthComplete={completeKauLoginCb}
                   onShowInfo={showKauInfoCb}
+                  onOpenPrivacy={openPrivacyModalCb}
                   onScanSuccessSound={playScanSoundCb}
+                />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
                 />
                 {renderSystemAlertModal()}
               </>
@@ -7655,6 +7792,10 @@
                   isOpen={achievementsModalOpen}
                   unlockedAchievements={unlockedAchievements}
                   onClose={closeAchievementsModalCb}
+                />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
                 />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
@@ -8294,6 +8435,10 @@
                   unlockedAchievements={unlockedAchievements}
                   onClose={closeAchievementsModalCb}
                 />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
+                />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
                   passport={citizenPassport}
@@ -8409,6 +8554,10 @@
                   isOpen={achievementsModalOpen}
                   unlockedAchievements={unlockedAchievements}
                   onClose={closeAchievementsModalCb}
+                />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
                 />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
@@ -8656,6 +8805,12 @@
                             className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
                           >
                             <i className="fa-solid fa-icons"></i> Ikon- és Jelmagyarázat Megnyitása
+                          </button>
+                          <button
+                            onClick={() => { setGameMenuOpen(false); setPrivacyModalOpen(true); }}
+                            className="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                          >
+                            <i className="fa-solid fa-shield-halved text-mo-blue"></i> Cookie- és adatkezelési tájékoztató
                           </button>
                           <button
                             onClick={() => { setGameMenuOpen(false); setExitModalOpen(true); }}
@@ -9626,6 +9781,10 @@
                 isOpen={achievementsModalOpen}
                 unlockedAchievements={unlockedAchievements}
                 onClose={closeAchievementsModalCb}
+              />
+              <PrivacyCookieModal
+                isOpen={privacyModalOpen}
+                onClose={closePrivacyModalCb}
               />
               <CitizenPassportModal
                 isOpen={passportModalOpen}
