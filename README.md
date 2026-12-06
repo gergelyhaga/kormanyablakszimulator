@@ -52,13 +52,13 @@ Mivel a projekt tisztán böngészős alapokra épül (`index.html`), bármilyen
 
 A játék Google Geminivel lett fejlesztve az én ötleteim alapján
 
-## Visszajelzés és ötletek
-
-Találtál egy hibát, vagy van egy jó ötleted új ügytípusra, poénra vagy mechanikára? Nyiss egy **[Issue](https://github.com/gergelyhaga/kormanyablakszimulator/issues)**-t a repóban, és írd meg a javaslatodat!
-
 <p align="center">
   <img src="promo5.png" alt="Játékmenet" width="100%">
 </p>
+
+## Visszajelzés és ötletek
+
+Találtál egy hibát, vagy van egy jó ötleted új ügytípusra, poénra vagy mechanikára? Nyiss egy **[Issue](https://github.com/gergelyhaga/kormanyablakszimulator/issues)**-t a repóban, és írd meg a javaslatodat!
 
 <p align="center">
   <img src="promo6.png" alt="Játékmenet" width="100%">
