@@ -5607,6 +5607,7 @@
           const [tutorialCollapsed, setTutorialCollapsed] = useState(false);
           const [szechenyiDismissed, setSzechenyiDismissed] = useState(false);
           const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
+          const [mobileGreyMenuOpen, setMobileGreyMenuOpen] = useState(false);
           const [gameMenuOpen, setGameMenuOpen] = useState(false);
           const [notificationsOpen, setNotificationsOpen] = useState(false);
           const [inGameGuideOpen, setInGameGuideOpen] = useState(false);
@@ -7099,6 +7100,7 @@
             setGameMenuOpen(false);
             setNotificationsOpen(false);
             setInGameGuideOpen(false);
+            setMobileGreyMenuOpen(false);
             if (bgmRef.current) bgmRef.current.pause();
           };
 
@@ -9344,110 +9346,162 @@
           const renderMobileGreyStrip = () => {
             const beginnerArticle = PORTAL_NEWS.find(a => a.id === 'beginner_guide') || PORTAL_NEWS[0];
             const codexArticle = PORTAL_NEWS.find(a => a.title && a.title.startsWith('Teljes Hivatalvezetői Kódex')) || PORTAL_NEWS[1];
+            const iconGuideArticle = PORTAL_NEWS.find(a => a.iconGuide);
             const hasEarnedDiploma = unlockedAchievements.includes('tutorial_graduate') || Boolean(managerDiploma);
+
+            const handleMobileHomeOrLogin = () => {
+              setMobileGreyMenuOpen(false);
+              if (gameState === 'menu') openKauLogin();
+              else if (gameState === 'playing' || gameState === 'endOfDay') setExitModalOpen(true);
+              else confirmExitToMenu();
+            };
+
+            const handleMobileDiploma = () => {
+              setMobileGreyMenuOpen(false);
+              if (hasEarnedDiploma) {
+                openDiplomaModal();
+              } else {
+                setSystemAlert({
+                  title: 'Hivatalvezetői Oklevél',
+                  message: 'A névre szóló, PNG/PDF-ben letölthető Hivatalvezetői Oklevél az Oktatási Központ Betanulás (Tutorial) módjának teljesítése után válik elérhetővé.',
+                  type: 'info'
+                });
+              }
+            };
+
             return (
-              <div className="md:hidden bg-mo-gray-bar text-white px-2.5 py-1.5 flex items-center justify-between gap-2 shrink-0 z-30 select-none border-b border-black/15">
-                <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar">
-                  <button
-                    type="button"
-                    onClick={() => setAchievementsModalOpen(true)}
-                    className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2 py-1 text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap"
-                  >
-                    <i className="fa-solid fa-trophy text-amber-300"></i>
-                    <span>Kitüntetések</span>
-                    <span className="bg-amber-400 text-slate-950 font-mono text-[10px] font-black px-1 rounded">
-                      {unlockedAchievements.length}/{ACHIEVEMENTS.length}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPassportModalOpen(true)}
-                    className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2 py-1 text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap"
-                  >
-                    <i className="fa-solid fa-passport text-red-300"></i>
-                    <span>Útlevél</span>
-                    <span className="bg-red-600 text-white font-mono text-[10px] font-black px-1 rounded">
-                      {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
-                    </span>
-                  </button>
+              <div className="md:hidden bg-mo-gray-bar text-white shrink-0 z-30 select-none border-b border-black/15">
+                <div className="px-2.5 py-1.5 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => { setMobileGreyMenuOpen(false); setAchievementsModalOpen(true); }}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2 py-1 text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap"
+                    >
+                      <i className="fa-solid fa-trophy text-amber-300"></i>
+                      <span>Kitüntetések</span>
+                      <span className="bg-amber-400 text-slate-950 font-mono text-[10px] font-black px-1 rounded">
+                        {unlockedAchievements.length}/{ACHIEVEMENTS.length}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setMobileGreyMenuOpen(false); setPassportModalOpen(true); }}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2 py-1 text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap"
+                    >
+                      <i className="fa-solid fa-passport text-red-300"></i>
+                      <span>Útlevél</span>
+                      <span className="bg-red-600 text-white font-mono text-[10px] font-black px-1 rounded">
+                        {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
+                      title={audioEnabled ? "Hang némítása" : "Hang bekapcsolása"}
+                      aria-label="Hang kapcsolása"
+                      className="w-8 h-8 rounded bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors"
+                    >
+                      <i className={`fa-solid text-xs ${audioEnabled ? 'fa-volume-high text-emerald-300' : 'fa-volume-xmark text-slate-300'}`}></i>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setA11yMode(prev => !prev)}
+                      title={a11yMode ? "Normál nézet visszaállítása" : "Akadálymentesített nézet"}
+                      aria-label="Akadálymentesített nézet"
+                      className={`w-8 h-8 rounded flex items-center justify-center transition-colors border ${a11yMode ? 'bg-yellow-400 text-black border-white font-bold ring-1 ring-white a11y-invert' : 'bg-white/10 hover:bg-white/20 border-white/15 text-white'}`}
+                    >
+                      <i className="fa-solid fa-wheelchair text-xs"></i>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMobileGreyMenuOpen(prev => !prev)}
+                      aria-expanded={mobileGreyMenuOpen}
+                      aria-label="Szürke oldalsáv menü megnyitása"
+                      className={`relative h-8 px-2.5 rounded border text-[11px] font-bold flex items-center gap-1.5 transition-colors ${
+                        mobileGreyMenuOpen
+                          ? 'bg-white text-slate-900 border-white shadow-sm a11y-invert'
+                          : 'bg-white/15 hover:bg-white/25 border-white/20 text-white'
+                      }`}
+                    >
+                      <i className="fa-solid fa-bars text-xs"></i>
+                      <span>Menü</span>
+                      <i className={`fa-solid ${mobileGreyMenuOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[9px] opacity-80`}></i>
+                      {hasEarnedDiploma && !mobileGreyMenuOpen && (
+                        <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-mo-gray-bar"></span>
+                      )}
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
-                  {gameState === 'menu' && (
+
+                {mobileGreyMenuOpen && (
+                  <div className="bg-slate-700/95 border-t border-white/15 px-2.5 py-2 grid grid-cols-2 gap-1.5 animate-fade-in">
                     <button
                       type="button"
-                      onClick={() => setSelectedNewsArticle(beginnerArticle)}
-                      title="Kezdő útmutató"
-                      aria-label="Kezdő útmutató"
-                      className="w-7 h-7 rounded bg-slate-600/75 hover:bg-slate-500/90 border border-white/15 flex items-center justify-center text-slate-100 transition-colors"
+                      onClick={handleMobileHomeOrLogin}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2.5 py-2 text-left text-[11px] font-bold flex items-center gap-2 transition-colors"
                     >
-                      <i className="fa-solid fa-compass text-xs"></i>
+                      <i className={`fa-solid ${gameState === 'menu' ? 'fa-right-to-bracket text-sky-300' : 'fa-house text-sky-300'} w-3.5 text-center shrink-0`}></i>
+                      <span className="truncate">{gameState === 'menu' ? 'Bejelentkezés' : 'Főoldal / Kilépés'}</span>
                     </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedNewsArticle(codexArticle)}
-                    title="Teljes Hivatalvezetői Kódex"
-                    aria-label="Teljes Hivatalvezetői Kódex"
-                    className="w-7 h-7 rounded bg-slate-600/75 hover:bg-slate-500/90 border border-white/15 flex items-center justify-center text-slate-100 transition-colors"
-                  >
-                    <i className="fa-solid fa-book-atlas text-xs"></i>
-                  </button>
-                  {(gameState === 'menu' || hasEarnedDiploma) && (
                     <button
                       type="button"
-                      onClick={() => {
-                        if (hasEarnedDiploma) openDiplomaModal();
-                        else setSystemAlert({ title: 'Hivatalvezetői Oklevél', message: 'A letölthető Hivatalvezetői Oklevél a Betanulás (Tutorial) teljesítése után válik elérhetővé.', type: 'info' });
-                      }}
-                      title="Hivatalvezetői Oklevél"
-                      aria-label="Hivatalvezetői Oklevél"
-                      className="relative w-7 h-7 rounded bg-slate-600/75 hover:bg-slate-500/90 border border-white/15 flex items-center justify-center text-slate-100 transition-colors"
+                      onClick={() => { setMobileGreyMenuOpen(false); setSelectedNewsArticle(beginnerArticle); }}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2.5 py-2 text-left text-[11px] font-bold flex items-center gap-2 transition-colors"
                     >
-                      <i className="fa-solid fa-scroll text-xs"></i>
-                      {hasEarnedDiploma && <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-mo-gray-bar"></span>}
+                      <i className="fa-solid fa-compass text-emerald-300 w-3.5 text-center shrink-0"></i>
+                      <span className="truncate">Kezdő útmutató</span>
                     </button>
-                  )}
-                  {gameState === 'menu' && (
                     <button
                       type="button"
-                      onClick={() => setPrivacyModalOpen(true)}
-                      title="Cookie- és adatkezelés"
-                      aria-label="Cookie- és adatkezelés"
-                      className="w-7 h-7 rounded bg-slate-600/75 hover:bg-slate-500/90 border border-white/15 flex items-center justify-center text-slate-100 transition-colors"
+                      onClick={() => { setMobileGreyMenuOpen(false); setSelectedNewsArticle(codexArticle); }}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2.5 py-2 text-left text-[11px] font-bold flex items-center gap-2 transition-colors"
                     >
-                      <i className="fa-solid fa-shield-halved text-xs"></i>
+                      <i className="fa-solid fa-book-atlas text-amber-300 w-3.5 text-center shrink-0"></i>
+                      <span className="truncate">Teljes Kódex</span>
                     </button>
-                  )}
-                  {gameState === 'menu' && (
+                    {iconGuideArticle && (
+                      <button
+                        type="button"
+                        onClick={() => { setMobileGreyMenuOpen(false); setSelectedNewsArticle(iconGuideArticle); }}
+                        className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2.5 py-2 text-left text-[11px] font-bold flex items-center gap-2 transition-colors"
+                      >
+                        <i className="fa-solid fa-icons text-cyan-300 w-3.5 text-center shrink-0"></i>
+                        <span className="truncate">Ikon-segédlet</span>
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={triggerFileLoadDialog}
-                      title="Mentés betöltése (.json)"
-                      aria-label="Mentés betöltése"
-                      className="w-7 h-7 rounded bg-slate-600/75 hover:bg-slate-500/90 border border-white/15 flex items-center justify-center text-sky-200 transition-colors"
+                      onClick={handleMobileDiploma}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2.5 py-2 text-left text-[11px] font-bold flex items-center justify-between gap-1.5 transition-colors"
                     >
-                      <i className="fa-solid fa-folder-open text-xs"></i>
+                      <span className="flex items-center gap-2 min-w-0">
+                        <i className="fa-solid fa-scroll text-amber-200 w-3.5 text-center shrink-0"></i>
+                        <span className="truncate">Oklevél</span>
+                      </span>
+                      {hasEarnedDiploma && <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>}
                     </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
-                    title={audioEnabled ? "Hang némítása" : "Hang bekapcsolása"}
-                    aria-label="Hang kapcsolása"
-                    className="w-7 h-7 rounded bg-slate-600/75 hover:bg-slate-500/90 border border-white/15 flex items-center justify-center transition-colors"
-                  >
-                    <i className={`fa-solid text-xs ${audioEnabled ? 'fa-volume-high text-emerald-300' : 'fa-volume-xmark text-slate-300'}`}></i>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setA11yMode(prev => !prev)}
-                    title={a11yMode ? "Normál nézet visszaállítása" : "Akadálymentesített nézet"}
-                    aria-label="Akadálymentesített nézet"
-                    className={`w-7 h-7 rounded flex items-center justify-center transition-colors border ${a11yMode ? 'bg-yellow-400 text-black border-white font-bold ring-1 ring-white a11y-invert' : 'bg-slate-600/75 hover:bg-slate-500/90 border-white/15 text-white'}`}
-                  >
-                    <i className="fa-solid fa-wheelchair text-xs"></i>
-                  </button>
-                </div>
+                    <button
+                      type="button"
+                      onClick={() => { setMobileGreyMenuOpen(false); triggerFileLoadDialog(); }}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2.5 py-2 text-left text-[11px] font-bold flex items-center gap-2 transition-colors"
+                    >
+                      <i className="fa-solid fa-folder-open text-sky-200 w-3.5 text-center shrink-0"></i>
+                      <span className="truncate">Mentés (.json)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setMobileGreyMenuOpen(false); setPrivacyModalOpen(true); }}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 rounded px-2.5 py-2 text-left text-[11px] font-bold flex items-center gap-2 transition-colors col-span-2"
+                    >
+                      <i className="fa-solid fa-shield-halved text-slate-200 w-3.5 text-center shrink-0"></i>
+                      <span className="truncate">Cookie- és adatkezelési tájékoztató</span>
+                    </button>
+                  </div>
+                )}
               </div>
             );
           };
