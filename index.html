@@ -213,6 +213,39 @@
             animation: dapCheckPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             will-change: transform, opacity;
         }
+        @keyframes ukpPhoneRise {
+            0% { transform: translate3d(0, 110%, 0) scale(0.96); opacity: 0; }
+            100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+        }
+        .ukp-phone-rise {
+            animation: ukpPhoneRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+        @keyframes ukpRingDrain {
+            0% { stroke-dashoffset: 0; stroke: #3c54f0; }
+            55% { stroke: #3c54f0; }
+            72% { stroke: #f59e0b; }
+            90% { stroke: #dc2626; }
+            100% { stroke-dashoffset: 100.53; stroke: #dc2626; }
+        }
+        .ukp-ring-progress {
+            stroke-dasharray: 100.53;
+            stroke-dashoffset: 0;
+            animation: ukpRingDrain 5s linear forwards;
+            will-change: stroke-dashoffset, stroke;
+        }
+        @keyframes ukpCodeSwap {
+            0% { transform: scale(0.92); opacity: 0.35; }
+            60% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .ukp-code-swap {
+            animation: ukpCodeSwap 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+        html.a11y-mode .ukp-ring-progress {
+            stroke: #ffff00 !important;
+        }
 
         /* Széchenyi 2020 sarokív - mobilon és gépen is megjelenik, de leküldhető */
         .szechenyi-corner {
@@ -1801,9 +1834,9 @@
           },
           {
             name: 'GitHub, Inc. (GitHub Pages)',
-            kind: 'Kísérleti tárhely',
-            role: 'Kizárólag a kísérleti funkciókat tartalmazó *.github.io tesztverzió kiszolgálása',
-            note: 'Amennyiben Ön nem a github.io-s honlapon van (hanem a fő Netlify-os felületen), a GitHub nem jelenik meg hosztolóként.',
+            kind: 'Forráskód- és kísérleti tárhely',
+            role: 'A projekt nyilvános forráskód-tárhelye (a Netlify közzétételkor innen veszi át a kódot, majd saját szerverein tárolja és szolgálja ki), valamint a kísérleti *.github.io tesztverzió tárhelye',
+            note: 'A fő Netlify-os verzió kiszolgálását már a Netlify saját szerverei végzik; ha Ön nem a github.io-s honlapon van, a GitHub nem jelenik meg élő hosztolóként és a böngészője nem csatlakozik hozzá.',
             contact: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA • https://pages.github.com • E-mail: privacy@github.com',
             privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement',
             privacyLabel: 'GitHub Privacy Statement'
@@ -3467,15 +3500,76 @@
           'Engedélyezze a bejelentkezést.'
         ];
 
+        const generateSixDigitCode = (prevCode = '') => {
+          let code = '';
+          do {
+            code = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
+          } while (code === prevCode);
+          return code;
+        };
+
         const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onOpenPrivacy, onScanSuccessSound }) => {
           const [phase, setPhase] = useState('redirect_in');
+          const [authMethod, setAuthMethod] = useState('dap');
           const [scanStage, setScanStage] = useState(0);
           const [qrZoomed, setQrZoomed] = useState(false);
+
+          const [ukpExpanded, setUkpExpanded] = useState(false);
+          const [ukpCode, setUkpCode] = useState(() => generateSixDigitCode(''));
+          const [ukpRound, setUkpRound] = useState(0);
+          const [ukpInput, setUkpInput] = useState('');
+          const [ukpError, setUkpError] = useState('');
 
           const onAuthCompleteRef = useRef(onAuthComplete);
           onAuthCompleteRef.current = onAuthComplete;
           const onScanSoundRef = useRef(onScanSuccessSound);
           onScanSoundRef.current = onScanSuccessSound;
+          const authMethodRef = useRef(authMethod);
+          authMethodRef.current = authMethod;
+          const ukpDoneRef = useRef(false);
+          const ukpInputRef = useRef(null);
+
+          const startUkpChallenge = () => {
+            ukpDoneRef.current = false;
+            setAuthMethod('ukp');
+            setUkpCode(generateSixDigitCode(''));
+            setUkpRound(0);
+            setUkpInput('');
+            setUkpError('');
+            setPhase('ukp_code');
+          };
+
+          const handleUkpInputChange = (rawVal) => {
+            if (ukpDoneRef.current) return;
+            const digits = (rawVal || '').replace(/\D/g, '').slice(0, 6);
+            setUkpInput(digits);
+            setUkpError('');
+            if (digits.length === 6) {
+              if (digits === ukpCode) {
+                ukpDoneRef.current = true;
+                onScanSoundRef.current?.();
+                setPhase('redirect_out');
+              } else {
+                setUkpError('Hibás biztonsági kód! Ellenőrizze a telefon kijelzőjét.');
+              }
+            }
+          };
+
+          const handleUkpSubmit = (e) => {
+            e.preventDefault();
+            if (ukpDoneRef.current) return;
+            if (ukpInput.length < 6) {
+              setUkpError('Kérjük, írja be mind a 6 számjegyet!');
+              return;
+            }
+            if (ukpInput === ukpCode) {
+              ukpDoneRef.current = true;
+              onScanSoundRef.current?.();
+              setPhase('redirect_out');
+            } else {
+              setUkpError('Hibás biztonsági kód! Ellenőrizze a telefon kijelzőjét.');
+            }
+          };
 
           useEffect(() => {
             const timers = [];
@@ -3491,11 +3585,24 @@
               }, 2250));
               timers.push(setTimeout(() => setScanStage(4), 3000));
               timers.push(setTimeout(() => setPhase('redirect_out'), 3650));
+            } else if (phase === 'ukp_code') {
+              ukpInputRef.current?.focus();
+              timers.push(setTimeout(() => {
+                if (ukpDoneRef.current) return;
+                if (ukpRound < 5) {
+                  setUkpCode(prev => generateSixDigitCode(prev));
+                  setUkpRound(r => r + 1);
+                  setUkpInput('');
+                  setUkpError('A kód lejárt — új egyszer használatos kód generálódott!');
+                } else {
+                  setPhase('ukp_failed');
+                }
+              }, 5000));
             } else if (phase === 'redirect_out') {
-              timers.push(setTimeout(() => onAuthCompleteRef.current?.(), 650));
+              timers.push(setTimeout(() => onAuthCompleteRef.current?.(authMethodRef.current), 650));
             }
             return () => timers.forEach(clearTimeout);
-          }, [phase]);
+          }, [phase, ukpRound]);
 
           if (phase === 'redirect_in' || phase === 'redirect_out') {
             return (
@@ -3509,7 +3616,11 @@
                   </div>
                   <div className="w-8 h-8 rounded-full border-[3px] border-[#3c54f0]/20 border-t-[#3c54f0] animate-spin" aria-hidden="true"></div>
                   <p className="text-xs sm:text-sm font-medium text-slate-600">
-                    {phase === 'redirect_out' ? 'Sikeres DÁP azonosítás! Átirányítás...' : 'Átirányítás...'}
+                    {phase === 'redirect_out'
+                      ? (authMethod === 'ukp'
+                          ? 'Sikeres Ügyfélkapu+ azonosítás! Átirányítás...'
+                          : 'Sikeres DÁP azonosítás! Átirányítás...')
+                      : 'Átirányítás...'}
                   </p>
                 </main>
                 <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
@@ -3522,7 +3633,7 @@
               <div className="min-h-screen flex flex-col bg-[#f4f6fa] text-slate-800">
                 <main className="flex-1 flex items-center justify-center p-3 sm:p-6">
                   <div className="modal-panel bg-white rounded-2xl shadow-[0_6px_30px_rgba(15,23,42,0.08)] border border-slate-200/80 w-full max-w-[880px] p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 animate-fade-in">
-                    {/* BAL OSZLOP: CSAK 1 BEJELENTKEZÉSI GOMB (DÁP) */}
+                    {/* BAL OSZLOP: DÁP + ÜGYFÉLKAPU+ LENYÍLÓ ALTERNATÍVA */}
                     <div className="md:col-span-6 flex flex-col justify-between py-1 sm:px-3">
                       <div>
                         <button
@@ -3546,21 +3657,46 @@
                           </p>
                         </div>
 
-                        <div className="pt-1">
+                        <div className="pt-1 space-y-4">
                           <button
                             type="button"
-                            onClick={() => setPhase('qr_scan')}
+                            onClick={() => { setAuthMethod('dap'); setPhase('qr_scan'); }}
                             className="w-full rounded-full bg-[#3c54f0] hover:bg-[#2f45d8] active:scale-[0.99] text-white font-bold text-sm py-3.5 px-6 shadow-[0_4px_14px_rgba(60,84,240,0.32)] transition-colors a11y-invert"
                           >
                             DÁP mobilalkalmazás
                           </button>
+
+                          <div className="flex flex-col items-center space-y-2.5">
+                            <button
+                              type="button"
+                              onClick={() => setUkpExpanded(prev => !prev)}
+                              aria-expanded={ukpExpanded}
+                              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#3c54f0] hover:text-[#2f45d8] px-3 py-1 rounded transition-colors"
+                            >
+                              <span>Ügyfélkapu+</span>
+                              <i className={`fa-solid ${ukpExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-[11px]`}></i>
+                            </button>
+
+                            {ukpExpanded && (
+                              <div className="w-full animate-fade-in pt-0.5">
+                                <button
+                                  type="button"
+                                  onClick={startUkpChallenge}
+                                  className="w-full rounded-full bg-white hover:bg-blue-50 text-[#3c54f0] border-2 border-[#3c54f0] font-bold text-sm py-2.5 px-5 shadow-sm transition-colors flex items-center justify-center gap-2"
+                                >
+                                  <i className="fa-solid fa-shield-halved text-xs"></i>
+                                  <span>Ügyfélkapu+ hitelesítő alkalmazással</span>
+                                </button>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
 
                       <div className="text-center pt-2">
                         <button
                           type="button"
-                          onClick={() => onShowInfo('Azonosítási súgó', 'Kattintson a „DÁP mobilalkalmazás” gombra a QR-kód megjelenítéséhez! A beolvasási animáció után automatikusan megnyílik a játékmód-választó.')}
+                          onClick={() => onShowInfo('Azonosítási súgó', 'Választhatja a „DÁP mobilalkalmazás” QR-kódos bejelentkezést, vagy lenyithatja az „Ügyfélkapu+” opciót a telefonos kódgenerátoros hitelesítéshez!')}
                           className="text-xs font-bold text-slate-600 hover:text-[#3c54f0] underline"
                         >
                           Súgó
@@ -3619,6 +3755,178 @@
                         </div>
                       </div>
                     </div>
+                  </div>
+                </main>
+                <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
+              </div>
+            );
+          }
+
+          if (phase === 'ukp_code') {
+            return (
+              <div className="min-h-screen flex flex-col bg-[#f4f6fa] text-slate-800">
+                <main className="flex-1 flex flex-col items-center justify-center p-2.5 sm:p-5 gap-3 sm:gap-4 overflow-hidden">
+                  {/* FELSŐ KAÜ ÜGYFÉLKAPU+ KÁRTYA */}
+                  <div className="modal-panel bg-white rounded-2xl shadow-[0_6px_30px_rgba(15,23,42,0.08)] border border-slate-200/80 w-full max-w-[420px] overflow-hidden animate-fade-in">
+                    <div className="px-5 pt-4 pb-3 border-b border-slate-200/80 space-y-2.5">
+                      <button
+                        type="button"
+                        onClick={onCancel}
+                        className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-[#3c54f0] transition-colors"
+                      >
+                        <i className="fa-solid fa-arrow-left text-[11px]"></i>
+                        <span>Azonosítás megszakítása</span>
+                      </button>
+                      <div className="flex items-center gap-3">
+                        <DapIdBadge size="md" />
+                        <div className="leading-tight min-w-0">
+                          <div className="text-base font-extrabold text-slate-900">Ügyfélkapu+</div>
+                          <div className="text-xs text-slate-600 font-medium truncate">
+                            Kétfaktoros hitelesítő kód megadása
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <form onSubmit={handleUkpSubmit} className="px-5 py-4 space-y-3">
+                      <div className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+                        <span className="text-slate-600 font-medium flex items-center gap-1.5">
+                          <i className="fa-regular fa-user text-slate-500"></i>
+                          <strong className="font-mono text-slate-800">minta.janos</strong>
+                        </span>
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-full">
+                          Jelszó rendben ✓
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="ukp-otp-input" className="block text-xs font-bold text-slate-700">
+                          Írja be az alul látható telefonon megjelenő 6 jegyű kódot:
+                        </label>
+                        <input
+                          id="ukp-otp-input"
+                          ref={ukpInputRef}
+                          type="text"
+                          inputMode="numeric"
+                          pattern="[0-9]*"
+                          autoComplete="one-time-code"
+                          maxLength={6}
+                          value={ukpInput}
+                          onChange={(e) => handleUkpInputChange(e.target.value)}
+                          placeholder="••••••"
+                          className="w-full text-center font-mono text-2xl font-black tracking-[0.35em] py-2.5 px-3 border-2 border-slate-300 focus:border-[#3c54f0] rounded-xl outline-none bg-slate-50 text-slate-900"
+                        />
+                      </div>
+
+                      {ukpError && (
+                        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-3 py-1.5 text-[11px] font-bold text-center flex items-center justify-center gap-1.5">
+                          <i className="fa-solid fa-circle-exclamation shrink-0"></i>
+                          <span>{ukpError}</span>
+                        </div>
+                      )}
+
+                      <button
+                        type="submit"
+                        className="w-full rounded-full bg-[#3c54f0] hover:bg-[#2f45d8] active:scale-[0.99] text-white font-bold text-sm py-3 px-6 shadow-[0_4px_14px_rgba(60,84,240,0.32)] transition-colors a11y-invert"
+                      >
+                        Bejelentkezés
+                      </button>
+                    </form>
+                  </div>
+
+                  {/* ALULRÓL FELJÖVŐ TELEFON — KÓDGENERÁTOR ALKALMAZÁS ÉS SZÓ NÉLKÜLI FOGYÓ KÖR */}
+                  <div className="ukp-phone-rise w-full max-w-[300px] select-none">
+                    <div className="bg-slate-900 rounded-t-[26px] rounded-b-2xl p-2 border-2 border-slate-700 shadow-2xl">
+                      <div className="flex justify-center mb-1.5">
+                        <div className="w-16 h-1.5 rounded-full bg-slate-700"></div>
+                      </div>
+                      <div className="bg-slate-100 rounded-[18px] overflow-hidden border border-slate-800">
+                        <div className="bg-slate-900 text-slate-200 px-3.5 py-1 flex items-center justify-between text-[9px] font-mono">
+                          <span>09:41</span>
+                          <span className="flex items-center gap-1.5">
+                            <i className="fa-solid fa-signal text-[8px]"></i>
+                            <i className="fa-solid fa-wifi text-[8px]"></i>
+                            <i className="fa-solid fa-battery-three-quarters text-[9px]"></i>
+                          </span>
+                        </div>
+                        <div className="bg-[#3c54f0] text-white px-3.5 py-2 flex items-center justify-between">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <i className="fa-solid fa-shield-halved text-blue-200 text-xs"></i>
+                            <span className="text-[11px] font-extrabold tracking-wide truncate">KAÜ Hitelesítő</span>
+                          </div>
+                          <span className="text-[9px] font-bold bg-white/15 px-1.5 py-0.5 rounded uppercase shrink-0">Kódgenerátor</span>
+                        </div>
+
+                        <div className="p-3 bg-white flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wide truncate">
+                              Ügyfélkapu+
+                            </div>
+                            <div className="text-[10px] text-slate-400 truncate mb-1">
+                              magyarorszag.hu
+                            </div>
+                            <div
+                              key={ukpRound}
+                              className="ukp-code-swap text-2xl sm:text-[26px] font-mono font-black tracking-wider text-slate-900"
+                            >
+                              {ukpCode.slice(0, 3)} {ukpCode.slice(3, 6)}
+                            </div>
+                          </div>
+
+                          {/* CSAK EGY FOGYÓ KÖR — SZÁMSZERŰ IDŐ ÉS PRÓBASZÁM NÉLKÜL */}
+                          <div className="w-12 h-12 shrink-0 flex items-center justify-center" aria-hidden="true">
+                            <svg viewBox="0 0 44 44" className="w-12 h-12 -rotate-90">
+                              <circle
+                                cx="22"
+                                cy="22"
+                                r="16"
+                                fill="none"
+                                stroke="#e2e8f0"
+                                strokeWidth="4.5"
+                              />
+                              <circle
+                                key={ukpRound}
+                                cx="22"
+                                cy="22"
+                                r="16"
+                                fill="none"
+                                strokeWidth="4.5"
+                                strokeLinecap="round"
+                                className="ukp-ring-progress"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </main>
+                <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
+              </div>
+            );
+          }
+
+          if (phase === 'ukp_failed') {
+            return (
+              <div className="min-h-screen flex flex-col bg-[#f4f6fa] text-slate-800">
+                <main className="flex-1 flex items-center justify-center p-3 sm:p-6">
+                  <div className="modal-panel bg-white rounded-2xl shadow-[0_6px_30px_rgba(15,23,42,0.08)] border border-red-200 w-full max-w-[430px] p-6 sm:p-8 text-center space-y-5 animate-fade-in">
+                    <div className="mx-auto w-14 h-14 rounded-full bg-red-100 border-2 border-red-300 text-red-600 flex items-center justify-center text-2xl">
+                      <i className="fa-solid fa-xmark"></i>
+                    </div>
+                    <div className="space-y-2">
+                      <h1 className="text-xl font-extrabold text-slate-900">Azonosítás sikertelen</h1>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Az egyszer használatos biztonsági kódok ismételten lejártak, ezért a Központi Azonosítási Ügynök biztonsági okokból megszakította a belépést. A játékmódok választása sikeres azonosítás nélkül nem lehetséges.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={onCancel}
+                      className="w-full rounded-full bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm py-3 px-6 shadow transition-colors a11y-invert"
+                    >
+                      ← Vissza a főmenübe
+                    </button>
                   </div>
                 </main>
                 <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
@@ -3833,10 +4141,10 @@
                       <span>1. Üzemeltetési környezet, tárhely és sütik (cookie-k) hiánya</span>
                     </div>
                     <p>
-                      A <strong>Kormányablak Szimulátor</strong> fő, éles verziója statikus webalkalmazásként a <strong>Netlify</strong> rendszerén fut. A weboldal <strong>nem használ</strong> látogatottságelemző (analitikai), hirdetési, marketing- vagy profilalkotó sütiket és követőkódokat. Az üzemeltető semmilyen felhasználói vagy játékbeli adatot nem gyűjt, nem tárol és nem továbbít külső szerverre vagy adatbázisba.
+                      A <strong>Kormányablak Szimulátor</strong> fő, éles verziója statikus webalkalmazásként a <strong>Netlify</strong> rendszerén fut. A Netlify közzétételkor a projekt nyilvános GitHub-tárhelyéből veszi át az oldal forráskódját, azonban a kész weboldalt már a <strong>saját szerverein tárolja és onnan szolgálja ki</strong> — így a látogatók böngészője az éles oldalon közvetlenül nem csatlakozik a GitHubhoz. A weboldal <strong>nem használ</strong> látogatottságelemző (analitikai), hirdetési, marketing- vagy profilalkotó sütiket és követőkódokat, és az üzemeltető semmilyen felhasználói vagy játékbeli adatot nem gyűjt, nem tárol és nem továbbít külső szerverre vagy adatbázisba.
                     </p>
                     <p>
-                      A <strong>kísérleti funkciókat</strong> tartalmazó tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>)</strong> felületén működik. <strong>Amennyiben Ön nem a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>-s címen nyitja meg az oldalt</strong> (hanem a fő Netlify-os felületen), a GitHub egyáltalán nem jelenik meg hosztolóként és nem vesz részt az oldal kiszolgálásában.
+                      A <strong>kísérleti funkciókat</strong> tartalmazó tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>)</strong> felületén működik. <strong>Amennyiben Ön nem a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>-s címen nyitja meg az oldalt</strong> (hanem a fő Netlify-os felületen), a GitHub egyáltalán nem jelenik meg élő hosztolóként és nem vesz részt az oldal kiszolgálásában.
                     </p>
                   </div>
 
@@ -3933,6 +4241,16 @@
                       Megjegyzés: a játékban lefőzött hivatali kávé kizárólag digitális, így valódi koffeint és kalóriát nem tartalmaz — az ügyfelek türelmét viszont így is csak ez menti meg, ráadásul még sorszámot sem kell húznia ahhoz, hogy elolvassa ezt a tájékoztatót!
                     </span>
                   </div>
+
+                  <div className="bg-white border-2 border-slate-200 rounded-lg p-5 flex flex-col items-center justify-center text-center space-y-2 shadow-sm">
+                    <AltCoatOfArmsIcon className="w-36 sm:w-44 h-auto block shrink-0" />
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-mo-blue">
+                      Kormányablak Szimulátor • Hivatalos Alternatív Címer
+                    </div>
+                    <div className="text-[10px] text-slate-500">
+                      A tájékoztató eredetiségét a dossziékoronás csigás címer hitelesíti.
+                    </div>
+                  </div>
                 </div>
 
                 <div className="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
@@ -3963,6 +4281,7 @@
           const [portalSearch, setPortalSearch] = useState('');
           const [selectedNewsArticle, setSelectedNewsArticle] = useState(null);
           const [loginModalOpen, setLoginModalOpen] = useState(false);
+          const [lastAuthMethod, setLastAuthMethod] = useState('dap');
           const [englishModalOpen, setEnglishModalOpen] = useState(false);
           const [easterEggLang, setEasterEggLang] = useState('EN');
 
@@ -4188,7 +4507,7 @@
           const repairDeskCb = useCallback((deskId) => actionsRef.current.repairDesk?.(deskId), []);
           const trainClerkSpecialCb = useCallback((deskId, specId) => actionsRef.current.trainClerkSpecial?.(deskId, specId), []);
           const cancelKauLoginCb = useCallback(() => actionsRef.current.cancelKauLogin?.(), []);
-          const completeKauLoginCb = useCallback(() => actionsRef.current.completeKauLogin?.(), []);
+          const completeKauLoginCb = useCallback((method) => actionsRef.current.completeKauLogin?.(method), []);
           const showKauInfoCb = useCallback((title, msg) => actionsRef.current.showKauInfo?.(title, msg), []);
           const playScanSoundCb = useCallback(() => actionsRef.current.playScanSound?.(), []);
 
@@ -4647,6 +4966,43 @@
             initAudio();
             setLoginModalOpen(false);
             setGameState('kauLogin');
+          };
+
+          const openImpresszumModal = () => {
+            setSystemAlert({
+              title: 'Impresszum',
+              type: 'info',
+              message: (
+                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                  <p>
+                    <strong>Kormányablak Szimulátor</strong> — rajongói közigazgatási szimulációs webjáték (éles verzió: Netlify; kísérleti tesztverzió: GitHub Pages).
+                  </p>
+                  <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-1.5">
+                    <div>
+                      <span className="font-bold text-slate-600">Készítette: </span>
+                      <strong className="text-slate-900">Haga Gergely</strong>
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-600">E-mail: </span>
+                      <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
+                        hagagergo@gmail.com
+                      </a>
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-600">Projekt GitHub elérhetősége: </span>
+                      <a
+                        href="https://github.com/gergelyhaga/kormanyablakszimulator"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline text-mo-blue hover:text-mo-blue-dark font-bold break-all"
+                      >
+                        https://github.com/gergelyhaga/kormanyablakszimulator
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )
+            });
           };
 
           const handleModeSelect = (mode) => {
@@ -6911,7 +7267,7 @@
             repairDesk,
             trainClerkSpecial,
             cancelKauLogin: () => setGameState('menu'),
-            completeKauLogin: () => { setGameState('menu'); setLoginModalOpen(true); },
+            completeKauLogin: (method = 'dap') => { setLastAuthMethod(method); setGameState('menu'); setLoginModalOpen(true); },
             showKauInfo: (title, message) => setSystemAlert({ title, message, type: 'info' }),
             playScanSound: () => { initAudio(); playChime(); }
           };
@@ -7395,7 +7751,7 @@
 
                   {/* ALSÓ PORTÁL LÁBLÉC AZ APRÓ ALTERNATÍV CÍMERREL */}
                   <footer className="bg-white border-t border-mo-border px-3 sm:px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0 z-20">
-                    <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
                       <span className="font-semibold truncate">© Kormányablak Szimulátor</span>
                       <span className="sm:hidden text-slate-300" aria-hidden="true">|</span>
                       <button
@@ -7404,6 +7760,14 @@
                         className="sm:hidden font-bold text-mo-blue hover:underline truncate"
                       >
                         Cookie & Adatkezelés
+                      </button>
+                      <span className="sm:hidden text-slate-300" aria-hidden="true">|</span>
+                      <button
+                        type="button"
+                        onClick={openImpresszumModal}
+                        className="sm:hidden font-semibold text-slate-600 hover:text-mo-blue underline truncate"
+                      >
+                        Impresszum
                       </button>
                     </div>
                     <div className="hidden sm:flex items-center justify-center">
@@ -7420,7 +7784,7 @@
                       </button>
                       <button
                         type="button"
-                        onClick={() => setSystemAlert({ title: 'Impresszum', message: 'Kormányablak Szimulátor — rajongói közigazgatási szimulációs webjáték (éles verzió: Netlify; kísérleti tesztverzió: GitHub Pages).', type: 'info' })}
+                        onClick={openImpresszumModal}
                         className="hover:text-mo-blue"
                       >
                         Impresszum
@@ -7511,10 +7875,14 @@
                             <div className="flex flex-wrap items-center gap-2">
                               <h3 className="text-sm font-extrabold uppercase tracking-wide">Központi Azonosítási Ügynök (KAÜ)</h3>
                               <span className="inline-flex items-center gap-1 bg-emerald-400/20 border border-emerald-300/60 text-emerald-200 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">
-                                <i className="fa-solid fa-circle-check"></i> DÁP azonosítva
+                                <i className="fa-solid fa-circle-check"></i> {lastAuthMethod === 'ukp' ? 'Ügyfélkapu+ azonosítva' : 'DÁP azonosítva'}
                               </span>
                             </div>
-                            <p className="text-[11px] text-blue-100 mt-0.5">Sikeres DÁP bejelentkezés! Válasszon játékmódot a Kormányablak Szimulátor indításához.</p>
+                            <p className="text-[11px] text-blue-100 mt-0.5">
+                              {lastAuthMethod === 'ukp'
+                                ? 'Sikeres Ügyfélkapu+ bejelentkezés! Válasszon játékmódot a Kormányablak Szimulátor indításához.'
+                                : 'Sikeres DÁP bejelentkezés! Válasszon játékmódot a Kormányablak Szimulátor indításához.'}
+                            </p>
                           </div>
                         </div>
                         <button onClick={() => setLoginModalOpen(false)} className="w-8 h-8 rounded hover:bg-white/10 flex items-center justify-center text-white shrink-0">
