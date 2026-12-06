@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://kephost.net/t/6vzr8C77eELulsiTCmOHgw.png" rel="icon" type="image/x-icon">
-    <title>Kormányablak Szimulátor — magyarorszag.hu Hivatali Portál</title>
+    <title>Kormányablak Szimulátor</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -9896,7 +9896,7 @@
           }, [gameState, officeRegionFilter, officeSearch]);
 
           // =========================================================================
-          // 1. NÉZET: FŐMENÜ (2010-ES ÉVEK MAGYARORSZAG.HU PORTÁL)
+          // 1. NÉZET: FŐMENÜ
           // =========================================================================
           if (gameState === 'menu') {
             return (
@@ -9908,7 +9908,7 @@
                 <aside className="hidden lg:flex w-[238px] bg-white border-r border-slate-200 shadow-[1px_0_6px_rgba(0,0,0,0.04)] flex-col shrink-0">
                   <div className="pt-5 pb-3.5 px-5 flex flex-col items-center">
                     <AltCoatOfArmsIcon className="w-6 h-10 inline-block shrink-0" />
-                    <div className="text-[10px] font-bold text-slate-600 tracking-tight mt-1">magyarorszag.hu</div>
+                    <div className="text-[10px] font-bold text-slate-600 tracking-tight mt-1">Kormányablak Szimulátor</div>
                   </div>
 
                   <div className="mx-5 border-b border-slate-300"></div>
@@ -9972,7 +9972,7 @@
                     <div className="flex items-center gap-2 lg:hidden w-full justify-between pb-1.5 border-b border-slate-100">
                       <div className="flex items-center gap-2">
                         <AltCoatOfArmsIcon className="w-4 h-7 inline-block shrink-0" />
-                        <span className="font-extrabold text-mo-blue text-sm">magyarorszag.hu</span>
+                        <span className="font-extrabold text-mo-blue text-sm">Kormányablak Szimulátor</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <button
@@ -11845,7 +11845,7 @@
                           {setupConfig.selectedOffice?.name || 'Kormányablak'}
                         </div>
                         <div className="text-[9px] text-slate-400 font-bold truncate hidden sm:block">
-                          {setupConfig.selectedOffice?.address || 'magyarorszag.hu'}
+                          {setupConfig.selectedOffice?.address || 'Kormányablak Szimulátor'}
                         </div>
                       </div>
                     </div>
@@ -12874,7 +12874,7 @@
                         </div>
 
                         <div className="text-[10px] text-slate-400 text-center pt-2 border-t border-slate-100 mt-3">
-                          Központi Ügyfélirányító Rendszer • magyarorszag.hu
+                          Központi Ügyfélirányító Rendszer • Kormányablak Szimulátor
                         </div>
                       </div>
                     </section>
