@@ -1077,42 +1077,195 @@
           {
             title: "Teljes Hivatalvezetői Kódex: A Kormányablak Szimulátor Összes Mechanikája",
             category: "OKTATÁS, KUTATÁS",
-            desc: "Átfogó minisztériumi kézikönyv: játékmódok, fokozatos fejlesztések, különleges eljárások, forgalmi hullámok, bér- és szervergazdálkodás.",
-            body: "Üdvözöljük a Kormányablak Szimulátor hivatalos államigazgatási kézikönyvében! Az alábbi kódex részletesen összefoglalja a hivatal működésének valamennyi szabályát, jövedelemforrását és buktatóját — az első sorszám kihúzásától a diplomáciai felülhitelesítésig.",
+            desc: "Részletes, 12 fejezetes államigazgatási kézikönyv ikonokkal: belépés és módok, mind a 7 ügykör, K-9xx eljárások, forgalmi görbe, személyiségjegyek, pénzügy és mobilhasználat.",
+            body: "Üdvözöljük a Kormányablak Szimulátor teljes, minden mechanikára kiterjedő hivatalos kézikönyvében! Az alábbi 12 fejezet pontos számokkal, költségekkel és taktikai tanácsokkal foglalja össze a hivatal működését az első bejelentkezéstől a csúcsforgalmi rohamokon át az Állampolgári Útlevélig.",
             icon: "fa-book-atlas",
             color: "from-mo-blue-dark via-mo-blue to-mo-cyan",
             sections: [
               {
-                heading: "1. Választható játékmódok (KAÜ Belépés)",
-                text: "A BEJELENTKEZÉS gomb öt módot kínál: a Hivatalvezetői Betanulás (Tutorial) két 12:00–16:00-s műszakon keresztül vezeti végig a felületen és az alapfunkciókon; a Hivatalvezetői Karrier valódi költségvetési gazdálkodást, napi miniszteri eseményeket és fokozatos fejlődést ad 2 induló ablakkal; a Rendkívüli Hatáskör (Sandbox) korlátlan kerettel, azonnal nyitott ügykörökkel és szabadon állítható ügyfélrohammal várja; az Ügyintézői Szolgálatban (Hivatalnok mód) Ön ül az 1. ablak mögé 08:00–12:00 között; az Állampolgári Vizitben pedig vendégként húzhat sorszámot."
+                heading: "1. Belépés és a játékmódok hierarchiája",
+                icon: "fa-key",
+                iconColor: "text-mo-blue",
+                borderClass: "border-l-mo-blue",
+                badge: "Belépés & Módok",
+                text: "A főoldali BEJELENTKEZÉS gomb a Központi Azonosítási Ügynök szimulált beléptetőjén vezet keresztül. Sikeres azonosítás után először a három fő játékmód jelenik meg prioritási sorrendben, alattuk pedig a két kisebb kiegészítő mód választható.",
+                bullets: [
+                  { icon: "fa-qrcode", label: "DÁP mobilalkalmazás:", detail: "Egy kattintással megnyitja a stilizált QR-kódot, amelyet egy beépített virtuális kéz automatikusan beolvas, és továbbengedi a módválasztóba." },
+                  { icon: "fa-shield-halved", label: "Ügyfélkapu+ alternatíva:", detail: "Pörgős kétfaktoros minijáték — egy alulról felbukkanó telefonról kell beírnia az időre cserélődő 6 jegyű kódokat; ha túl sokszor lejár, a belépés sikertelenül megszakad." },
+                  { icon: "fa-graduation-cap", label: "1. Fő mód — Hivatalvezetői Betanulás (Tutorial):", detail: "Két irányított 12:00–16:00-s délutáni műszakon keresztül, lépésről lépésre tanítja meg az alapokat (180 000 Ft induló tőkével)." },
+                  { icon: "fa-briefcase", label: "2. Fő mód — Hivatalvezetői Karrier:", detail: "A játék gerince: 65 000 Ft induló tőke, 2 kezdő ablak, valós gazdálkodás, organikus fejlesztések és napi miniszteri rendeletek a 322 hazai Kormányablak bármelyikében." },
+                  { icon: "fa-ticket", label: "3. Fő mód — Állampolgári Vizit:", detail: "Teljes látogatói élmény sorszámkiadó Kioszkkal, E-Időponttal, 3 lépcsős ügyintézési láncokkal, gyűjthető Útlevél-pecsétekkel és kilépő értékelő terminállal." },
+                  { icon: "fa-sliders", label: "Kiegészítő módok (Sandbox & Hivatalnok):", detail: "A Rendkívüli Hatáskör (korlátlan teszthomokozó) és az Ügyintézői Szolgálat (rövid, 08:00–12:00-s pultos minijáték az 1. ablaknál) kiegészítő extraként választhatók." }
+                ],
+                tip: "Kezdőként érdemes a Hivatalvezetői Betanulással (Tutorial) nyitni, majd Karrier módban kipróbálni egy kisebb városi vagy nagy forgalmú fővárosi hivatalt."
               },
               {
-                heading: "2. Ügykörök fokozatos feloldása és Miniszteri Rendeletek",
-                text: "Karrier és Tutorial módban hivatala alapfokú okmányirodai hatáskörrel (OKMÁNYOK) indul. Az első új fejlesztési lehetőség az 1. munkanap végén jelenik meg. A következő új fejlesztések csak akkor válnak láthatóvá egy nap végén, ha kettőnél kevesebb meg nem vásárolt fejlesztés érhető el (0 vagy 1) — így a fejlődés organikus, nem borítja el egyszerre a felületet, és minden új miniszteri rendeletről értesítést kap! A magasabb ügykörök (pl. Tulajdon, Vállalkozás, Gépjármű, Oktatás) jelentősen magasabb illetékeket hoznak, így hamar megtérülnek."
+                heading: "2. A 7 állami ügykör és az organikus feloldás",
+                icon: "fa-folder-tree",
+                iconColor: "text-indigo-700",
+                borderClass: "border-l-indigo-600",
+                badge: "7 Ügykör",
+                text: "Karrier módban csak az OKMÁNYOK ügykörrel indul a hivatal. Az 1. munkanap végén nyílik meg az első új engedély, a továbbiak pedig akkor válnak láthatóvá egy nap zárásakor, ha kettőnél kevesebb meg nem vásárolt fejlesztés (0 vagy 1) várakozik a listán — így minden új miniszteri rendelet áttekinthető marad.",
+                bullets: [
+                  { icon: "fa-id-card", label: "OKMÁNYOK (100–199 • Alap, 0 Ft):", detail: "Személyi, útlevél, jogosítvány és okmányátvétel; megbízható alapilletékek 1 000–4 200 Ft között." },
+                  { icon: "fa-house-chimney", label: "TULAJDON, LAKCÍM (200–299 • 35 000 Ft, 1. naptól):", detail: "Lakcímkártya, tulajdoni lap, szállásadói nyilatkozat és akár 6 200 Ft-os kényszerkijelentés." },
+                  { icon: "fa-landmark", label: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS (700–799 • 42 000 Ft, 1. naptól):", detail: "DÁP, Ügyfélkapu+, EESZT, EPAPÍR és erkölcsi bizonyítvány; gyors átfutás 1 600–2 800 Ft díjjal." },
+                  { icon: "fa-children", label: "CSALÁD, JUTTATÁS (400–499 • 52 000 Ft, 2. naptól):", detail: "Családi pótlék, GYES, anyasági, iskolakezdési, közgyógy és Babakötvény (2 500–3 300 Ft)." },
+                  { icon: "fa-briefcase", label: "VÁLLALKOZÁS, PÉNZÜGY (500–599 • 68 000 Ft, 2. naptól):", detail: "Egyéni vállalkozás, NAV ÜPO adóigazolás, adókártya, őstermelői és Cégkapu (2 000–4 600 Ft)." },
+                  { icon: "fa-car", label: "GÉPJÁRMŰ ÜGYINTÉZÉS (300–399 • 85 000 Ft, 3. naptól):", detail: "Átírás (6 200 Ft), forgalomba helyezés (5 400 Ft), törzskönyv és JSZP adatszolgáltatás (1 800–6 200 Ft)." },
+                  { icon: "fa-graduation-cap", label: "OKTATÁS, KUTATÁS (600–699 • 95 000 Ft, 4. naptól):", detail: "NEK diákigazolvány, diákhitel és akár 7 500 Ft-os külföldi diplomahonosítás." }
+                ],
+                tip: "Az újonnan kiváltott ügykörök kiemelt érkezési súlyt kapnak a váróteremben, ezért a drágább engedélyek is 2–3 műszakon belül visszahozzák az árukat."
               },
               {
-                heading: "3. Különleges hatósági eljárások (K-9xx) és kettős feltétel",
-                text: "Minden 3. megvásárolt fejlesztés után egy új különleges hatósági szakrendszer (Apostille, Honosítás, Levéltár) válik megvásárolhatóvá. A K-9xx sorszámú ritka ügyfelek csak akkor kezdenek érkezni, ha már kifejlesztette az adott szakrendszert — és a kiemelt extra illeték (+9 500–13 500 Ft) valamint a +2% elégedettség megszerzéséhez az ügyet kiszolgáló ablak tisztviselőjének külön képzése is szükséges! Ha az ablak tisztviselője még nincs kiképezve, piros figyelmeztetés jelzi a hiányosságot, záráskor pedig az ügyirat hatáskör hiányában áttételre kerül a Járási Kormányhivatalba (csak alap iktatási díj, -2% elégedettség)."
+                heading: "3. Különleges hatósági eljárások (K-9xx) és a kettős feltétel",
+                icon: "fa-star",
+                iconColor: "text-purple-700",
+                borderClass: "border-l-purple-600",
+                badge: "K-9xx",
+                text: "Minden 3. megvásárolt hivatali fejlesztés után feloldódik egy különleges K-9xx szakrendszer megvásárlási lehetősége. A ritka kiemelt ügyfelek csak akkor kezdenek betérni, ha a szakrendszer már megvan — a maximális bevételhez pedig az ablak ügyintézőjét is ki kell képezni!",
+                bullets: [
+                  { icon: "fa-stamp", label: "Apostille (KÜL-APO):", detail: "Szakrendszer: 75 000 Ft, ügyintézői képzés: 28 000 Ft → 3 200 Ft alapdíjon felül +9 500 Ft extra illeték és +2% elégedettség." },
+                  { icon: "fa-scroll", label: "Honosítás (KÜL-HON):", detail: "Szakrendszer: 90 000 Ft, ügyintézői képzés: 34 000 Ft → 3 800 Ft alapdíjon felül +11 500 Ft kiemelt díj és +2% elégedettség." },
+                  { icon: "fa-landmark", label: "Levéltár (KÜL-MAT):", detail: "Szakrendszer: 110 000 Ft, ügyintézői képzés: 38 000 Ft → 4 200 Ft alapdíjon felül +13 500 Ft csúcsilleték és +2% elégedettség." },
+                  { icon: "fa-triangle-exclamation", label: "Kettős feltétel és áttétel:", detail: "Ha az adott ablak tisztviselője nincs kiképezve az ügyre, piros figyelmeztetés jelenik meg a kártyáján, lezáráskor pedig az irat áttételre kerül a Járási Kormányhivatalba (csak 1 200–1 500 Ft iktatási díj és -2% elégedettség)." }
+                ],
+                tip: "Elég először az egyik legforgalmasabb ablak tisztviselőjét kiképezni a frissen megnyitott K-9xx eljárásra — az extra illeték 8–10 ügy alatt megtérül."
               },
               {
-                heading: "4. Forgalmi hullámok, Napszakok, E-Időpontok és Hiányzó Mellékletek",
-                text: "Karrier módban az első 2 munkanap kifejezetten nyugodt tempóval indul, hogy kávé nélkül is kényelmesen gazdálkodhasson; a 3. naptól jelennek meg az első torlódások, a 4. naptól pedig a távolsági busz-rohamok és a fokozatosan sűrűsödő csúcsforgalom. A terhelés valós napszakos ritmust követ (nyitás után +20%, 10:00–13:00 között +35%, zárás előtt -30%), a 60x gyorsítás pontosan ugyanannyi ügyfelet hoz, mint az 1x tempó, és az új ügykörök kiemelt súllyal érkeznek. Két egymást követő E-xxx időpontos (+35% illeték) után garantáltan sorra jut egy sima ügyfél is."
+                heading: "4. Forgalmi hullámok, Napszakok, E-Időpontok és Hiánypótlás",
+                icon: "fa-people-group",
+                iconColor: "text-amber-600",
+                borderClass: "border-l-amber-500",
+                badge: "Ügyfélforgalom",
+                text: "Karrier módban az első két munkanap tudatosan szelídebb forgalommal indul; a 3. naptól érkeznek az első torlódások, a 4. naptól pedig a távolsági busz-mikrorohamok is beindulnak. A 60x gyorsítás pontosan ugyanannyi ügyfelet generál, mint az 1x sebesség.",
+                bullets: [
+                  { icon: "fa-wave-square", label: "5 forgalmi hullám:", detail: "Ebédidő / Átmeneti szünet (0.2x), Csendes ügymenet (0.45x), Átlagos forgalom (1.0x), Torlódási hullám (2.35x) és Távolsági busz (3.1x)." },
+                  { icon: "fa-clock", label: "Napszakos ritmus:", detail: "Nyitás utáni 1. órában +20% nyitási hullám, 10:00–13:00 között +35% déli csúcs, 13:00 után -10% délután, zárás előtti utolsó órában -30% lecsengés." },
+                  { icon: "fa-calendar-check", label: "E-Időpontos ügyfelek (E-xxx):", detail: "Előre foglalva a sor elejére ugranak és +35% illetéket fizetnek, viszont rövidebb a türelmük; két E-xxx behívása után a rendszer garantáltan behív egy sima sorszámot is." },
+                  { icon: "fa-file-circle-question", label: "Hiányzó melléklet döntés:", detail: "A pultnál választhat a Helyszíni segítség (+1 500 Ft és +elégedettség, extra idővel) vagy az azonnali Elküldés (üres ablak, elégedettség-csökkenés) között." },
+                  { icon: "fa-bolt", label: "Morgolódó és agresszív ügyfelek:", detail: "Ha sokáig várnak, vicces buborékban jelzik a Kijelzőn; aki megunja, távozik, a villám-jelű randalírozók pedig Őrség hiányában károsítják a terminált." }
+                ]
               },
               {
-                heading: "5. Elégedettségi Index, Hivatali Gyakornok és KEK KH Szerver",
-                text: "85% feletti elégedettségnél +15% állami jutalék jár minden lezárt ügyiratra! A Hivatali Kávészünet (12 000 Ft) 30 játékpercre +40%-kal gyorsítja az ablakokat — a 3. naptól feloldható Hivatali Gyakornok (85 000 Ft egyszeri betanítás) pedig csak akkor főzi le a kávét (rohamnál vagy torlódásnál), amikor tényleg szükség van rá, méghozzá 62,5%-os kedvezménnyel (4 500 Ft)! A 2. naptól a KEK KH szerver túlterhelődhet (30%-os sebesség): kézzel a piros gombbal vagy IT Rendszergazdával állítható helyre."
+                heading: "5. Elégedettségi Index, Kávé, Gyakornok és KEK KH Szerver",
+                icon: "fa-mug-hot",
+                iconColor: "text-amber-700",
+                borderClass: "border-l-amber-600",
+                badge: "Üzemeltetés",
+                text: "A gyors és zavartalan ügyintézés tartós pénzügyi előnyt ad: a boldog ügyfelek extra állami jutalékot hoznak, míg a túlfeszített rendszerek látványosan lassítják a hivatalt.",
+                bullets: [
+                  { icon: "fa-face-smile", label: "85% feletti elégedettségi jutalék:", detail: "Ha az Elégedettségi Index eléri vagy meghaladja a 85%-ot, minden lezárt ügyirat után +15% extra állami jutalék jár." },
+                  { icon: "fa-mug-saucer", label: "Hivatali Kávészünet (12 000 Ft):", detail: "30 játékpercre +40%-kal felpörgeti valamennyi nyitott munkaállomás sebességét." },
+                  { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "A 3. naptól váltható ki: torlódásnál vagy buszrohamnál magától, kézi indításkor is 62,5% kedvezménnyel, mindössze 4 500 Ft-ért főz kávét!" },
+                  { icon: "fa-server", label: "KEK KH Központi Szerver:", detail: "A 2. naptól váratlanul túlterhelődhet (30%-os sebességre esnek az ablakok). A piros SZERVER HIBA! gombbal kézzel azonnal újraindítható, vagy az IT Rendszergazda (26 000 Ft/nap) magától elhárítja." }
+                ],
+                tip: "Az 1–2. napon érdemes kávé nélkül takarékoskodni, hogy a 3. napon minél előbb megvehesse a Hivatali Gyakornokot — utána 4 500 Ft-ért olcsón kezeli a csúcsokat."
               },
               {
-                heading: "6. Személyzet, Túlköltekezés, Csődvédelem és Mentés",
-                text: "A tisztviselők órabére 3 500 Ft/óra; záróra után a bennmaradt ügyfelek kiszolgálásáért 2x túlórapótlék jár. Ha fejlesztésekre túlköltekezik és a napi bérek levonása után mínuszba csúszik a kassza, az Államkincstár először figyelmeztetést és 2 munkanapos konszolidációs haladékot ad — csak akkor zárják be csődeljárással a hivatalt, ha sorozatban a 3. napot is hiánnyal fejezi be! A Szakvizsga (+20% sebesség/szint), az új ablakok és a Hivatali Őrség védik a működést, a Hivatali Menüből (☰) pedig bármikor mentheti/betöltheti állását (.json)."
+                heading: "6. Személyzet, Személyiségjegyek, Szakvizsga és Karbantartás",
+                icon: "fa-user-tie",
+                iconColor: "text-sky-700",
+                borderClass: "border-l-sky-600",
+                badge: "Személyzet",
+                text: "Minden kirendelt tisztviselő saját névvel, testreszabható munkarenddel (kezdés/vége csúszkával nap végén) és egyedi személyiségjeggyel dolgozik.",
+                bullets: [
+                  { icon: "fa-desktop", label: "Ablakok, bővítés és szakvizsga:", detail: "2 ablakkal indul, maximum 20 ablakig bővíthető (új ablak: 145 000 Ft). Az ablakok Szakvizsgája (45 000 Ft/szint, max. 3. szint) szintenként +20% sebességet ad." },
+                  { icon: "fa-clock-rotate-left", label: "Órabér és túlóra:", detail: "A tisztviselők alapbére 3 500 Ft/óra; aki a záróra után is bent maradt ügyfelet szolgál ki, arra 2× túlórapótlék számolódik el." },
+                  { icon: "fa-screwdriver-wrench", label: "Terminál állapot és Hivatali Őrség:", detail: "A használattól kopó gépek 0%-nál leállnak (javítás 5 000 Ft-tól; 5 ablak felett elérhető az Összes javítása 15 000 Ft alapdíjjal). A Hivatali Őrség (22 000 Ft/nap) megelőzi a randalírozásból fakadó rongálást." },
+                  { icon: "fa-keyboard", label: "Gyorsgépelő:", detail: "+10% állandó ügyintézési sebesség minden ügynél." },
+                  { icon: "fa-mug-hot", label: "Kávéfüggő:", detail: "Kávészünet alatt +60% extra sebesség, kávé nélkül viszont -5% tempó." },
+                  { icon: "fa-dove", label: "Nyugodt természet:", detail: "Lassítja a várótermi türelemvesztést, és 50% eséllyel konfliktus nélkül lecsendesíti a hőbörgőket." },
+                  { icon: "fa-stamp", label: "Bürokrata:", detail: "+500 Ft extra illeték minden lezárt ügynél, cserébe +10% esély a hiányzó mellékletre." },
+                  { icon: "fa-medal", label: "A Nap Dolgozója:", detail: "Munkanap zárásakor a legtöbb hibátlan ügyiratot elintéző munkatárs külön hivatali elismerést kap." }
+                ]
               },
               {
-                heading: "7. Miniszteri Események, Személyiségek, Kitüntetések és Ügyintézői Szolgálat",
-                text: "Karrier módban a 2. naptól váratlan egynapos miniszteri körlevelek (Lejárt okmányok hete, Hőhullám, ÁSZ Központi Ellenőrzés, Éjszakai rendszerfrissítés) színezik a napokat. Minden felvett tisztviselő egyéni névvel és hivatali személyiségjeggyel (Gyorsgépelő, Kávéfüggő, Nyugodt természet, Bürokrata) dolgozik, a legjobbat pedig A Nap Dolgozója címmel tüntetjük ki; a régóta várakozó ügyfelek szóbeli morgolódással jelzik türelmetlenségüket. A hosszú távú mérföldköveket a Kitüntetések táblán gyűjtheti, az Ügyintézői Szolgálat módban pedig személyesen Ön végezheti az iratellenőrzést, pecsételést és ügyfélkezelést az 1. ablaknál!"
+                heading: "7. Költségvetés, Túlköltekezés és Kincstári Csődvédelem",
+                icon: "fa-coins",
+                iconColor: "text-emerald-700",
+                borderClass: "border-l-emerald-600",
+                badge: "Pénzügy",
+                text: "A napi záróképernyő valós időben előre jelzi a bérfizetés, az őrség, az IT és a túlórák levonása után várható egyenleget — így fejlesztés vásárlása előtt azonnal látható, ha mínuszba fordulna a kassza.",
+                bullets: [
+                  { icon: "fa-wallet", label: "Induló tőke és napi levonások:", detail: "Karrier módban 65 000 Ft a kezdőtőke; minden műszak végén levonódik a napi személyzeti bér, a túlóra, valamint az Őrség és az IT díja." },
+                  { icon: "fa-triangle-exclamation", label: "1/2 haladék (Első hiányos zárás):", detail: "Nem jár azonnali csőddel — az Államkincstár figyelmeztetést és folyószámla-haladékot ad a következő napra." },
+                  { icon: "fa-circle-exclamation", label: "2/2 CSŐDVESZÉLY!:", detail: "Sorozatban a 2. mínuszos napon csődbiztost rendelnek ki; a következő műszak végére nullára vagy pozitívba kell fordítani a mérleget." },
+                  { icon: "fa-ban", label: "3. mínuszos nap — Hivatal bezárása:", detail: "Csak a harmadik egymást követő hiányos záráskor zárolja a Kincstár a pecséteket. Amint pozitívba tér a kassza, a figyelmeztetések nullázódnak!" }
+                ],
+                tip: "Ha fejlesztésre költene és a záróképernyő piros figyelmeztetést mutat, érdemes vagy egy napot várni a vásárlással, vagy visszavenni a túlzott műszakórákból."
               },
               {
-                heading: "8. Hivatali Sorszámkiadó Kioszk és Állampolgári Útlevél",
-                text: "Állampolgári Vizit módban egy valósághű, nyomtatónyílással és nyelvválasztó easter-eggekkel (HU / EN / DE) ellátott érintőképernyős Kioszk fogadja! Belépés előtt választhat helyszíni beeső érkezést vagy előzetes E-Időpontot 6 jegyű KAÜ PIN-kóddal; a többablakos ügyintézési láncoknál az egyik ablak átirányítja a másikhoz új sorszámért. Minden lezárt ügy után pecsét és bravúr-trófea kerül az Állampolgári Útlevelébe (exportálható .json-ként is), a kijáratnál pedig a 3 gombos elégedettségmérő terminállal közvetlenül módosíthatja az adott hivatal hírnevét!"
+                heading: "8. Napi Miniszteri Rendeletek (Váratlan Események)",
+                icon: "fa-bullhorn",
+                iconColor: "text-rose-700",
+                borderClass: "border-l-rose-600",
+                badge: "Napi Rendelet",
+                text: "Karrier módban a 2. munkanaptól véletlenszerűen egy-egy egynapos hatású miniszteri rendelet jelenik meg a felső sáv alatt, amely aznapi taktikaváltásra ösztönöz:",
+                bullets: [
+                  { icon: "fa-id-card", label: "Lejárt okmányok hete:", detail: "Az átlagosnál lényegesen több az Okmányok-ügyfél, cserébe aznap +15% az illeték." },
+                  { icon: "fa-temperature-high", label: "Hőhullám / Légkondi-hiba:", detail: "Leállt a hűtés a váróban — az állampolgárok türelme 15%-kal gyorsabban fogy." },
+                  { icon: "fa-magnifying-glass-chart", label: "Központi Ellenőrzés (ÁSZ / Kormányhivatal):", detail: "Ha 85%+ elégedettséggel zár, +25 000 Ft állami jutalom jár; 60% alatti eredménynél viszont 18 000 Ft bírság!" },
+                  { icon: "fa-server", label: "Éjszakai KEK KH rendszerfrissítés:", detail: "Aznap 2× gyakoribb a szerverhiba, de az IT Rendszergazda duplán gyorsan hárítja el." }
+                ]
+              },
+              {
+                heading: "9. Állampolgári Vizit: Kioszk, Láncok, Útlevél és Értékelő",
+                icon: "fa-ticket",
+                iconColor: "text-sky-700",
+                borderClass: "border-l-mo-cyan",
+                badge: "Látogatói Mód",
+                text: "Állampolgári Vizit módban Ön lép be ügyfélként az ország 322 Kormányablakának egyikébe — itt nem kell a kasszával foglalkozni, a fókusz a sorban álláson, ügyintézési láncokon és gyűjteményen van.",
+                bullets: [
+                  { icon: "fa-calendar-check", label: "E-Időpont vs. Beeső érkezés:", detail: "Belépés előtt foglalhat 5 idősáv egyikére E-Időpontot (6 jegyű PIN-kód, E-xxx elsőbbség), vagy választhat 4 beeső napszak közül (pl. Hétfő reggeli nyitás, Zárás előtti percek)." },
+                  { icon: "fa-print", label: "KABL-T01 Sorszámkiadó Kioszk:", detail: "Valósághű érintőképernyő nyomtatónyílással, várható várakozási idővel és vicces HU / EN / DE nyelvválasztó easter-eggekkel." },
+                  { icon: "fa-diagram-project", label: "3 lépcsős Ügyintézési Láncok:", detail: "Külföldi gépjármű honosítása, Egyéni vállalkozás & Ügyfélkapu+, illetve Újszülött-ellátás & lakcímrendezés — ahol egyik ablak a másikhoz irányítja tovább új sorszámért." },
+                  { icon: "fa-passport", label: "Állampolgári Útlevél (10 pecsét + 6 trófea):", detail: "Minden lezárt ügykör és lánc saját pecsétet ad, a bravúrok (pl. utolsó perces zárás előtti ügyintézés, reggeli roham túlélése) külön trófeát érnek; az útlevél szerkeszthető és .json-ként menthető." },
+                  { icon: "fa-face-smile-beam", label: "3 gombos kijárati értékelő terminál:", detail: "Távozáskor zöld / sárga / piros gombokkal értékelheti az adott hivatalt — szavazata tartósan módosítja a Kormányablak hírnevét!" }
+                ]
+              },
+              {
+                heading: "10. Kiegészítő módok: Sandbox és Ügyintézői Szolgálat",
+                icon: "fa-sliders",
+                iconColor: "text-slate-700",
+                borderClass: "border-l-slate-500",
+                badge: "Kiegészítő",
+                text: "A fő módok mellett két kiegészítő játékmód ad extra kikapcsolódást vagy kísérletezési lehetőséget a módválasztó alsó részén:",
+                bullets: [
+                  { icon: "fa-infinity", label: "Rendkívüli Hatáskör (Sandbox):", detail: "Korlátlan keret (∞ Ft), azonnal feloldott ügykörök és K-9xx szakrendszerek, kézzel állítható forgalmi hullám és szorzó (0x–4x), valamint +5 Ügyfél és +1 Különleges tesztgombok." },
+                  { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "Rövid, 08:00–12:00-s interaktív műszak az 1. ablak mögött: kézi behívás, iratellenőrzés (elfogadás, hiánypótlás +1 500 Ft-ért vagy lejárt irat elutasítása), helyes pecsét kiválasztása 3 kategóriából, valamint konfliktuskezelés (Őr vs. Higgadt megnyugtatás)." },
+                  { icon: "fa-bolt", label: "Termoszkávé és műszakzárás:", detail: "Hivatalnok módban a pultnál ingyenes termoszkávéval tölthet +50% energiát, a 2x gyorsítás is elérhető, a végén pedig pontos teljesítményértékelést kap." }
+                ]
+              },
+              {
+                heading: "11. Hivatali Kitüntetések (9 Mérföldkő)",
+                icon: "fa-trophy",
+                iconColor: "text-amber-600",
+                borderClass: "border-l-amber-500",
+                badge: "9 Kitüntetés",
+                text: "A Kitüntetések táblán (elérhető a bal szürke ikonsorból, mobil sávról és a Hivatali Menüből is) 9 hosszú távú szakmai mérföldkövet gyűjthet össze, amelyek a böngészőben tartósan megmaradnak:",
+                bullets: [
+                  { icon: "fa-sun", label: "Első Túlélőnap & Veterán Hivatalvezető:", detail: "Az 1. munkanap lezárása, illetve eljutás legalább a 7. munkanap végéig Karrier módban." },
+                  { icon: "fa-coins", label: "Első Millió & Pecsétkirály:", detail: "1 000 000 Ft tőkeállomány elérése, illetve 100+ lezárt ügyirat 0 távozó ügyféllel egy nap alatt." },
+                  { icon: "fa-life-ring", label: "Túléltük a Csődöt & Feddhetetlen Hivatal:", detail: "Visszatérés 2/2-es kincstári csődvészből pozitívba, valamint 85%+ elégedettség ÁSZ Központi Ellenőrzés napján." },
+                  { icon: "fa-star", label: "Teljes Hatáskör & Mindenre Van Emberünk:", detail: "Mind a 7 ügykör + az összes különleges szakrendszer és képzés megszerzése." },
+                  { icon: "fa-user-tie", label: "Minta-Ügyintéző:", detail: "Ügyintézői Szolgálat módban 10+ ügyirat hibátlan lezárása egyetlen műszak alatt, 0 alaki hibával." }
+                ]
+              },
+              {
+                heading: "12. Kezelőfelület, Mobilnézet, Hosszú nyomás és Mentés",
+                icon: "fa-mobile-screen-button",
+                iconColor: "text-mo-blue",
+                borderClass: "border-l-mo-cyan",
+                badge: "Kezelés & Mobil",
+                text: "A szimulátor asztali monitoron és okostelefonon is kényelmesen játszható — mobilon tudatosan szétválasztottuk a kattintható gombokat és a szöveges mutatókat.",
+                bullets: [
+                  { icon: "fa-mobile", label: "Telefonos felépítés:", detail: "Mobilon alul fülek váltanak a Kijelző (TV + várakozók), az Ablakok (Pultom) és aktív ügy esetén a Sorszám között; az Eszközök gomb csak akkor jelenik meg, ha valóban van elérhető eszköz." },
+                  { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (sebesség, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Harang, Menü) látszanak; a kék sávban a nap, pénz, elégedettség, szöveges forgalmi hullám és a várakozók száma szerepel, a részletes napi bontás pedig nap végén érkezik." },
+                  { icon: "fa-hand-pointer", label: "Hosszú nyomás (Mobilon):", detail: "Érintőképernyőn tartsa kb. fél másodpercig az ujját bármely tulajdonságon (pl. Gyorsgépelő), ablak-szintjelzőn vagy kék sávbeli mutatón, és sötét információs buborékban jelenik meg a magyarázat." },
+                  { icon: "fa-floppy-disk", label: "Mentés, Adatvédelem és Kisegítő funkciók:", detail: "A Hivatali Menüből (☰) bármikor mentheti és visszatöltheti állását .json fájlba; a játék sütimentes, támogatja az Esc kilépést, az akadálymentesített nagy kontrasztú nézetet, a némítható zenét/hangokat és a leküldhető Széchenyi 3000 sarokívet." }
+                ],
+                tip: "Asztali gépen ugyanazok a részletes magyarázatok egyszerűen az egérmutató ráhúzásával (hover) is azonnal olvashatók."
               }
             ]
           },
@@ -7985,33 +8138,93 @@
                 {/* HÍR / CIKK OLVASÓ MODAL */}
                 {selectedNewsArticle && (
                   <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
-                    <div className="modal-panel bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
-                      <div className={`p-5 bg-gradient-to-r ${selectedNewsArticle.color} text-white flex justify-between items-start gap-4 shrink-0`}>
+                    <div className={`modal-panel bg-white border-t-4 border-mo-blue rounded w-full ${selectedNewsArticle.sections ? 'max-w-3xl' : 'max-w-2xl'} max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl`}>
+                      <div className={`p-4 sm:p-5 bg-gradient-to-r ${selectedNewsArticle.color} text-white flex justify-between items-start gap-4 shrink-0`}>
                         <div>
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider bg-black/25 px-2 py-0.5 rounded">
-                            {selectedNewsArticle.category}
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider bg-black/25 px-2 py-0.5 rounded inline-flex items-center gap-1.5">
+                            {selectedNewsArticle.icon && <i className={`fa-solid ${selectedNewsArticle.icon}`}></i>}
+                            <span>{selectedNewsArticle.category}</span>
                           </span>
-                          <h3 className="text-lg font-extrabold mt-2 leading-snug">{selectedNewsArticle.title}</h3>
+                          <h3 className="text-base sm:text-lg font-extrabold mt-2 leading-snug">{selectedNewsArticle.title}</h3>
                         </div>
                         <button onClick={() => setSelectedNewsArticle(null)} className="w-8 h-8 rounded hover:bg-white/15 flex items-center justify-center text-white shrink-0">
                           <i className="fa-solid fa-xmark"></i>
                         </button>
                       </div>
-                      <div className="p-5 overflow-y-auto space-y-4">
+                      <div className="p-4 sm:p-5 overflow-y-auto space-y-4 scrollbar-thin">
                         <p className="text-sm text-slate-700 leading-relaxed">
                           {selectedNewsArticle.body}
                         </p>
 
+                        {selectedNewsArticle.sections && selectedNewsArticle.sections.length >= 6 && (
+                          <div className="bg-blue-50/70 border border-blue-200 rounded-lg p-3">
+                            <div className="text-[10px] font-extrabold text-mo-blue uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                              <i className="fa-solid fa-list-ul"></i>
+                              <span>Tartalomjegyzék ({selectedNewsArticle.sections.length} fejezet)</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1.5">
+                              {selectedNewsArticle.sections.map((sec, sIdx) => (
+                                <button
+                                  key={sIdx}
+                                  type="button"
+                                  onClick={() => document.getElementById(`codex-sec-${sIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                                  className="inline-flex items-center gap-1.5 bg-white hover:bg-mo-blue hover:text-white text-slate-700 border border-slate-300 rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors shadow-sm"
+                                >
+                                  {sec.icon && <i className={`fa-solid ${sec.icon} ${sec.iconColor || 'text-mo-blue'} text-[10px]`}></i>}
+                                  <span>{sec.heading}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
                         {selectedNewsArticle.sections && (
                           <div className="space-y-3 pt-1">
                             {selectedNewsArticle.sections.map((sec, sIdx) => (
-                              <div key={sIdx} className="bg-slate-50 border border-slate-200 border-l-4 border-l-mo-blue rounded p-3.5">
-                                <h4 className="text-xs font-extrabold text-mo-blue uppercase tracking-wide mb-1">
-                                  {sec.heading}
-                                </h4>
+                              <div
+                                key={sIdx}
+                                id={`codex-sec-${sIdx}`}
+                                className={`bg-slate-50 border border-slate-200 border-l-4 ${sec.borderClass || 'border-l-mo-blue'} rounded-lg p-3.5 sm:p-4 scroll-mt-3`}
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    {sec.icon && (
+                                      <div className="w-7 h-7 rounded-md bg-white border border-slate-200 shadow-sm flex items-center justify-center shrink-0">
+                                        <i className={`fa-solid ${sec.icon} ${sec.iconColor || 'text-mo-blue'} text-xs`}></i>
+                                      </div>
+                                    )}
+                                    <h4 className="text-xs sm:text-[13px] font-extrabold text-slate-900 uppercase tracking-wide leading-snug">
+                                      {sec.heading}
+                                    </h4>
+                                  </div>
+                                  {sec.badge && (
+                                    <span className="text-[9px] font-extrabold uppercase tracking-wider bg-white text-slate-700 border border-slate-300 px-2 py-0.5 rounded-full shrink-0">
+                                      {sec.badge}
+                                    </span>
+                                  )}
+                                </div>
                                 <p className="text-xs text-slate-700 leading-relaxed">
                                   {sec.text}
                                 </p>
+                                {sec.bullets && sec.bullets.length > 0 && (
+                                  <ul className="space-y-1.5 mt-2.5 pt-2 border-t border-slate-200/80">
+                                    {sec.bullets.map((b, bIdx) => (
+                                      <li key={bIdx} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
+                                        <i className={`fa-solid ${b.icon || 'fa-angle-right'} ${sec.iconColor || 'text-mo-blue'} text-[11px] mt-0.5 w-3.5 text-center shrink-0`}></i>
+                                        <div className="min-w-0">
+                                          <strong className="text-slate-900 mr-1">{b.label}</strong>
+                                          <span>{b.detail}</span>
+                                        </div>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                                {sec.tip && (
+                                  <div className="mt-2.5 bg-amber-50 border border-amber-200 rounded px-2.5 py-1.5 text-[11px] text-amber-950 flex items-start gap-2 leading-snug">
+                                    <i className="fa-solid fa-lightbulb text-amber-600 mt-0.5 shrink-0"></i>
+                                    <span><strong>Tipp:</strong> {sec.tip}</span>
+                                  </div>
+                                )}
                               </div>
                             ))}
                           </div>
@@ -8072,77 +8285,111 @@
                         </button>
                       </div>
 
-                      <div className="p-5 overflow-y-auto space-y-3 bg-mo-bg">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-4 sm:p-5 overflow-y-auto space-y-4 bg-mo-bg scrollbar-thin">
+                        <div className="space-y-2.5">
+                          <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <i className="fa-solid fa-star text-mo-blue"></i>
+                            <span>Fő játékmódok</span>
+                          </div>
+
                           <button
                             onClick={() => handleModeSelect('tutorial')}
-                            className="bg-white hover:bg-emerald-50 border-2 border-emerald-500 rounded p-4 text-left transition-colors shadow-sm group"
+                            className="w-full bg-white hover:bg-emerald-50 border-2 border-emerald-500 rounded-lg p-3.5 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-3 group"
                           >
-                            <div className="flex items-center gap-2 text-emerald-700 font-extrabold text-sm mb-1">
+                            <div className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center shrink-0 text-lg mt-0.5">
                               <i className="fa-solid fa-graduation-cap"></i>
-                              <span>Hivatalvezetői Betanulás</span>
                             </div>
-                            <p className="text-xs text-slate-600 leading-relaxed">
-                              Interaktív tutorial: két 12:00–16:00-s délutáni műszakon keresztül mutatja be lépésről lépésre a játék összes funkcióját.
-                            </p>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span className="text-emerald-800 font-extrabold text-sm">Hivatalvezetői Betanulás (Tutorial)</span>
+                                <span className="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full">
+                                  Ajánlott kezdőknek
+                                </span>
+                              </div>
+                              <p className="text-xs text-slate-600 leading-relaxed">
+                                Interaktív betanítás: két 12:00–16:00-s délutáni műszakon keresztül, lépésről lépésre mutatja be a hivatal működését és az összes alapfunkciót.
+                              </p>
+                            </div>
                           </button>
 
                           <button
                             onClick={() => handleModeSelect('normal')}
-                            className="bg-white hover:bg-blue-50 border-2 border-mo-blue rounded p-4 text-left transition-colors shadow-sm group"
+                            className="w-full bg-white hover:bg-blue-50 border-2 border-mo-blue rounded-lg p-3.5 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-3 group"
                           >
-                            <div className="flex items-center gap-2 text-mo-blue font-extrabold text-sm mb-1">
+                            <div className="w-10 h-10 rounded-lg bg-blue-100 text-mo-blue border border-blue-300 flex items-center justify-center shrink-0 text-lg mt-0.5">
                               <i className="fa-solid fa-briefcase"></i>
-                              <span>Hivatalvezetői Karrier</span>
                             </div>
-                            <p className="text-xs text-slate-600 leading-relaxed">
-                              Valódi gazdálkodás, dinamikus forgalmi hullámok, szakvizsgák, szerverhibák és személyzeti irányítás.
-                            </p>
-                          </button>
-
-                          <button
-                            onClick={() => handleModeSelect('sandbox')}
-                            className="bg-white hover:bg-amber-50 border-2 border-amber-500 rounded p-4 text-left transition-colors shadow-sm group"
-                          >
-                            <div className="flex items-center gap-2 text-amber-700 font-extrabold text-sm mb-1">
-                              <i className="fa-solid fa-sliders"></i>
-                              <span>Rendkívüli Hatáskör (Sandbox)</span>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span className="text-mo-blue font-extrabold text-sm">Hivatalvezetői Karrier</span>
+                                <span className="text-[10px] font-extrabold uppercase bg-mo-blue text-white px-2 py-0.5 rounded-full a11y-invert">
+                                  Fő játékmód
+                                </span>
+                              </div>
+                              <p className="text-xs text-slate-600 leading-relaxed">
+                                Teljes értékű költségvetési és személyzeti gazdálkodás: fokozatosan feloldható ügykörök, különleges K-9xx eljárások, napi miniszteri rendeletek, tisztviselői tulajdonságok és kitüntetések.
+                              </p>
                             </div>
-                            <p className="text-xs text-slate-600 leading-relaxed">
-                              Korlátlan költségvetés, szabadon állítható ügyfélhordák és forgalmi hullámok, azonnali bővítés és sorszámkiadás.
-                            </p>
                           </button>
 
                           <button
                             onClick={() => handleModeSelect('customer')}
-                            className="bg-white hover:bg-sky-50 border-2 border-mo-cyan rounded p-4 text-left transition-colors shadow-sm group"
+                            className="w-full bg-white hover:bg-sky-50 border-2 border-mo-cyan rounded-lg p-3.5 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-3 group"
                           >
-                            <div className="flex items-center gap-2 text-sky-700 font-extrabold text-sm mb-1">
+                            <div className="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 border border-sky-300 flex items-center justify-center shrink-0 text-lg mt-0.5">
                               <i className="fa-solid fa-ticket"></i>
-                              <span>Állampolgári Vizit</span>
                             </div>
-                            <p className="text-xs text-slate-600 leading-relaxed">
-                              Lépjen be látogatóként: foglaljon E-Időpontot, végigvihet 3-ablakos ügyintézési láncokat, gyűjtsön Útlevél-pecséteket és értékeljen kilépéskor!
-                            </p>
-                          </button>
-
-                          <button
-                            onClick={() => handleModeSelect('clerk')}
-                            className="sm:col-span-2 bg-white hover:bg-indigo-50 border-2 border-indigo-600 rounded p-4 text-left transition-colors shadow-sm group"
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                              <div className="flex items-center gap-2 text-indigo-800 font-extrabold text-sm">
-                                <i className="fa-solid fa-stamp"></i>
-                                <span>Ügyintézői Szolgálat (Hivatalnok Mód)</span>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span className="text-sky-800 font-extrabold text-sm">Állampolgári Vizit</span>
+                                <span className="text-[10px] font-extrabold uppercase bg-sky-100 text-sky-800 border border-sky-300 px-2 py-0.5 rounded-full">
+                                  Látogatói élmény
+                                </span>
                               </div>
-                              <span className="text-[10px] font-extrabold uppercase bg-indigo-100 text-indigo-800 border border-indigo-300 px-2 py-0.5 rounded">
-                                Új Mód
-                              </span>
+                              <p className="text-xs text-slate-600 leading-relaxed">
+                                Lépjen be ügyfélként bármelyik hazai Kormányablakba: foglaljon E-Időpontot, használja a sorszámhúzó Kioszkot, vigyen végig 3 ablakos ügyintézési láncokat, gyűjtsön Útlevél-pecséteket és értékeljen kilépéskor!
+                              </p>
                             </div>
-                            <p className="text-xs text-slate-600 leading-relaxed">
-                              Üljön át a pult túloldalára! Hívja be a sorszámokat, szűrje ki a lejárt iratokat és hiánypótlásokat, üsse be a helyes hatósági pecsétet és kezelje a reklamáló ügyfeleket!
-                            </p>
                           </button>
+                        </div>
+
+                        <div className="pt-2.5 border-t border-slate-200 space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                              Kiegészítő / kísérleti módok
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              Kisebb extrák és tesztmódok
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button
+                              onClick={() => handleModeSelect('sandbox')}
+                              className="bg-slate-50 hover:bg-white border border-slate-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors"
+                            >
+                              <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700 mb-1">
+                                <i className="fa-solid fa-sliders text-amber-600"></i>
+                                <span>Rendkívüli Hatáskör (Sandbox)</span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 leading-snug">
+                                Korlátlan tőke, azonnal nyitott ügykörök és szabadon tesztelhető forgalmi hullámok.
+                              </p>
+                            </button>
+
+                            <button
+                              onClick={() => handleModeSelect('clerk')}
+                              className="bg-slate-50 hover:bg-white border border-slate-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors"
+                            >
+                              <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700 mb-1">
+                                <i className="fa-solid fa-stamp text-indigo-600"></i>
+                                <span>Ügyintézői Szolgálat (Hivatalnok)</span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 leading-snug">
+                                Rövid, 08:00–12:00-s pult-minijáték az 1. ablaknál: iratellenőrzés, pecsételés és konfliktuskezelés.
+                              </p>
+                            </button>
+                          </div>
                         </div>
 
                         <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
