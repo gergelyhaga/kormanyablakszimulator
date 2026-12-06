@@ -33,6 +33,7 @@ A **Kormányablak Szimulátor** egy böngészős szimulációs és menedzsmentj�
 <p align="center">
   <img src="promo3.png" alt="Játékmenet" width="100%">
 </p>
+
 ## Helyi futtatás
 
 Mivel a projekt tisztán böngészős alapokra épül (`index.html`), bármilyen modern böngészőben azonnal elindítható:
