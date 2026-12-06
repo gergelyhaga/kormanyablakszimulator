@@ -248,12 +248,9 @@
         }
         .dap-sim-bg {
             background-color: #eef2ff;
-            background-image: radial-gradient(#c7d2fe 1.25px, transparent 1.25px);
-            background-size: 18px 18px;
         }
         html.a11y-mode .dap-sim-bg {
             background-color: #000000 !important;
-            background-image: none !important;
         }
 
         /* Széchenyi 3000 sarokív - mobilon és gépen is megjelenik, de leküldhető */
@@ -1778,10 +1775,15 @@
           return `${m}p ${s}mp`;
         };
 
-        // Szándékosan leegyszerűsített, szimulációs 2×2-es paródia QR-kód
+        // Szándékosan stilizált, nem beolvasható szimulációs QR-kód blokkok ([x, y, size, fill])
         const DAP_QR_RECTS = [
-          [0, 0],
-          [1, 1]
+          [56, 56, 15, '#0f172a'],
+          [77, 56, 15, '#4f46e5'],
+          [77, 77, 15, '#0f172a'],
+          [58, 79, 11, '#4f46e5'],
+          [46.5, 22, 7, '#4f46e5'],
+          [22, 46.5, 7, '#4f46e5'],
+          [46.5, 46.5, 7, '#0f172a']
         ];
 
         const PRIVACY_EXTERNAL_PROVIDERS = [
@@ -3347,7 +3349,7 @@
               <div className="flex items-center gap-2.5 text-slate-500">
                 <DapIdBadge size="xs" gray />
                 <AltCoatOfArmsIcon className="w-3.5 h-6 inline-block shrink-0 opacity-80" />
-                <span className="font-bold text-slate-500 tracking-tight">Szimulátor paródia • Nem valódi azonosítás</span>
+                <span className="font-bold text-slate-500 tracking-tight">Nem valódi azonosítás</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
                 <button
@@ -3395,19 +3397,25 @@
               <text x="0" y="10" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="900" fontFamily="monospace">A-042</text>
             </g>
 
-            {/* Középen döntött rajzfilmes okostelefon 2x2-es QR-kóddal */}
+            {/* Középen döntött rajzfilmes okostelefon stilizált QR-kóddal */}
             <g transform="translate(162, 108) rotate(-7)">
               <rect x="-46" y="-66" width="92" height="156" rx="15" fill="#1e293b" stroke="#0f172a" strokeWidth="3" />
               <rect x="-40" y="-58" width="80" height="140" rx="10" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
               <rect x="-36" y="-52" width="72" height="17" rx="5" fill="#4f46e5" stroke="#0f172a" strokeWidth="1.5" />
               <text x="0" y="-41" textAnchor="middle" fill="#ffffff" fontSize="7.2" fontWeight="800" fontFamily="sans-serif">PECSÉT-APP</text>
 
-              {/* Mini 2×2-es QR-kód a kijelzőn */}
-              <rect x="-22" y="-24" width="44" height="44" rx="4" fill="#ffffff" stroke="#0f172a" strokeWidth="2.2" />
-              <line x1="0" y1="-24" x2="0" y2="20" stroke="#e2e8f0" strokeWidth="1.2" />
-              <line x1="-22" y1="-2" x2="22" y2="-2" stroke="#e2e8f0" strokeWidth="1.2" />
-              <rect x="-22" y="-24" width="22" height="22" fill="#0f172a" />
-              <rect x="0" y="-2" width="22" height="22" fill="#0f172a" />
+              {/* Stilizált mini QR-kód a kijelzőn */}
+              <rect x="-22" y="-24" width="44" height="44" rx="5" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+              <rect x="-17" y="-19" width="13" height="13" rx="2.5" fill="none" stroke="#0f172a" strokeWidth="2.5" />
+              <rect x="-13" y="-15" width="5" height="5" rx="1" fill="#0f172a" />
+              <rect x="4" y="-19" width="13" height="13" rx="2.5" fill="none" stroke="#0f172a" strokeWidth="2.5" />
+              <rect x="8" y="-15" width="5" height="5" rx="1" fill="#0f172a" />
+              <rect x="-17" y="2" width="13" height="13" rx="2.5" fill="none" stroke="#0f172a" strokeWidth="2.5" />
+              <rect x="-13" y="6" width="5" height="5" rx="1" fill="#0f172a" />
+              <rect x="3" y="1" width="6.5" height="6.5" rx="1.5" fill="#0f172a" />
+              <rect x="11.5" y="1" width="6.5" height="6.5" rx="1.5" fill="#4f46e5" />
+              <rect x="11.5" y="9.5" width="6.5" height="6.5" rx="1.5" fill="#0f172a" />
+              <rect x="4" y="10.5" width="5" height="5" rx="1.2" fill="#4f46e5" />
 
               {/* Alsó állapotjelző sáv */}
               <rect x="-28" y="30" width="56" height="12" rx="6" fill="#34d399" stroke="#0f172a" strokeWidth="1.8" />
@@ -3424,13 +3432,18 @@
         ));
 
         const DapQrCodeSvg = memo(({ className = "w-40 h-40 block" }) => (
-          <svg viewBox="0 0 100 100" className={className} shapeRendering="crispEdges" role="img" aria-label="Szimulált 2×2-es bejelentkező QR-kód">
+          <svg viewBox="0 0 100 100" className={className} role="img" aria-label="Stilizált bejelentkező QR-kód">
             <rect width="100" height="100" fill="#ffffff" />
-            <rect x="10" y="10" width="80" height="80" fill="#ffffff" stroke="#0f172a" strokeWidth="3" />
-            <line x1="50" y1="10" x2="50" y2="90" stroke="#e2e8f0" strokeWidth="1.5" />
-            <line x1="10" y1="50" x2="90" y2="50" stroke="#e2e8f0" strokeWidth="1.5" />
-            {DAP_QR_RECTS.map(([col, row], idx) => (
-              <rect key={idx} x={10 + col * 40} y={10 + row * 40} width="40" height="40" fill="#0f172a" />
+            {/* 3 vastag, kerekített QR sarokkereső jel */}
+            <rect x="10" y="10" width="31" height="31" rx="6" fill="none" stroke="#0f172a" strokeWidth="5.5" />
+            <rect x="19.5" y="19.5" width="12" height="12" rx="3" fill="#0f172a" />
+            <rect x="59" y="10" width="31" height="31" rx="6" fill="none" stroke="#0f172a" strokeWidth="5.5" />
+            <rect x="68.5" y="19.5" width="12" height="12" rx="3" fill="#0f172a" />
+            <rect x="10" y="59" width="31" height="31" rx="6" fill="none" stroke="#0f172a" strokeWidth="5.5" />
+            <rect x="19.5" y="68.5" width="12" height="12" rx="3" fill="#0f172a" />
+            {/* Stilizált kerekített adatblokkok */}
+            {DAP_QR_RECTS.map(([x, y, sz, fill], idx) => (
+              <rect key={idx} x={x} y={y} width={sz} height={sz} rx={sz > 10 ? 3.5 : 2} fill={fill} />
             ))}
           </svg>
         ));
@@ -3438,7 +3451,7 @@
         const DAP_SCAN_STEPS = [
           'Nyissa meg a szimulált Digitális Állampolgár appot.',
           'Válassza ki a QR-olvasás funkciót.',
-          'Olvassa be a 2×2-es QR-kódot a virtuális kamerával.',
+          'Olvassa be a QR-kódot a virtuális kamerával.',
           'Engedélyezze a játékbeli bejelentkezést.'
         ];
 
@@ -3594,12 +3607,7 @@
                       </div>
 
                       <div className="my-7 sm:my-10 space-y-5">
-                        <div className="flex flex-wrap items-center gap-3">
-                          <DapIdBadge size="lg" />
-                          <span className="bg-amber-100 text-amber-900 border border-amber-400 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
-                            JÁTÉK-KAPU • NEM VALÓDI AZONOSÍTÁS
-                          </span>
-                        </div>
+                        <DapIdBadge size="lg" />
                         <div className="space-y-1.5">
                           <h1 className="text-2xl sm:text-[32px] font-extrabold text-slate-900 tracking-tight leading-tight">
                             Bejelentkezés
@@ -3649,7 +3657,7 @@
                       <div className="text-center pt-2">
                         <button
                           type="button"
-                          onClick={() => onShowInfo('Azonosítási súgó', 'Választhatja a „DÁP mobilalkalmazás” 2×2-es QR-kódos bejelentkezést, vagy lenyithatja az „Ügyfélkapu+” opciót a telefonos kódgenerátoros minijátékhoz!')}
+                          onClick={() => onShowInfo('Azonosítási súgó', 'Választhatja a „DÁP mobilalkalmazás” QR-kódos bejelentkezést, vagy lenyithatja az „Ügyfélkapu+” opciót a telefonos kódgenerátoros minijátékhoz!')}
                           className="text-xs font-bold text-slate-600 hover:text-indigo-700 underline"
                         >
                           Súgó
@@ -3657,26 +3665,26 @@
                       </div>
                     </div>
 
-                    {/* JOBB OSZLOP: HUMOROS PECSÉT-APP 3000 PARÓDIA KÁRTYA */}
+                    {/* JOBB OSZLOP: HUMOROS PECSÉT-APP MEMÓRIAVÉDŐ PARÓDIA KÁRTYA */}
                     <div className="md:col-span-6">
                       <div className="rounded-2xl bg-indigo-600 border-2 border-slate-900 shadow-[4px_4px_0_#0f172a] text-white pt-5 sm:pt-6 px-5 sm:px-6 pb-0 flex flex-col justify-between overflow-hidden h-full min-h-[360px] sm:min-h-[430px]">
                         <div className="space-y-3 relative z-10">
                           <span className="bg-amber-300 text-slate-900 border border-slate-900 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase inline-block w-fit">
-                            📢 KÖTELEZŐEN AJÁNLOTT • 0 MB
+                            🧠 MEMÓRIAVÉDŐ KAMPÁNY • NE TÖLTSE LE!
                           </span>
                           <h2 className="text-lg sm:text-[21px] font-extrabold leading-snug tracking-tight">
-                            Ne töltse le a Pecsét-App 3000 mobilalkalmazást!
+                            Ne töltse le a Pecsét-App mobilalkalmazást!
                           </h2>
                           <p className="text-xs sm:text-[13px] text-indigo-100 leading-relaxed">
-                            Minek jegyezne meg 18 karakteres jelszavakat és a nagyi sorszámát, ha egy láthatatlan virtuális kéz leolvassa Ön helyett a világszínvonalú 2×2-es QR-kódot? Nulla megabájt, 100% hivatali hangulat!
+                            Miért fosztaná meg az agyát a mindennapi tornától? Egy halom teljesen felesleges azonosító, 18 karakteres, speciális jelszó és rég elfeledett PIN-kód fejben tartása igazi kincs a memóriának! Az alkalmazás letöltői sajnos nem szeretik megdolgoztatni az elméjüket: szellemi edzés helyett csak lustán, buta QR-kódokat olvasgatnak be.
                           </p>
                           <div>
                             <button
                               type="button"
-                              onClick={() => onShowInfo('Pecsét-App 3000 (Paródia)', 'Ez az alkalmazás kizárólag a 3000-es év hivatali terveiben létezik! Valódi letöltésre semmi szükség: kattintson bal oldalon a „DÁP mobilalkalmazás” gombra, és a beépített virtuális kéz elvégzi az ultra-bonyolult 2×2-es QR-olvasást.')}
+                              onClick={() => onShowInfo('Hivatali Memóriafejlesztő Kiáltvány', 'Szakértő szimulátorunk szerint a 90 naponta kötelezően lecserélt, három felkiáltójellel végződő jelszavak tartják igazán frissen az elmét! Valódi alkalmazás letöltésére itt amúgy sincs szükség: bal oldalon a „DÁP mobilalkalmazás” gombbal a virtuális kéz automatikusan beolvassa a QR-kódot, az Ügyfélkapu+ opcióval pedig a reflexeit is próbára teheti.')}
                               className="text-xs font-bold text-amber-200 underline hover:text-white"
                             >
-                              Miért nem létezik ez az app?
+                              Miért jobb tucatnyi jelszót fejből tudni?
                             </button>
                           </div>
 
@@ -3699,7 +3707,7 @@
                             >
                               <i className="fa-solid fa-paperclip text-lg text-emerald-300"></i>
                               <div className="leading-none">
-                                <div className="text-[8px] text-slate-300 uppercase font-semibold">HAMAROSAN (3000)</div>
+                                <div className="text-[8px] text-slate-300 uppercase font-semibold">CSAK KÉRVÉNNYEL</div>
                                 <div className="text-[11px] font-bold text-white mt-0.5">Gémkapocs Store</div>
                               </div>
                             </button>
@@ -3901,19 +3909,14 @@
                 <div className="modal-panel bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_#1e293b] w-full max-w-[430px] overflow-hidden animate-fade-in">
                   {/* FEJLÉC */}
                   <div className="px-5 sm:px-6 pt-5 pb-4 border-b-2 border-slate-200 space-y-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={onCancel}
-                        className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-700 transition-colors"
-                      >
-                        <i className="fa-solid fa-arrow-left text-[11px]"></i>
-                        <span>Azonosítás megszakítása</span>
-                      </button>
-                      <span className="bg-amber-100 text-amber-900 border border-amber-400 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider shrink-0">
-                        2×2 QR-KIADÁS
-                      </span>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={onCancel}
+                      className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-700 transition-colors"
+                    >
+                      <i className="fa-solid fa-arrow-left text-[11px]"></i>
+                      <span>Azonosítás megszakítása</span>
+                    </button>
                     <div className="flex items-center gap-3">
                       <DapIdBadge size="md" />
                       <div className="leading-tight min-w-0">
@@ -3930,7 +3933,7 @@
                     <div className="space-y-1">
                       <h1 className="text-base sm:text-lg font-extrabold text-slate-900">QR-kód beolvasása</h1>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Nyissa meg a szimulált Digitális Állampolgár appot, és olvassa be a 2×2-es QR-kódot!
+                        Nyissa meg a szimulált Digitális Állampolgár appot, és olvassa be a QR-kódot!
                       </p>
                     </div>
 
@@ -4061,7 +4064,7 @@
                       <div className="min-w-0 leading-snug">
                         <div className="font-extrabold text-slate-900">Még nincs meg a képzeletbeli Pecsét-App?</div>
                         <p className="text-[11px] text-slate-600 mt-0.5">
-                          Semmi gond: a szimulátor beépített virtuális keze pár pillanat alatt automatikusan beolvassa a 2×2-es QR-kódot, és máris választhat játékmódot.
+                          Semmi gond: a szimulátor beépített virtuális keze pár pillanat alatt automatikusan beolvassa a QR-kódot, és máris választhat játékmódot.
                         </p>
                       </div>
                     </div>
