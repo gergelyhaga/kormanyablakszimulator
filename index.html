@@ -213,8 +213,47 @@
             animation: dapCheckPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             will-change: transform, opacity;
         }
+        @keyframes ukpPhoneRise {
+            0% { transform: translate3d(0, 110%, 0) scale(0.96); opacity: 0; }
+            100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+        }
+        .ukp-phone-rise {
+            animation: ukpPhoneRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+        @keyframes ukpRingDrain {
+            0% { stroke-dashoffset: 0; stroke: #4f46e5; }
+            55% { stroke: #4f46e5; }
+            72% { stroke: #f59e0b; }
+            90% { stroke: #dc2626; }
+            100% { stroke-dashoffset: 100.53; stroke: #dc2626; }
+        }
+        .ukp-ring-progress {
+            stroke-dasharray: 100.53;
+            stroke-dashoffset: 0;
+            animation: ukpRingDrain 5s linear forwards;
+            will-change: stroke-dashoffset, stroke;
+        }
+        @keyframes ukpCodeSwap {
+            0% { transform: scale(0.92); opacity: 0.35; }
+            60% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .ukp-code-swap {
+            animation: ukpCodeSwap 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+        html.a11y-mode .ukp-ring-progress {
+            stroke: #ffff00 !important;
+        }
+        .dap-sim-bg {
+            background-color: #eef2ff;
+        }
+        html.a11y-mode .dap-sim-bg {
+            background-color: #000000 !important;
+        }
 
-        /* Széchenyi 2020 sarokív - mobilon és gépen is megjelenik, de leküldhető */
+        /* Széchenyi 3000 sarokív - mobilon és gépen is megjelenik, de leküldhető */
         .szechenyi-corner {
             position: fixed;
             bottom: 0;
@@ -1620,7 +1659,7 @@
             day: 1,
             title: "1. Műszak — Munkaállomások, Napló és Hivatali Menü",
             task: "Középen a munkaállomásokat látja, jobb felül pedig az Értesítési Naplót (🔔) és a Hivatali Menüt (☰).",
-            detail: "A Hivatali Menüből érhető el a mentés/betöltés (.json), a hang, az akadálymentesített nagy kontrasztú nézet és az Ikon-segédlet. A jobb alsó Széchenyi 2020 sarokív leküldhető.",
+            detail: "A Hivatali Menüből érhető el a mentés/betöltés (.json), a hang, az akadálymentesített nagy kontrasztú nézet és az Ikon-segédlet. A jobb alsó Széchenyi 3000 sarokív leküldhető.",
             canManualAdvance: true,
             actionLabel: "Értettem, kezdjük az ügyintézést! →"
           },
@@ -1736,59 +1775,88 @@
           return `${m}p ${s}mp`;
         };
 
-        const DAP_QR_RECTS = (() => {
-          const size = 25;
-          const reserved = Array.from({ length: size }, () => Array(size).fill(false));
-          const grid = Array.from({ length: size }, () => Array(size).fill(0));
-          const mark = (c, r, v) => {
-            if (c >= 0 && c < size && r >= 0 && r < size) {
-              reserved[r][c] = true;
-              grid[r][c] = v;
-            }
-          };
-          const drawFinder = (ox, oy) => {
-            for (let dy = -1; dy <= 7; dy++) {
-              for (let dx = -1; dx <= 7; dx++) {
-                const inOuter = dx >= 0 && dx <= 6 && dy >= 0 && dy <= 6;
-                const isBorder = dx === 0 || dx === 6 || dy === 0 || dy === 6;
-                const isCenter = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
-                mark(ox + dx, oy + dy, inOuter && (isBorder || isCenter) ? 1 : 0);
-              }
-            }
-          };
-          drawFinder(0, 0);
-          drawFinder(18, 0);
-          drawFinder(0, 18);
-          for (let dy = 0; dy <= 4; dy++) {
-            for (let dx = 0; dx <= 4; dx++) {
-              const isDark = dx === 0 || dx === 4 || dy === 0 || dy === 4 || (dx === 2 && dy === 2);
-              mark(16 + dx, 16 + dy, isDark ? 1 : 0);
-            }
-          }
-          for (let i = 8; i <= 16; i++) {
-            const bit = i % 2 === 0 ? 1 : 0;
-            mark(i, 6, bit);
-            mark(6, i, bit);
-          }
-          mark(8, 17, 1);
+        // Szándékosan stilizált, nem beolvasható szimulációs QR-kód blokkok ([x, y, size, fill])
+        const DAP_QR_RECTS = [
+          [56, 56, 15, '#0f172a'],
+          [77, 56, 15, '#4f46e5'],
+          [77, 77, 15, '#0f172a'],
+          [58, 79, 11, '#4f46e5'],
+          [46.5, 22, 7, '#4f46e5'],
+          [22, 46.5, 7, '#4f46e5'],
+          [46.5, 46.5, 7, '#0f172a']
+        ];
 
-          let seed = 20261205;
-          for (let r = 0; r < size; r++) {
-            for (let c = 0; c < size; c++) {
-              if (!reserved[r][c]) {
-                seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-                grid[r][c] = ((seed >>> 29) & 1);
-              }
-            }
+        const PRIVACY_EXTERNAL_PROVIDERS = [
+          {
+            name: 'Netlify, Inc.',
+            kind: 'Éles tárhely',
+            role: 'A fő weboldal statikus fájljainak kiszolgálása (Netlify)',
+            contact: '101 2nd Street, San Francisco, CA 94105, USA • https://www.netlify.com • E-mail: privacy@netlify.com',
+            privacyUrl: 'https://www.netlify.com/privacy/',
+            privacyLabel: 'netlify.com/privacy'
+          },
+          {
+            name: 'GitHub, Inc. (GitHub Pages)',
+            kind: 'Forráskód- és kísérleti tárhely',
+            role: 'A projekt nyilvános forráskód-tárhelye (a Netlify közzétételkor innen veszi át a kódot, majd saját szerverein tárolja és szolgálja ki), valamint a kísérleti *.github.io tesztverzió tárhelye',
+            note: 'A fő Netlify-os verzió kiszolgálását már a Netlify saját szerverei végzik; ha Ön nem a github.io-s honlapon van, a GitHub nem jelenik meg élő hosztolóként és a böngészője nem csatlakozik hozzá.',
+            contact: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA • https://pages.github.com • E-mail: privacy@github.com',
+            privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement',
+            privacyLabel: 'GitHub Privacy Statement'
+          },
+          {
+            name: 'Tailwind Labs, Inc.',
+            kind: 'Külső erőforrás',
+            role: 'Tailwind CSS megjelenítési és stíluskeretrendszer (cdn.tailwindcss.com)',
+            contact: 'https://tailwindcss.com (statikus CDN kézbesítés Cloudflare infrastruktúrán keresztül)',
+            privacyUrl: 'https://tailwindcss.com/plus/privacy-policy',
+            privacyLabel: 'tailwindcss.com/plus/privacy-policy',
+            secondaryUrl: 'https://www.cloudflare.com/privacypolicy/',
+            secondaryLabel: 'Cloudflare Privacy Policy'
+          },
+          {
+            name: 'Cloudflare, Inc. (cdnjs)',
+            kind: 'Külső erőforrás',
+            role: 'Font Awesome 6.4.0 ikonkönyvtár és vektoros ikon-betűkészletek (cdnjs.cloudflare.com)',
+            contact: '101 Townsend Street, San Francisco, CA 94107, USA • https://cdnjs.com • E-mail: privacyquestions@cloudflare.com',
+            privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
+            privacyLabel: 'cloudflare.com/privacypolicy'
+          },
+          {
+            name: 'Google Ireland Limited / Google LLC (Google Fonts)',
+            kind: 'Külső erőforrás',
+            role: 'Open Sans és Roboto Mono betűtípusok betöltése (fonts.googleapis.com / fonts.gstatic.com)',
+            contact: 'Gordon House, Barrow Street, Dublin 4, Írország • https://fonts.google.com',
+            privacyUrl: 'https://policies.google.com/privacy',
+            privacyLabel: 'policies.google.com/privacy'
+          },
+          {
+            name: 'UNPKG',
+            kind: 'Külső erőforrás',
+            role: 'React 18, ReactDOM 18 és Babel Standalone könyvtárak betöltése (unpkg.com, Cloudflare CDN-en keresztül)',
+            contact: 'https://unpkg.com • E-mail: support@unpkg.com',
+            privacyUrl: 'https://shield.unpkg.com/privacy',
+            privacyLabel: 'shield.unpkg.com/privacy',
+            secondaryUrl: 'https://www.cloudflare.com/privacypolicy/',
+            secondaryLabel: 'Cloudflare Privacy Policy'
+          },
+          {
+            name: 'Pixabay (Canva GmbH)',
+            kind: 'Külső erőforrás',
+            role: 'A felület opcionális háttérzenéjének betöltése (cdn.pixabay.com)',
+            contact: 'Donaustraße 13, 89231 Neu-Ulm, Németország • https://pixabay.com • E-mail: privacy@canva.com',
+            privacyUrl: 'https://pixabay.com/service/privacy/',
+            privacyLabel: 'pixabay.com/service/privacy'
+          },
+          {
+            name: 'KepHost.net',
+            kind: 'Külső erőforrás',
+            role: 'Böngészőfül ikon (favicon) betöltése (kephost.net)',
+            contact: 'https://kephost.net • Kapcsolat: https://kephost.net/contact • E-mail: info@kephost.net',
+            privacyUrl: 'https://kephost.net/rules',
+            privacyLabel: 'kephost.net/rules (és az oldal adatvédelmi tájékoztatója)'
           }
-          const rects = [];
-          for (let r = 0; r < size; r++) {
-            for (let c = 0; c < size; c++) {
-              if (grid[r][c] === 1) rects.push([c, r]);
-            }
-          }
-          return rects;
-        })();
+        ];
     </script>
     <script type="text/babel">
         const { useState, useEffect, useRef, useId, useMemo, useCallback, memo } = React;
@@ -3256,46 +3324,46 @@
         const DapIdBadge = ({ size = 'md', gray = false }) => {
           const sizeClass =
             size === 'xs'
-              ? 'w-4 h-4'
+              ? 'w-5 h-5'
               : size === 'lg'
               ? 'w-12 h-12'
               : 'w-10 h-10';
           return (
             <svg viewBox="0 0 40 40" className={`${sizeClass} shrink-0`} aria-hidden="true">
-              <circle cx="20" cy="20" r="20" fill={gray ? '#6b7280' : '#3c54f0'} />
-              <circle cx="13" cy="12.2" r="2.1" fill="#ffffff" />
-              <rect x="11" y="16.2" width="4" height="12.3" rx="1.2" fill="#ffffff" />
+              <rect x="2" y="2" width="36" height="36" rx="10" fill={gray ? '#64748b' : '#4f46e5'} stroke="#0f172a" strokeWidth="2.5" />
+              <rect x="5.5" y="5.5" width="29" height="29" rx="7" fill="none" stroke={gray ? '#cbd5e1' : '#a5b4fc'} strokeWidth="1.2" strokeDasharray="3 2.5" />
+              <circle cx="13" cy="12.5" r="2.1" fill="#ffffff" />
+              <rect x="10.8" y="16.4" width="4.4" height="12.2" rx="1.6" fill="#ffffff" />
               <path
-                d="M18.2 11.5 H24.5 C29.8 11.5 32.8 14.8 32.8 20 C32.8 25.2 29.8 28.5 24.5 28.5 H18.2 Z M22.2 15.1 V24.9 H24.3 C27.2 24.9 28.6 23.1 28.6 20 C28.6 16.9 27.2 15.1 24.3 15.1 Z"
+                d="M18.2 12 H24 C28.8 12 31.8 15 31.8 20 C31.8 25 28.8 28 24 28 H18.2 Z M22.2 15.6 V24.4 H23.9 C26.6 24.4 27.8 22.8 27.8 20 C27.8 17.2 26.6 15.6 23.9 15.6 Z"
                 fill="#ffffff"
               />
+              <circle cx="30" cy="10" r="2.2" fill={gray ? '#e2e8f0' : '#fbbf24'} />
             </svg>
           );
         };
 
-        const DapFooterBar = memo(({ onShowInfo }) => (
-          <footer className="w-full bg-[#e9edf3] border-t border-slate-300/70 py-3 px-4 sm:px-8 shrink-0">
+        const DapFooterBar = memo(({ onShowInfo, onOpenPrivacy }) => (
+          <footer className="w-full bg-white/95 border-t-2 border-slate-300 py-3 px-4 sm:px-8 shrink-0">
             <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-600">
               <div className="flex items-center gap-2.5 text-slate-500">
                 <DapIdBadge size="xs" gray />
-                <svg viewBox="0 0 24 20" className="w-4 h-3.5 text-slate-500" fill="currentColor" aria-hidden="true">
-                  <path d="M3 16 C3 11 7 7 12 7 C17 7 21 11 21 16 H18 C18 12.7 15.3 10 12 10 C8.7 10 6 12.7 6 16 Z" />
-                  <circle cx="12" cy="4.2" r="2" />
-                </svg>
+                <AltCoatOfArmsIcon className="w-3.5 h-6 inline-block shrink-0 opacity-80" />
+                <span className="font-bold text-slate-500 tracking-tight">Nem valódi azonosítás</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
                 <button
                   type="button"
-                  onClick={() => onShowInfo('Adatkezelési tájékoztató', 'Ez a Kormányablak Szimulátor beépített DÁP azonosítási demófelülete: valós személyes adat vagy hitelesítés nem történik, semmilyen adat nem hagyja el az Ön böngészőjét.')}
-                  className="underline hover:text-[#3c54f0] transition-colors"
+                  onClick={onOpenPrivacy}
+                  className="underline hover:text-indigo-700 transition-colors"
                 >
-                  Adatkezelési tájékoztató
+                  Adatkezelési és Cookie-tájékoztató
                 </button>
                 <span aria-hidden="true">•</span>
                 <button
                   type="button"
                   onClick={() => onShowInfo('Akadálymentesítési nyilatkozat', 'A szimulátor teljes billentyűzetes navigációval (Esc kilépés) és az akadálymentesített nagykontrasztú móddal is használható.')}
-                  className="underline hover:text-[#3c54f0] transition-colors"
+                  className="underline hover:text-indigo-700 transition-colors"
                 >
                   Akadálymentesítési nyilatkozat
                 </button>
@@ -3303,7 +3371,7 @@
                 <button
                   type="button"
                   onClick={() => onShowInfo('Általános szerződési feltételek', 'Kormányablak Szimulátor — jó szórakozást az ügyintézéshez (és türelmet a hétfő reggeli rohamokhoz)!')}
-                  className="underline hover:text-[#3c54f0] transition-colors"
+                  className="underline hover:text-indigo-700 transition-colors"
                 >
                   Általános szerződési feltételek
                 </button>
@@ -3314,96 +3382,149 @@
 
         const DapPromoIllustration = memo(() => (
           <svg viewBox="0 0 320 198" className="w-full h-auto block select-none mt-2" aria-hidden="true">
-            {/* Lebegő geometriai díszítőelemek */}
-            <path d="M0 112 A42 42 0 0 1 42 154 A42 42 0 0 1 0 196 Z" fill="#f7944d" />
-            <path d="M320 96 A34 34 0 0 0 286 130 A34 34 0 0 0 320 164 Z" fill="#c4b5fd" />
-            <circle cx="54" cy="176" r="19" fill="#1e2959" />
-            <circle cx="80" cy="192" r="9" fill="#60a5fa" opacity="0.85" />
-            <polygon points="36,68 48,74 39,83" fill="#c4b5fd" />
-            <polygon points="75,52 84,56 76,63" fill="#93c5fd" />
-            <polygon points="96,79 111,64 114,84" fill="#c4b5fd" opacity="0.9" />
-            <circle cx="101" cy="57" r="4" fill="#1e2959" />
-            <circle cx="272" cy="54" r="3" fill="#c4b5fd" />
-            <circle cx="289" cy="83" r="4.5" fill="#f7944d" />
-            <polygon points="240,180 262,158 269,185" fill="#f7944d" />
-            <polygon points="275,188 286,178 289,192" fill="#e0e7ff" opacity="0.7" />
+            {/* Színes képregényes konfetti és geometriai pecsétek */}
+            <circle cx="48" cy="48" r="10" fill="#fbbf24" stroke="#0f172a" strokeWidth="2.5" />
+            <polygon points="88,28 100,48 76,48" fill="#34d399" stroke="#0f172a" strokeWidth="2.2" strokeLinejoin="round" />
+            <rect x="234" y="34" width="16" height="16" rx="4" transform="rotate(18 242 42)" fill="#f472b6" stroke="#0f172a" strokeWidth="2.2" />
+            <circle cx="278" cy="76" r="8" fill="#fbbf24" stroke="#0f172a" strokeWidth="2.2" />
+            <circle cx="28" cy="168" r="14" fill="#34d399" stroke="#0f172a" strokeWidth="2.5" />
+            <polygon points="282,160 302,174 276,184" fill="#f472b6" stroke="#0f172a" strokeWidth="2.2" strokeLinejoin="round" />
 
-            {/* Kéz hátsó ujjai és telefon */}
-            <g transform="translate(158, 102) rotate(-22)">
-              {/* Kézfej árnyalat hátul */}
-              <rect x="-49" y="-66" width="96" height="148" rx="14" fill="#c7d2fe" />
-              <rect x="-46" y="-63" width="90" height="142" rx="12" fill="#f5f3ff" />
-              <rect x="-42" y="-58" width="82" height="132" rx="9" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1" />
-              {/* Felső hangszóró / szenzor */}
-              <rect x="-10" y="-54" width="20" height="2.6" rx="1.3" fill="#cbd5e1" />
-
-              {/* 3x4 alkalmazás rács (középen a kék iD app ikonnal) */}
-              <rect x="-32" y="-42" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <circle cx="-23" cy="-33" r="4.5" fill="#93c5fd" />
-              <rect x="-9" y="-42" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <polygon points="-3,-37 4,-33 -3,-29" fill="#93c5fd" />
-              <rect x="14" y="-42" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <path d="M23 -38 C20.5 -38 19 -36 19 -34 C19 -31 23 -27.5 23 -27.5 C23 -27.5 27 -31 27 -34 C27 -36 25.5 -38 23 -38 Z" fill="#93c5fd" />
-
-              <rect x="-32" y="-19" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <rect x="-27" y="-14" width="8" height="6" rx="1" fill="#93c5fd" />
-              {/* Központi iD alkalmazás ikon */}
-              <rect x="-9" y="-19" width="18" height="18" rx="4" fill="#3c54f0" />
-              <circle cx="-3" cy="-12.5" r="1.2" fill="#ffffff" />
-              <rect x="-4.1" y="-10.3" width="2.2" height="5.3" rx="0.8" fill="#ffffff" />
-              <path d="M0.3 -13 H3.5 C6 -13 7.3 -11.4 7.3 -9 C7.3 -6.6 6 -5 3.5 -5 H0.3 Z M2.4 -11.1 V-6.9 H3.4 C4.7 -6.9 5.3 -7.7 5.3 -9 C5.3 -10.3 4.7 -11.1 3.4 -11.1 Z" fill="#ffffff" />
-              <rect x="14" y="-19" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <path d="M20 -13 C20 -9 22 -7 26 -7" stroke="#93c5fd" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-
-              <rect x="-32" y="4" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <circle cx="-23" cy="13" r="4" fill="#93c5fd" />
-              <rect x="-9" y="4" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <circle cx="0" cy="13" r="4.5" fill="#93c5fd" />
-              <rect x="14" y="4" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <rect x="18" y="9" width="10" height="8" rx="1.5" fill="#93c5fd" />
-
-              <rect x="-32" y="27" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <rect x="-9" y="27" width="18" height="18" rx="4" fill="#e0e7ff" />
-              <rect x="14" y="27" width="18" height="18" rx="4" fill="#e0e7ff" />
+            {/* Bal oldali lebegő sárga sorszámjegy (A-042) */}
+            <g transform="translate(52, 106) rotate(-14)">
+              <rect x="-30" y="-22" width="60" height="44" rx="5" fill="#fef08a" stroke="#0f172a" strokeWidth="2.5" />
+              <line x1="-22" y1="-8" x2="22" y2="-8" stroke="#ca8a04" strokeWidth="1.5" strokeDasharray="3 2" />
+              <text x="0" y="10" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="900" fontFamily="monospace">A-042</text>
             </g>
 
-            {/* Karaktertelen stilizált kéz ujjakkal és ruhaujjal */}
-            <rect x="115" y="106" width="19" height="10" rx="5" fill="#f1aa78" transform="rotate(-14 115 106)" />
-            <rect x="112" y="120" width="21" height="10" rx="5" fill="#f1aa78" transform="rotate(-10 112 120)" />
-            <rect x="118" y="134" width="18" height="10" rx="5" fill="#f1aa78" transform="rotate(-6 118 134)" />
-            <path d="M180 120 C193 118 205 134 205 156 L221 198 L167 198 L153 168 C144 152 162 123 180 120 Z" fill="#f6b685" />
-            <path d="M180 121 C187 109 194 94 188 86 C182 81 175 88 171 101 L163 125 Z" fill="#f6b685" />
-            <path d="M186 157 L225 170 L236 198 L175 198 Z" fill="#e05a2b" />
+            {/* Középen döntött rajzfilmes okostelefon stilizált QR-kóddal */}
+            <g transform="translate(162, 108) rotate(-7)">
+              <rect x="-46" y="-66" width="92" height="156" rx="15" fill="#1e293b" stroke="#0f172a" strokeWidth="3" />
+              <rect x="-40" y="-58" width="80" height="140" rx="10" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+              <rect x="-36" y="-52" width="72" height="17" rx="5" fill="#4f46e5" stroke="#0f172a" strokeWidth="1.5" />
+              <text x="0" y="-41" textAnchor="middle" fill="#ffffff" fontSize="7.2" fontWeight="800" fontFamily="sans-serif">PECSÉT-APP</text>
+
+              {/* Stilizált mini QR-kód a kijelzőn */}
+              <rect x="-22" y="-24" width="44" height="44" rx="5" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+              <rect x="-17" y="-19" width="13" height="13" rx="2.5" fill="none" stroke="#0f172a" strokeWidth="2.5" />
+              <rect x="-13" y="-15" width="5" height="5" rx="1" fill="#0f172a" />
+              <rect x="4" y="-19" width="13" height="13" rx="2.5" fill="none" stroke="#0f172a" strokeWidth="2.5" />
+              <rect x="8" y="-15" width="5" height="5" rx="1" fill="#0f172a" />
+              <rect x="-17" y="2" width="13" height="13" rx="2.5" fill="none" stroke="#0f172a" strokeWidth="2.5" />
+              <rect x="-13" y="6" width="5" height="5" rx="1" fill="#0f172a" />
+              <rect x="3" y="1" width="6.5" height="6.5" rx="1.5" fill="#0f172a" />
+              <rect x="11.5" y="1" width="6.5" height="6.5" rx="1.5" fill="#4f46e5" />
+              <rect x="11.5" y="9.5" width="6.5" height="6.5" rx="1.5" fill="#0f172a" />
+              <rect x="4" y="10.5" width="5" height="5" rx="1.2" fill="#4f46e5" />
+
+              {/* Alsó állapotjelző sáv */}
+              <rect x="-28" y="30" width="56" height="12" rx="6" fill="#34d399" stroke="#0f172a" strokeWidth="1.8" />
+              <text x="0" y="38.5" textAnchor="middle" fill="#0f172a" fontSize="6.5" fontWeight="900" fontFamily="sans-serif">OKÉ • 0 MB</text>
+            </g>
+
+            {/* Jobb oldali stilizált piros pecsétnyomó */}
+            <g transform="translate(254, 128) rotate(14)">
+              <path d="M-7,-26 C-7,-32 7,-32 7,-26 L5,-10 L17,-5 L17,2 L-17,2 L-17,-5 L-5,-10 Z" fill="#ef4444" stroke="#0f172a" strokeWidth="2.5" strokeLinejoin="round" />
+              <rect x="-18" y="2" width="36" height="6" rx="2" fill="#1e293b" stroke="#0f172a" strokeWidth="2" />
+              <rect x="-14" y="12" width="28" height="10" rx="2" fill="#fecaca" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="3 2" />
+            </g>
           </svg>
         ));
 
         const DapQrCodeSvg = memo(({ className = "w-40 h-40 block" }) => (
-          <svg viewBox="0 0 29 29" className={className} shapeRendering="crispEdges" role="img" aria-label="Digitális Állampolgár bejelentkező QR-kód">
-            <rect width="29" height="29" fill="#ffffff" />
-            <g fill="#0f172a">
-              {DAP_QR_RECTS.map(([col, row], idx) => (
-                <rect key={idx} x={col + 2} y={row + 2} width="1" height="1" />
-              ))}
-            </g>
+          <svg viewBox="0 0 100 100" className={className} role="img" aria-label="Stilizált bejelentkező QR-kód">
+            <rect width="100" height="100" fill="#ffffff" />
+            {/* 3 vastag, kerekített QR sarokkereső jel */}
+            <rect x="10" y="10" width="31" height="31" rx="6" fill="none" stroke="#0f172a" strokeWidth="5.5" />
+            <rect x="19.5" y="19.5" width="12" height="12" rx="3" fill="#0f172a" />
+            <rect x="59" y="10" width="31" height="31" rx="6" fill="none" stroke="#0f172a" strokeWidth="5.5" />
+            <rect x="68.5" y="19.5" width="12" height="12" rx="3" fill="#0f172a" />
+            <rect x="10" y="59" width="31" height="31" rx="6" fill="none" stroke="#0f172a" strokeWidth="5.5" />
+            <rect x="19.5" y="68.5" width="12" height="12" rx="3" fill="#0f172a" />
+            {/* Stilizált kerekített adatblokkok */}
+            {DAP_QR_RECTS.map(([x, y, sz, fill], idx) => (
+              <rect key={idx} x={x} y={y} width={sz} height={sz} rx={sz > 10 ? 3.5 : 2} fill={fill} />
+            ))}
           </svg>
         ));
 
         const DAP_SCAN_STEPS = [
-          'Nyissa meg a Digitális Állampolgár mobilalkalmazást.',
+          'Nyissa meg a szimulált Digitális Állampolgár appot.',
           'Válassza ki a QR-olvasás funkciót.',
-          'Olvassa be a QR-kódot a telefon kamerájával.',
-          'Engedélyezze a bejelentkezést.'
+          'Olvassa be a QR-kódot a virtuális kamerával.',
+          'Engedélyezze a játékbeli bejelentkezést.'
         ];
 
-        const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onScanSuccessSound }) => {
+        const generateSixDigitCode = (prevCode = '') => {
+          let code = '';
+          do {
+            code = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
+          } while (code === prevCode);
+          return code;
+        };
+
+        const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onOpenPrivacy, onScanSuccessSound }) => {
           const [phase, setPhase] = useState('redirect_in');
+          const [authMethod, setAuthMethod] = useState('dap');
           const [scanStage, setScanStage] = useState(0);
           const [qrZoomed, setQrZoomed] = useState(false);
+
+          const [ukpExpanded, setUkpExpanded] = useState(false);
+          const [ukpCode, setUkpCode] = useState(() => generateSixDigitCode(''));
+          const [ukpRound, setUkpRound] = useState(0);
+          const [ukpInput, setUkpInput] = useState('');
+          const [ukpError, setUkpError] = useState('');
 
           const onAuthCompleteRef = useRef(onAuthComplete);
           onAuthCompleteRef.current = onAuthComplete;
           const onScanSoundRef = useRef(onScanSuccessSound);
           onScanSoundRef.current = onScanSuccessSound;
+          const authMethodRef = useRef(authMethod);
+          authMethodRef.current = authMethod;
+          const ukpDoneRef = useRef(false);
+          const ukpInputRef = useRef(null);
+
+          const startUkpChallenge = () => {
+            ukpDoneRef.current = false;
+            setAuthMethod('ukp');
+            setUkpCode(generateSixDigitCode(''));
+            setUkpRound(0);
+            setUkpInput('');
+            setUkpError('');
+            setPhase('ukp_code');
+          };
+
+          const handleUkpInputChange = (rawVal) => {
+            if (ukpDoneRef.current) return;
+            const digits = (rawVal || '').replace(/\D/g, '').slice(0, 6);
+            setUkpInput(digits);
+            setUkpError('');
+            if (digits.length === 6) {
+              if (digits === ukpCode) {
+                ukpDoneRef.current = true;
+                onScanSoundRef.current?.();
+                setPhase('redirect_out');
+              } else {
+                setUkpError('Hibás biztonsági kód! Ellenőrizze a telefon kijelzőjét.');
+              }
+            }
+          };
+
+          const handleUkpSubmit = (e) => {
+            e.preventDefault();
+            if (ukpDoneRef.current) return;
+            if (ukpInput.length < 6) {
+              setUkpError('Kérjük, írja be mind a 6 számjegyet!');
+              return;
+            }
+            if (ukpInput === ukpCode) {
+              ukpDoneRef.current = true;
+              onScanSoundRef.current?.();
+              setPhase('redirect_out');
+            } else {
+              setUkpError('Hibás biztonsági kód! Ellenőrizze a telefon kijelzőjét.');
+            }
+          };
 
           useEffect(() => {
             const timers = [];
@@ -3419,44 +3540,66 @@
               }, 2250));
               timers.push(setTimeout(() => setScanStage(4), 3000));
               timers.push(setTimeout(() => setPhase('redirect_out'), 3650));
+            } else if (phase === 'ukp_code') {
+              ukpInputRef.current?.focus();
+              timers.push(setTimeout(() => {
+                if (ukpDoneRef.current) return;
+                if (ukpRound < 5) {
+                  setUkpCode(prev => generateSixDigitCode(prev));
+                  setUkpRound(r => r + 1);
+                  setUkpInput('');
+                  setUkpError('A kód lejárt — új egyszer használatos kód generálódott!');
+                } else {
+                  setPhase('ukp_failed');
+                }
+              }, 5000));
             } else if (phase === 'redirect_out') {
-              timers.push(setTimeout(() => onAuthCompleteRef.current?.(), 650));
+              timers.push(setTimeout(() => onAuthCompleteRef.current?.(authMethodRef.current), 650));
             }
             return () => timers.forEach(clearTimeout);
-          }, [phase]);
+          }, [phase, ukpRound]);
 
           if (phase === 'redirect_in' || phase === 'redirect_out') {
             return (
-              <div className="min-h-screen flex flex-col bg-white text-slate-800">
-                <main className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
-                  <div className="flex items-center gap-3">
-                    <DapIdBadge size="md" />
-                    <span className="text-[#3c54f0] font-extrabold text-base sm:text-lg tracking-tight">
-                      Központi Azonosítási Ügynök
+              <div className="min-h-screen flex flex-col dap-sim-bg text-slate-800">
+                <main className="flex-1 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+                  <div className="bg-white rounded-2xl border-2 border-slate-900 shadow-[5px_5px_0_#1e293b] px-7 py-6 flex flex-col items-center space-y-4 max-w-sm w-full">
+                    <span className="bg-amber-100 text-amber-900 border border-amber-400 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
+                      KAÜ-SIM • JÁTÉKBELI BELÉPÉS
                     </span>
+                    <div className="flex items-center gap-3">
+                      <DapIdBadge size="md" />
+                      <span className="text-indigo-700 font-extrabold text-base sm:text-lg tracking-tight text-left leading-tight">
+                        Központi Azonosítási Szimulátor
+                      </span>
+                    </div>
+                    <div className="w-8 h-8 rounded-full border-[3px] border-indigo-200 border-t-indigo-600 animate-spin" aria-hidden="true"></div>
+                    <p className="text-xs sm:text-sm font-semibold text-slate-600">
+                      {phase === 'redirect_out'
+                        ? (authMethod === 'ukp'
+                            ? 'Sikeres Ügyfélkapu+ azonosítás! Átirányítás...'
+                            : 'Sikeres DÁP azonosítás! Átirányítás...')
+                        : 'Átirányítás...'}
+                    </p>
                   </div>
-                  <div className="w-8 h-8 rounded-full border-[3px] border-[#3c54f0]/20 border-t-[#3c54f0] animate-spin" aria-hidden="true"></div>
-                  <p className="text-xs sm:text-sm font-medium text-slate-600">
-                    {phase === 'redirect_out' ? 'Sikeres DÁP azonosítás! Átirányítás...' : 'Átirányítás...'}
-                  </p>
                 </main>
-                <DapFooterBar onShowInfo={onShowInfo} />
+                <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
               </div>
             );
           }
 
           if (phase === 'choose_method') {
             return (
-              <div className="min-h-screen flex flex-col bg-[#f4f6fa] text-slate-800">
+              <div className="min-h-screen flex flex-col dap-sim-bg text-slate-800">
                 <main className="flex-1 flex items-center justify-center p-3 sm:p-6">
-                  <div className="modal-panel bg-white rounded-2xl shadow-[0_6px_30px_rgba(15,23,42,0.08)] border border-slate-200/80 w-full max-w-[880px] p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 animate-fade-in">
-                    {/* BAL OSZLOP: CSAK 1 BEJELENTKEZÉSI GOMB (DÁP) */}
+                  <div className="modal-panel bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_#1e293b] w-full max-w-[880px] p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 animate-fade-in">
+                    {/* BAL OSZLOP: DÁP + ÜGYFÉLKAPU+ LENYÍLÓ ALTERNATÍVA */}
                     <div className="md:col-span-6 flex flex-col justify-between py-1 sm:px-3">
                       <div>
                         <button
                           type="button"
                           onClick={onCancel}
-                          className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-[#3c54f0] transition-colors"
+                          className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-700 transition-colors"
                         >
                           <i className="fa-solid fa-arrow-left text-[11px]"></i>
                           <span>Azonosítás megszakítása</span>
@@ -3470,100 +3613,306 @@
                             Bejelentkezés
                           </h1>
                           <p className="text-sm text-slate-600 font-medium">
-                            Válasszon azonosítási módot!
+                            Válasszon szimulált azonosítási módot!
                           </p>
                         </div>
 
-                        <div className="pt-1">
+                        <div className="pt-1 space-y-4">
                           <button
                             type="button"
-                            onClick={() => setPhase('qr_scan')}
-                            className="w-full rounded-full bg-[#3c54f0] hover:bg-[#2f45d8] active:scale-[0.99] text-white font-bold text-sm py-3.5 px-6 shadow-[0_4px_14px_rgba(60,84,240,0.32)] transition-colors a11y-invert"
+                            onClick={() => { setAuthMethod('dap'); setPhase('qr_scan'); }}
+                            className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 active:translate-y-[1px] text-white border-2 border-slate-900 shadow-[3px_3px_0_#0f172a] font-extrabold text-sm py-3.5 px-6 transition-colors a11y-invert flex items-center justify-center gap-2"
                           >
-                            DÁP mobilalkalmazás
+                            <i className="fa-solid fa-qrcode text-xs"></i>
+                            <span>DÁP mobilalkalmazás</span>
                           </button>
+
+                          <div className="flex flex-col items-center space-y-2.5">
+                            <button
+                              type="button"
+                              onClick={() => setUkpExpanded(prev => !prev)}
+                              aria-expanded={ukpExpanded}
+                              className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-700 hover:text-indigo-900 px-3 py-1 rounded transition-colors"
+                            >
+                              <span>Ügyfélkapu+</span>
+                              <i className={`fa-solid ${ukpExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-[11px]`}></i>
+                            </button>
+
+                            {ukpExpanded && (
+                              <div className="w-full animate-fade-in pt-0.5">
+                                <button
+                                  type="button"
+                                  onClick={startUkpChallenge}
+                                  className="w-full rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border-2 border-slate-900 shadow-[2px_2px_0_#0f172a] font-bold text-sm py-2.5 px-5 transition-colors flex items-center justify-center gap-2"
+                                >
+                                  <i className="fa-solid fa-shield-halved text-xs"></i>
+                                  <span>Ügyfélkapu+ hitelesítő alkalmazással</span>
+                                </button>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
 
                       <div className="text-center pt-2">
                         <button
                           type="button"
-                          onClick={() => onShowInfo('Azonosítási súgó', 'Kattintson a „DÁP mobilalkalmazás” gombra a QR-kód megjelenítéséhez! A beolvasási animáció után automatikusan megnyílik a játékmód-választó.')}
-                          className="text-xs font-bold text-slate-600 hover:text-[#3c54f0] underline"
+                          onClick={() => onShowInfo('Azonosítási súgó', 'Választhatja a „DÁP mobilalkalmazás” QR-kódos bejelentkezést, vagy lenyithatja az „Ügyfélkapu+” opciót a telefonos kódgenerátoros minijátékhoz!')}
+                          className="text-xs font-bold text-slate-600 hover:text-indigo-700 underline"
                         >
                           Súgó
                         </button>
                       </div>
                     </div>
 
-                    {/* JOBB OSZLOP: DÁP PROMÓ KÁRTYA */}
+                    {/* JOBB OSZLOP: HUMOROS PECSÉT-APP MEMÓRIAVÉDŐ PARÓDIA KÁRTYA */}
                     <div className="md:col-span-6">
-                      <div className="rounded-2xl bg-[#3c54f0] text-white pt-6 sm:pt-7 px-6 sm:px-7 pb-0 flex flex-col justify-between overflow-hidden h-full min-h-[360px] sm:min-h-[430px]">
-                        <div className="space-y-3.5 relative z-10">
+                      <div className="rounded-2xl bg-indigo-600 border-2 border-slate-900 shadow-[4px_4px_0_#0f172a] text-white pt-5 sm:pt-6 px-5 sm:px-6 pb-0 flex flex-col justify-between overflow-hidden h-full min-h-[360px] sm:min-h-[430px]">
+                        <div className="space-y-3 relative z-10">
+                          <span className="bg-amber-300 text-slate-900 border border-slate-900 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase inline-block w-fit">
+                            🧠 MEMÓRIAVÉDŐ KAMPÁNY • NE TÖLTSE LE!
+                          </span>
                           <h2 className="text-lg sm:text-[21px] font-extrabold leading-snug tracking-tight">
-                            Töltse le a Digitális Állampolgár mobilalkalmazást!
+                            Ne töltse le a Pecsét-App mobilalkalmazást!
                           </h2>
-                          <p className="text-xs sm:text-[13px] text-blue-100 leading-relaxed">
-                            Az alkalmazással felhasználónév és jelszó nélkül, QR-kód beolvasásával jelentkezhet be.
+                          <p className="text-xs sm:text-[13px] text-indigo-100 leading-relaxed">
+                            Miért fosztaná meg az agyát a mindennapi tornától? Egy halom teljesen felesleges azonosító, 18 karakteres, speciális jelszó és rég elfeledett PIN-kód fejben tartása igazi kincs a memóriának! Az alkalmazás letöltői sajnos nem szeretik megdolgoztatni az elméjüket: szellemi edzés helyett csak lustán, buta QR-kódokat olvasgatnak be.
                           </p>
                           <div>
                             <button
                               type="button"
-                              onClick={() => onShowInfo('Digitális Állampolgár (DÁP)', 'Ebben a szimulátorban nincs szükség valós telefonos letöltésre: a „DÁP mobilalkalmazás” gombra kattintva egy beépített virtuális kéz automatikusan beolvassa a QR-kódot.')}
-                              className="text-xs font-bold text-white underline hover:text-blue-100"
+                              onClick={() => onShowInfo('Hivatali Memóriafejlesztő Kiáltvány', 'Szakértő szimulátorunk szerint a 90 naponta kötelezően lecserélt, három felkiáltójellel végződő jelszavak tartják igazán frissen az elmét! Valódi alkalmazás letöltésére itt amúgy sincs szükség: bal oldalon a „DÁP mobilalkalmazás” gombbal a virtuális kéz automatikusan beolvassa a QR-kódot, az Ügyfélkapu+ opcióval pedig a reflexeit is próbára teheti.')}
+                              className="text-xs font-bold text-amber-200 underline hover:text-white"
                             >
-                              További információk
+                              Miért jobb tucatnyi jelszót fejből tudni?
                             </button>
                           </div>
 
                           <div className="flex flex-wrap items-center gap-2.5 pt-1">
                             <button
                               type="button"
-                              onClick={() => onShowInfo('App Store', 'Ez egy szimulátor — kattintson a bal oldali „DÁP mobilalkalmazás” gombra a bejelentkezés indításához!')}
-                              className="bg-black hover:bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 flex items-center gap-2 text-left transition-colors"
+                              onClick={() => onShowInfo('Pecsétbolt', 'A Pecsétbolt jelenleg ebédszüneten van (12:00–12:00). Kattintson inkább a bal oldali „DÁP mobilalkalmazás” gombra a belépéshez!')}
+                              className="bg-slate-900 hover:bg-slate-800 border-2 border-slate-950 rounded-xl px-3 py-1.5 shadow-[2px_2px_0_#0f172a] flex items-center gap-2 text-left transition-colors"
                             >
-                              <i className="fa-brands fa-apple text-xl text-white"></i>
+                              <i className="fa-solid fa-stamp text-lg text-amber-300"></i>
                               <div className="leading-none">
-                                <div className="text-[8px] text-slate-300">Letölthető az</div>
-                                <div className="text-[11px] font-bold text-white mt-0.5">App Store-ból</div>
+                                <div className="text-[8px] text-slate-300 font-semibold">NEM KAPHATÓ A</div>
+                                <div className="text-[11px] font-bold text-white mt-0.5">Pecsétboltban</div>
                               </div>
                             </button>
                             <button
                               type="button"
-                              onClick={() => onShowInfo('Google Play', 'Ez egy szimulátor — kattintson a bal oldali „DÁP mobilalkalmazás” gombra a bejelentkezés indításához!')}
-                              className="bg-black hover:bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 flex items-center gap-2 text-left transition-colors"
+                              onClick={() => onShowInfo('Gémkapocs Store', 'A letöltéshez három példányban, kék tollal kéne kérvényezni — szerencsére a bal oldali gombbal enélkül is beléphet!')}
+                              className="bg-slate-900 hover:bg-slate-800 border-2 border-slate-950 rounded-xl px-3 py-1.5 shadow-[2px_2px_0_#0f172a] flex items-center gap-2 text-left transition-colors"
                             >
-                              <i className="fa-brands fa-google-play text-base text-emerald-400"></i>
+                              <i className="fa-solid fa-paperclip text-lg text-emerald-300"></i>
                               <div className="leading-none">
-                                <div className="text-[8px] text-slate-300 uppercase">SZEREZD MEG:</div>
-                                <div className="text-[11px] font-bold text-white mt-0.5">Google Play</div>
+                                <div className="text-[8px] text-slate-300 uppercase font-semibold">CSAK KÉRVÉNNYEL</div>
+                                <div className="text-[11px] font-bold text-white mt-0.5">Gémkapocs Store</div>
                               </div>
                             </button>
                           </div>
                         </div>
 
-                        <div className="-mx-6 sm:-mx-7 mt-3">
+                        <div className="-mx-5 sm:-mx-6 mt-3">
                           <DapPromoIllustration />
                         </div>
                       </div>
                     </div>
                   </div>
                 </main>
-                <DapFooterBar onShowInfo={onShowInfo} />
+                <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
+              </div>
+            );
+          }
+
+          if (phase === 'ukp_code') {
+            return (
+              <div className="min-h-screen flex flex-col dap-sim-bg text-slate-800">
+                <main className="flex-1 flex flex-col items-center justify-center p-2.5 sm:p-5 gap-3 sm:gap-4 overflow-hidden">
+                  {/* FELSŐ KAÜ ÜGYFÉLKAPU+ KÁRTYA */}
+                  <div className="modal-panel bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_#1e293b] w-full max-w-[420px] overflow-hidden animate-fade-in">
+                    <div className="px-5 pt-4 pb-3 border-b-2 border-slate-200 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={onCancel}
+                          className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-700 transition-colors"
+                        >
+                          <i className="fa-solid fa-arrow-left text-[11px]"></i>
+                          <span>Azonosítás megszakítása</span>
+                        </button>
+                        <span className="bg-amber-100 text-amber-900 border border-amber-400 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider shrink-0">
+                          SZIMULÁLT 2FA MINIJÁTÉK
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <DapIdBadge size="md" />
+                        <div className="leading-tight min-w-0">
+                          <div className="text-base font-extrabold text-slate-900">Ügyfélkapu+</div>
+                          <div className="text-xs text-slate-600 font-medium truncate">
+                            Kétfaktoros hitelesítő kód megadása
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <form onSubmit={handleUkpSubmit} className="px-5 py-4 space-y-3">
+                      <div className="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+                        <span className="text-slate-600 font-medium flex items-center gap-1.5">
+                          <i className="fa-regular fa-user text-slate-500"></i>
+                          <strong className="font-mono text-slate-800">minta.janos</strong>
+                        </span>
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full">
+                          Jelszó rendben ✓
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="ukp-otp-input" className="block text-xs font-bold text-slate-700">
+                          Írja be az alul látható telefonon megjelenő 6 jegyű kódot:
+                        </label>
+                        <input
+                          id="ukp-otp-input"
+                          ref={ukpInputRef}
+                          type="text"
+                          inputMode="numeric"
+                          pattern="[0-9]*"
+                          autoComplete="one-time-code"
+                          maxLength={6}
+                          value={ukpInput}
+                          onChange={(e) => handleUkpInputChange(e.target.value)}
+                          placeholder="••••••"
+                          className="w-full text-center font-mono text-2xl font-black tracking-[0.35em] py-2.5 px-3 border-2 border-slate-900 focus:border-indigo-600 rounded-xl outline-none bg-slate-50 text-slate-900"
+                        />
+                      </div>
+
+                      {ukpError && (
+                        <div className="bg-red-50 border border-red-300 text-red-700 rounded-lg px-3 py-1.5 text-[11px] font-bold text-center flex items-center justify-center gap-1.5">
+                          <i className="fa-solid fa-circle-exclamation shrink-0"></i>
+                          <span>{ukpError}</span>
+                        </div>
+                      )}
+
+                      <button
+                        type="submit"
+                        className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 active:translate-y-[1px] text-white border-2 border-slate-900 shadow-[3px_3px_0_#0f172a] font-extrabold text-sm py-3 px-6 transition-colors a11y-invert"
+                      >
+                        Bejelentkezés
+                      </button>
+                    </form>
+                  </div>
+
+                  {/* ALULRÓL FELJÖVŐ TELEFON — KÓDGENERÁTOR ALKALMAZÁS ÉS SZÓ NÉLKÜLI FOGYÓ KÖR */}
+                  <div className="ukp-phone-rise w-full max-w-[300px] select-none">
+                    <div className="bg-slate-900 rounded-t-[26px] rounded-b-2xl p-2 border-2 border-slate-950 shadow-[5px_5px_0_#1e293b]">
+                      <div className="flex justify-center mb-1.5">
+                        <div className="w-16 h-1.5 rounded-full bg-slate-700"></div>
+                      </div>
+                      <div className="bg-slate-100 rounded-[18px] overflow-hidden border border-slate-800">
+                        <div className="bg-slate-900 text-slate-200 px-3.5 py-1 flex items-center justify-between text-[9px] font-mono">
+                          <span>09:41</span>
+                          <span className="flex items-center gap-1.5">
+                            <i className="fa-solid fa-signal text-[8px]"></i>
+                            <i className="fa-solid fa-wifi text-[8px]"></i>
+                            <i className="fa-solid fa-battery-three-quarters text-[9px]"></i>
+                          </span>
+                        </div>
+                        <div className="bg-indigo-600 text-white px-3.5 py-2 flex items-center justify-between">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <i className="fa-solid fa-shield-halved text-indigo-200 text-xs"></i>
+                            <span className="text-[11px] font-extrabold tracking-wide truncate">KAÜ-SIM Hitelesítő</span>
+                          </div>
+                          <span className="text-[9px] font-bold bg-slate-900/35 px-1.5 py-0.5 rounded uppercase shrink-0">Kódgenerátor</span>
+                        </div>
+
+                        <div className="p-3 bg-white flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wide truncate">
+                              Ügyfélkapu+
+                            </div>
+                            <div className="text-[10px] text-slate-400 truncate mb-1">
+                              kormanyablak-szimulator
+                            </div>
+                            <div
+                              key={ukpRound}
+                              className="ukp-code-swap text-2xl sm:text-[26px] font-mono font-black tracking-wider text-slate-900"
+                            >
+                              {ukpCode.slice(0, 3)} {ukpCode.slice(3, 6)}
+                            </div>
+                          </div>
+
+                          {/* CSAK EGY FOGYÓ KÖR — SZÁMSZERŰ IDŐ ÉS PRÓBASZÁM NÉLKÜL */}
+                          <div className="w-12 h-12 shrink-0 flex items-center justify-center" aria-hidden="true">
+                            <svg viewBox="0 0 44 44" className="w-12 h-12 -rotate-90">
+                              <circle
+                                cx="22"
+                                cy="22"
+                                r="16"
+                                fill="none"
+                                stroke="#e2e8f0"
+                                strokeWidth="4.5"
+                              />
+                              <circle
+                                key={ukpRound}
+                                cx="22"
+                                cy="22"
+                                r="16"
+                                fill="none"
+                                strokeWidth="4.5"
+                                strokeLinecap="round"
+                                className="ukp-ring-progress"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </main>
+                <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
+              </div>
+            );
+          }
+
+          if (phase === 'ukp_failed') {
+            return (
+              <div className="min-h-screen flex flex-col dap-sim-bg text-slate-800">
+                <main className="flex-1 flex items-center justify-center p-3 sm:p-6">
+                  <div className="modal-panel bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_#991b1b] w-full max-w-[430px] p-6 sm:p-8 text-center space-y-5 animate-fade-in">
+                    <div className="mx-auto w-14 h-14 rounded-full bg-red-100 border-2 border-red-400 text-red-600 flex items-center justify-center text-2xl">
+                      <i className="fa-solid fa-xmark"></i>
+                    </div>
+                    <div className="space-y-2">
+                      <h1 className="text-xl font-extrabold text-slate-900">Azonosítás sikertelen</h1>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Az egyszer használatos biztonsági kódok ismételten lejártak, ezért a Központi Azonosítási Szimulátor biztonsági okokból megszakította a belépést. A játékmódok választása sikeres azonosítás nélkül nem lehetséges.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={onCancel}
+                      className="w-full rounded-xl bg-slate-800 hover:bg-slate-900 text-white border-2 border-slate-900 shadow-[3px_3px_0_#0f172a] font-extrabold text-sm py-3 px-6 transition-colors a11y-invert"
+                    >
+                      ← Vissza a főmenübe
+                    </button>
+                  </div>
+                </main>
+                <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
               </div>
             );
           }
 
           return (
-            <div className="min-h-screen flex flex-col bg-[#f4f6fa] text-slate-800">
+            <div className="min-h-screen flex flex-col dap-sim-bg text-slate-800">
               <main className="flex-1 flex items-center justify-center p-3 sm:p-6">
-                <div className="modal-panel bg-white rounded-2xl shadow-[0_6px_30px_rgba(15,23,42,0.08)] border border-slate-200/80 w-full max-w-[430px] overflow-hidden animate-fade-in">
+                <div className="modal-panel bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_#1e293b] w-full max-w-[430px] overflow-hidden animate-fade-in">
                   {/* FEJLÉC */}
-                  <div className="px-5 sm:px-6 pt-5 pb-4 border-b border-slate-200/80 space-y-3.5">
+                  <div className="px-5 sm:px-6 pt-5 pb-4 border-b-2 border-slate-200 space-y-3.5">
                     <button
                       type="button"
                       onClick={onCancel}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-[#3c54f0] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-700 transition-colors"
                     >
                       <i className="fa-solid fa-arrow-left text-[11px]"></i>
                       <span>Azonosítás megszakítása</span>
@@ -3573,7 +3922,7 @@
                       <div className="leading-tight min-w-0">
                         <div className="text-base font-extrabold text-slate-900">Bejelentkezés</div>
                         <div className="text-xs text-slate-600 font-medium truncate">
-                          Digitális Állampolgár mobilalkalmazás
+                          Digitális Állampolgár (Szimulátor)
                         </div>
                       </div>
                     </div>
@@ -3584,12 +3933,12 @@
                     <div className="space-y-1">
                       <h1 className="text-base sm:text-lg font-extrabold text-slate-900">QR-kód beolvasása</h1>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Nyissa meg a Digitális Állampolgár mobilalkalmazást, és olvassa be a QR-kódot!
+                        Nyissa meg a szimulált Digitális Állampolgár appot, és olvassa be a QR-kódot!
                       </p>
                     </div>
 
-                    <div className="bg-[#eef2f6] rounded-xl p-4 sm:p-5 flex items-center justify-center relative min-h-[228px] overflow-hidden select-none">
-                      <div className={`bg-white p-2.5 rounded-lg shadow-sm transition-transform duration-200 ${qrZoomed ? 'scale-110' : 'scale-100'}`}>
+                    <div className="bg-indigo-50 border-2 border-dashed border-indigo-300 rounded-xl p-4 sm:p-5 flex items-center justify-center relative min-h-[228px] overflow-hidden select-none">
+                      <div className={`bg-white p-2 rounded-lg border-2 border-slate-900 shadow-[3px_3px_0_#1e293b] transition-transform duration-200 ${qrZoomed ? 'scale-110' : 'scale-100'}`}>
                         <DapQrCodeSvg className="w-40 h-40 sm:w-44 sm:h-44 block" />
                       </div>
 
@@ -3608,8 +3957,8 @@
 
                             {/* Telefon felső sáv */}
                             <rect x="60" y="29" width="94" height="133" rx="10" fill="#1e293b" />
-                            <rect x="66" y="34" width="82" height="14" rx="4" fill="#3c54f0" />
-                            <text x="107" y="44" textAnchor="middle" fill="#ffffff" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">DÁP QR-olvasó</text>
+                            <rect x="66" y="34" width="82" height="14" rx="4" fill="#4f46e5" />
+                            <text x="107" y="44" textAnchor="middle" fill="#ffffff" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">DÁP-SIM olvasó</text>
 
                             {/* Átlátszó kamera keresőablak */}
                             <rect
@@ -3676,7 +4025,7 @@
                       <button
                         type="button"
                         onClick={() => setQrZoomed(prev => !prev)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#3c54f0]/60 text-[#3c54f0] hover:bg-blue-50 font-bold text-xs px-4 py-1.5 transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-900 text-indigo-700 hover:bg-indigo-50 font-bold text-xs px-4 py-1.5 transition-colors"
                       >
                         <i className={`fa-solid ${qrZoomed ? 'fa-magnifying-glass-minus' : 'fa-magnifying-glass-plus'} text-[11px]`}></i>
                         <span>{qrZoomed ? 'Normál méret' : 'QR-kód nagyítása'}</span>
@@ -3697,7 +4046,7 @@
                                 isDone
                                   ? 'text-emerald-700 font-bold'
                                   : isCurrent
-                                  ? 'text-[#3c54f0] font-bold bg-blue-50/70'
+                                  ? 'text-indigo-700 font-bold bg-indigo-50'
                                   : 'text-slate-600'
                               }`}
                             >
@@ -3710,19 +4059,180 @@
                       </ol>
                     </div>
 
-                    <div className="rounded-lg border border-amber-400 bg-amber-50/40 px-3.5 py-2.5 flex items-start gap-2.5 text-xs">
-                      <i className="fa-solid fa-circle-info text-sky-600 text-sm mt-0.5 shrink-0"></i>
+                    <div className="rounded-lg border-2 border-amber-400 bg-amber-50/60 px-3.5 py-2.5 flex items-start gap-2.5 text-xs">
+                      <i className="fa-solid fa-circle-info text-indigo-600 text-sm mt-0.5 shrink-0"></i>
                       <div className="min-w-0 leading-snug">
-                        <div className="font-extrabold text-slate-900">Még nem használja a DÁP mobilalkalmazást?</div>
+                        <div className="font-extrabold text-slate-900">Még nincs meg a képzeletbeli Pecsét-App?</div>
                         <p className="text-[11px] text-slate-600 mt-0.5">
-                          A szimulátor virtuális eszköze néhány másodpercen belül automatikusan elvégzi a QR-beolvasást és továbbengedi a játékmódokhoz.
+                          Semmi gond: a szimulátor beépített virtuális keze pár pillanat alatt automatikusan beolvassa a QR-kódot, és máris választhat játékmódot.
                         </p>
                       </div>
                     </div>
                   </div>
                 </div>
               </main>
-              <DapFooterBar onShowInfo={onShowInfo} />
+              <DapFooterBar onShowInfo={onShowInfo} onOpenPrivacy={onOpenPrivacy} />
+            </div>
+          );
+        });
+
+        const PrivacyCookieModal = memo(({ isOpen, onClose }) => {
+          if (!isOpen) return null;
+          return (
+            <div role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[70] animate-fade-in">
+              <div className="modal-panel bg-white border-t-4 border-mo-blue rounded-lg w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+                <div className="p-3.5 sm:p-4 bg-mo-blue text-white flex justify-between items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <i className="fa-solid fa-shield-halved text-mo-cyan text-lg shrink-0"></i>
+                    <div className="min-w-0">
+                      <h3 id="privacy-modal-title" className="text-xs sm:text-sm font-extrabold uppercase tracking-wide truncate">
+                        Cookie- és helyi adattárolási tájékoztató
+                      </h3>
+                      <p className="text-[11px] text-blue-100 truncate">
+                        Kormányablak Szimulátor • Átlátható, sütimentes működés
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Tájékoztató bezárása"
+                    className="w-8 h-8 rounded hover:bg-white/10 flex items-center justify-center text-white shrink-0"
+                  >
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 bg-mo-bg space-y-3 text-xs text-slate-700 leading-relaxed scrollbar-thin">
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded p-3.5 space-y-1.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-server text-emerald-700"></i>
+                      <span>1. Üzemeltetési környezet, tárhely és sütik (cookie-k) hiánya</span>
+                    </div>
+                    <p>
+                      A <strong>Kormányablak Szimulátor</strong> fő, éles verziója statikus webalkalmazásként a <strong>Netlify</strong> rendszerén fut. A Netlify közzétételkor a projekt nyilvános GitHub-tárhelyéből veszi át az oldal forráskódját, azonban a kész weboldalt már a <strong>saját szerverein tárolja és onnan szolgálja ki</strong> — így a látogatók böngészője az éles oldalon közvetlenül nem csatlakozik a GitHubhoz. A weboldal <strong>nem használ</strong> látogatottságelemző (analitikai), hirdetési, marketing- vagy profilalkotó sütiket és követőkódokat, és az üzemeltető semmilyen felhasználói vagy játékbeli adatot nem gyűjt, nem tárol és nem továbbít külső szerverre vagy adatbázisba.
+                    </p>
+                    <p>
+                      A <strong>kísérleti funkciókat</strong> tartalmazó tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>)</strong> felületén működik. <strong>Amennyiben Ön nem a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>-s címen nyitja meg az oldalt</strong> (hanem a fő Netlify-os felületen), a GitHub egyáltalán nem jelenik meg élő hosztolóként és nem vesz részt az oldal kiszolgálásában.
+                    </p>
+                  </div>
+
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-mo-blue rounded p-3.5 space-y-1.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-floppy-disk text-mo-blue"></i>
+                      <span>2. Helyi adattárolás a saját böngészőjében és .json fájlokban</span>
+                    </div>
+                    <p>
+                      A játék közben keletkező adatok — így a napi ügyintézési és pénzügyi mutatók, a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), a helyi hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>), valamint a felületi beállítások — <strong>kizárólag az Ön kényelmét és a haladás megjelenítését szolgálják</strong> a saját böngészője helyi tárhelyén (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>).
+                    </p>
+                    <p>
+                      Az Ön által kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok szintén kizárólag az Ön eszközén maradnak, azokra az üzemeltetőnek semmilyen rálátása nincs.
+                    </p>
+                  </div>
+
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-mo-cyan rounded p-3.5 space-y-2.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-globe text-mo-cyan"></i>
+                      <span>3. Külső szolgáltatók, erőforrások és adatkezelési tájékoztatóik</span>
+                    </div>
+                    <div className="bg-blue-50 border border-blue-200 rounded p-2.5 text-slate-800 space-y-1">
+                      <div className="font-extrabold text-mo-blue flex items-center gap-1.5">
+                        <i className="fa-solid fa-circle-info"></i>
+                        <span>Fontos technikai tudnivaló a külső fájlokról</span>
+                      </div>
+                      <p>
+                        Az, hogy a honlap bizonyos külső fájlokat (például betűtípust, ikonkönyvtárat, kódkönyvtárat, böngészőfül-ikont vagy opcionális háttérzenét) külső szerverekről tölt be, <strong>egyáltalán nem jelenti azt, hogy ezek a szolgáltatók hozzáférnek ahhoz, amit Ön ezen a honlapon csinál!</strong> A böngészője kizárólag az adott statikus erőforrást kéri le tőlük (ehhez a hálózati kézbesítéshez szükséges alap technikai adatok, például IP-cím kapcsolódhatnak), de a külső szolgáltatók nem látnak bele a játékmenetbe, a kattintásaiba, az Állampolgári Útlevelébe, a helyi mentéseibe vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaiba, és az üzemeltető ezekhez sem kapcsol semmilyen analitikai adatot.
+                      </p>
+                    </div>
+                    <div className="space-y-2">
+                      {PRIVACY_EXTERNAL_PROVIDERS.map((prov, idx) => (
+                        <div key={idx} className="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-1">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <span className="font-extrabold text-slate-900">{prov.name}</span>
+                            <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${
+                              prov.kind === 'Éles tárhely'
+                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                : prov.kind === 'Kísérleti tárhely'
+                                ? 'bg-amber-100 text-amber-900 border-amber-300'
+                                : 'bg-blue-100 text-mo-blue border-blue-200'
+                            }`}>
+                              {prov.kind}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-slate-700 font-semibold">{prov.role}</div>
+                          {prov.note && (
+                            <div className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-1 font-semibold">
+                              <i className="fa-solid fa-code-branch mr-1 text-amber-700"></i>
+                              {prov.note}
+                            </div>
+                          )}
+                          <div className="text-[10px] text-slate-500">{prov.contact}</div>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-[11px]">
+                            <a
+                              href={prov.privacyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 underline text-mo-blue hover:text-mo-blue-dark font-bold break-all"
+                            >
+                              <i className="fa-solid fa-arrow-up-right-from-square text-[9px] shrink-0"></i>
+                              <span>Adatkezelési tájékoztató: {prov.privacyLabel}</span>
+                            </a>
+                            {prov.secondaryUrl && (
+                              <a
+                                href={prov.secondaryUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 underline text-mo-blue hover:text-mo-blue-dark font-bold break-all"
+                              >
+                                <i className="fa-solid fa-arrow-up-right-from-square text-[9px] shrink-0"></i>
+                                <span>CDN / hálózati szolgáltató: {prov.secondaryLabel}</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-slate-500 rounded p-3.5 space-y-1.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-user-shield text-slate-600"></i>
+                      <span>4. Szimulációs jelleg és teljes adattörlés</span>
+                    </div>
+                    <p>
+                      A beépített KAÜ / DÁP bejelentkezés és az Állampolgári Útlevél kizárólag szimuláció: valódi személyazonosítás vagy hivatalos adatkezelés nem történik. A böngészőben tárolt adatokat bármikor véglegesen törölheti a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>) kiürítésével, vagy privát/inkognitó módban játszva.
+                    </p>
+                  </div>
+
+                  <div className="bg-amber-50 border border-amber-300 rounded p-3 text-amber-950 font-semibold italic flex items-start gap-2">
+                    <i className="fa-solid fa-mug-hot text-amber-700 mt-0.5 shrink-0"></i>
+                    <span>
+                      Megjegyzés: a játékban lefőzött hivatali kávé kizárólag digitális, így valódi koffeint és kalóriát nem tartalmaz — az ügyfelek türelmét viszont így is csak ez menti meg, ráadásul még sorszámot sem kell húznia ahhoz, hogy elolvassa ezt a tájékoztatót!
+                    </span>
+                  </div>
+
+                  <div className="bg-white border-2 border-slate-200 rounded-lg p-5 flex flex-col items-center justify-center text-center space-y-2 shadow-sm">
+                    <AltCoatOfArmsIcon className="w-36 sm:w-44 h-auto block shrink-0" />
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-mo-blue">
+                      Kormányablak Szimulátor • Hivatalos Alternatív Címer
+                    </div>
+                    <div className="text-[10px] text-slate-500">
+                      A tájékoztató eredetiségét a dossziékoronás csigás címer hitelesíti.
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+                  <span className="text-[10px] text-slate-500 hidden sm:inline">Billentyűzetről az <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-[10px]">Esc</kbd> gombbal is bezárható.</span>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-5 rounded ml-auto"
+                  >
+                    Bezárás
+                  </button>
+                </div>
+              </div>
             </div>
           );
         });
@@ -3740,6 +4250,7 @@
           const [portalSearch, setPortalSearch] = useState('');
           const [selectedNewsArticle, setSelectedNewsArticle] = useState(null);
           const [loginModalOpen, setLoginModalOpen] = useState(false);
+          const [lastAuthMethod, setLastAuthMethod] = useState('dap');
           const [englishModalOpen, setEnglishModalOpen] = useState(false);
           const [easterEggLang, setEasterEggLang] = useState('EN');
 
@@ -3761,6 +4272,7 @@
           const [ticketModalOpen, setTicketModalOpen] = useState(false);
           const [exitModalOpen, setExitModalOpen] = useState(false);
           const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
+          const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
           const [passportModalOpen, setPassportModalOpen] = useState(false);
           const [ratingTerminalData, setRatingTerminalData] = useState(null);
           const [kioskInitialView, setKioskInitialView] = useState('home');
@@ -3894,6 +4406,7 @@
             ratingTerminalData,
             passportModalOpen,
             achievementsModalOpen,
+            privacyModalOpen,
             selectedNewsArticle,
             loginModalOpen,
             englishModalOpen,
@@ -3920,6 +4433,7 @@
               }
               if (st.englishModalOpen) { setEnglishModalOpen(false); return; }
               if (st.ratingTerminalData) { setRatingTerminalData(null); setSpeed(1); return; }
+              if (st.privacyModalOpen) { setPrivacyModalOpen(false); return; }
               if (st.passportModalOpen) { setPassportModalOpen(false); return; }
               if (st.achievementsModalOpen) { setAchievementsModalOpen(false); return; }
               if (st.selectedNewsArticle) { setSelectedNewsArticle(null); return; }
@@ -3935,6 +4449,8 @@
           }, []);
 
           const closeAchievementsModalCb = useCallback(() => actionsRef.current.setAchievementsModalOpen?.(false), []);
+          const openPrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(true), []);
+          const closePrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(false), []);
           const closePassportModalCb = useCallback(() => actionsRef.current.setPassportModalOpen?.(false), []);
           const changePassportHolderNameCb = useCallback((val) => actionsRef.current.updatePassportHolderName?.(val), []);
           const handleExportPassportJsonCb = useCallback(() => actionsRef.current.handleExportPassportJson?.(), []);
@@ -3960,7 +4476,7 @@
           const repairDeskCb = useCallback((deskId) => actionsRef.current.repairDesk?.(deskId), []);
           const trainClerkSpecialCb = useCallback((deskId, specId) => actionsRef.current.trainClerkSpecial?.(deskId, specId), []);
           const cancelKauLoginCb = useCallback(() => actionsRef.current.cancelKauLogin?.(), []);
-          const completeKauLoginCb = useCallback(() => actionsRef.current.completeKauLogin?.(), []);
+          const completeKauLoginCb = useCallback((method) => actionsRef.current.completeKauLogin?.(method), []);
           const showKauInfoCb = useCallback((title, msg) => actionsRef.current.showKauInfo?.(title, msg), []);
           const playScanSoundCb = useCallback(() => actionsRef.current.playScanSound?.(), []);
 
@@ -4419,6 +4935,43 @@
             initAudio();
             setLoginModalOpen(false);
             setGameState('kauLogin');
+          };
+
+          const openImpresszumModal = () => {
+            setSystemAlert({
+              title: 'Impresszum',
+              type: 'info',
+              message: (
+                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                  <p>
+                    <strong>Kormányablak Szimulátor</strong> — rajongói közigazgatási szimulációs webjáték (éles verzió: Netlify; kísérleti tesztverzió: GitHub Pages).
+                  </p>
+                  <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-1.5">
+                    <div>
+                      <span className="font-bold text-slate-600">Készítette: </span>
+                      <strong className="text-slate-900">Haga Gergely</strong>
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-600">E-mail: </span>
+                      <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
+                        hagagergo@gmail.com
+                      </a>
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-600">Projekt GitHub elérhetősége: </span>
+                      <a
+                        href="https://github.com/gergelyhaga/kormanyablakszimulator"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline text-mo-blue hover:text-mo-blue-dark font-bold break-all"
+                      >
+                        https://github.com/gergelyhaga/kormanyablakszimulator
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )
+            });
           };
 
           const handleModeSelect = (mode) => {
@@ -6652,6 +7205,7 @@
 
           actionsRef.current = {
             setAchievementsModalOpen,
+            setPrivacyModalOpen,
             setPassportModalOpen,
             updatePassportHolderName: handlePassportHolderNameChange,
             handleExportPassportJson,
@@ -6682,7 +7236,7 @@
             repairDesk,
             trainClerkSpecial,
             cancelKauLogin: () => setGameState('menu'),
-            completeKauLogin: () => { setGameState('menu'); setLoginModalOpen(true); },
+            completeKauLogin: (method = 'dap') => { setLastAuthMethod(method); setGameState('menu'); setLoginModalOpen(true); },
             showKauInfo: (title, message) => setSystemAlert({ title, message, type: 'info' }),
             playScanSound: () => { initAudio(); playChime(); }
           };
@@ -6812,7 +7366,7 @@
                   onClick={() => setSzechenyiDismissed(false)}
                   className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 flex items-center gap-1`}
                 >
-                  <span>SZÉCHENYI 2020</span>
+                  <span>SZÉCHENYI 3000</span>
                   <i className="fa-solid fa-chevron-up text-[9px]"></i>
                 </button>
               );
@@ -6822,19 +7376,19 @@
                 <button
                   onClick={() => setSzechenyiDismissed(true)}
                   className="absolute top-3 right-3 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 border border-slate-300 rounded-full px-2 py-0.5 text-[10px] font-extrabold shadow-sm"
-                  title="Széchenyi 2020 banner leküldése"
+                  title="Széchenyi 3000 banner leküldése"
                 >
                   Leküldés ✕
                 </button>
                 <div className="text-right mt-4">
                   <div className="flex items-center justify-end gap-1.5">
                     <span className="text-base sm:text-xl font-extrabold tracking-tight text-slate-800">SZÉCHENYI</span>
-                    <span className="bg-mo-cyan text-white text-xs sm:text-sm font-black px-1.5 py-0.5 rounded-full">2020</span>
+                    <span className="bg-mo-cyan text-white text-xs sm:text-sm font-black px-1.5 py-0.5 rounded-full">3000</span>
                   </div>
                   <div className="mt-2 flex items-center justify-end gap-2 text-[8px] sm:text-[9px] text-slate-600 font-bold leading-tight">
                     <div className="text-right">
                       <div>MAGYARORSZÁG</div>
-                      <div>KORMÁNYA</div>
+                      <div>ORMÁNYA</div>
                     </div>
                     <div className="h-6 w-px bg-slate-300"></div>
                     <div className="bg-mo-blue text-white px-2 py-1 rounded-sm font-extrabold tracking-wider text-[8px] sm:text-[9px]">
@@ -7165,16 +7719,52 @@
                   </div>
 
                   {/* ALSÓ PORTÁL LÁBLÉC AZ APRÓ ALTERNATÍV CÍMERREL */}
-                  <footer className="bg-white border-t border-mo-border px-4 md:px-6 py-1.5 flex items-center justify-between text-[11px] text-slate-600 shrink-0 z-20">
-                    <div className="font-semibold truncate">© Kormányablak Szimulátor</div>
-                    <div className="flex items-center justify-center">
+                  <footer className="bg-white border-t border-mo-border px-3 sm:px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0 z-20">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                      <span className="font-semibold truncate">© Kormányablak Szimulátor</span>
+                      <span className="sm:hidden text-slate-300" aria-hidden="true">|</span>
+                      <button
+                        type="button"
+                        onClick={() => setPrivacyModalOpen(true)}
+                        className="sm:hidden font-bold text-mo-blue hover:underline truncate"
+                      >
+                        Cookie & Adatkezelés
+                      </button>
+                      <span className="sm:hidden text-slate-300" aria-hidden="true">|</span>
+                      <button
+                        type="button"
+                        onClick={openImpresszumModal}
+                        className="sm:hidden font-semibold text-slate-600 hover:text-mo-blue underline truncate"
+                      >
+                        Impresszum
+                      </button>
+                    </div>
+                    <div className="hidden sm:flex items-center justify-center">
                       <AltCoatOfArmsIcon />
                     </div>
                     <div className="hidden sm:flex items-center gap-3 font-semibold text-slate-500">
-                      <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-mo-blue">Vissza az oldal tetejére</button>
-                      <span>Kapcsolat</span>
-                      <span>Impresszum</span>
-                      <span>ÁSZF</span>
+                      <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-mo-blue">Vissza az oldal tetejére</button>
+                      <button
+                        type="button"
+                        onClick={() => setPrivacyModalOpen(true)}
+                        className="hover:text-mo-blue underline text-mo-blue font-bold"
+                      >
+                        Cookie- és adatkezelési tájékoztató
+                      </button>
+                      <button
+                        type="button"
+                        onClick={openImpresszumModal}
+                        className="hover:text-mo-blue"
+                      >
+                        Impresszum
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSystemAlert({ title: 'ÁSZF', message: 'A szimulátor ingyenesen, szórakoztató céllal használható; valós hatósági ügyintézésre nem alkalmas.', type: 'info' })}
+                        className="hover:text-mo-blue"
+                      >
+                        ÁSZF
+                      </button>
                     </div>
                   </footer>
                 </div>
@@ -7254,10 +7844,14 @@
                             <div className="flex flex-wrap items-center gap-2">
                               <h3 className="text-sm font-extrabold uppercase tracking-wide">Központi Azonosítási Ügynök (KAÜ)</h3>
                               <span className="inline-flex items-center gap-1 bg-emerald-400/20 border border-emerald-300/60 text-emerald-200 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">
-                                <i className="fa-solid fa-circle-check"></i> DÁP azonosítva
+                                <i className="fa-solid fa-circle-check"></i> {lastAuthMethod === 'ukp' ? 'Ügyfélkapu+ azonosítva' : 'DÁP azonosítva'}
                               </span>
                             </div>
-                            <p className="text-[11px] text-blue-100 mt-0.5">Sikeres DÁP bejelentkezés! Válasszon játékmódot a Kormányablak Szimulátor indításához.</p>
+                            <p className="text-[11px] text-blue-100 mt-0.5">
+                              {lastAuthMethod === 'ukp'
+                                ? 'Sikeres Ügyfélkapu+ bejelentkezés! Válasszon játékmódot a Kormányablak Szimulátor indításához.'
+                                : 'Sikeres DÁP bejelentkezés! Válasszon játékmódot a Kormányablak Szimulátor indításához.'}
+                            </p>
                           </div>
                         </div>
                         <button onClick={() => setLoginModalOpen(false)} className="w-8 h-8 rounded hover:bg-white/10 flex items-center justify-center text-white shrink-0">
@@ -7360,6 +7954,10 @@
                   unlockedAchievements={unlockedAchievements}
                   onClose={closeAchievementsModalCb}
                 />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
+                />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
                   passport={citizenPassport}
@@ -7384,7 +7982,12 @@
                   onCancel={cancelKauLoginCb}
                   onAuthComplete={completeKauLoginCb}
                   onShowInfo={showKauInfoCb}
+                  onOpenPrivacy={openPrivacyModalCb}
                   onScanSuccessSound={playScanSoundCb}
+                />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
                 />
                 {renderSystemAlertModal()}
               </>
@@ -7655,6 +8258,10 @@
                   isOpen={achievementsModalOpen}
                   unlockedAchievements={unlockedAchievements}
                   onClose={closeAchievementsModalCb}
+                />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
                 />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
@@ -8294,6 +8901,10 @@
                   unlockedAchievements={unlockedAchievements}
                   onClose={closeAchievementsModalCb}
                 />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
+                />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
                   passport={citizenPassport}
@@ -8409,6 +9020,10 @@
                   isOpen={achievementsModalOpen}
                   unlockedAchievements={unlockedAchievements}
                   onClose={closeAchievementsModalCb}
+                />
+                <PrivacyCookieModal
+                  isOpen={privacyModalOpen}
+                  onClose={closePrivacyModalCb}
                 />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
@@ -8600,7 +9215,7 @@
                           >
                             <span className="flex items-center gap-2">
                               <i className="fa-solid fa-award text-mo-cyan"></i>
-                              Széchenyi 2020 sarokív
+                              Széchenyi 3000 sarokív
                             </span>
                             <span className="px-2 py-0.5 rounded text-[10px] bg-slate-200 text-slate-700">
                               {szechenyiDismissed ? 'Rejtett' : 'Látható'}
@@ -8656,6 +9271,12 @@
                             className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
                           >
                             <i className="fa-solid fa-icons"></i> Ikon- és Jelmagyarázat Megnyitása
+                          </button>
+                          <button
+                            onClick={() => { setGameMenuOpen(false); setPrivacyModalOpen(true); }}
+                            className="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                          >
+                            <i className="fa-solid fa-shield-halved text-mo-blue"></i> Cookie- és adatkezelési tájékoztató
                           </button>
                           <button
                             onClick={() => { setGameMenuOpen(false); setExitModalOpen(true); }}
@@ -9626,6 +10247,10 @@
                 isOpen={achievementsModalOpen}
                 unlockedAchievements={unlockedAchievements}
                 onClose={closeAchievementsModalCb}
+              />
+              <PrivacyCookieModal
+                isOpen={privacyModalOpen}
+                onClose={closePrivacyModalCb}
               />
               <CitizenPassportModal
                 isOpen={passportModalOpen}
