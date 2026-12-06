@@ -277,6 +277,7 @@
         html.a11y-mode .oh-owl-ring { stroke: #ffff00 !important; fill: #000000 !important; }
         html.a11y-mode .oh-owl-stroke { stroke: #ffff00 !important; }
         html.a11y-mode .oh-owl-fill { fill: #ffff00 !important; }
+        html.a11y-mode .diploma-watermark { opacity: 0.12 !important; }
 
         /* Széchenyi 3000 sarokív - mobilon és gépen is megjelenik, de leküldhető */
         .szechenyi-corner {
@@ -2189,28 +2190,32 @@
     <script type="text/babel">
         const { useState, useEffect, useRef, useId, useMemo, useCallback, memo } = React;
 
-        const AltCoatOfArmsIcon = memo(({ className = "w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150" } = {}) => {
+        const AltCoatOfArmsIcon = memo(({ className = "w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150", outlineOnly = false } = {}) => {
           const clipId = useId();
+          const strokeCol = outlineOnly ? '#94a3b8' : '#000';
+          const detailStroke = outlineOnly ? '#94a3b8' : '#c81e1e';
+          const f = (color) => (outlineOnly ? 'none' : color);
           return (
           <svg
             viewBox="0 0 120 230"
             className={className}
-            aria-label="Alternatív hivatali címer"
+            aria-label={outlineOnly ? undefined : "Alternatív hivatali címer"}
+            aria-hidden={outlineOnly ? "true" : undefined}
           >
-            <title>Közigazgatási Alternatív Címer</title>
+            {!outlineOnly && <title>Közigazgatási Alternatív Címer</title>}
             {/* Ferde pecsétnyomó a korona tetején */}
             <g transform="translate(55, 16) rotate(-20)">
-              <path d="M-4,-15 C-4,-19 4,-19 4,-15 L3,-5 L11,-2 L11,2 L-11,2 L-11,-2 L-3,-5 Z" fill="#c81e1e" stroke="#000" strokeWidth="2.5" strokeLinejoin="round"/>
-              <rect x="-11" y="2" width="22" height="3.5" rx="1" fill="#1e293b" stroke="#000" strokeWidth="2"/>
+              <path d="M-4,-15 C-4,-19 4,-19 4,-15 L3,-5 L11,-2 L11,2 L-11,2 L-11,-2 L-3,-5 Z" fill={f('#c81e1e')} stroke={strokeCol} strokeWidth="2.5" strokeLinejoin="round"/>
+              <rect x="-11" y="2" width="22" height="3.5" rx="1" fill={f('#1e293b')} stroke={strokeCol} strokeWidth="2"/>
             </g>
             {/* Dossziékból álló korona */}
-            <path d="M18,52 A44,36 0 0,1 102,52 Z" fill="#facc15" stroke="#000" strokeWidth="3"/>
-            <path d="M12,72 L12,48 L22,48 L26,44 L36,44 L36,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-            <polygon points="36,72 44,44 52,72" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-            <path d="M51,72 L51,40 L57,40 L60,36 L67,36 L67,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-            <polygon points="67,72 75,44 83,72" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-            <path d="M83,72 L83,48 L92,48 L96,44 L106,44 L106,72 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
-            <path d="M10,70 L18,70 L22,66 L42,66 L46,70 L110,70 L110,87 L10,87 Z" fill="#facc15" stroke="#000" strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M18,52 A44,36 0 0,1 102,52 Z" fill={f('#facc15')} stroke={strokeCol} strokeWidth="3"/>
+            <path d="M12,72 L12,48 L22,48 L26,44 L36,44 L36,72 Z" fill={f('#facc15')} stroke={strokeCol} strokeWidth="3" strokeLinejoin="round"/>
+            <polygon points="36,72 44,44 52,72" fill={f('#facc15')} stroke={strokeCol} strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M51,72 L51,40 L57,40 L60,36 L67,36 L67,72 Z" fill={f('#facc15')} stroke={strokeCol} strokeWidth="3" strokeLinejoin="round"/>
+            <polygon points="67,72 75,44 83,72" fill={f('#facc15')} stroke={strokeCol} strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M83,72 L83,48 L92,48 L96,44 L106,44 L106,72 Z" fill={f('#facc15')} stroke={strokeCol} strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M10,70 L18,70 L22,66 L42,66 L46,70 L110,70 L110,87 L10,87 Z" fill={f('#facc15')} stroke={strokeCol} strokeWidth="3" strokeLinejoin="round"/>
 
             {/* Pajzs körvonal és vágás */}
             <defs>
@@ -2221,71 +2226,71 @@
 
             <g clipPath={`url(#${clipId})`}>
               {/* Bal oldal: vörös-ezüst dossziésávok */}
-              <rect x="8" y="90" width="52" height="136" fill="#c81e1e" />
-              <path d="M8,107 L32,107 L36,102 L54,102 L58,107 L60,107 L60,124 L8,124 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
-              <line x1="12" y1="112" x2="56" y2="112" stroke="#c81e1e" strokeWidth="1.5"/>
-              <line x1="12" y1="117" x2="56" y2="117" stroke="#c81e1e" strokeWidth="1.5"/>
+              {!outlineOnly && <rect x="8" y="90" width="52" height="136" fill="#c81e1e" />}
+              <path d="M8,107 L32,107 L36,102 L54,102 L58,107 L60,107 L60,124 L8,124 Z" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="2.5"/>
+              <line x1="12" y1="112" x2="56" y2="112" stroke={detailStroke} strokeWidth="1.5"/>
+              <line x1="12" y1="117" x2="56" y2="117" stroke={detailStroke} strokeWidth="1.5"/>
 
-              <path d="M8,141 L32,141 L36,136 L54,136 L58,141 L60,141 L60,158 L8,158 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
-              <line x1="12" y1="146" x2="56" y2="146" stroke="#c81e1e" strokeWidth="1.5"/>
-              <line x1="12" y1="151" x2="56" y2="151" stroke="#c81e1e" strokeWidth="1.5"/>
+              <path d="M8,141 L32,141 L36,136 L54,136 L58,141 L60,141 L60,158 L8,158 Z" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="2.5"/>
+              <line x1="12" y1="146" x2="56" y2="146" stroke={detailStroke} strokeWidth="1.5"/>
+              <line x1="12" y1="151" x2="56" y2="151" stroke={detailStroke} strokeWidth="1.5"/>
 
-              <path d="M8,175 L32,175 L36,170 L54,170 L58,175 L60,175 L60,192 L8,192 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
-              <line x1="12" y1="180" x2="56" y2="180" stroke="#c81e1e" strokeWidth="1.5"/>
-              <line x1="12" y1="185" x2="56" y2="185" stroke="#c81e1e" strokeWidth="1.5"/>
+              <path d="M8,175 L32,175 L36,170 L54,170 L58,175 L60,175 L60,192 L8,192 Z" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="2.5"/>
+              <line x1="12" y1="180" x2="56" y2="180" stroke={detailStroke} strokeWidth="1.5"/>
+              <line x1="12" y1="185" x2="56" y2="185" stroke={detailStroke} strokeWidth="1.5"/>
 
-              <path d="M16,208 L36,208 L40,203 L56,203 L60,208 L60,224 L16,224 Z" fill="#ffffff" stroke="#000" strokeWidth="2.5"/>
-              <line x1="22" y1="213" x2="56" y2="213" stroke="#c81e1e" strokeWidth="1.5"/>
+              <path d="M16,208 L36,208 L40,203 L56,203 L60,208 L60,224 L16,224 Z" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="2.5"/>
+              <line x1="22" y1="213" x2="56" y2="213" stroke={detailStroke} strokeWidth="1.5"/>
 
               {/* Jobb oldal: vörös mező, irathalmok, korona és csiga */}
-              <rect x="60" y="90" width="52" height="136" fill="#c81e1e" />
+              {!outlineOnly && <rect x="60" y="90" width="52" height="136" fill="#c81e1e" />}
 
               {/* Zöld iratkötegekből álló hármashalom */}
-              <path d="M68,185 C68,162 104,162 104,185 L104,225 L68,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
-              <line x1="72" y1="173" x2="100" y2="173" stroke="#000" strokeWidth="1.5"/>
-              <line x1="70" y1="178" x2="102" y2="178" stroke="#000" strokeWidth="1.5"/>
-              <line x1="69" y1="183" x2="103" y2="183" stroke="#000" strokeWidth="1.5"/>
+              <path d="M68,185 C68,162 104,162 104,185 L104,225 L68,225 Z" fill={f('#4d8b55')} stroke={strokeCol} strokeWidth="2.5"/>
+              <line x1="72" y1="173" x2="100" y2="173" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="70" y1="178" x2="102" y2="178" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="69" y1="183" x2="103" y2="183" stroke={strokeCol} strokeWidth="1.5"/>
 
-              <path d="M58,202 C58,182 88,182 88,202 L88,225 L58,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
-              <line x1="61" y1="194" x2="85" y2="194" stroke="#000" strokeWidth="1.5"/>
-              <line x1="59" y1="200" x2="87" y2="200" stroke="#000" strokeWidth="1.5"/>
-              <line x1="59" y1="206" x2="87" y2="206" stroke="#000" strokeWidth="1.5"/>
-              <line x1="59" y1="212" x2="87" y2="212" stroke="#000" strokeWidth="1.5"/>
+              <path d="M58,202 C58,182 88,182 88,202 L88,225 L58,225 Z" fill={f('#4d8b55')} stroke={strokeCol} strokeWidth="2.5"/>
+              <line x1="61" y1="194" x2="85" y2="194" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="59" y1="200" x2="87" y2="200" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="59" y1="206" x2="87" y2="206" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="59" y1="212" x2="87" y2="212" stroke={strokeCol} strokeWidth="1.5"/>
 
-              <path d="M84,205 C84,186 114,186 114,205 L114,225 L84,225 Z" fill="#4d8b55" stroke="#000" strokeWidth="2.5"/>
-              <line x1="86" y1="197" x2="111" y2="197" stroke="#000" strokeWidth="1.5"/>
-              <line x1="85" y1="203" x2="112" y2="203" stroke="#000" strokeWidth="1.5"/>
-              <line x1="85" y1="209" x2="112" y2="209" stroke="#000" strokeWidth="1.5"/>
-              <line x1="85" y1="215" x2="112" y2="215" stroke="#000" strokeWidth="1.5"/>
+              <path d="M84,205 C84,186 114,186 114,205 L114,225 L84,225 Z" fill={f('#4d8b55')} stroke={strokeCol} strokeWidth="2.5"/>
+              <line x1="86" y1="197" x2="111" y2="197" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="85" y1="203" x2="112" y2="203" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="85" y1="209" x2="112" y2="209" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="85" y1="215" x2="112" y2="215" stroke={strokeCol} strokeWidth="1.5"/>
 
               {/* Arany korona a középső halmon */}
-              <polygon points="76,166 74,154 81,159 86,151 91,159 98,154 96,166" fill="#facc15" stroke="#000" strokeWidth="2.2" strokeLinejoin="round"/>
+              <polygon points="76,166 74,154 81,159 86,151 91,159 98,154 96,166" fill={f('#facc15')} stroke={strokeCol} strokeWidth="2.2" strokeLinejoin="round"/>
 
               {/* Fehér csiga a koronán */}
-              <path d="M66,147 C64,142 68,139 72,142 L76,145 C80,136 96,136 99,146 L108,151 C104,154 96,155 86,155 C74,155 68,152 66,147 Z" fill="#ffffff" stroke="#000" strokeWidth="2.3" strokeLinejoin="round"/>
-              <circle cx="88" cy="145" r="7.5" fill="#ffffff" stroke="#000" strokeWidth="2"/>
-              <path d="M88,145 C88,143 90,143 90,145 C90,147 86,147 86,144" fill="none" stroke="#000" strokeWidth="1.6"/>
+              <path d="M66,147 C64,142 68,139 72,142 L76,145 C80,136 96,136 99,146 L108,151 C104,154 96,155 86,155 C74,155 68,152 66,147 Z" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="2.3" strokeLinejoin="round"/>
+              <circle cx="88" cy="145" r="7.5" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="2"/>
+              <path d="M88,145 C88,143 90,143 90,145 C90,147 86,147 86,144" fill="none" stroke={strokeCol} strokeWidth="1.6"/>
               {/* Csiga szarvai */}
-              <line x1="68" y1="141" x2="65" y2="134" stroke="#000" strokeWidth="2"/>
-              <circle cx="65" cy="133" r="1.6" fill="#ffffff" stroke="#000" strokeWidth="1.2"/>
-              <line x1="71" y1="141" x2="70" y2="134" stroke="#000" strokeWidth="2"/>
-              <circle cx="70" cy="133" r="1.6" fill="#ffffff" stroke="#000" strokeWidth="1.2"/>
+              <line x1="68" y1="141" x2="65" y2="134" stroke={strokeCol} strokeWidth="2"/>
+              <circle cx="65" cy="133" r="1.6" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="1.2"/>
+              <line x1="71" y1="141" x2="70" y2="134" stroke={strokeCol} strokeWidth="2"/>
+              <circle cx="70" cy="133" r="1.6" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="1.2"/>
 
               {/* Iratköteg a csiga házán */}
-              <polygon points="75,135 102,135 105,131 78,131" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-              <polygon points="74,130 101,130 104,126 77,126" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-              <polygon points="76,125 103,125 106,121 79,121" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-              <polygon points="74,120 101,120 104,116 77,116" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-              <polygon points="76,115 103,115 106,111 79,111" fill="#ffffff" stroke="#000" strokeWidth="1.8"/>
-              <polygon points="74,107 95,101 106,109 85,115" fill="#ffffff" stroke="#000" strokeWidth="2" strokeLinejoin="round"/>
-              <line x1="82" y1="107" x2="87" y2="111" stroke="#000" strokeWidth="1.5"/>
-              <line x1="86" y1="106" x2="91" y2="110" stroke="#000" strokeWidth="1.5"/>
-              <line x1="90" y1="105" x2="95" y2="109" stroke="#000" strokeWidth="1.5"/>
+              <polygon points="75,135 102,135 105,131 78,131" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="1.8"/>
+              <polygon points="74,130 101,130 104,126 77,126" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="1.8"/>
+              <polygon points="76,125 103,125 106,121 79,121" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="1.8"/>
+              <polygon points="74,120 101,120 104,116 77,116" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="1.8"/>
+              <polygon points="76,115 103,115 106,111 79,111" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="1.8"/>
+              <polygon points="74,107 95,101 106,109 85,115" fill={f('#ffffff')} stroke={strokeCol} strokeWidth="2" strokeLinejoin="round"/>
+              <line x1="82" y1="107" x2="87" y2="111" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="86" y1="106" x2="91" y2="110" stroke={strokeCol} strokeWidth="1.5"/>
+              <line x1="90" y1="105" x2="95" y2="109" stroke={strokeCol} strokeWidth="1.5"/>
             </g>
 
             {/* Pajzs külső keret és középső választóvonal */}
-            <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" fill="none" stroke="#000" strokeWidth="3.5" strokeLinejoin="round"/>
-            <line x1="60" y1="90" x2="60" y2="224" stroke="#000" strokeWidth="3"/>
+            <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" fill="none" stroke={strokeCol} strokeWidth="3.5" strokeLinejoin="round"/>
+            <line x1="60" y1="90" x2="60" y2="224" stroke={strokeCol} strokeWidth="3"/>
           </svg>
           );
         });
@@ -2342,6 +2347,25 @@
               className="oh-owl-stroke"
             />
           </svg>
+        ));
+
+        const KormanyablakSimLogo = memo(({ className = "" } = {}) => (
+          <div className={`inline-flex items-center gap-2 select-none ${className}`}>
+            <svg viewBox="0 0 38 38" className="w-6 h-6 shrink-0" aria-hidden="true">
+              <rect x="0" y="0" width="38" height="38" rx="7" fill="#004b93" />
+              <rect x="6" y="6" width="12" height="10" rx="1.5" fill="#ffffff" />
+              <rect x="20" y="6" width="12" height="10" rx="1.5" fill="#00a3e0" />
+              <rect x="6" y="18" width="12" height="10" rx="1.5" fill="#ffffff" />
+              <rect x="20" y="18" width="12" height="10" rx="1.5" fill="#ffffff" />
+              <rect x="6" y="31" width="8.6" height="3.5" fill="#cc1635" />
+              <rect x="14.6" y="31" width="8.8" height="3.5" fill="#ffffff" />
+              <rect x="23.4" y="31" width="8.6" height="3.5" fill="#00995d" />
+            </svg>
+            <div className="leading-none text-left">
+              <div className="text-[10px] font-black tracking-wide text-mo-blue uppercase">KORMÁNYABLAK</div>
+              <div className="text-[8px] font-extrabold tracking-[0.18em] text-slate-500 uppercase mt-0.5">SZIMULÁTOR</div>
+            </div>
+          </div>
         ));
 
         const OktatasiTutorialPanel = memo(({
@@ -2835,7 +2859,8 @@
           diploma,
           onClose,
           onChangeHolderName,
-          onDownloadSvg,
+          onDownloadPng,
+          onDownloadPdf,
           onOpenAchievements,
           canStartCareer = false,
           onStartCareer
@@ -2862,116 +2887,136 @@
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-3 sm:p-5 bg-[#d6e4dc] scrollbar-thin">
-                  <div className="bg-[#fffdf7] border-4 border-double border-[#00995d] rounded-lg p-4 sm:p-6 shadow-inner space-y-4 text-slate-900">
-                    <div className="flex items-center justify-between gap-3 border-b-2 border-[#00995d]/30 pb-3">
-                      <OktatasiBagolyIcon className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" />
-                      <div className="text-center min-w-0 flex-1">
-                        <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-[#007c4b]">
-                          Oktatási Központ • Közigazgatási Vizsgabizottság
-                        </div>
-                        <h3 className="text-lg sm:text-2xl font-black tracking-wide text-slate-900 uppercase mt-0.5">
-                          Hivatalvezetői Oklevél
-                        </h3>
-                        <div className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-500 mt-0.5">
-                          Oklevél száma: {diploma.serial}
-                        </div>
-                      </div>
-                      <AltCoatOfArmsIcon className="w-8 h-14 sm:w-9 sm:h-16 shrink-0" />
+                  <div className="relative overflow-hidden bg-[#fffdf7] border-4 border-double border-[#00995d] rounded-lg p-4 sm:p-6 shadow-inner text-slate-900">
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0" aria-hidden="true">
+                      <AltCoatOfArmsIcon outlineOnly={true} className="w-56 h-[27rem] sm:w-64 sm:h-[31rem] opacity-[0.22] diploma-watermark" />
                     </div>
 
-                    <div className="text-center space-y-2">
-                      <div className="text-[11px] uppercase font-bold tracking-wider text-slate-500">
-                        Kiállítva elismerésül és felhatalmazásul:
+                    <div className="relative z-10 space-y-4">
+                      <div className="flex items-center justify-between gap-3 border-b-2 border-[#00995d]/30 pb-3">
+                        <OktatasiBagolyIcon className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" />
+                        <div className="text-center min-w-0 flex-1">
+                          <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-[#007c4b]">
+                            Oktatási Központ • Közigazgatási Vizsgabizottság
+                          </div>
+                          <h3 className="text-lg sm:text-2xl font-black tracking-wide text-slate-900 uppercase mt-0.5">
+                            Hivatalvezetői Oklevél
+                          </h3>
+                          <div className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-500 mt-0.5">
+                            Oklevél száma: {diploma.serial}
+                          </div>
+                        </div>
+                        <AltCoatOfArmsIcon className="w-8 h-14 sm:w-9 sm:h-16 shrink-0" />
                       </div>
-                      <div className="max-w-md mx-auto">
-                        <label htmlFor="diploma-holder-input" className="sr-only">Oklevél tulajdonosának neve</label>
-                        <input
-                          id="diploma-holder-input"
-                          type="text"
-                          value={diploma.holderName || ''}
-                          onChange={(e) => onChangeHolderName?.(e.target.value)}
-                          placeholder="Írja be a nevét az oklevélre..."
-                          maxLength={48}
-                          className="w-full text-center text-lg sm:text-xl font-extrabold text-[#007c4b] bg-white border-b-2 border-[#00995d] border-x-0 border-t-0 rounded-none px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#00995d]/40"
-                        />
-                        <div className="text-[10px] text-slate-500 mt-1">
-                          A fenti név tetszőlegesen átírható — automatikusan mentésre kerül a böngészőben.
+
+                      <div className="text-center space-y-2">
+                        <div className="text-[11px] uppercase font-bold tracking-wider text-slate-500">
+                          Kiállítva elismerésül és felhatalmazásul:
+                        </div>
+                        <div className="max-w-md mx-auto">
+                          <label htmlFor="diploma-holder-input" className="sr-only">Oklevél tulajdonosának neve</label>
+                          <input
+                            id="diploma-holder-input"
+                            type="text"
+                            value={diploma.holderName || ''}
+                            onChange={(e) => onChangeHolderName?.(e.target.value)}
+                            placeholder="Írja be a nevét az oklevélre..."
+                            maxLength={48}
+                            className="w-full text-center text-lg sm:text-xl font-extrabold text-[#007c4b] bg-white/85 border-b-2 border-[#00995d] border-x-0 border-t-0 rounded-none px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#00995d]/40"
+                          />
+                          <div className="text-[10px] text-slate-500 mt-1">
+                            A fenti név tetszőlegesen átírható — automatikusan mentésre kerül a böngészőben.
+                          </div>
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-xl mx-auto pt-1">
+                          Igazoljuk, hogy a fenti oklevél tulajdonosa az <strong>Oktatási Központ Hivatalvezetői Betanulás</strong> mindkét gyakorló műszakját, a kötelező vezérlőgyakorlatokat, a nap végi fejlesztéseket és a KEK KH vészhelyzeti szimulációt{' '}
+                          <strong className="text-[#007c4b]">Kitűnő (5/5), pecsétbiztos eredménnyel</strong> teljesítette, és jogosult bármelyik magyarországi Kormányablak vezetésére.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-2">
+                          <div className="text-[9px] uppercase font-bold text-[#006d42]">Gyakorló hivatal</div>
+                          <div className="font-extrabold text-slate-900 truncate mt-0.5" title={diploma.officeName}>{diploma.officeName}</div>
+                        </div>
+                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-2">
+                          <div className="text-[9px] uppercase font-bold text-[#006d42]">Kiállítás dátuma</div>
+                          <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.issuedAt}</div>
+                        </div>
+                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-2">
+                          <div className="text-[9px] uppercase font-bold text-[#006d42]">Lezárt ügyiratok</div>
+                          <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.totalServed || 0} db</div>
+                        </div>
+                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-2">
+                          <div className="text-[9px] uppercase font-bold text-[#006d42]">Záró elégedettség</div>
+                          <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.reputation || 85}%</div>
                         </div>
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-xl mx-auto pt-1">
-                        Igazoljuk, hogy a fenti oklevél tulajdonosa az <strong>Oktatási Központ Hivatalvezetői Betanulás</strong> mindkét gyakorló műszakját, a kötelező vezérlőgyakorlatokat, a nap végi fejlesztéseket és a KEK KH vészhelyzeti szimulációt{' '}
-                        <strong className="text-[#007c4b]">Kitűnő (5/5), pecsétbiztos eredménnyel</strong> teljesítette, és jogosult bármelyik magyarországi Kormányablak vezetésére.
-                      </p>
-                    </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
-                      <div className="bg-[#edf5f0] border border-[#00995d]/30 rounded p-2">
-                        <div className="text-[9px] uppercase font-bold text-[#006d42]">Gyakorló hivatal</div>
-                        <div className="font-extrabold text-slate-900 truncate mt-0.5" title={diploma.officeName}>{diploma.officeName}</div>
-                      </div>
-                      <div className="bg-[#edf5f0] border border-[#00995d]/30 rounded p-2">
-                        <div className="text-[9px] uppercase font-bold text-[#006d42]">Kiállítás dátuma</div>
-                        <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.issuedAt}</div>
-                      </div>
-                      <div className="bg-[#edf5f0] border border-[#00995d]/30 rounded p-2">
-                        <div className="text-[9px] uppercase font-bold text-[#006d42]">Lezárt ügyiratok</div>
-                        <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.totalServed || 0} db</div>
-                      </div>
-                      <div className="bg-[#edf5f0] border border-[#00995d]/30 rounded p-2">
-                        <div className="text-[9px] uppercase font-bold text-[#006d42]">Záró elégedettség</div>
-                        <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.reputation || 85}%</div>
-                      </div>
-                    </div>
-
-                    <div className="bg-amber-50 border border-amber-400 rounded p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-2 font-extrabold text-amber-950">
-                        <i className="fa-solid fa-trophy text-amber-600 text-sm"></i>
-                        <span>Feloldott Kitüntetés: <span className="underline">Okleveles Hivatalvezető</span></span>
-                      </div>
-                      {onOpenAchievements && (
-                        <button
-                          type="button"
-                          onClick={onOpenAchievements}
-                          className="bg-white hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-[11px] px-2.5 py-1 rounded"
-                        >
-                          Kitüntetések tábla →
-                        </button>
-                      )}
-                    </div>
-
-                    <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center text-[11px]">
-                      <div className="min-w-[150px]">
-                        <div className="font-serif italic font-bold text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-3">
-                          Dr. Bélyegző Béla
+                      <div className="bg-amber-50/90 border border-amber-400 rounded p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-2 font-extrabold text-amber-950">
+                          <i className="fa-solid fa-trophy text-amber-600 text-sm"></i>
+                          <span>Feloldott Kitüntetés: <span className="underline">Okleveles Hivatalvezető</span></span>
                         </div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">Vizsgabizottsági Elnök</div>
+                        {onOpenAchievements && (
+                          <button
+                            type="button"
+                            onClick={onOpenAchievements}
+                            className="bg-white hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-[11px] px-2.5 py-1 rounded"
+                          >
+                            Kitüntetések tábla →
+                          </button>
+                        )}
                       </div>
 
-                      <div className="passport-stamp w-20 h-20 rounded-full border-2 border-[#cc1635] bg-white flex flex-col items-center justify-center p-1 shrink-0 select-none">
-                        <span className="text-[8px] font-black uppercase text-[#007c4b] leading-tight">Oktatási Központ</span>
-                        <span className="text-[10px] font-black uppercase text-[#cc1635] tracking-wider my-0.5">HITELES</span>
-                        <span className="text-[8px] font-black uppercase text-[#007c4b] leading-tight">Pecsét</span>
-                      </div>
-
-                      <div className="min-w-[150px]">
-                        <div className="font-serif italic font-bold text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-3">
-                          Ügyirat Aláíró Zoltán
+                      <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center text-[11px]">
+                        <div className="min-w-[150px]">
+                          <div className="font-serif italic font-bold text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-3">
+                            Dr. Bélyegző Béla
+                          </div>
+                          <div className="text-[10px] text-slate-500 mt-0.5">Vizsgabizottsági Elnök</div>
                         </div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">Képzési Főosztályvezető</div>
+
+                        <div className="passport-stamp w-20 h-20 rounded-full border-2 border-[#cc1635] bg-white/90 flex flex-col items-center justify-center p-1 shrink-0 select-none">
+                          <span className="text-[8px] font-black uppercase text-[#007c4b] leading-tight">Oktatási Központ</span>
+                          <span className="text-[10px] font-black uppercase text-[#cc1635] tracking-wider my-0.5">HITELES</span>
+                          <span className="text-[8px] font-black uppercase text-[#007c4b] leading-tight">Pecsét</span>
+                        </div>
+
+                        <div className="min-w-[150px]">
+                          <div className="font-serif italic font-bold text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-3">
+                            Ügyirat Aláíró Zoltán
+                          </div>
+                          <div className="text-[10px] text-slate-500 mt-0.5">Képzési Főosztályvezető</div>
+                        </div>
+                      </div>
+
+                      <div className="border-t border-[#00995d]/20 pt-2.5 flex items-center justify-center">
+                        <KormanyablakSimLogo />
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div className="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={onDownloadSvg}
-                    className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3.5 rounded flex items-center gap-1.5"
-                  >
-                    <i className="fa-solid fa-download text-[#00995d]"></i>
-                    <span>Oklevél letöltése (.svg)</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={onDownloadPng}
+                      className="bg-white hover:bg-emerald-50 text-slate-800 border border-emerald-400 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-image text-[#00995d]"></i>
+                      <span>PNG letöltése</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onDownloadPdf}
+                      className="bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-file-pdf text-[#cc1635]"></i>
+                      <span>PDF letöltése</span>
+                    </button>
+                  </div>
                   <div className="flex flex-wrap items-center gap-2 ml-auto">
                     {canStartCareer && onStartCareer && (
                       <button
@@ -5529,7 +5574,8 @@
           const closeAchievementsModalCb = useCallback(() => actionsRef.current.setAchievementsModalOpen?.(false), []);
           const closeDiplomaModalCb = useCallback(() => actionsRef.current.setDiplomaModalOpen?.(false), []);
           const changeDiplomaHolderNameCb = useCallback((val) => actionsRef.current.updateDiplomaHolderName?.(val), []);
-          const downloadDiplomaSvgCb = useCallback(() => actionsRef.current.handleDownloadDiplomaSvg?.(), []);
+          const downloadDiplomaPngCb = useCallback(() => actionsRef.current.handleDownloadDiplomaPng?.(), []);
+          const downloadDiplomaPdfCb = useCallback(() => actionsRef.current.handleDownloadDiplomaPdf?.(), []);
           const openDiplomaFromAchievementsCb = useCallback(() => {
             actionsRef.current.setAchievementsModalOpen?.(false);
             actionsRef.current.openDiplomaModal?.();
@@ -5704,57 +5750,346 @@
             setDiplomaModalOpen(true);
           };
 
-          const handleDownloadDiplomaSvg = () => {
-            const d = managerDiplomaRef.current || createDefaultManagerDiploma(setupConfigRef.current?.selectedOffice?.name);
+          const buildAltCoatOfArmsOutlineMarkup = (clipId) => `
+            <g transform="translate(55, 16) rotate(-20)">
+              <path d="M-4,-15 C-4,-19 4,-19 4,-15 L3,-5 L11,-2 L11,2 L-11,2 L-11,-2 L-3,-5 Z" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="-11" y="2" width="22" height="3.5" rx="1" fill="none" stroke="#94a3b8" stroke-width="2"/>
+            </g>
+            <path d="M18,52 A44,36 0 0,1 102,52 Z" fill="none" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M12,72 L12,48 L22,48 L26,44 L36,44 L36,72 Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="36,72 44,44 52,72" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M51,72 L51,40 L57,40 L60,36 L67,36 L67,72 Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="67,72 75,44 83,72" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M83,72 L83,48 L92,48 L96,44 L106,44 L106,72 Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M10,70 L18,70 L22,66 L42,66 L46,70 L110,70 L110,87 L10,87 Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+            <defs>
+              <clipPath id="${clipId}">
+                <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#${clipId})">
+              <path d="M8,107 L32,107 L36,102 L54,102 L58,107 L60,107 L60,124 L8,124 Z" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="12" y1="112" x2="56" y2="112" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="12" y1="117" x2="56" y2="117" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M8,141 L32,141 L36,136 L54,136 L58,141 L60,141 L60,158 L8,158 Z" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="12" y1="146" x2="56" y2="146" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="12" y1="151" x2="56" y2="151" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M8,175 L32,175 L36,170 L54,170 L58,175 L60,175 L60,192 L8,192 Z" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="12" y1="180" x2="56" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="12" y1="185" x2="56" y2="185" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M16,208 L36,208 L40,203 L56,203 L60,208 L60,224 L16,224 Z" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="22" y1="213" x2="56" y2="213" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M68,185 C68,162 104,162 104,185 L104,225 L68,225 Z" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="72" y1="173" x2="100" y2="173" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="70" y1="178" x2="102" y2="178" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="69" y1="183" x2="103" y2="183" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M58,202 C58,182 88,182 88,202 L88,225 L58,225 Z" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="61" y1="194" x2="85" y2="194" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="59" y1="200" x2="87" y2="200" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="59" y1="206" x2="87" y2="206" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="59" y1="212" x2="87" y2="212" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M84,205 C84,186 114,186 114,205 L114,225 L84,225 Z" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="86" y1="197" x2="111" y2="197" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="85" y1="203" x2="112" y2="203" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="85" y1="209" x2="112" y2="209" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="85" y1="215" x2="112" y2="215" stroke="#94a3b8" stroke-width="1.5"/>
+              <polygon points="76,166 74,154 81,159 86,151 91,159 98,154 96,166" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M66,147 C64,142 68,139 72,142 L76,145 C80,136 96,136 99,146 L108,151 C104,154 96,155 86,155 C74,155 68,152 66,147 Z" fill="none" stroke="#94a3b8" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="88" cy="145" r="7.5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M88,145 C88,143 90,143 90,145 C90,147 86,147 86,144" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+              <line x1="68" y1="141" x2="65" y2="134" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="65" cy="133" r="1.6" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="71" y1="141" x2="70" y2="134" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="70" cy="133" r="1.6" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+              <polygon points="75,135 102,135 105,131 78,131" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+              <polygon points="74,130 101,130 104,126 77,126" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+              <polygon points="76,125 103,125 106,121 79,121" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+              <polygon points="74,120 101,120 104,116 77,116" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+              <polygon points="76,115 103,115 106,111 79,111" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+              <polygon points="74,107 95,101 106,109 85,115" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="82" y1="107" x2="87" y2="111" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="86" y1="106" x2="91" y2="110" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="90" y1="105" x2="95" y2="109" stroke="#94a3b8" stroke-width="1.5"/>
+            </g>
+            <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="60" y1="90" x2="60" y2="224" stroke="#94a3b8" stroke-width="3"/>
+          `;
+
+          const buildAltCoatOfArmsMiniColorMarkup = (clipId) => `
+            <g transform="translate(55, 16) rotate(-20)">
+              <path d="M-4,-15 C-4,-19 4,-19 4,-15 L3,-5 L11,-2 L11,2 L-11,2 L-11,-2 L-3,-5 Z" fill="#c81e1e" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="-11" y="2" width="22" height="3.5" rx="1" fill="#1e293b" stroke="#000" stroke-width="2"/>
+            </g>
+            <path d="M18,52 A44,36 0 0,1 102,52 Z" fill="#facc15" stroke="#000" stroke-width="3"/>
+            <path d="M12,72 L12,48 L22,48 L26,44 L36,44 L36,72 Z" fill="#facc15" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="36,72 44,44 52,72" fill="#facc15" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M51,72 L51,40 L57,40 L60,36 L67,36 L67,72 Z" fill="#facc15" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="67,72 75,44 83,72" fill="#facc15" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M83,72 L83,48 L92,48 L96,44 L106,44 L106,72 Z" fill="#facc15" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M10,70 L18,70 L22,66 L42,66 L46,70 L110,70 L110,87 L10,87 Z" fill="#facc15" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <defs>
+              <clipPath id="${clipId}">
+                <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#${clipId})">
+              <rect x="8" y="90" width="52" height="136" fill="#c81e1e"/>
+              <path d="M8,107 L32,107 L36,102 L54,102 L58,107 L60,107 L60,124 L8,124 Z" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+              <path d="M8,141 L32,141 L36,136 L54,136 L58,141 L60,141 L60,158 L8,158 Z" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+              <path d="M8,175 L32,175 L36,170 L54,170 L58,175 L60,175 L60,192 L8,192 Z" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+              <path d="M16,208 L36,208 L40,203 L56,203 L60,208 L60,224 L16,224 Z" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+              <rect x="60" y="90" width="52" height="136" fill="#c81e1e"/>
+              <path d="M68,185 C68,162 104,162 104,185 L104,225 L68,225 Z" fill="#4d8b55" stroke="#000" stroke-width="2.5"/>
+              <path d="M58,202 C58,182 88,182 88,202 L88,225 L58,225 Z" fill="#4d8b55" stroke="#000" stroke-width="2.5"/>
+              <path d="M84,205 C84,186 114,186 114,205 L114,225 L84,225 Z" fill="#4d8b55" stroke="#000" stroke-width="2.5"/>
+              <polygon points="76,166 74,154 81,159 86,151 91,159 98,154 96,166" fill="#facc15" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M66,147 C64,142 68,139 72,142 L76,145 C80,136 96,136 99,146 L108,151 C104,154 96,155 86,155 C74,155 68,152 66,147 Z" fill="#ffffff" stroke="#000" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="88" cy="145" r="7.5" fill="#ffffff" stroke="#000" stroke-width="2"/>
+            </g>
+            <path d="M8,90 L112,90 L112,155 C112,195 60,224 60,224 C60,224 8,195 8,155 Z" fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="60" y1="90" x2="60" y2="224" stroke="#000" stroke-width="3"/>
+          `;
+
+          const buildDiplomaSvgString = (d) => {
             const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-            const holder = esc((d.holderName || 'Tisztelt Hivatalvezető').trim() || 'Tisztelt Hivatalvezető');
+            const rawHolder = (d.holderName || 'Tisztelt Hivatalvezető').trim() || 'Tisztelt Hivatalvezető';
+            const holder = esc(rawHolder);
+            const holderFontSize = rawHolder.length > 32 ? 28 : rawHolder.length > 22 ? 33 : 38;
             const serial = esc(d.serial);
-            const office = esc(d.officeName);
+            const rawOffice = String(d.officeName || 'Kormányablak Gyakorló Hivatal');
+            const officeShort = esc(rawOffice.length > 26 ? `${rawOffice.slice(0, 25)}…` : rawOffice);
             const issued = esc(d.issuedAt);
             const served = esc(d.totalServed || 0);
             const rep = esc(d.reputation || 85);
-            const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620">
-  <rect width="900" height="620" fill="#fffdf7"/>
-  <rect x="18" y="18" width="864" height="584" fill="none" stroke="#00995d" stroke-width="6"/>
-  <rect x="28" y="28" width="844" height="564" fill="none" stroke="#b5cbbd" stroke-width="2"/>
-  <rect x="28" y="28" width="844" height="68" fill="#00995d"/>
-  <text x="450" y="58" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold" letter-spacing="2">OKTATÁSI KÖZPONT • KÖZIGAZGATÁSI VIZSGABIZOTTSÁG</text>
-  <text x="450" y="80" text-anchor="middle" fill="#d6e4dc" font-family="monospace" font-size="12" font-weight="bold">Oklevél száma: ${serial}</text>
-  <text x="450" y="152" text-anchor="middle" fill="#0f172a" font-family="Georgia, serif" font-size="38" font-weight="bold" letter-spacing="2">HIVATALVEZETŐI OKLEVÉL</text>
-  <line x1="210" y1="168" x2="690" y2="168" stroke="#00995d" stroke-width="2"/>
-  <text x="450" y="206" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="14" font-weight="bold">TANÚSÍTVÁNY — ÜGYVITEL ÉS ÁLLAMIGAZGATÁSI VEZETÉS</text>
-  <text x="450" y="256" text-anchor="middle" fill="#007c4b" font-family="Georgia, serif" font-size="34" font-weight="bold">${holder}</text>
-  <line x1="200" y1="270" x2="700" y2="270" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
-  <text x="450" y="310" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="15">részére, aki sikeresen, kitűnő eredménnyel elvégezte a kétnapos gyakorlati</text>
-  <text x="450" y="334" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="15" font-weight="bold">Hivatalvezetői Betanulás képzést (11 interaktív modul &amp; nap végi beruházások).</text>
-  <rect x="85" y="366" width="730" height="72" rx="6" fill="#edf5f0" stroke="#00995d" stroke-width="1.5"/>
-  <text x="270" y="394" text-anchor="middle" fill="#006d42" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Gyakorló hivatal: ${office}</text>
-  <text x="640" y="394" text-anchor="middle" fill="#006d42" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Kiállítás: ${issued}</text>
-  <text x="270" y="422" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Lezárt ügyiratok: ${served} db</text>
-  <text x="640" y="422" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Záró elégedettség: ${rep}% • Kitüntetés: Okleveles Hivatalvezető</text>
-  <circle cx="450" cy="516" r="50" fill="none" stroke="#cc1635" stroke-width="3.5"/>
-  <circle cx="450" cy="516" r="42" fill="#fffdf7" stroke="#00995d" stroke-width="2" stroke-dasharray="4 2"/>
-  <text x="450" y="510" text-anchor="middle" fill="#007c4b" font-family="Arial, sans-serif" font-size="10" font-weight="bold">OKTATÁSI KÖZPONT</text>
-  <text x="450" y="525" text-anchor="middle" fill="#cc1635" font-family="Arial, sans-serif" font-size="12" font-weight="bold">HITELES</text>
-  <text x="450" y="539" text-anchor="middle" fill="#007c4b" font-family="Arial, sans-serif" font-size="9" font-weight="bold">PECSÉT</text>
-  <line x1="90" y1="532" x2="310" y2="532" stroke="#64748b" stroke-width="1.5"/>
-  <text x="200" y="552" text-anchor="middle" fill="#0f172a" font-family="Georgia, serif" font-size="15" font-style="italic" font-weight="bold">Dr. Bélyegző Béla</text>
-  <text x="200" y="569" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="11">Vizsgabizottsági Elnök</text>
-  <line x1="590" y1="532" x2="810" y2="532" stroke="#64748b" stroke-width="1.5"/>
-  <text x="700" y="552" text-anchor="middle" fill="#0f172a" font-family="Georgia, serif" font-size="15" font-style="italic" font-weight="bold">Ügyirat Aláíró Zoltán</text>
-  <text x="700" y="569" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="11">Gyakorlati Képzési Főosztályvezető</text>
+            const outlineWatermark = buildAltCoatOfArmsOutlineMarkup('diploma-wm-clip');
+            const miniCornerArms = buildAltCoatOfArmsMiniColorMarkup('diploma-mini-clip');
+
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840">
+  <rect width="1200" height="840" fill="#fffdf7"/>
+  <rect x="20" y="20" width="1160" height="800" fill="none" stroke="#00995d" stroke-width="7"/>
+  <rect x="33" y="33" width="1134" height="774" fill="none" stroke="#b5cbbd" stroke-width="2.5"/>
+
+  <g transform="translate(465, 165) scale(2.25)" opacity="0.24">
+    ${outlineWatermark}
+  </g>
+
+  <rect x="33" y="33" width="1134" height="106" fill="#ffffff" fill-opacity="0.9"/>
+  <line x1="64" y1="142" x2="1136" y2="142" stroke="#00995d" stroke-opacity="0.35" stroke-width="2"/>
+
+  <g transform="translate(82, 50) scale(1.15)">
+    <circle cx="32" cy="32" r="28" fill="#ffffff" stroke="#cc1635" stroke-width="4.2"/>
+    <path d="M21 20 C24 14 29 13 32 16 C35 13 40 14 43 20 L42 23 C46 27 48 34 46 42 C44 49 38 53 32 54 C26 53 20 49 18 42 C16 34 18 27 22 23 Z" fill="#ffffff" stroke="#00995d" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M19.5 23 C25 19.5 29.5 21 32 25.5 C34.5 21 39 19.5 44.5 23" fill="none" stroke="#00995d" stroke-width="2.9" stroke-linecap="round"/>
+    <polygon points="29.5,27 34.5,27 32,33.5" fill="#00995d"/>
+    <circle cx="26" cy="25.2" r="2.2" fill="#00995d"/>
+    <circle cx="38" cy="25.2" r="2.2" fill="#00995d"/>
+    <path d="M24 34 C21.5 39 22 46 27.5 50.5" fill="none" stroke="#00995d" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M40 34 C42.5 39 42 46 36.5 50.5" fill="none" stroke="#00995d" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <text x="600" y="70" text-anchor="middle" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" letter-spacing="2.5">OKTATÁSI KÖZPONT • KÖZIGAZGATÁSI VIZSGABIZOTTSÁG</text>
+  <text x="600" y="106" text-anchor="middle" fill="#0f172a" font-family="Georgia, serif" font-size="38" font-weight="bold" letter-spacing="2">HIVATALVEZETŐI OKLEVÉL</text>
+  <text x="600" y="130" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="14" font-weight="bold">Oklevél száma: ${serial}</text>
+
+  <g transform="translate(1070, 42) scale(0.39)">
+    ${miniCornerArms}
+  </g>
+
+  <text x="600" y="192" text-anchor="middle" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" letter-spacing="1.5">KIÁLLÍTVA ELISMERÉSÜL ÉS FELHATALMAZÁSUL:</text>
+  <rect x="290" y="210" width="620" height="58" rx="6" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="600" y="251" text-anchor="middle" fill="#007c4b" font-family="Georgia, serif" font-size="${holderFontSize}" font-weight="bold">${holder}</text>
+  <line x1="290" y1="268" x2="910" y2="268" stroke="#00995d" stroke-width="2.5"/>
+
+  <text x="600" y="314" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="18">Igazoljuk, hogy a fenti oklevél tulajdonosa az Oktatási Központ Hivatalvezetői Betanulás</text>
+  <text x="600" y="340" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="18">mindkét gyakorló műszakját, a kötelező vezérlőgyakorlatokat és a nap végi beruházásokat</text>
+  <text x="600" y="366" text-anchor="middle" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">Kitűnő (5/5), pecsétbiztos eredménnyel teljesítette.</text>
+
+  <g transform="translate(96, 404)">
+    <rect x="0" y="0" width="240" height="72" rx="8" fill="#edf5f0" fill-opacity="0.9" stroke="#00995d" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="120" y="24" text-anchor="middle" fill="#006d42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold">GYAKORLÓ HIVATAL</text>
+    <text x="120" y="50" text-anchor="middle" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold">${officeShort}</text>
+
+    <rect x="256" y="0" width="240" height="72" rx="8" fill="#edf5f0" fill-opacity="0.9" stroke="#00995d" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="376" y="24" text-anchor="middle" fill="#006d42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold">KIÁLLÍTÁS DÁTUMA</text>
+    <text x="376" y="50" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">${issued}</text>
+
+    <rect x="512" y="0" width="240" height="72" rx="8" fill="#edf5f0" fill-opacity="0.9" stroke="#00995d" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="632" y="24" text-anchor="middle" fill="#006d42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold">LEZÁRT ÜGYIRATOK</text>
+    <text x="632" y="50" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">${served} db</text>
+
+    <rect x="768" y="0" width="240" height="72" rx="8" fill="#edf5f0" fill-opacity="0.9" stroke="#00995d" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="888" y="24" text-anchor="middle" fill="#006d42" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold">ZÁRÓ ELÉGEDETTSÉG</text>
+    <text x="888" y="50" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">${rep}%</text>
+  </g>
+
+  <rect x="96" y="496" width="1008" height="46" rx="8" fill="#fffbeb" fill-opacity="0.92" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="600" y="525" text-anchor="middle" fill="#78350f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold">★ Feloldott Hivatali Kitüntetés: Okleveles Hivatalvezető</text>
+
+  <line x1="96" y1="566" x2="1104" y2="566" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <line x1="150" y1="646" x2="410" y2="646" stroke="#64748b" stroke-width="1.5"/>
+  <text x="280" y="636" text-anchor="middle" fill="#0f172a" font-family="Georgia, serif" font-size="22" font-style="italic" font-weight="bold">Dr. Bélyegző Béla</text>
+  <text x="280" y="668" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="13">Vizsgabizottsági Elnök</text>
+
+  <g transform="translate(600, 636) rotate(-7)">
+    <circle cx="0" cy="0" r="56" fill="#ffffff" fill-opacity="0.92" stroke="#cc1635" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="47" fill="none" stroke="#00995d" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="0" y="-12" text-anchor="middle" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold">OKTATÁSI KÖZPONT</text>
+    <text x="0" y="8" text-anchor="middle" fill="#cc1635" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" letter-spacing="1.5">HITELES</text>
+    <text x="0" y="25" text-anchor="middle" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold">PECSÉT</text>
+  </g>
+
+  <line x1="790" y1="646" x2="1050" y2="646" stroke="#64748b" stroke-width="1.5"/>
+  <text x="920" y="636" text-anchor="middle" fill="#0f172a" font-family="Georgia, serif" font-size="22" font-style="italic" font-weight="bold">Ügyirat Aláíró Zoltán</text>
+  <text x="920" y="668" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="13">Képzési Főosztályvezető</text>
+
+  <line x1="200" y1="726" x2="1000" y2="726" stroke="#00995d" stroke-opacity="0.25" stroke-width="1.5"/>
+  <g transform="translate(474, 742)">
+    <rect x="0" y="0" width="38" height="38" rx="7" fill="#004b93"/>
+    <rect x="6" y="6" width="12" height="10" rx="1.5" fill="#ffffff"/>
+    <rect x="20" y="6" width="12" height="10" rx="1.5" fill="#00a3e0"/>
+    <rect x="6" y="18" width="12" height="10" rx="1.5" fill="#ffffff"/>
+    <rect x="20" y="18" width="12" height="10" rx="1.5" fill="#ffffff"/>
+    <rect x="6" y="31" width="8.6" height="3.5" fill="#cc1635"/>
+    <rect x="14.6" y="31" width="8.8" height="3.5" fill="#ffffff"/>
+    <rect x="23.4" y="31" width="8.6" height="3.5" fill="#00995d"/>
+    <text x="48" y="18" fill="#004b93" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" letter-spacing="0.8">KORMÁNYABLAK</text>
+    <text x="48" y="34" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" letter-spacing="2.8">SZIMULÁTOR</text>
+  </g>
 </svg>`;
-            const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `hivatalvezetoi-oklevel-${(d.serial || '1').replace(/[^A-Za-z0-9_-]/g, '-')}.svg`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            addNotification('Hivatalvezetői Oklevél letöltve (.svg)!', 'success');
+          };
+
+          const renderDiplomaToCanvas = (d, scale = 2) => {
+            const svgString = buildDiplomaSvgString(d);
+            const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+            return new Promise((resolve, reject) => {
+              const img = new Image();
+              img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200 * scale;
+                canvas.height = 840 * scale;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                  reject(new Error('Canvas context unavailable'));
+                  return;
+                }
+                ctx.fillStyle = '#fffdf7';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas);
+              };
+              img.onerror = () => reject(new Error('Diploma SVG rasterization failed'));
+              img.src = dataUrl;
+            });
+          };
+
+          const buildSinglePageJpegPdfBytes = (jpegBytes, imgWidth, imgHeight) => {
+            const encoder = new TextEncoder();
+            const chunks = [];
+            let byteOffset = 0;
+            const pushBytes = (bytes) => {
+              chunks.push(bytes);
+              byteOffset += bytes.length;
+            };
+            const pushStr = (str) => pushBytes(encoder.encode(str));
+
+            pushBytes(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+            const pageW = 841.89;
+            const pageH = 595.28;
+            const margin = 18;
+            const scale = Math.min((pageW - margin * 2) / imgWidth, (pageH - margin * 2) / imgHeight);
+            const drawW = (imgWidth * scale).toFixed(2);
+            const drawH = (imgHeight * scale).toFixed(2);
+            const drawX = ((pageW - imgWidth * scale) / 2).toFixed(2);
+            const drawY = ((pageH - imgHeight * scale) / 2).toFixed(2);
+            const contentStream = `q\n${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm\n/Im0 Do\nQ\n`;
+            const contentBytes = encoder.encode(contentStream);
+
+            const offsets = [];
+            offsets[1] = byteOffset;
+            pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+            offsets[2] = byteOffset;
+            pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+            offsets[3] = byteOffset;
+            pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+            offsets[4] = byteOffset;
+            pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgWidth} /Height ${imgHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+            pushBytes(jpegBytes);
+            pushStr('\nendstream\nendobj\n');
+
+            offsets[5] = byteOffset;
+            pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+            pushBytes(contentBytes);
+            pushStr('\nendstream\nendobj\n');
+
+            const xrefStart = byteOffset;
+            let xref = 'xref\n0 6\n0000000000 65535 f \n';
+            for (let i = 1; i <= 5; i++) {
+              xref += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+            }
+            pushStr(xref);
+            pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
+
+            const result = new Uint8Array(byteOffset);
+            let pos = 0;
+            for (const c of chunks) {
+              result.set(c, pos);
+              pos += c.length;
+            }
+            return result;
+          };
+
+          const handleDownloadDiplomaPng = async () => {
+            const d = managerDiplomaRef.current || createDefaultManagerDiploma(setupConfigRef.current?.selectedOffice?.name);
+            const fileName = `hivatalvezetoi-oklevel-${(d.serial || '1').replace(/[^A-Za-z0-9_-]/g, '-')}.png`;
+            try {
+              const canvas = await renderDiplomaToCanvas(d, 2);
+              const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+              const url = blob ? URL.createObjectURL(blob) : canvas.toDataURL('image/png');
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = fileName;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              if (blob) setTimeout(() => URL.revokeObjectURL(url), 1000);
+              addNotification('Hivatalvezetői Oklevél letöltve (.png)!', 'success');
+            } catch (err) {
+              addNotification('Nem sikerült elkészíteni a PNG oklevelet.', 'error');
+            }
+          };
+
+          const handleDownloadDiplomaPdf = async () => {
+            const d = managerDiplomaRef.current || createDefaultManagerDiploma(setupConfigRef.current?.selectedOffice?.name);
+            const fileName = `hivatalvezetoi-oklevel-${(d.serial || '1').replace(/[^A-Za-z0-9_-]/g, '-')}.pdf`;
+            try {
+              const canvas = await renderDiplomaToCanvas(d, 2);
+              const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.94);
+              const base64 = jpegDataUrl.split(',')[1];
+              const binStr = atob(base64);
+              const jpegBytes = new Uint8Array(binStr.length);
+              for (let i = 0; i < binStr.length; i++) {
+                jpegBytes[i] = binStr.charCodeAt(i);
+              }
+              const pdfBytes = buildSinglePageJpegPdfBytes(jpegBytes, canvas.width, canvas.height);
+              const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = fileName;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              addNotification('Hivatalvezetői Oklevél letöltve (.pdf)!', 'success');
+            } catch (err) {
+              addNotification('Nem sikerült elkészíteni a PDF oklevelet.', 'error');
+            }
           };
 
           useEffect(() => {
@@ -8522,7 +8857,8 @@
             setDiplomaModalOpen,
             openDiplomaModal,
             updateDiplomaHolderName: handleDiplomaHolderNameChange,
-            handleDownloadDiplomaSvg,
+            handleDownloadDiplomaPng,
+            handleDownloadDiplomaPdf,
             setPrivacyModalOpen,
             setPassportModalOpen,
             updatePassportHolderName: handlePassportHolderNameChange,
@@ -9372,7 +9708,8 @@
                   diploma={managerDiploma}
                   onClose={closeDiplomaModalCb}
                   onChangeHolderName={changeDiplomaHolderNameCb}
-                  onDownloadSvg={downloadDiplomaSvgCb}
+                  onDownloadPng={downloadDiplomaPngCb}
+                  onDownloadPdf={downloadDiplomaPdfCb}
                   onOpenAchievements={openAchievementsFromDiplomaCb}
                   canStartCareer={false}
                 />
@@ -9705,7 +10042,8 @@
                   diploma={managerDiploma}
                   onClose={closeDiplomaModalCb}
                   onChangeHolderName={changeDiplomaHolderNameCb}
-                  onDownloadSvg={downloadDiplomaSvgCb}
+                  onDownloadPng={downloadDiplomaPngCb}
+                  onDownloadPdf={downloadDiplomaPdfCb}
                   onOpenAchievements={openAchievementsFromDiplomaCb}
                   canStartCareer={false}
                 />
@@ -10395,7 +10733,8 @@
                   diploma={managerDiploma}
                   onClose={closeDiplomaModalCb}
                   onChangeHolderName={changeDiplomaHolderNameCb}
-                  onDownloadSvg={downloadDiplomaSvgCb}
+                  onDownloadPng={downloadDiplomaPngCb}
+                  onDownloadPdf={downloadDiplomaPdfCb}
                   onOpenAchievements={openAchievementsFromDiplomaCb}
                   canStartCareer={gameMode === 'tutorial' && simState.day >= 2}
                   onStartCareer={handleStartCareerFromTutorial}
@@ -10526,7 +10865,8 @@
                   diploma={managerDiploma}
                   onClose={closeDiplomaModalCb}
                   onChangeHolderName={changeDiplomaHolderNameCb}
-                  onDownloadSvg={downloadDiplomaSvgCb}
+                  onDownloadPng={downloadDiplomaPngCb}
+                  onDownloadPdf={downloadDiplomaPdfCb}
                   onOpenAchievements={openAchievementsFromDiplomaCb}
                   canStartCareer={false}
                 />
@@ -11944,7 +12284,8 @@
                 diploma={managerDiploma}
                 onClose={closeDiplomaModalCb}
                 onChangeHolderName={changeDiplomaHolderNameCb}
-                onDownloadSvg={downloadDiplomaSvgCb}
+                onDownloadPng={downloadDiplomaPngCb}
+                onDownloadPdf={downloadDiplomaPdfCb}
                 onOpenAchievements={openAchievementsFromDiplomaCb}
                 canStartCareer={false}
               />
