@@ -1789,6 +1789,78 @@
           }
           return rects;
         })();
+
+        const PRIVACY_EXTERNAL_PROVIDERS = [
+          {
+            name: 'Netlify, Inc.',
+            kind: 'Éles tárhely',
+            role: 'A fő weboldal statikus fájljainak kiszolgálása (Netlify)',
+            contact: '101 2nd Street, San Francisco, CA 94105, USA • https://www.netlify.com • E-mail: privacy@netlify.com',
+            privacyUrl: 'https://www.netlify.com/privacy/',
+            privacyLabel: 'netlify.com/privacy'
+          },
+          {
+            name: 'GitHub, Inc. (GitHub Pages)',
+            kind: 'Kísérleti tárhely',
+            role: 'Kizárólag a kísérleti funkciókat tartalmazó *.github.io tesztverzió kiszolgálása',
+            note: 'Amennyiben Ön nem a github.io-s honlapon van (hanem a fő Netlify-os felületen), a GitHub nem jelenik meg hosztolóként.',
+            contact: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA • https://pages.github.com • E-mail: privacy@github.com',
+            privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement',
+            privacyLabel: 'GitHub Privacy Statement'
+          },
+          {
+            name: 'Tailwind Labs, Inc.',
+            kind: 'Külső erőforrás',
+            role: 'Tailwind CSS megjelenítési és stíluskeretrendszer (cdn.tailwindcss.com)',
+            contact: 'https://tailwindcss.com (statikus CDN kézbesítés Cloudflare infrastruktúrán keresztül)',
+            privacyUrl: 'https://tailwindcss.com/plus/privacy-policy',
+            privacyLabel: 'tailwindcss.com/plus/privacy-policy',
+            secondaryUrl: 'https://www.cloudflare.com/privacypolicy/',
+            secondaryLabel: 'Cloudflare Privacy Policy'
+          },
+          {
+            name: 'Cloudflare, Inc. (cdnjs)',
+            kind: 'Külső erőforrás',
+            role: 'Font Awesome 6.4.0 ikonkönyvtár és vektoros ikon-betűkészletek (cdnjs.cloudflare.com)',
+            contact: '101 Townsend Street, San Francisco, CA 94107, USA • https://cdnjs.com • E-mail: privacyquestions@cloudflare.com',
+            privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
+            privacyLabel: 'cloudflare.com/privacypolicy'
+          },
+          {
+            name: 'Google Ireland Limited / Google LLC (Google Fonts)',
+            kind: 'Külső erőforrás',
+            role: 'Open Sans és Roboto Mono betűtípusok betöltése (fonts.googleapis.com / fonts.gstatic.com)',
+            contact: 'Gordon House, Barrow Street, Dublin 4, Írország • https://fonts.google.com',
+            privacyUrl: 'https://policies.google.com/privacy',
+            privacyLabel: 'policies.google.com/privacy'
+          },
+          {
+            name: 'UNPKG',
+            kind: 'Külső erőforrás',
+            role: 'React 18, ReactDOM 18 és Babel Standalone könyvtárak betöltése (unpkg.com, Cloudflare CDN-en keresztül)',
+            contact: 'https://unpkg.com • E-mail: support@unpkg.com',
+            privacyUrl: 'https://shield.unpkg.com/privacy',
+            privacyLabel: 'shield.unpkg.com/privacy',
+            secondaryUrl: 'https://www.cloudflare.com/privacypolicy/',
+            secondaryLabel: 'Cloudflare Privacy Policy'
+          },
+          {
+            name: 'Pixabay (Canva GmbH)',
+            kind: 'Külső erőforrás',
+            role: 'A felület opcionális háttérzenéjének betöltése (cdn.pixabay.com)',
+            contact: 'Donaustraße 13, 89231 Neu-Ulm, Németország • https://pixabay.com • E-mail: privacy@canva.com',
+            privacyUrl: 'https://pixabay.com/service/privacy/',
+            privacyLabel: 'pixabay.com/service/privacy'
+          },
+          {
+            name: 'KepHost.net',
+            kind: 'Külső erőforrás',
+            role: 'Böngészőfül ikon (favicon) betöltése (kephost.net)',
+            contact: 'https://kephost.net • Kapcsolat: https://kephost.net/contact • E-mail: info@kephost.net',
+            privacyUrl: 'https://kephost.net/rules',
+            privacyLabel: 'kephost.net/rules (és az oldal adatvédelmi tájékoztatója)'
+          }
+        ];
     </script>
     <script type="text/babel">
         const { useState, useEffect, useRef, useId, useMemo, useCallback, memo } = React;
@@ -3758,10 +3830,13 @@
                   <div className="bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-server text-emerald-700"></i>
-                      <span>1. Üzemeltetési környezet és sütik (cookie-k) hiánya</span>
+                      <span>1. Üzemeltetési környezet, tárhely és sütik (cookie-k) hiánya</span>
                     </div>
                     <p>
-                      A <strong>Kormányablak Szimulátor</strong> statikus webalkalmazásként a <strong>Netlify</strong> rendszerén fut. A weboldal <strong>nem használ</strong> látogatottságelemző (analitikai), hirdetési, marketing- vagy profilalkotó sütiket és követőkódokat. Az üzemeltető semmilyen felhasználói vagy játékbeli adatot nem gyűjt, nem tárol és nem továbbít külső szerverre vagy adatbázisba.
+                      A <strong>Kormányablak Szimulátor</strong> fő, éles verziója statikus webalkalmazásként a <strong>Netlify</strong> rendszerén fut. A weboldal <strong>nem használ</strong> látogatottságelemző (analitikai), hirdetési, marketing- vagy profilalkotó sütiket és követőkódokat. Az üzemeltető semmilyen felhasználói vagy játékbeli adatot nem gyűjt, nem tárol és nem továbbít külső szerverre vagy adatbázisba.
+                    </p>
+                    <p>
+                      A <strong>kísérleti funkciókat</strong> tartalmazó tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>)</strong> felületén működik. <strong>Amennyiben Ön nem a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>-s címen nyitja meg az oldalt</strong> (hanem a fő Netlify-os felületen), a GitHub egyáltalán nem jelenik meg hosztolóként és nem vesz részt az oldal kiszolgálásában.
                     </p>
                   </div>
 
@@ -3778,14 +3853,68 @@
                     </p>
                   </div>
 
-                  <div className="bg-white border border-slate-200 border-l-4 border-l-mo-cyan rounded p-3.5 space-y-1.5 shadow-sm">
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-mo-cyan rounded p-3.5 space-y-2.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-globe text-mo-cyan"></i>
-                      <span>3. Külső erőforrások és technikai hálózati kérések</span>
+                      <span>3. Külső szolgáltatók, erőforrások és adatkezelési tájékoztatóik</span>
                     </div>
-                    <p>
-                      A Netlify-os kiszolgáláshoz, valamint a felület megjelenítéséhez és hanghatásaihoz külső erőforrások (például betűtípusok a Google Fonts-ról, ikonok, stílus- és keretrendszer-könyvtárak, képek, illetve háttérzene) töltődnek be. Ezek eléréséhez a böngésző szabványos technikai hálózati kéréseket indít az adott szolgáltató felé (amelyhez technikai alapadatok, például IP-cím társulhatnak), azonban <strong>az üzemeltető ezekhez sem gyűjt vagy kapcsol semmilyen analitikai adatot</strong>.
-                    </p>
+                    <div className="bg-blue-50 border border-blue-200 rounded p-2.5 text-slate-800 space-y-1">
+                      <div className="font-extrabold text-mo-blue flex items-center gap-1.5">
+                        <i className="fa-solid fa-circle-info"></i>
+                        <span>Fontos technikai tudnivaló a külső fájlokról</span>
+                      </div>
+                      <p>
+                        Az, hogy a honlap bizonyos külső fájlokat (például betűtípust, ikonkönyvtárat, kódkönyvtárat, böngészőfül-ikont vagy opcionális háttérzenét) külső szerverekről tölt be, <strong>egyáltalán nem jelenti azt, hogy ezek a szolgáltatók hozzáférnek ahhoz, amit Ön ezen a honlapon csinál!</strong> A böngészője kizárólag az adott statikus erőforrást kéri le tőlük (ehhez a hálózati kézbesítéshez szükséges alap technikai adatok, például IP-cím kapcsolódhatnak), de a külső szolgáltatók nem látnak bele a játékmenetbe, a kattintásaiba, az Állampolgári Útlevelébe, a helyi mentéseibe vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaiba, és az üzemeltető ezekhez sem kapcsol semmilyen analitikai adatot.
+                      </p>
+                    </div>
+                    <div className="space-y-2">
+                      {PRIVACY_EXTERNAL_PROVIDERS.map((prov, idx) => (
+                        <div key={idx} className="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-1">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <span className="font-extrabold text-slate-900">{prov.name}</span>
+                            <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${
+                              prov.kind === 'Éles tárhely'
+                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                : prov.kind === 'Kísérleti tárhely'
+                                ? 'bg-amber-100 text-amber-900 border-amber-300'
+                                : 'bg-blue-100 text-mo-blue border-blue-200'
+                            }`}>
+                              {prov.kind}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-slate-700 font-semibold">{prov.role}</div>
+                          {prov.note && (
+                            <div className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-1 font-semibold">
+                              <i className="fa-solid fa-code-branch mr-1 text-amber-700"></i>
+                              {prov.note}
+                            </div>
+                          )}
+                          <div className="text-[10px] text-slate-500">{prov.contact}</div>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-[11px]">
+                            <a
+                              href={prov.privacyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 underline text-mo-blue hover:text-mo-blue-dark font-bold break-all"
+                            >
+                              <i className="fa-solid fa-arrow-up-right-from-square text-[9px] shrink-0"></i>
+                              <span>Adatkezelési tájékoztató: {prov.privacyLabel}</span>
+                            </a>
+                            {prov.secondaryUrl && (
+                              <a
+                                href={prov.secondaryUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 underline text-mo-blue hover:text-mo-blue-dark font-bold break-all"
+                              >
+                                <i className="fa-solid fa-arrow-up-right-from-square text-[9px] shrink-0"></i>
+                                <span>CDN / hálózati szolgáltató: {prov.secondaryLabel}</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="bg-white border border-slate-200 border-l-4 border-l-slate-500 rounded p-3.5 space-y-1.5 shadow-sm">
@@ -7291,7 +7420,7 @@
                       </button>
                       <button
                         type="button"
-                        onClick={() => setSystemAlert({ title: 'Impresszum', message: 'Kormányablak Szimulátor — rajongói közigazgatási szimulációs webjáték (Netlify statikus kiszolgálás).', type: 'info' })}
+                        onClick={() => setSystemAlert({ title: 'Impresszum', message: 'Kormányablak Szimulátor — rajongói közigazgatási szimulációs webjáték (éles verzió: Netlify; kísérleti tesztverzió: GitHub Pages).', type: 'info' })}
                         className="hover:text-mo-blue"
                       >
                         Impresszum
