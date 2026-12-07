@@ -2648,6 +2648,7 @@
           DESK_UPGRADE: 45000
         };
 
+        const BGM_URL = "https://gergelyhaga.github.io/kormanyablakszimulator/audio_1808fbf07a.mp3";
         const MAX_DESKS = 20;
 
         let _officeRatingsCache = null;
@@ -2933,138 +2934,6 @@
           };
         };
 
-        const startOfficeBgm = (ctx) => {
-          if (!ctx || typeof ctx.createGain !== 'function' || typeof ctx.createOscillator !== 'function') {
-            return () => {};
-          }
-          let stopped = false;
-          let loopTimer = null;
-          let scheduled = false;
-          const activeNodes = new Set();
-
-          const master = ctx.createGain();
-          const now0 = ctx.currentTime || 0;
-          try {
-            master.gain.setValueAtTime(0.0001, now0);
-            master.gain.exponentialRampToValueAtTime(0.085, now0 + 0.35);
-          } catch (err) {
-            master.gain.value = 0.08;
-          }
-          master.connect(ctx.destination);
-
-          const spawnKey = (freq, startAt, dur, type = 'triangle', peakGain = 0.09, cutoff = 1100) => {
-            if (stopped) return;
-            try {
-              const osc = ctx.createOscillator();
-              const gain = ctx.createGain();
-              let filterNode = null;
-              osc.type = type;
-              osc.frequency.setValueAtTime(freq, startAt);
-
-              if (typeof ctx.createBiquadFilter === 'function') {
-                filterNode = ctx.createBiquadFilter();
-                filterNode.type = 'lowpass';
-                filterNode.frequency.setValueAtTime(Math.max(480, Math.min(cutoff, freq * 3.4)), startAt);
-                osc.connect(filterNode);
-                filterNode.connect(gain);
-              } else {
-                osc.connect(gain);
-              }
-              gain.connect(master);
-
-              const attack = Math.min(0.08, dur * 0.25);
-              gain.gain.setValueAtTime(0.0001, startAt);
-              gain.gain.exponentialRampToValueAtTime(Math.max(0.001, peakGain), startAt + attack);
-              gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
-
-              activeNodes.add(osc);
-              osc.onended = () => {
-                activeNodes.delete(osc);
-                try { osc.disconnect(); } catch (err) {}
-                if (filterNode) { try { filterNode.disconnect(); } catch (err) {} }
-                try { gain.disconnect(); } catch (err) {}
-              };
-              osc.start(startAt);
-              osc.stop(startAt + dur + 0.05);
-            } catch (err) {}
-          };
-
-          // Nyugodt, meleg várótermi / irodai lo-fi elektromos zongora harmóniamenet (8 ütem * 2.0 mp = 16.0 mp ciklus)
-          const lofiProgression = [
-            { bass: 87.31,  chord: [220.00, 261.63, 329.63, 349.23], melody: [[0.50, 523.25], [1.25, 440.00]] }, // Fmaj7
-            { bass: 82.41,  chord: [196.00, 246.94, 293.66, 329.63], melody: [[0.50, 493.88], [1.50, 392.00]] }, // Em7
-            { bass: 73.42,  chord: [174.61, 220.00, 261.63, 329.63], melody: [[0.25, 440.00], [1.00, 523.25]] }, // Dm9
-            { bass: 130.81, chord: [196.00, 246.94, 261.63, 329.63], melody: [[0.50, 392.00]] },                  // Cmaj7
-            { bass: 116.54, chord: [174.61, 220.00, 293.66, 349.23], melody: [[0.50, 523.25], [1.25, 466.16]] }, // Bbmaj7
-            { bass: 110.00, chord: [196.00, 261.63, 329.63],         melody: [[0.50, 440.00], [1.50, 392.00]] }, // Am7
-            { bass: 98.00,  chord: [174.61, 233.08, 293.66, 349.23], melody: [[0.25, 392.00], [1.00, 466.16]] }, // Gm7
-            { bass: 130.81, chord: [196.00, 233.08, 293.66, 349.23], melody: [[0.50, 440.00], [1.25, 392.00]] }  // C9sus4
-          ];
-
-          const scheduleLofiCycle = (startAt) => {
-            if (stopped || ctx.state === 'suspended') return;
-            lofiProgression.forEach((bar, i) => {
-              const barTime = startAt + i * 2.0;
-              spawnKey(bar.bass, barTime, 0.92, 'sine', 0.16, 600);
-              spawnKey(bar.bass, barTime + 1.0, 0.85, 'sine', 0.11, 560);
-              bar.chord.forEach((freq, idx) => {
-                spawnKey(freq, barTime + idx * 0.035, 1.85, 'triangle', 0.065, 1050);
-              });
-              bar.melody.forEach(([offset, freq]) => {
-                spawnKey(freq, barTime + offset, 0.72, 'sine', 0.048, 1250);
-              });
-            });
-          };
-
-          const startLoopIfRunning = () => {
-            if (stopped || scheduled || ctx.state === 'suspended') return;
-            scheduled = true;
-            scheduleLofiCycle((ctx.currentTime || 0) + 0.08);
-            loopTimer = setInterval(() => {
-              if (stopped || ctx.state === 'suspended') return;
-              scheduleLofiCycle((ctx.currentTime || 0) + 0.08);
-            }, 16000);
-          };
-
-          const onStateChange = () => {
-            if (ctx.state === 'running') {
-              startLoopIfRunning();
-            }
-          };
-
-          if (typeof ctx.addEventListener === 'function') {
-            try { ctx.addEventListener('statechange', onStateChange); } catch (err) {}
-          }
-
-          startLoopIfRunning();
-
-          return () => {
-            if (stopped) return;
-            stopped = true;
-            if (loopTimer) {
-              clearInterval(loopTimer);
-              loopTimer = null;
-            }
-            if (typeof ctx.removeEventListener === 'function') {
-              try { ctx.removeEventListener('statechange', onStateChange); } catch (err) {}
-            }
-            try {
-              const tStop = ctx.currentTime || 0;
-              master.gain.cancelScheduledValues(tStop);
-              master.gain.setValueAtTime(master.gain.value || 0.08, tStop);
-              master.gain.exponentialRampToValueAtTime(0.0001, tStop + 0.22);
-            } catch (err) {}
-            activeNodes.forEach(osc => {
-              try { osc.stop(); } catch (err) {}
-              try { osc.disconnect(); } catch (err) {}
-            });
-            activeNodes.clear();
-            setTimeout(() => {
-              try { master.disconnect(); } catch (err) {}
-            }, 260);
-          };
-        };
-
         const formatTime = (seconds) => {
           const safeSec = Math.max(0, Math.floor(seconds));
           const h = Math.floor(safeSec / 3600);
@@ -3101,9 +2970,9 @@
           },
           {
             name: 'GitHub, Inc. (GitHub Pages)',
-            kind: 'Forráskód- és kísérleti tárhely',
-            role: 'A projekt nyilvános forráskód-tárhelye (a Netlify közzétételkor innen veszi át a kódot, majd saját szerverein tárolja és szolgálja ki), valamint a kísérleti *.github.io tesztverzió tárhelye',
-            note: 'A fő Netlify-os verzió kiszolgálását már a Netlify saját szerverei végzik; ha Ön nem a github.io-s honlapon van, a GitHub nem jelenik meg élő hosztolóként és a böngészője nem csatlakozik hozzá.',
+            kind: 'Forráskód-, zene- és kísérleti tárhely',
+            role: 'A projekt nyilvános forráskódja, a kísérleti *.github.io tesztverzió, valamint az éles oldalon is innen töltődik be a játék közbeni háttérzene (gergelyhaga.github.io)',
+            note: 'Magát az éles weboldalt a Netlify szolgálja ki; a GitHub Pages-hez az éles oldalon a böngésző csak akkor csatlakozik, amikor játék közben bekapcsolt hanggal elindul a háttérzene.',
             contact: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA • https://pages.github.com • E-mail: privacy@github.com',
             privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement',
             privacyLabel: 'GitHub Privacy Statement'
@@ -6494,7 +6363,7 @@
                         Cookie- és helyi adattárolási tájékoztató
                       </h3>
                       <p className="text-[11px] text-blue-100 truncate">
-                        Kormányablak Szimulátor • Átlátható, sütimentes működés
+                        Kormányablak Szimulátor • Sütimentes, átlátható működés
                       </p>
                     </div>
                   </div>
@@ -6512,7 +6381,7 @@
                   <div className="bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-server text-emerald-700"></i>
-                      <span>1. Adatkezelő, üzemeltetési környezet és sütik (cookie-k) hiánya</span>
+                      <span>1. Adatkezelő, tárhely és sütik hiánya</span>
                     </div>
                     <p>
                       <span className="font-bold text-slate-900">Adatkezelő / Üzemeltető (GDPR 13. cikk (1) a)):</span> <strong>Haga Gergely</strong> (magánszemély, hobbifejlesztő) • E-mail:{' '}
@@ -6520,44 +6389,44 @@
                       <a href="https://github.com/gergelyhaga/kormanyablakszimulator" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold break-all">github.com/gergelyhaga/kormanyablakszimulator</a>.
                     </p>
                     <p>
-                      A <strong>Kormányablak Szimulátor</strong> fő, éles verziója (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablakszimulator.hu</code>) statikus webalkalmazásként a <strong>Netlify</strong> szerverein fut. A Netlify közzétételkor a projekt nyilvános GitHub-tárhelyéből veszi át az oldal forráskódját, azonban a kész weboldalt már a <strong>saját szerverein tárolja és onnan szolgálja ki</strong> — így a látogatók böngészője az éles oldalon közvetlenül nem csatlakozik a GitHubhoz. A weboldal egyáltalán <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), látogatottságelemző (analitikai), hirdetési, marketing- vagy profilalkotó követőkódokat, és az üzemeltető semmilyen felhasználói vagy játékbeli adatot nem gyűjt, nem tárol és nem továbbít külső szerverre vagy adatbázisba.
+                      A <strong>Kormányablak Szimulátor</strong> éles oldala (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablakszimulator.hu</code>) statikus webalkalmazásként a <strong>Netlify</strong> szerverein fut. A kísérleti tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">*.github.io</code>)</strong> felületén érhető el, és az éles oldalon is a GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">gergelyhaga.github.io</code>) szolgálja ki a játék közbeni háttérzene MP3 fájlját (kizárólag akkor töltődik le, amikor játék közben be van kapcsolva a hang).
                     </p>
                     <p>
-                      A <strong>kísérleti funkciókat</strong> tartalmazó tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">*.github.io</code>)</strong> felületén működik. <strong>Amennyiben Ön nem a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>-s címen nyitja meg az oldalt</strong> (hanem a fő Netlify-os felületen), a GitHub egyáltalán nem jelenik meg élő hosztolóként és nem vesz részt az oldal kiszolgálásában.
+                      Az oldal egyáltalán <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), nincs rajta analitika, hirdetés vagy követőkód, és az üzemeltető semmilyen személyes vagy játékbeli adatot nem gyűjt és nem ment el külső szerverre.
                     </p>
                   </div>
 
                   <div className="bg-white border border-slate-200 border-l-4 border-l-mo-blue rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-floppy-disk text-mo-blue"></i>
-                      <span>2. Helyi adattárolás a saját böngészőjében és .json fájlokban</span>
+                      <span>2. Helyi mentések a saját böngésződben és .json fájlokban</span>
                     </div>
                     <p>
-                      A játék közben keletkező tartós adatok — így a napi ügyintézési és pénzügyi mutatók, az automatikus Karrier-mentés (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_autosave_v1</code>), a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), a Hivatalvezetői Oklevél adatai (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_diploma_v1</code>), a Kormányablak Arany Díszoklevél adatai (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_diploma_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), valamint a helyi hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>) — <strong>kizárólag az Ön kényelmét és a haladás megjelenítését szolgálják</strong> a saját böngészője helyi tárhelyén (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>).
+                      A haladásod és az eredményeid — az automatikus Karrier-mentés (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_autosave_v1</code>), a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), a Hivatalvezetői Oklevél (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_diploma_v1</code>), a Kormányablak Arany Díszoklevél (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_diploma_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), valamint a hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>) — <strong>csak nálad, a saját böngésződ helyi tárhelyén</strong> (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>) maradnak.
                     </p>
                     <p>
-                      A szimulált KAÜ-bejelentkezés (DÁP / Ügyfélkapu+) aktív állapota (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_session_v1</code>) kizárólag az ideiglenes munkamenet-tárhelyen (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) tárolódik, így amíg nyitva hagyja a böngészőt, nem kell újból végigcsinálnia a belépést; a munkamenet a böngészőlap vagy böngésző bezárásakor — illetve a „Kijelentkezés” gombbal — automatikusan törlődik.
+                      A szimulált KAÜ-bejelentkezés (DÁP / Ügyfélkapu+) aktív állapota (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_session_v1</code>) az ideiglenes munkamenet-tárhelyen (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) él, amíg be nem zárod a böngészőlapot (vagy rá nem nyomsz a „Kijelentkezés” gombra).
                     </p>
                     <p>
-                      Az Ön által kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok szintén kizárólag az Ön eszközén maradnak, azokra az üzemeltetőnek semmilyen rálátása nincs. <strong>Jogalap:</strong> ez a kizárólag az Ön eszközén maradó tárolás az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a felhasználó által kifejezetten kért mentési és munkamenet-funkciók nyújtásához feltétlenül szükséges, ezért külön süti-hozzájáruló (consent) sáv megjelenítése nem szükséges.
+                      A kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok is végig a saját gépeden vagy telefonodon maradnak, mi nem látunk rájuk. <strong>Jogalap:</strong> mindez kizárólag a saját eszközödön tárolódik, és az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a játék működéséhez és az általad kért mentésekhez feltétlenül szükséges — ezért nem zaklatunk felugró süti-elfogadó ablakkal.
                     </p>
                   </div>
 
                   <div className="bg-white border border-slate-200 border-l-4 border-l-mo-cyan rounded p-3.5 space-y-2.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-globe text-mo-cyan"></i>
-                      <span>3. Külső szolgáltatók, erőforrások és adatkezelési tájékoztatóik</span>
+                      <span>3. Külső tárhelyek, erőforrások és adatvédelmi tájékoztatóik</span>
                     </div>
                     <div className="bg-blue-50 border border-blue-200 rounded p-2.5 text-slate-800 space-y-1.5">
                       <div className="font-extrabold text-mo-blue flex items-center gap-1.5">
                         <i className="fa-solid fa-circle-info"></i>
-                        <span>Fontos technikai és jogi tudnivaló a külső fájlokról</span>
+                        <span>Mit töltenek be a külső szerverek — és mit NEM látnak?</span>
                       </div>
                       <p>
-                        Az, hogy a honlap bizonyos statikus fájlokat (például betűtípust, ikonkönyvtárat vagy kódkönyvtárat) külső szerverekről tölt be, <strong>egyáltalán nem jelenti azt, hogy ezek a szolgáltatók hozzáférnek ahhoz, amit Ön ezen a honlapon csinál!</strong> A böngészőfül-ikon (<code className="font-mono text-[11px] bg-white px-1 rounded">logo.svg</code> / <code className="font-mono text-[11px] bg-white px-1 rounded">logo.png</code>) helyben tárolt, míg a hangeffektek, a hivatali háttérzene és a díjátadó fanfár 100%-ban a saját böngészőjében generált Web Audio API hangok, így ezekhez semmilyen külső kapcsolat nem tartozik. A többi statikus erőforráshoz a külső szolgáltatók nem látnak bele a játékmenetbe, a kattintásaiba, az Állampolgári Útlevelébe, a helyi mentéseibe vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaiba, és az üzemeltető ezekhez sem kapcsol semmilyen analitikai adatot.
+                        Az oldal néhány statikus fájlt (betűtípusokat, ikonokat, kódkönyvtárakat, illetve játék közben bekapcsolt hangnál a háttérzene MP3 fájlját a GitHub Pages-ről) külső szerverekről kér le, de <strong>ezek a szolgáltatók egyáltalán nem látnak bele abba, hogy mit játszol!</strong> A böngészőfül-ikon (<code className="font-mono text-[11px] bg-white px-1 rounded">logo.svg</code> / <code className="font-mono text-[11px] bg-white px-1 rounded">logo.png</code>) helyben tárolt, a csengők, hangeffektek és a díjátadó fanfár pedig a böngésződben generálódnak (Web Audio API). A statikus erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím) jutnak el, de nem látják a kattintásaidat, az útleveledet, a mentéseidet vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaidat.
                       </p>
                       <p>
-                        <strong>Jogalap és harmadik országba történő továbbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a technikai fájlkézbesítés jogalapja az üzemeltető jogos érdeke a weboldal gyors, biztonságos és hibamentes megjelenítésére. A betűtípusokat az EU-n belüli (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> szolgáltatja. Az egyesült államokbeli tárhely- és CDN-szolgáltatók (Netlify, Cloudflare/cdnjs/Tailwind, UNPKG, GitHub) esetében a hálózati kézbesítéshez szükséges technikai IP-útválasztás az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános adatvédelmi kikötései (<strong>SCC</strong>) garanciái mellett történik.
+                        <strong>Jogalap és adattovábbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a statikus fájlok kézbesítése az üzemeltető jogos érdekén alapul, hogy az oldal gyorsan és hibátlanul jelenjen meg. A betűtípusokat az EU-s (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> adja. Az USA-beli tárhely- és CDN-szolgáltatóknál (Netlify, GitHub Pages, Cloudflare/cdnjs/Tailwind, UNPKG) a technikai IP-útválasztás védelmét az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános szerződési feltételei (<strong>SCC</strong>) biztosítják.
                       </p>
                     </div>
                     <div className="space-y-2">
@@ -6623,24 +6492,34 @@
                   <div className="bg-white border border-slate-200 border-l-4 border-l-slate-500 rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-user-shield text-slate-600"></i>
-                      <span>4. Szimulációs jelleg, adattörlés, érintetti jogok és jogorvoslat</span>
+                      <span>4. Szimuláció, adattörlés, jogaid és panaszlehetőség</span>
                     </div>
                     <p>
-                      A beépített KAÜ / DÁP bejelentkezés és az Állampolgári Útlevél kizárólag szimuláció: valódi személyazonosítás vagy hivatalos adatkezelés nem történik. A böngészőben tárolt adatokat bármikor véglegesen törölheti a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code> és <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) kiürítésével, vagy privát/inkognitó módban játszva.
+                      A beépített KAÜ / DÁP belépés és az Állampolgári Útlevél csak játék és szimuláció: valódi azonosítás vagy hatósági adatkezelés nem történik. A böngészőben tárolt mentéseket bármikor egy kattintással törölheted a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code> és <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) kiürítésével, vagy inkognitó módban játszva.
                     </p>
                     <p>
-                      <strong>Érintetti jogok és panasztétel (GDPR 13. cikk (2), 77. cikk):</strong> mivel az alkalmazás nem gyűjt és nem tárol látogatói adatokat szerveroldalon, adatai felett Ön közvetlenül a saját böngészőjében rendelkezik; ha e-mailben megkeresi az üzemeltetőt (<a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a>), kérheti levelezése adatairól való tájékoztatását, azok törlését vagy kezelésük ellen tiltakozhat. Adatvédelmi panaszával a <strong>Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH)</strong> fordulhat (1055 Budapest, Falk Miksa utca 9–11. • e-mail:{' '}
+                      <strong>Jogaid és panasztétel (GDPR 13. cikk (2), 77. cikk):</strong> mivel szerveroldalon nem tárolunk rólad látogatói adatokat, a saját mentéseid felett közvetlenül te rendelkezel. Ha e-mailben írsz nekünk (<a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a>), a levelezéseddel kapcsolatban kérhetsz tájékoztatást, törlést vagy tiltakozhatsz az adatkezelés ellen. Panasz esetén a <strong>Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH)</strong> fordulhatsz (1055 Budapest, Falk Miksa utca 9–11. • e-mail:{' '}
                       <a href="mailto:ugyfelszolgalat@naih.hu" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">ugyfelszolgalat@naih.hu</a> • web:{' '}
-                      <a href="https://www.naih.hu" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">www.naih.hu</a>), illetve bírósági jogorvoslattal is élhet.
+                      <a href="https://www.naih.hu" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">www.naih.hu</a>), illetve bírósághoz is fordulhatsz.
                     </p>
                   </div>
 
                   <div className="bg-white border border-slate-200 border-l-4 border-l-indigo-600 rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-scale-balanced text-indigo-600"></i>
-                      <span>5. Nyílt forráskódú licencek és forrásmegjelölések</span>
+                      <span>5. Licencek, források és háttérzene</span>
                     </div>
                     <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-700">
+                      <li>
+                        <strong>Háttérzene:</strong>{' '}
+                        <a href="https://pixabay.com/music/beats-lofi-study-calm-peaceful-chill-hop-112191/" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
+                          Lofi Study — Calm Peaceful Chill Hop (Pixabay)
+                        </a>{' '}
+                        (Pixabay Content License — a projekt saját GitHub Pages tárhelyéről kiszolgálva).
+                      </li>
+                      <li>
+                        <strong>Hangeffektek, díjátadó fanfár és grafikák:</strong> a csengők, hangeffektek és a díjátadó fanfár beépített Web Audio API hangok; a szatirikus paródia-címer és a logók (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logo.svg</code>, <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logo.png</code>) saját készítésű alkotások.
+                      </li>
                       <li>
                         <strong>Font Awesome 6.4.0 Free</strong> (© Fonticons, Inc.): az ikonok{' '}
                         <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
@@ -6648,13 +6527,7 @@
                         </a>, a betűkészletek SIL OFL 1.1, a kódok MIT licenc alatt jelennek meg.
                       </li>
                       <li>
-                        <strong>React 18 &amp; ReactDOM 18</strong> (MIT — Meta Platforms, Inc.), <strong>Babel Standalone</strong> (MIT), <strong>Tailwind CSS</strong> (MIT — Tailwind Labs, Inc.).
-                      </li>
-                      <li>
-                        <strong>Betűtípusok:</strong> <strong>Open Sans</strong> (SIL OFL 1.1) és <strong>Roboto Mono</strong> (Apache License 2.0), a Bunny Fonts EU-s szolgáltatásán keresztül betöltve.
-                      </li>
-                      <li>
-                        <strong>Zenék, hangeffektek és grafikák:</strong> a hivatali várótermi háttérzene, a díjátadó fanfár és minden hangeffekt 100%-ban saját, beépített Web Audio API szintetizátorral készül; a szatirikus paródia-címer és a logók (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logo.svg</code>, <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logo.png</code>) saját készítésű alkotások.
+                        <strong>Keretrendszerek és betűtípusok:</strong> React 18 &amp; ReactDOM 18 (MIT), Babel Standalone (MIT), Tailwind CSS (MIT), valamint Open Sans (SIL OFL 1.1) és Roboto Mono (Apache License 2.0) a Bunny Fonts EU-s szolgáltatásából.
                       </li>
                     </ul>
                   </div>
@@ -6662,7 +6535,7 @@
                   <div className="bg-amber-50 border border-amber-300 rounded p-3 text-amber-950 font-semibold italic flex items-start gap-2">
                     <i className="fa-solid fa-mug-hot text-amber-700 mt-0.5 shrink-0"></i>
                     <span>
-                      Megjegyzés: a játékban lefőzött hivatali kávé kizárólag digitális, így valódi koffeint és kalóriát nem tartalmaz — az ügyfelek türelmét viszont így is csak ez menti meg, ráadásul még sorszámot sem kell húznia ahhoz, hogy elolvassa ezt a tájékoztatót!
+                      Megjegyzés: a játékban lefőzött hivatali kávé kizárólag digitális, így valódi koffeint és kalóriát nem tartalmaz — az ügyfelek türelmét viszont így is csak ez menti meg, ráadásul még sorszámot sem kell húznod ahhoz, hogy elolvasd ezt a tájékoztatót!
                     </span>
                   </div>
                 </div>
@@ -7051,7 +6924,7 @@
           const customerSeqRef = useRef(1);
           const tickEventsRef = useRef([]);
           const audioCtxRef = useRef(null);
-          const officeBgmStopRef = useRef(null);
+          const bgmRef = useRef(null);
           const ceremonyMusicStopRef = useRef(null);
           const fileInputRef = useRef(null);
           const passportFileInputRef = useRef(null);
@@ -7266,19 +7139,27 @@
             } catch (err) {}
           };
 
+          const getOrCreateBgm = () => {
+            if (!bgmRef.current) {
+              const audio = new Audio(BGM_URL);
+              audio.loop = true;
+              audio.volume = 0.08;
+              audio.preload = 'none';
+              bgmRef.current = audio;
+            }
+            return bgmRef.current;
+          };
+
           const stopOfficeBgm = () => {
-            if (officeBgmStopRef.current) {
-              try { officeBgmStopRef.current(); } catch (err) {}
-              officeBgmStopRef.current = null;
+            if (bgmRef.current) {
+              try { bgmRef.current.pause(); } catch (err) {}
             }
           };
 
           const ensureOfficeBgm = () => {
-            initAudio();
-            if (!audioCtxRef.current || officeBgmStopRef.current) return;
-            if (typeof startOfficeBgm === 'function') {
-              officeBgmStopRef.current = startOfficeBgm(audioCtxRef.current);
-            }
+            const audio = getOrCreateBgm();
+            audio.volume = 0.08;
+            audio.play().catch(() => {});
           };
 
           useEffect(() => {
@@ -7291,7 +7172,12 @@
           }, [audioEnabled, gameState, careerFinaleModalOpen]);
 
           useEffect(() => {
-            return () => stopOfficeBgm();
+            return () => {
+              if (bgmRef.current) {
+                try { bgmRef.current.pause(); } catch (err) {}
+                bgmRef.current = null;
+              }
+            };
           }, []);
 
           const stopCeremonyMusic = () => {
@@ -8502,7 +8388,16 @@
                     >
                       CC BY 4.0
                     </a>
-                    ) • Keretrendszerek: React, Babel, Tailwind CSS (MIT) • Betűtípusok: Open Sans (SIL OFL 1.1), Roboto Mono (Apache 2.0) via Bunny Fonts • Zene, hangok és grafikák: beépített Web Audio API szintetizátor és egyedi SVG-k.
+                    ) • Keretrendszerek: React, Babel, Tailwind CSS (MIT) • Betűtípusok: Open Sans (SIL OFL 1.1), Roboto Mono (Apache 2.0) via Bunny Fonts • Háttérzene:{' '}
+                    <a
+                      href="https://pixabay.com/music/beats-lofi-study-calm-peaceful-chill-hop-112191/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
+                    >
+                      Lofi Study (Pixabay)
+                    </a>{' '}
+                    • Hangeffektek és fanfár: Web Audio API • Grafikák: egyedi SVG-k.
                   </p>
                 </div>
               )
@@ -12350,7 +12245,7 @@
                       <button
                         type="button"
                         onClick={() => setPrivacyModalOpen(true)}
-                        className="sm:hidden font-bold text-mo-blue hover:underline truncate"
+                        className="sm:hidden font-semibold text-slate-600 hover:text-mo-blue underline truncate"
                       >
                         Cookie & Adatkezelés
                       </button>
@@ -12371,7 +12266,7 @@
                       <button
                         type="button"
                         onClick={() => setPrivacyModalOpen(true)}
-                        className="hover:text-mo-blue underline text-mo-blue font-bold"
+                        className="hover:text-mo-blue"
                       >
                         Cookie- és adatkezelési tájékoztató
                       </button>
