@@ -161,6 +161,10 @@
             content-visibility: auto;
             contain-intrinsic-size: 54px;
         }
+        .desk-card-perf,
+        .tv-panel-perf {
+            contain: layout style paint;
+        }
 
         /* DÁP QR-kód kéz-beolvasó GPU-gyorsított animációk */
         .dap-hand-rig {
@@ -1192,7 +1196,7 @@
                 bullets: [
                   { icon: "fa-briefcase", label: "Vezess valódi hivatalt:", detail: "Nyiss meg ablakokat, oszd be a különböző tulajdonságú (pl. Gyorsgépelő, Kávéfüggő) tisztviselők műszakját, indíts kávészünetet, és indítsd újra a túlterhelt KEK KH szervert." },
                   { icon: "fa-people-group", label: "Kezeld a váratlan rohamokat:", detail: "Élj túl torlódási hullámokat, távolsági buszokat, E-xxx időpontos ügyfeleket, hiánypótlásokat és váratlan Miniszteri Rendeleteket." },
-                  { icon: "fa-trophy", label: "Gyűjts mérföldköveket:", detail: "Zsebelj be 10 Hivatali Kitüntetést, névre szóló PNG/PDF Hivatalvezetői Oklevelet, valamint Állampolgári Útlevél-pecséteket és trófeákat." }
+                  { icon: "fa-trophy", label: "Gyűjts mérföldköveket:", detail: "Zsebelj be 11 Hivatali Kitüntetést (köztük az Országos Mintahivatal fődíjat), névre szóló PNG/PDF Oklevelet, valamint Állampolgári Útlevél-pecséteket és trófeákat." }
                 ]
               },
               {
@@ -1204,7 +1208,8 @@
                 text: "A kezdéshez kattints a bal felső sarokban (mobilon a fejlécben) található kék BEJELENTKEZÉS gombra — vagy használd alul a BEJELENTKEZÉS ÉS INDÍTÁS gombot! A felugró szimulált beléptető nem kér valódi adatot, viszont két vicces módon is átjuthatsz rajta:",
                 bullets: [
                   { icon: "fa-qrcode", label: "DÁP mobilalkalmazás (gyors belépés):", detail: "Egy kattintásra előugrik a stilizált QR-kód, amelyet a beépített virtuális kéz másodpercek alatt automatikusan beolvas helyetted." },
-                  { icon: "fa-shield-halved", label: "Ügyfélkapu+ minijáték (kihívás):", detail: "Ha szereted az adrenalint, az alulról felbukkanó telefonról kell beírnod a gyorsan lejáró 6 jegyű kódokat — vigyázat, korlátozott próbálkozásod van!" }
+                  { icon: "fa-shield-halved", label: "Ügyfélkapu+ minijáték (kihívás):", detail: "Ha szereted az adrenalint, az alulról felbukkanó telefonról kell beírnod a gyorsan lejáró 6 jegyű kódokat — vigyázat, korlátozott próbálkozásod van!" },
+                  { icon: "fa-forward", label: "Visszatérő vezetőknek Gyors belépés:", detail: "A beléptető alsó részén diszkrét „Gyors belépés / Átugrás” gomb is vár, ha többször indítod újra a munkát." }
                 ],
                 tip: "Mindkét belépési mód ugyanabba a játékmód-választóba vezet — semmit nem veszítesz, ha az egyik után kipróbálod a másikat is!"
               },
@@ -1216,7 +1221,7 @@
                 badge: "2. Lépés • Ajánlott",
                 text: "Azonnal a módválasztó tetején az első fő kártya a Hivatalvezetői Betanulás — kezdőként mindenképp ezzel indulj, mert rövid, üresjárat nélküli és rengeteg jutalmat ad:",
                 bullets: [
-                  { icon: "fa-feather-pointed", label: "Oktatási Központ élő mentorral:", detail: "2 pörgős, mindössze 13:00–14:00-ig tartó gyakorló műszak alatt 11 interaktív feladatot oldasz meg — kötelezően kipróbálod a 60× gyorsítást, a kávéfőzést, a szerver-újraindítást, a hiánypótlást és a nap végi fejlesztéseket." },
+                  { icon: "fa-feather-pointed", label: "Oktatási Központ élő mentorral:", detail: "2 pörgős, mindössze 13:00–14:00-ig tartó gyakorló műszak alatt 11 interaktív feladatot oldasz meg — kipróbálod a 15× alap és a 60× gyorsított tempót, a kávéfőzést, a szerver-újraindítást, a hiánypótlást és a nap végi fejlesztéseket." },
                   { icon: "fa-scroll", label: "Névre szóló Oklevél és Kitüntetés:", detail: "A képzés végén megkapod az Okleveles Hivatalvezető kitüntetést és a személyre szabható, nagy felbontású PNG/PDF-ben letölthető Hivatalvezetői Oklevelet, ahonnan egy kattintással léphetsz tovább a Karrier módba!" }
                 ]
               },
@@ -1226,10 +1231,10 @@
                 iconColor: "text-indigo-700",
                 borderClass: "border-l-indigo-600",
                 badge: "3. Lépés",
-                text: "Ha már zsebben az Oklevél, vágj bele a Hivatalvezetői Karrierbe (2 ablakkal, csak az OKMÁNYOK ügykörrel indulva építsd fel a teljes 7 ügykörös hivatalt) vagy pihenj meg az Állampolgári Vizitben sorszámot húzva!",
+                text: "Ha már zsebben az Oklevél, vágj bele a Hivatalvezetői Karrierbe (2 ablakkal, csak az OKMÁNYOK ügykörrel indulva érd el a 4 pontos Országos Mintahivatal célt, majd játssz tovább Végtelen módban!) vagy pihenj meg az Állampolgári Vizitben!",
                 bullets: [
                   { icon: "fa-sliders", label: "Használd a bal oldali szürke ikonsávot:", detail: "Minden képernyőről egy kattintással elérheted a Kitüntetéseket, az Állampolgári Útlevelet, ezt a Kezdő útmutatót, a 12 fejezetes Teljes Hivatalvezetői Kódexet, az Ikon-segédletet, az Oklevelet, a .json mentés betöltését, az Adatkezelést, a Hangot és az Akadálymentesített nézetet." },
-                  { icon: "fa-floppy-disk", label: "Bármikor menthetsz és folytathatsz:", detail: "Hivatalod állását a jobb felső Hivatali Menüből (☰) letöltheted .json fájlként, és legközelebb innen a főoldalról is visszatöltheted." }
+                  { icon: "fa-floppy-disk", label: "Automatikus mentés és .json csomag:", detail: "Karrier módban automatikus mentés (autosave) óvja a haladásodat a böngészőben, emellett a Hivatali Menüből (☰) teljes .json mentést is letölthetsz, amelyet innen a főoldalról is visszatölthetsz." }
                 ],
                 tip: "Az összes többi kártyán alább külön témákra bontva (Okmányok, Tulajdon, E-ügyintézés, Pénzügy, Forgalom) olvashatsz részletes, oktató jellegű tippeket!"
               }
@@ -1251,12 +1256,12 @@
                 badge: "Belépés & Módok",
                 text: "A főoldali BEJELENTKEZÉS gomb a Központi Azonosítási Ügynök szimulált beléptetőjén vezet keresztül. Sikeres azonosítás után először a három fő játékmód jelenik meg prioritási sorrendben, alattuk pedig a két kisebb kiegészítő mód választható.",
                 bullets: [
-                  { icon: "fa-qrcode", label: "DÁP mobilalkalmazás:", detail: "Egy kattintással megnyitja a stilizált QR-kódot, amelyet egy beépített virtuális kéz automatikusan beolvas, és továbbengedi a módválasztóba." },
+                  { icon: "fa-qrcode", label: "DÁP mobilalkalmazás és Gyors belépés:", detail: "Egy kattintással megnyitja a stilizált QR-kódot, amelyet egy virtuális kéz automatikusan beolvas; visszatérőként a diszkrét „Gyors belépés / Átugrás” gomb is azonnal továbbenged." },
                   { icon: "fa-shield-halved", label: "Ügyfélkapu+ alternatíva:", detail: "Pörgős kétfaktoros minijáték — egy alulról felbukkanó telefonról kell beírnia az időre cserélődő 6 jegyű kódokat; ha túl sokszor lejár, a belépés sikertelenül megszakad." },
-                  { icon: "fa-graduation-cap", label: "1. Fő mód — Hivatalvezetői Betanulás (Tutorial):", detail: "Az Oktatási Központ két üresjárat nélküli, pörgős 13:00–14:00-s gyakorló műszakon át vezeti végig — kötelező interaktív feladatokkal a vezérlőkön, a 60× gyorsításon és a nap végi beruházásokon is (180 000 Ft induló tőkével)." },
-                  { icon: "fa-briefcase", label: "2. Fő mód — Hivatalvezetői Karrier:", detail: "A játék gerince: 65 000 Ft induló tőke, 2 kezdő ablak, valós gazdálkodás, organikus fejlesztések és napi miniszteri rendeletek a 322 hazai Kormányablak bármelyikében." },
-                  { icon: "fa-ticket", label: "3. Fő mód — Állampolgári Vizit:", detail: "Teljes látogatói élmény sorszámkiadó Kioszkkal, E-Időponttal, 3 lépcsős ügyintézési láncokkal, gyűjthető Útlevél-pecsétekkel és kilépő értékelő terminállal." },
-                  { icon: "fa-sliders", label: "Kiegészítő módok (Sandbox & Hivatalnok):", detail: "A Rendkívüli Hatáskör (korlátlan teszthomokozó) és az Ügyintézői Szolgálat (rövid, 08:00–12:00-s pultos minijáték az 1. ablaknál) kiegészítő extraként választhatók." }
+                  { icon: "fa-graduation-cap", label: "1. Fő mód — Hivatalvezetői Betanulás (Tutorial):", detail: "Az Oktatási Központ két üresjárat nélküli, pörgős 13:00–14:00-s gyakorló műszakon át vezeti végig — kötelező interaktív feladatokkal a vezérlőkön, a 15×/60× sebességváltón és a nap végi beruházásokon is (180 000 Ft induló tőkével)." },
+                  { icon: "fa-briefcase", label: "2. Fő mód — Hivatalvezetői Karrier:", detail: "A játék gerince: helyszínfüggő induló tőke (55–80 000 Ft), napi rezsi, automatikus mentés, valós gazdálkodás, 4 pontos Országos Mintahivatal cél (utána Végtelen mód) a 322 hazai Kormányablak bármelyikében." },
+                  { icon: "fa-ticket", label: "3. Fő mód — Állampolgári Vizit:", detail: "Teljes látogatói élmény sorszámkiadó Kioszkkal, E-Időponttal, várótermi minieseményekkel, 3 lépcsős ügyintézési láncokkal, gyűjthető Útlevél-pecsétekkel és kilépő értékelő terminállal." },
+                  { icon: "fa-sliders", label: "Kiegészítő módok (Sandbox & Hivatalnok):", detail: "A Rendkívüli Hatáskör (korlátlan teszthomokozó) és az Ügyintézői Szolgálat (08:00–12:00-s pultos minijáték az 1. ablaknál) kiegészítő extraként választhatók." }
                 ],
                 tip: "Kezdőként érdemes a Hivatalvezetői Betanulással (Tutorial) nyitni, majd Karrier módban kipróbálni egy kisebb városi vagy nagy forgalmú fővárosi hivatalt."
               },
@@ -1266,15 +1271,15 @@
                 iconColor: "text-indigo-700",
                 borderClass: "border-l-indigo-600",
                 badge: "7 Ügykör",
-                text: "Karrier módban csak az OKMÁNYOK ügykörrel indul a hivatal. Az 1. munkanap végén nyílik meg az első új engedély, a továbbiak pedig akkor válnak láthatóvá egy nap zárásakor, ha kettőnél kevesebb meg nem vásárolt fejlesztés (0 vagy 1) várakozik a listán — így minden új miniszteri rendelet áttekinthető marad.",
+                text: "Karrier módban csak az OKMÁNYOK ügykörrel indul a hivatal. Az 1. munkanap végén nyílik meg az első új engedély, a továbbiak pedig akkor válnak láthatóvá, ha kettőnél kevesebb meg nem vásárolt fejlesztés várakozik, és Karrierben legalább 2 munkanap telt el az előző rendelet óta.",
                 bullets: [
                   { icon: "fa-id-card", label: "OKMÁNYOK (100–199 • Alap, 0 Ft):", detail: "Személyi, útlevél, jogosítvány és okmányátvétel; megbízható alapilletékek 1 000–4 200 Ft között." },
                   { icon: "fa-house-chimney", label: "TULAJDON, LAKCÍM (200–299 • 35 000 Ft, 1. naptól):", detail: "Lakcímkártya, tulajdoni lap, szállásadói nyilatkozat és akár 6 200 Ft-os kényszerkijelentés." },
                   { icon: "fa-landmark", label: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS (700–799 • 42 000 Ft, 1. naptól):", detail: "DÁP, Ügyfélkapu+, EESZT, EPAPÍR és erkölcsi bizonyítvány; gyors átfutás 1 600–2 800 Ft díjjal." },
-                  { icon: "fa-children", label: "CSALÁD, JUTTATÁS (400–499 • 52 000 Ft, 2. naptól):", detail: "Családi pótlék, GYES, anyasági, iskolakezdési, közgyógy és Babakötvény (2 500–3 300 Ft)." },
-                  { icon: "fa-briefcase", label: "VÁLLALKOZÁS, PÉNZÜGY (500–599 • 68 000 Ft, 2. naptól):", detail: "Egyéni vállalkozás, NAV ÜPO adóigazolás, adókártya, őstermelői és Cégkapu (2 000–4 600 Ft)." },
-                  { icon: "fa-car", label: "GÉPJÁRMŰ ÜGYINTÉZÉS (300–399 • 85 000 Ft, 3. naptól):", detail: "Átírás (6 200 Ft), forgalomba helyezés (5 400 Ft), törzskönyv és JSZP adatszolgáltatás (1 800–6 200 Ft)." },
-                  { icon: "fa-graduation-cap", label: "OKTATÁS, KUTATÁS (600–699 • 95 000 Ft, 4. naptól):", detail: "NEK diákigazolvány, diákhitel és akár 7 500 Ft-os külföldi diplomahonosítás." }
+                  { icon: "fa-children", label: "CSALÁD, JUTTATÁS (400–499 • 52 000 Ft, 3. naptól):", detail: "Családi pótlék, GYES, anyasági, iskolakezdési, közgyógy és Babakötvény (2 500–3 300 Ft)." },
+                  { icon: "fa-briefcase", label: "VÁLLALKOZÁS, PÉNZÜGY (500–599 • 68 000 Ft, 5. naptól):", detail: "Egyéni vállalkozás, NAV ÜPO adóigazolás, adókártya, őstermelői és Cégkapu (2 000–4 600 Ft)." },
+                  { icon: "fa-car", label: "GÉPJÁRMŰ ÜGYINTÉZÉS (300–399 • 85 000 Ft, 7. naptól):", detail: "Átírás (6 200 Ft), forgalomba helyezés (5 400 Ft), törzskönyv és JSZP adatszolgáltatás (1 800–6 200 Ft)." },
+                  { icon: "fa-graduation-cap", label: "OKTATÁS, KUTATÁS (600–699 • 95 000 Ft, 9. naptól):", detail: "NEK diákigazolvány, diákhitel és akár 7 500 Ft-os külföldi diplomahonosítás." }
                 ],
                 tip: "Az újonnan kiváltott ügykörök kiemelt érkezési súlyt kapnak a váróteremben, ezért a drágább engedélyek is 2–3 műszakon belül visszahozzák az árukat."
               },
@@ -1284,11 +1289,11 @@
                 iconColor: "text-purple-700",
                 borderClass: "border-l-purple-600",
                 badge: "K-9xx",
-                text: "Minden 3. megvásárolt hivatali fejlesztés után feloldódik egy különleges K-9xx szakrendszer megvásárlási lehetősége. A ritka kiemelt ügyfelek csak akkor kezdenek betérni, ha a szakrendszer már megvan — a maximális bevételhez pedig az ablak ügyintézőjét is ki kell képezni!",
+                text: "Minden 3. megvásárolt hivatali fejlesztés után – legkorábban az 5., 8. és 10. munkanaptól – feloldódik egy különleges K-9xx szakrendszer megvásárlási lehetősége. A ritka kiemelt ügyfelek csak akkor térnek be, ha a szakrendszer megvan — a maximális bevételhez az ablak ügyintézőjét is ki kell képezni!",
                 bullets: [
-                  { icon: "fa-stamp", label: "Apostille (KÜL-APO):", detail: "Szakrendszer: 75 000 Ft, ügyintézői képzés: 28 000 Ft → 3 200 Ft alapdíjon felül +9 500 Ft extra illeték és +2% elégedettség." },
-                  { icon: "fa-scroll", label: "Honosítás (KÜL-HON):", detail: "Szakrendszer: 90 000 Ft, ügyintézői képzés: 34 000 Ft → 3 800 Ft alapdíjon felül +11 500 Ft kiemelt díj és +2% elégedettség." },
-                  { icon: "fa-landmark", label: "Levéltár (KÜL-MAT):", detail: "Szakrendszer: 110 000 Ft, ügyintézői képzés: 38 000 Ft → 4 200 Ft alapdíjon felül +13 500 Ft csúcsilleték és +2% elégedettség." },
+                  { icon: "fa-stamp", label: "Apostille (KÜL-APO • 5. naptól):", detail: "Szakrendszer: 75 000 Ft, ügyintézői képzés: 28 000 Ft → 3 200 Ft alapdíjon felül +9 500 Ft extra illeték és +2% elégedettség." },
+                  { icon: "fa-scroll", label: "Honosítás (KÜL-HON • 8. naptól):", detail: "Szakrendszer: 90 000 Ft, ügyintézői képzés: 34 000 Ft → 3 800 Ft alapdíjon felül +11 500 Ft kiemelt díj és +2% elégedettség." },
+                  { icon: "fa-landmark", label: "Levéltár (KÜL-MAT • 10. naptól):", detail: "Szakrendszer: 110 000 Ft, ügyintézői képzés: 38 000 Ft → 4 200 Ft alapdíjon felül +13 500 Ft csúcsilleték és +2% elégedettség." },
                   { icon: "fa-triangle-exclamation", label: "Kettős feltétel és áttétel:", detail: "Ha az adott ablak tisztviselője nincs kiképezve az ügyre, piros figyelmeztetés jelenik meg a kártyáján, lezáráskor pedig az irat áttételre kerül a Járási Kormányhivatalba (csak 1 200–1 500 Ft iktatási díj és -2% elégedettség)." }
                 ],
                 tip: "Elég először az egyik legforgalmasabb ablak tisztviselőjét kiképezni a frissen megnyitott K-9xx eljárásra — az extra illeték 8–10 ügy alatt megtérül."
@@ -1299,12 +1304,12 @@
                 iconColor: "text-amber-600",
                 borderClass: "border-l-amber-500",
                 badge: "Ügyfélforgalom",
-                text: "Karrier módban az első két munkanap tudatosan szelídebb forgalommal indul; a 3. naptól érkeznek az első torlódások, a 4. naptól pedig a távolsági busz-mikrorohamok is beindulnak. A 60x gyorsítás pontosan ugyanannyi ügyfelet generál, mint az 1x sebesség.",
+                text: "Karrier módban az első két munkanap tudatosan szelídebb forgalommal indul; a 3. naptól érkeznek az első torlódások, a 4. naptól pedig a távolsági busz-mikrorohamok is beindulnak. A 15× normál és a 60× gyorsítás pontosan ugyanannyi ügyfelet generál, mint az 1× sebesség.",
                 bullets: [
-                  { icon: "fa-wave-square", label: "5 forgalmi hullám:", detail: "Ebédidő / Átmeneti szünet (0.2x), Csendes ügymenet (0.45x), Átlagos forgalom (1.0x), Torlódási hullám (2.35x) és Távolsági busz (3.1x)." },
-                  { icon: "fa-clock", label: "Napszakos ritmus:", detail: "Nyitás utáni 1. órában +20% nyitási hullám, 10:00–13:00 között +35% déli csúcs, 13:00 után -10% délután, zárás előtti utolsó órában -30% lecsengés." },
-                  { icon: "fa-calendar-check", label: "E-Időpontos ügyfelek (E-xxx):", detail: "Előre foglalva a sor elejére ugranak és +35% illetéket fizetnek, viszont rövidebb a türelmük; két E-xxx behívása után a rendszer garantáltan behív egy sima sorszámot is." },
-                  { icon: "fa-file-circle-question", label: "Hiányzó melléklet döntés:", detail: "A pultnál választhat a Helyszíni segítség (+1 500 Ft és +elégedettség, extra idővel) vagy az azonnali Elküldés (üres ablak, elégedettség-csökkenés) között." },
+                  { icon: "fa-wave-square", label: "5 forgalmi hullám:", detail: "Ebédidő / Átmeneti szünet (0.2x), Csendes ügymenet (0.45x), Átlagos forgalom (1.0x), Torlódási hullám (1.85x) és Távolsági busz (2.25x)." },
+                  { icon: "fa-clock", label: "Műszakarányos napszakos ritmus:", detail: "Bármely nyitvatartásnál (pl. 8–13, 11–16 vagy 8–16) azonos arányú a terhelés: nyitás elején +15%, egyenletes délelőtt/kora szakasz, a műszak közepén +25% csúcs, majd zárás felé -10% és -25% lecsengés." },
+                  { icon: "fa-calendar-check", label: "E-Időpontos ügyfelek (E-xxx):", detail: "Előre foglalva a sor elejére ugranak és +35% illetéket fizetnek, viszont rövidebb a türelmük (11 p); két E-xxx behívása után a rendszer garantáltan behív egy sima sorszámot is." },
+                  { icon: "fa-file-circle-question", label: "Hiányzó melléklet döntés:", detail: "A pultnál választhat a Helyszíni segítség (+1 500 Ft és +2% Karrier / +3% Betanulás elégedettség, extra idővel) vagy az azonnali Elküldés (üres ablak, elégedettség-csökkenés) között." },
                   { icon: "fa-bolt", label: "Morgolódó és agresszív ügyfelek:", detail: "Ha sokáig várnak, vicces buborékban jelzik a Kijelzőn; aki megunja, távozik, a villám-jelű randalírozók pedig Őrség hiányában károsítják a terminált." }
                 ]
               },
@@ -1314,14 +1319,14 @@
                 iconColor: "text-amber-700",
                 borderClass: "border-l-amber-600",
                 badge: "Üzemeltetés",
-                text: "A gyors és zavartalan ügyintézés tartós pénzügyi előnyt ad: a boldog ügyfelek extra állami jutalékot hoznak, míg a túlfeszített rendszerek látványosan lassítják a hivatalt.",
+                text: "Karrier módban 78%-ról indul az Elégedettségi Index: minden 2 gyorsan (<75% várakozási idő alatt) kiszolgált ügyfél ad +1%-ot, míg a ≥92%-ig várakoztatottak -1%-ot, a távozók pedig -2%-ot (-4% időpontos) vonnak le. 85% felett komoly állami jutalék jár!",
                 bullets: [
                   { icon: "fa-face-smile", label: "85% feletti elégedettségi jutalék:", detail: "Ha az Elégedettségi Index eléri vagy meghaladja a 85%-ot, minden lezárt ügyirat után +15% extra állami jutalék jár." },
                   { icon: "fa-mug-saucer", label: "Hivatali Kávészünet (12 000 Ft):", detail: "30 játékpercre +40%-kal felpörgeti valamennyi nyitott munkaállomás sebességét." },
-                  { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "A 3. naptól váltható ki: torlódásnál vagy buszrohamnál magától, kézi indításkor is 62,5% kedvezménnyel, mindössze 4 500 Ft-ért főz kávét!" },
+                  { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "Karrier módban a 4. naptól, a munkanap végén váltható ki (napközben nem vehető fel): torlódásnál vagy buszrohamnál magától, kézi indításkor is 62,5% kedvezménnyel, 4 500 Ft-ért főz kávét!" },
                   { icon: "fa-server", label: "KEK KH Központi Szerver:", detail: "A 2. naptól váratlanul túlterhelődhet (30%-os sebességre esnek az ablakok). A piros SZERVER HIBA! gombbal kézzel azonnal újraindítható, vagy az IT Rendszergazda (26 000 Ft/nap) magától elhárítja." }
                 ],
-                tip: "Az 1–2. napon érdemes kávé nélkül takarékoskodni, hogy a 3. napon minél előbb megvehesse a Hivatali Gyakornokot — utána 4 500 Ft-ért olcsón kezeli a csúcsokat."
+                tip: "Az első napokban érdemes tartalékolni, majd a 4. munkanap végén felvenni a Hivatali Gyakornokot — onnantól 4 500 Ft-ért olcsón kezeli a csúcsokat."
               },
               {
                 heading: "6. Személyzet, Személyiségjegyek, Szakvizsga és Karbantartás",
@@ -1333,7 +1338,7 @@
                 bullets: [
                   { icon: "fa-desktop", label: "Ablakok, bővítés és szakvizsga:", detail: "2 ablakkal indul, maximum 20 ablakig bővíthető (új ablak: 145 000 Ft). Az ablakok Szakvizsgája (45 000 Ft/szint, max. 3. szint) szintenként +20% sebességet ad." },
                   { icon: "fa-clock-rotate-left", label: "Órabér és túlóra:", detail: "A tisztviselők alapbére 3 500 Ft/óra; aki a záróra után is bent maradt ügyfelet szolgál ki, arra 2× túlórapótlék számolódik el." },
-                  { icon: "fa-screwdriver-wrench", label: "Terminál állapot és Hivatali Őrség:", detail: "A használattól kopó gépek 0%-nál leállnak (javítás 5 000 Ft-tól; 5 ablak felett elérhető az Összes javítása 15 000 Ft alapdíjjal). A Hivatali Őrség (22 000 Ft/nap) megelőzi a randalírozásból fakadó rongálást." },
+                  { icon: "fa-screwdriver-wrench", label: "Terminál állapot és Hivatali Őrség:", detail: "A használattól kopó gépek 0%-nál leállnak (javítás 5 000 Ft-tól; 5 ablak felett a munkanap végén – Sandboxban napközben is – elérhető az Összes javítása 15 000 Ft alapdíjjal). A Hivatali Őrség (22 000 Ft/nap) megelőzi a randalírozásból fakadó rongálást." },
                   { icon: "fa-keyboard", label: "Gyorsgépelő:", detail: "+10% állandó ügyintézési sebesség minden ügynél." },
                   { icon: "fa-mug-hot", label: "Kávéfüggő:", detail: "Kávészünet alatt +60% extra sebesség, kávé nélkül viszont -5% tempó." },
                   { icon: "fa-dove", label: "Nyugodt természet:", detail: "Lassítja a várótermi türelemvesztést, és 50% eséllyel konfliktus nélkül lecsendesíti a hőbörgőket." },
@@ -1347,14 +1352,14 @@
                 iconColor: "text-emerald-700",
                 borderClass: "border-l-emerald-600",
                 badge: "Pénzügy",
-                text: "A napi záróképernyő valós időben előre jelzi a bérfizetés, az őrség, az IT és a túlórák levonása után várható egyenleget — így fejlesztés vásárlása előtt azonnal látható, ha mínuszba fordulna a kassza.",
+                text: "A napi záróképernyő először a Jelenlegi tőkeállományt (levonások előtt) mutatja, majd tételesen listázza a bért, az őrséget, az IT-t és a napi hivatali rezsit, alul pedig nagyban kiemeli a Levonások utáni várható egyenleget.",
                 bullets: [
-                  { icon: "fa-wallet", label: "Induló tőke és napi levonások:", detail: "Karrier módban 65 000 Ft a kezdőtőke; minden műszak végén levonódik a napi személyzeti bér, a túlóra, valamint az Őrség és az IT díja." },
+                  { icon: "fa-wallet", label: "Helyszínfüggő induló tőke és napi rezsi:", detail: "Karrier módban a kezdőtőke 55 000 Ft (község), 65 000 Ft (kis-/középváros) vagy 80 000 Ft (megyeszékhely/Budapest); minden nap végén levonódik a bér, túlóra, őrség/IT díj és a Hivatali rezsi + KEK KH-licenc." },
                   { icon: "fa-triangle-exclamation", label: "1/2 haladék (Első hiányos zárás):", detail: "Nem jár azonnali csőddel — az Államkincstár figyelmeztetést és folyószámla-haladékot ad a következő napra." },
                   { icon: "fa-circle-exclamation", label: "2/2 CSŐDVESZÉLY!:", detail: "Sorozatban a 2. mínuszos napon csődbiztost rendelnek ki; a következő műszak végére nullára vagy pozitívba kell fordítani a mérleget." },
                   { icon: "fa-ban", label: "3. mínuszos nap — Hivatal bezárása:", detail: "Csak a harmadik egymást követő hiányos záráskor zárolja a Kincstár a pecséteket. Amint pozitívba tér a kassza, a figyelmeztetések nullázódnak!" }
                 ],
-                tip: "Ha fejlesztésre költene és a záróképernyő piros figyelmeztetést mutat, érdemes vagy egy napot várni a vásárlással, vagy visszavenni a túlzott műszakórákból."
+                tip: "Ha fejlesztésre költene és a Levonások utáni várható egyenleg pirosba fordul, érdemes vagy egy napot várni a vásárlással, vagy visszavenni a túlzott műszakórákból."
               },
               {
                 heading: "8. Napi Miniszteri Rendeletek (Váratlan Események)",
@@ -1376,12 +1381,12 @@
                 iconColor: "text-sky-700",
                 borderClass: "border-l-mo-cyan",
                 badge: "Látogatói Mód",
-                text: "Állampolgári Vizit módban Ön lép be ügyfélként az ország 322 Kormányablakának egyikébe — itt nem kell a kasszával foglalkozni, a fókusz a sorban álláson, ügyintézési láncokon és gyűjteményen van.",
+                text: "Állampolgári Vizit módban Ön lép be ügyfélként az ország 322 Kormányablakának egyikébe — itt nem kell a kasszával foglalkozni, a fókusz a sorban álláson, várótermi minieseményeken, láncokon és gyűjteményen van.",
                 bullets: [
                   { icon: "fa-calendar-check", label: "E-Időpont vs. Beeső érkezés:", detail: "Belépés előtt foglalhat 5 idősáv egyikére E-Időpontot (6 jegyű PIN-kód, E-xxx elsőbbség), vagy választhat 4 beeső napszak közül (pl. Hétfő reggeli nyitás, Zárás előtti percek)." },
                   { icon: "fa-print", label: "KABL-T01 Sorszámkiadó Kioszk:", detail: "Valósághű érintőképernyő nyomtatónyílással, várható várakozási idővel és vicces HU / EN / DE nyelvválasztó easter-eggekkel." },
-                  { icon: "fa-diagram-project", label: "3 lépcsős Ügyintézési Láncok:", detail: "Külföldi gépjármű honosítása, Egyéni vállalkozás & Ügyfélkapu+, illetve Újszülött-ellátás & lakcímrendezés — ahol egyik ablak a másikhoz irányítja tovább új sorszámért." },
-                  { icon: "fa-passport", label: "Állampolgári Útlevél (10 pecsét + 6 trófea):", detail: "Minden lezárt ügykör és lánc saját pecsétet ad, a bravúrok (pl. utolsó perces zárás előtti ügyintézés, reggeli roham túlélése) külön trófeát érnek; az útlevél szerkeszthető és .json-ként menthető." },
+                  { icon: "fa-diagram-project", label: "3 lépcsős Ügyintézési Láncok és 16:00 Záróra:", detail: "Külföldi gépjármű honosítása, Egyéni vállalkozás & Ügyfélkapu+, illetve Újszülött-ellátás & lakcímrendezés. Figyelem: 15:00-s késői sávban kevés az idő, mert 16:00-kor bezár a hivatal (Game Over)!" },
+                  { icon: "fa-dice", label: "4 Várótermi Miniesemény és Útlevél:", detail: "Sorban állás közben interaktív helyzetek (pl. sorszámcsere, KEK KH leállás segítése, nyomtatvány-ellenőrzés) gyorsíthatják a bejutást; az Állampolgári Útlevélben 10 pecsét + 6 trófea gyűjthető." },
                   { icon: "fa-face-smile-beam", label: "3 gombos kijárati értékelő terminál:", detail: "Távozáskor zöld / sárga / piros gombokkal értékelheti az adott hivatalt — szavazata tartósan módosítja a Kormányablak hírnevét!" }
                 ]
               },
@@ -1394,20 +1399,21 @@
                 text: "A fő módok mellett két kiegészítő játékmód ad extra kikapcsolódást vagy kísérletezési lehetőséget a módválasztó alsó részén:",
                 bullets: [
                   { icon: "fa-infinity", label: "Rendkívüli Hatáskör (Sandbox):", detail: "Korlátlan keret (∞ Ft), azonnal feloldott ügykörök és K-9xx szakrendszerek, kézzel állítható forgalmi hullám és szorzó (0x–4x), valamint +5 Ügyfél és +1 Különleges tesztgombok." },
-                  { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "Rövid, 08:00–12:00-s interaktív műszak az 1. ablak mögött: kézi behívás, iratellenőrzés (elfogadás, hiánypótlás +1 500 Ft-ért vagy lejárt irat elutasítása), helyes pecsét kiválasztása 3 kategóriából, valamint konfliktuskezelés (Őr vs. Higgadt megnyugtatás)." },
-                  { icon: "fa-bolt", label: "Termoszkávé és műszakzárás:", detail: "Hivatalnok módban a pultnál ingyenes termoszkávéval tölthet +50% energiát, a 2x gyorsítás is elérhető, a végén pedig pontos teljesítményértékelést kap." }
+                  { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött: egységes színezésű irat- és konfliktuskártyáknál valóban figyelni kell a 2026. 12. 07. referencia-dátumot és a részleteket, szünet (⏸) alatt pedig nem kezelhető ügy!" },
+                  { icon: "fa-bolt", label: "Energia, fáradtság és Termoszkávé:", detail: "20% energia alatt fáradtság (-25% jutalék), 0%-nál pedig kényszer-kávészünet (+5 perc +50% energia termoszkávéval) lép életbe a pultnál." }
                 ]
               },
               {
-                heading: "11. Hivatali Kitüntetések (10 Mérföldkő)",
+                heading: "11. Hivatali Kitüntetések (11 Mérföldkő)",
                 icon: "fa-trophy",
                 iconColor: "text-amber-600",
                 borderClass: "border-l-amber-500",
-                badge: "10 Kitüntetés",
-                text: "A Kitüntetések táblán (elérhető a bal szürke ikonsorból, mobil sávról és a Hivatali Menüből is) 10 hosszú távú szakmai mérföldkövet gyűjthet össze, amelyek a böngészőben tartósan megmaradnak:",
+                badge: "11 Kitüntetés",
+                text: "A Kitüntetések táblán (elérhető a bal szürke ikonsorból, mobil sávról és a Hivatali Menüből is) 11 hosszú távú szakmai mérföldkövet gyűjthet össze, amelyek tartósan megmaradnak:",
                 bullets: [
                   { icon: "fa-graduation-cap", label: "Okleveles Hivatalvezető:", detail: "Az Oktatási Központ Hivatalvezetői Betanulás (Tutorial) teljesítése és a névre szóló, letölthető Hivatalvezetői Oklevél megszerzése." },
                   { icon: "fa-sun", label: "Első Túlélőnap & Veterán Hivatalvezető:", detail: "Az 1. munkanap lezárása, illetve eljutás legalább a 7. munkanap végéig Karrier módban." },
+                  { icon: "fa-crown", label: "Országos Mintahivatal:", detail: "Mind a 4 miniszteri Karrier-kritérium (14. nap, 7 ügykör + 3 K-9xx, 6+ ablak, 85%+ elégedettség és pozitív tartalék) teljesítése — Minisztériumi Arany Oklevél és utána Végtelen mód!" },
                   { icon: "fa-coins", label: "Első Millió & Pecsétkirály:", detail: "1 000 000 Ft tőkeállomány elérése, illetve 100+ lezárt ügyirat 0 távozó ügyféllel egy nap alatt." },
                   { icon: "fa-life-ring", label: "Túléltük a Csődöt & Feddhetetlen Hivatal:", detail: "Visszatérés 2/2-es kincstári csődvészből pozitívba, valamint 85%+ elégedettség ÁSZ Központi Ellenőrzés napján." },
                   { icon: "fa-star", label: "Teljes Hatáskör & Mindenre Van Emberünk:", detail: "Mind a 7 ügykör + az összes különleges szakrendszer és képzés megszerzése." },
@@ -1423,9 +1429,9 @@
                 text: "A szimulátor asztali monitoron és okostelefonon is kényelmesen játszható — mobilon tudatosan szétválasztottuk a kattintható gombokat és a szöveges mutatókat.",
                 bullets: [
                   { icon: "fa-mobile", label: "Telefonos felépítés:", detail: "Mobilon alul fülek váltanak a Kijelző (TV + várakozók), az Ablakok (Pultom) és aktív ügy esetén a Sorszám között; az Eszközök gomb csak akkor jelenik meg, ha valóban van elérhető eszköz." },
-                  { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (sebesség, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Harang, Menü) látszanak; a kék sávban a nap, pénz, elégedettség, szöveges forgalmi hullám és a várakozók száma szerepel, a részletes napi bontás pedig nap végén érkezik." },
+                  { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (15× normál / 60× gyorsítás, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Harang, Menü) látszanak; a kék sávban a nap, pénz, elégedettség, szöveges forgalmi hullám és a várakozók száma szerepel." },
                   { icon: "fa-hand-pointer", label: "Hosszú nyomás (Mobilon):", detail: "Érintőképernyőn tartsa kb. fél másodpercig az ujját bármely tulajdonságon (pl. Gyorsgépelő), ablak-szintjelzőn vagy kék sávbeli mutatón, és sötét információs buborékban jelenik meg a magyarázat." },
-                  { icon: "fa-floppy-disk", label: "Mentés, Adatvédelem és Kisegítő funkciók:", detail: "A Hivatali Menüből (☰) bármikor mentheti és visszatöltheti állását .json fájlba; a játék sütimentes, támogatja az Esc kilépést, az akadálymentesített nagy kontrasztú nézetet, a némítható zenét/hangokat és a leküldhető Széchenyi 3000 sarokívet." }
+                  { icon: "fa-floppy-disk", label: "Automatikus mentés és v4 .json csomag:", detail: "Karrier módban automatikus mentés (autosave) védi az állást, a teljes v4 .json export pedig az oklevelet, a 11 kitüntetést és az Útlevelet is menti; a játék sütimentes és akadálymentesített." }
                 ],
                 tip: "Asztali gépen ugyanazok a részletes magyarázatok egyszerűen az egérmutató ráhúzásával (hover) is azonnal olvashatók."
               }
@@ -1483,7 +1489,7 @@
                 text: "Már az 1. munkanap végén elérhetővé váló első bővítés mindössze 35 000 Ft-ba kerül, cserébe belépnek a 3 000 Ft-os tulajdoni lapok és az akár 6 200 Ft-os kényszerkijelentési eljárások (+20–35% átlagbevétel).",
                 bullets: [
                   { icon: "fa-scale-balanced", label: "Kiemelt érkezési súly:", detail: "Az újonnan feloldott ügykörök kiemelt súllyal jelennek meg a sorszámhúzóban, így nagyjából 12–15 ügy alatt behozza az árát." },
-                  { icon: "fa-file-invoice-dollar", label: "Biztonságos vásárlás:", detail: "Fejlesztés előtt mindig nézd meg a képernyőn a 'Bérfizetés utáni várható egyenleg' előrejelzést, nehogy mínuszba told a kasszát." }
+                  { icon: "fa-file-invoice-dollar", label: "Biztonságos vásárlás:", detail: "Fejlesztés előtt mindig nézd meg a képernyőn a 'Levonások utáni várható egyenleg' előrejelzést, nehogy mínuszba told a kasszát." }
                 ]
               },
               {
@@ -1492,9 +1498,9 @@
                 iconColor: "text-indigo-700",
                 borderClass: "border-l-indigo-600",
                 badge: "Haladás",
-                text: "A játék nem önt rád egyszerre tíz gombot: egy újabb fejlesztési engedély akkor jelenik meg a nap végi listán, ha legfeljebb 1 (kettőnél kevesebb) megvásárolatlan bővítés várakozik előtted.",
+                text: "A játék nem önt rád egyszerre tíz gombot: újabb fejlesztési engedély legfeljebb akkor érkezik a nap végi listára, ha legfeljebb 1 megvásárolatlan bővítés várakozik előtted, és Karrier módban a miniszteri rendeletek között legalább 2 munkanap szünet van.",
                 bullets: [
-                  { icon: "fa-star", label: "Minden 3. fejlesztés számít:", detail: "Három megvásárolt hivatali bővítésenként feloldódik egy különleges K-9xx szakrendszer (Apostille, Honosítás, Levéltár) megvásárlási lehetősége." }
+                  { icon: "fa-star", label: "Minden 3. fejlesztés számít:", detail: "Három megvásárolt hivatali bővítésenként – legkorábban az 5., 8. és 10. munkanaptól – feloldódik egy különleges K-9xx szakrendszer (Apostille, Honosítás, Levéltár) megvásárlási lehetősége." }
                 ],
                 tip: "Ne halmozd a kiadatlan engedélyeket: amint van biztos tőketartalékod, váltsd ki a soron következőt, hogy továbbgördüljenek a rendeletek!"
               }
@@ -1572,7 +1578,7 @@
             title: "Csúcsforgalom-kezelés: Hullámok, Szakvizsga és a 60× gyorsítás",
             category: "GÉPJÁRMŰ ÜGYINTÉZÉS",
             desc: "Tanuld meg olvasni a forgalmi hullámokat, gyorsítsd az ablakokat Szakvizsgával, és használd bátran a 60× gyorsítást!",
-            body: "Amikor beindulnak a nagy átfutású ügykörök — mint a 3. naptól elérhető GÉPJÁRMŰ ÜGYINTÉZÉS (85 000 Ft, akár 6 200 Ft átírási illetékkel) —, már nem elég két lassú pulttal várni a távolsági buszt: profi forgalomkezelésre van szükség.",
+            body: "Amikor beindulnak a nagy átfutású ügykörök — mint a 7. naptól elérhető GÉPJÁRMŰ ÜGYINTÉZÉS (85 000 Ft, akár 6 200 Ft átírási illetékkel) —, már nem elég két lassú pulttal várni a távolsági buszt: profi forgalomkezelésre van szükség.",
             icon: "fa-car",
             color: "from-indigo-700 to-mo-blue-dark",
             sections: [
@@ -1584,8 +1590,8 @@
                 badge: "Forgalom",
                 text: "A felső sávban (mobilon a kék sávban) folyamatosan látszik a várótermet terhelő hullám — érdemes hozzá igazítani a sebességet:",
                 bullets: [
-                  { icon: "fa-bus", label: "0.2× szünettől 3.1× Távolsági buszig:", detail: "Az első két nap bemelegítő forgalma után a 3. naptól Torlódási hullám (2.35×), a 4. naptól pedig Távolsági busz (3.1×) is befuthat; 10:00–13:00 között pedig alapból +35%-os a déli csúcs." },
-                  { icon: "fa-forward-fast", label: "Korrekt 60× gyorsítás:", detail: "Ha 1×, 5×, 15× vagy 60× sebességre kapcsolsz, pontosan ugyanannyi ügyfél érkezik játékidő-arányosan, csupán gyorsabban pörögnek a percek." }
+                  { icon: "fa-bus", label: "0.2× szünettől 2.25× Távolsági buszig:", detail: "Az első két nap bemelegítő forgalma után a 3. naptól Torlódási hullám (1.85×), a 4. naptól pedig Távolsági busz (2.25×) is befuthat; a műszak közepén pedig alapból +25%-os a forgalmi csúcs." },
+                  { icon: "fa-forward-fast", label: "Korrekt 15× normál és 60× gyorsítás:", detail: "Ha 1×, 15× vagy 60× sebességre kapcsolsz, pontosan ugyanannyi ügyfél érkezik játékidő-arányosan, csupán gyorsabban pörögnek a percek." }
                 ]
               },
               {
@@ -1597,7 +1603,7 @@
                 text: "A zsúfolt pultokon nem csak új ablakkal (145 000 Ft, max. 20 ablak), hanem meglévő pultok gyorsításával és karbantartásával is úrrá lehetsz:",
                 bullets: [
                   { icon: "fa-award", label: "Szakvizsga (45 000 Ft/szint, max. 3.):", detail: "Minden szint +20%-kal növeli az adott ablak ügyintézési tempóját — 2. szinten már látványosan olvad a sor." },
-                  { icon: "fa-wrench", label: "Kopó munkaállomások:", detail: "A használattól kopó gépek 0%-nál leállnak; nap végén javíthatod őket egyesével (5 000 Ft-tól), vagy 5 ablak felett egy gombnyomással (15 000 Ft alapdíjjal)." }
+                  { icon: "fa-wrench", label: "Kopó munkaállomások:", detail: "A használattól kopó gépek 0%-nál leállnak; nap végén javíthatod őket egyesével (5 000 Ft-tól), vagy 5 ablak felett egy gombnyomással (15 000 Ft alapdíjjal; Karrier módban ez is kizárólag nap végén érhető el)." }
                 ]
               }
             ]
@@ -1606,20 +1612,20 @@
             title: "Hivatali pénzügyek: Bérek, túlóra, Kávé vs. Gyakornok és Csődvédelem",
             category: "VÁLLALKOZÁS, PÉNZÜGY",
             desc: "Mikor éri meg a 12 000 Ft-os kávé, mikortól termel profitot a Hivatali Gyakornok, és hogyan véd a 3 napos Kincstári haladék?",
-            body: "Egyetlen jól időzített pénzügyi döntés megmentheti a hónapot: a VÁLLALKOZÁS, PÉNZÜGY és a többi bővítés bevételeit okosan kell beosztani a műszakvégi munkabérek, túlórák és beruházások között.",
+            body: "Egyetlen jól időzített pénzügyi döntés megmentheti a hónapot: a VÁLLALKOZÁS, PÉNZÜGY és a többi bővítés bevételeit okosan kell beosztani a műszakvégi munkabérek, túlórák, a napi hivatali rezsi és a beruházások között.",
             icon: "fa-coins",
             color: "from-emerald-700 to-teal-900",
             sections: [
               {
-                heading: "1. Kávészünet vagy Hivatali Gyakornok (3. naptól)?",
+                heading: "1. Kávészünet vagy Hivatali Gyakornok (4. naptól, nap végén)?",
                 icon: "fa-mug-hot",
                 iconColor: "text-amber-700",
                 borderClass: "border-l-amber-600",
                 badge: "4 500 vs. 12 000 Ft",
                 text: "A Hivatali Kávészünet 30 játékpercre +40% sebességet ad valamennyi ablaknak — de nem mindegy, mennyiért főzöd le:",
                 bullets: [
-                  { icon: "fa-mug-saucer", label: "Hagyományos kávé (12 000 Ft):", detail: "Az első két napon csúcsra csak vészhelyzetben érdemes benyomni, különben elviszi a hasznot." },
-                  { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "A 3. naptól feloldható: torlódásnál vagy buszrohamnál magától, és kézi indításkor is 62,5% kedvezménnyel, mindössze 4 500 Ft-ért főzi le a kávét!" }
+                  { icon: "fa-mug-saucer", label: "Hagyományos kávé (12 000 Ft):", detail: "Az első napokban csak vészhelyzetben érdemes benyomni, különben elviszi a hasznot." },
+                  { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "A 4. naptól váltható ki a nap végi záráskor: torlódásnál vagy buszrohamnál magától, és kézi indításkor is 62,5% kedvezménnyel, mindössze 4 500 Ft-ért főzi le a kávét!" }
                 ]
               },
               {
@@ -1738,12 +1744,16 @@
           item._search = `${item.title} ${item.desc} ${item.category} ${item.body || ''} ${secText}`.toLowerCase();
         });
 
+        const PORTAL_BEGINNER_ARTICLE = PORTAL_NEWS.find(a => a.id === 'beginner_guide') || PORTAL_NEWS[0];
+        const PORTAL_CODEX_ARTICLE = PORTAL_NEWS.find(a => a.title && a.title.startsWith('Teljes Hivatalvezetői Kódex')) || PORTAL_NEWS[1];
+        const PORTAL_ICON_GUIDE_ARTICLE = PORTAL_NEWS.find(a => a.iconGuide);
+
         const TRAFFIC_WAVES = {
           LULL: { key: 'LULL', name: 'Ebédidő / Átmeneti szünet', shortName: 'Ebédidő / Szünet', mult: 0.2, badge: 'bg-sky-50 text-sky-800 border-sky-300', icon: 'fa-mug-saucer' },
           CALM: { key: 'CALM', name: 'Csendes ügymenet', shortName: 'Csendes forgalom', mult: 0.45, badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', icon: 'fa-feather' },
           STEADY: { key: 'STEADY', name: 'Átlagos ügyfélforgalom', shortName: 'Átlagos forgalom', mult: 1.0, badge: 'bg-blue-50 text-mo-blue border-blue-300', icon: 'fa-users' },
-          RUSH: { key: 'RUSH', name: 'Torlódási hullám!', shortName: 'Torlódási hullám!', mult: 2.35, badge: 'bg-amber-50 text-amber-900 border-amber-400', icon: 'fa-people-group' },
-          BUS_ARRIVED: { key: 'BUS_ARRIVED', name: 'Beérkezett a távolsági busz!', shortName: 'Távolsági busz!', mult: 3.1, badge: 'bg-red-50 text-red-800 border-red-400', icon: 'fa-bus' }
+          RUSH: { key: 'RUSH', name: 'Torlódási hullám!', shortName: 'Torlódási hullám!', mult: 1.85, badge: 'bg-amber-50 text-amber-900 border-amber-400', icon: 'fa-people-group' },
+          BUS_ARRIVED: { key: 'BUS_ARRIVED', name: 'Beérkezett a távolsági busz!', shortName: 'Távolsági busz!', mult: 2.25, badge: 'bg-red-50 text-red-800 border-red-400', icon: 'fa-bus' }
         };
 
         const DAILY_EVENTS = [
@@ -2288,7 +2298,7 @@
             target: 'log_or_menu',
             title: "1. GYAKORLAT — ÉRTESÍTÉSI NAPLÓ ÉS HIVATALI MENÜ",
             task: "Kattintson a felső sávban a csengő (🔔) vagy a „Menü” (☰) gombra az üzenetek és beállítások megtekintéséhez!",
-            detail: "A csengőnél látja a teljes hivatali eseménynaplót. A Menüben (☰) található a mentés/betöltés (.json), a hang, a nagy kontrasztú akadálymentes nézet, a Kitüntetések és az Ikon-segédlet.",
+            detail: "A csengőnél látja a teljes hivatali eseménynaplót. A Menüben (☰) található a teljes .json mentés/betöltés (karrier, kitüntetések, oklevél, útlevél), a hang, a nagy kontrasztú akadálymentes nézet, és az Ikon-segédlet; a Karrier haladása automatikusan is mentődik.",
             waitingLabel: "Kattintson a kiemelt 🔔 vagy ☰ gombra"
           },
           {
@@ -2324,7 +2334,7 @@
             target: 'coffee',
             title: "4. GYAKORLAT — HIVATALI KÁVÉSZÜNET (+40% SEBESSÉG)",
             task: "Pörgesse fel az ügyintézőket! Kattintson a felső sávban a „Kávé (12e Ft)” (☕) gombra!",
-            detail: "A presszókávé 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. Később Hivatali Gyakornok is felvehető, aki roham esetén magától, mindössze 4 500 Ft-ért főzi le.",
+            detail: "A presszókávé 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. Később, a 4. naptól nap végén Hivatali Gyakornok is felvehető, aki roham esetén magától, mindössze 4 500 Ft-ért főzi le.",
             waitingLabel: "Kattintson a ☕ Kávé gombra"
           },
           {
@@ -2336,7 +2346,7 @@
             target: 'missingDoc',
             title: "5. GYAKORLAT — HIÁNYZÓ MELLÉKLET KEZELÉSE",
             task: "Az egyik ablaknál hiányzik egy melléklet! Kattintson az ablakon a „Segítség (+1500 Ft)” vagy az „Elküldés” gombra!",
-            detail: "Helyszíni segítséggel +1 500 Ft extra illetéket és +3% elégedettséget nyer (+90 mp ügyintézés), míg elküldéssel azonnal felszabadítja az ablakot (-4% elégedettség).",
+            detail: "Helyszíni segítséggel +1 500 Ft extra illetéket és +3% elégedettséget nyer (Karrier módban +2%, +90 mp ügyintézés), míg elküldéssel azonnal felszabadítja az ablakot (-4% elégedettség).",
             waitingLabel: "Döntsön a kiemelt ablak kártyáján"
           },
           {
@@ -2374,7 +2384,7 @@
             scrollLabel: "Ugrás az ügykör-engedélyhez ↓",
             title: "7. GYAKORLAT — ÚJ ÁLLAMI ÜGYKÖR-ENGEDÉLY KIVÁLTÁSA",
             task: "Fektesse be a tőkéjét! Kattintson a „TULAJDON, LAKCÍM” kártyán az „Engedély kiváltása (35 000 Ft)” gombra!",
-            detail: "Az új állami ügykörök 20–35%-kal magasabb illetéket hoznak. A Minisztérium akkor küld újabb fejlesztési rendeletet a következő nap végén, ha 2-nél kevesebb megvásárolatlan lehetőség marad (minden 3. fejlesztés pedig kiemelt K-9xx szakrendszert nyit meg!).",
+            detail: "Az új állami ügykörök magasabb illetéket hoznak. Karrier módban az új engedélyek napokhoz kötve, legalább 2 napos ütemezéssel nyílnak meg (ha 2-nél kevesebb megvásárolatlan lehetőség marad; az 5. naptól pedig minden 3. fejlesztés K-9xx szakrendszert is felold!).",
             waitingLabel: "Váltsa ki a TULAJDON, LAKCÍM ügykört"
           },
           {
@@ -2416,7 +2426,7 @@
             scrollLabel: "Ugrás a 2. nap indításához ↓",
             title: "FEJLESZTÉSEK KÉSZEN! — 2. MUNKANAP INDÍTÁSA",
             task: "Minden kötelező beruházást elvégzett! Kattintson a zöld „Következő Munkanap Indítása →” gombra!",
-            detail: "A bal oldali „Bérfizetés utáni várható egyenleg” mutatja, mennyi tőkével indul a 2. nap. A 2. műszakban már érkeznek a magasabb illetékű TULAJDON, LAKCÍM ügyfelek, és dolgozik a 2. szintű ablak is!",
+            detail: "A bal oldali „Levonások utáni várható egyenleg” mutatja, mennyi tőkével indul a 2. nap (Karrier módban a bér mellett a napi hivatali rezsi és KEK KH-licenc is ebből vonódik le). A 2. műszakban már érkeznek a magasabb illetékű TULAJDON, LAKCÍM ügyfelek, és dolgozik a 2. szintű ablak is!",
             waitingLabel: "Indítsa el a 2. munkanapot"
           },
           {
@@ -2440,7 +2450,7 @@
             target: 'speed60',
             title: "11. GYAKORLAT — E-IDŐPONT (+35%) ÉS ZÁRÓ MŰSZAK GYORSÍTÁSA",
             task: "Megérkezett egy E-xxx elsőbbségi ügyfél (+35% illeték)! Kattintson ismét a ⏩ (60x) gombra a 2. műszak lezárásához (14:00)!",
-            detail: "A kék E-xxx időpontos ügyfelek a sor elejére kerülnek és kiemelt illetéket hoznak. A 14:00-s zárás után megkapja a Hivatalvezetői Betanulás oklevelét!",
+            detail: "A kék E-xxx időpontos ügyfelek a sor elejére kerülnek és kiemelt illetéket hoznak. A 14:00-s zárás után megkapja a Hivatalvezetői Betanulás oklevelét, és belevághat a Karrierbe (4 pontos Országos Mintahivatal cél + utána Végtelen mód)!",
             waitingLabel: "Kattintson a ⏩ (60x) gombra a záráshoz"
           },
           {
@@ -2864,13 +2874,13 @@
             } else if (step.id === 'server_outage') {
               dynamicWaitLabel = serverOffline
                 ? 'RIASZTÁS! Kattintson a piros SZERVER HIBA! gombra!'
-                : 'Várakozás a KEK KH szerverhibára (~4 mp)...';
+                : 'Várakozás a KEK KH szerverhibára (~1 mp)...';
               alertWaitTone = serverOffline;
             }
           }
 
           return (
-            <div className="shrink-0 z-10 shadow-md border-b-2 border-[#00995d] bg-[#d6e4dc] select-none animate-fade-in">
+            <div className="shrink-0 z-10 shadow-md border-b-2 border-[#00995d] bg-[#d6e4dc] select-none">
               {/* 1. FEHÉR OKTATÁSI FEJLÉCSÁV + BAGOLY JELKÉP */}
               <div className="bg-white px-3 sm:px-4 py-1.5 sm:py-2 border-b border-[#c5d7cd] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -4419,6 +4429,58 @@
 
         const MAX_VISIBLE_QUEUE_PILLS = 45;
 
+        const getTopGrumblerKey = (queue) => {
+          let bestId = null;
+          let bestRatio = -1;
+          for (let i = 0; i < queue.length; i++) {
+            const c = queue[i];
+            if (!c.grumbleText) continue;
+            const r = c.waitTime / Math.max(1, c.maxPatience);
+            if (r > bestRatio) {
+              bestRatio = r;
+              bestId = c.id;
+            }
+          }
+          return bestId;
+        };
+
+        const areTvPropsEqual = (prevProps, nextProps) => {
+          if (prevProps.activeTab !== nextProps.activeTab) return false;
+          const pd = prevProps.desks;
+          const nd = nextProps.desks;
+          if (pd !== nd) {
+            if (pd.length !== nd.length) return false;
+            for (let i = 0; i < pd.length; i++) {
+              const pa = pd[i].activeCustomer;
+              const na = nd[i].activeCustomer;
+              if (!pa && !na) continue;
+              if (!pa || !na) return false;
+              if (pa.id !== na.id || pa.calledAt !== na.calledAt || pa.ticket !== na.ticket) return false;
+            }
+          }
+          const pq = prevProps.queue;
+          const nq = nextProps.queue;
+          if (pq === nq) return true;
+          if (pq.length !== nq.length) return false;
+          const visibleLimit = Math.min(pq.length, MAX_VISIBLE_QUEUE_PILLS);
+          for (let i = 0; i < visibleLimit; i++) {
+            const pc = pq[i];
+            const nc = nq[i];
+            if (pc.id !== nc.id) return false;
+            if ((pc.waitTime / Math.max(1, pc.maxPatience) > 0.75) !== (nc.waitTime / Math.max(1, nc.maxPatience) > 0.75)) return false;
+            if (Math.floor(pc.waitTime / 60) !== Math.floor(nc.waitTime / 60)) return false;
+            if (pc.grumbleText !== nc.grumbleText) return false;
+          }
+          if (pq.length > MAX_VISIBLE_QUEUE_PILLS) {
+            for (let i = MAX_VISIBLE_QUEUE_PILLS; i < pq.length; i++) {
+              if (pq[i].id !== nq[i].id || pq[i].grumbleText !== nq[i].grumbleText) return false;
+              if (nq[i].isPlayerTicket && Math.floor(pq[i].waitTime / 60) !== Math.floor(nq[i].waitTime / 60)) return false;
+            }
+          }
+          if (getTopGrumblerKey(pq) !== getTopGrumblerKey(nq)) return false;
+          return true;
+        };
+
         const TvDisplayPanel = memo(({ desks, queue, activeTab }) => {
           const calledDesks = desks
             .filter(d => d.activeCustomer)
@@ -4447,7 +4509,7 @@
           const hiddenQueueCount = Math.max(0, queue.length - visibleQueue.length);
 
           return (
-            <section className={`w-full md:w-1/3 lg:w-1/4 flex-col bg-slate-950 rounded border-2 border-slate-700 shadow-lg overflow-hidden shrink-0 ${activeTab === 'display' ? 'flex h-full' : 'hidden md:flex'}`}>
+            <section className={`tv-panel-perf w-full md:w-1/3 lg:w-1/4 flex-col bg-slate-950 rounded border-2 border-slate-700 shadow-lg overflow-hidden shrink-0 ${activeTab === 'display' ? 'flex h-full' : 'hidden md:flex'}`}>
               <div className="bg-mo-blue text-white text-center py-2 font-extrabold tracking-widest text-xs uppercase border-b border-slate-700 shrink-0 flex items-center justify-center gap-2">
                 <i className="fa-solid fa-tv text-mo-cyan"></i>
                 <span>Központi Ügyfélhívó</span>
@@ -4548,7 +4610,7 @@
               </div>
             </section>
           );
-        });
+        }, areTvPropsEqual);
 
         const DeskCard = memo(({
           desk,
@@ -4561,7 +4623,8 @@
           onFireClerk,
           onRepairDesk,
           onTrainClerkSpecial,
-          highlightMissingDoc = false
+          highlightMissingDoc = false,
+          progressTransitionMs = 0
         }) => {
           const isHired = !!desk.clerk;
           const isDoingOvertime = isClerkOnShift && isOvertimeNow;
@@ -4590,7 +4653,7 @@
             : 0;
 
           return (
-            <div className={`rounded border border-slate-300 border-t-4 p-3 flex flex-col min-h-[155px] transition-colors ${cardBorder}`}>
+            <div className={`desk-card-perf rounded border border-slate-300 border-t-4 p-3 flex flex-col min-h-[155px] ${cardBorder}`}>
               <div className="flex justify-between items-center mb-1 pb-1 border-b border-slate-200 shrink-0">
                 <div className="flex items-center gap-1.5 font-extrabold text-xs text-slate-800">
                   <span className="bg-mo-blue text-white w-5 h-5 rounded flex items-center justify-center text-[11px] font-mono">
@@ -4743,8 +4806,13 @@
                     ) : (
                       <div className="w-full bg-slate-200 rounded-full h-1.5 mb-1 overflow-hidden a11y-progress-track">
                         <div
+                          key={desk.activeCustomer.id}
                           className={`h-full w-full origin-left a11y-progress-fill ${desk.activeCustomer.isSpecial ? 'bg-purple-600' : desk.activeCustomer.isProblematic ? 'bg-red-500' : 'bg-mo-blue'}`}
-                          style={{ transform: `scaleX(${progressFrac})` }}
+                          style={{
+                            transform: `scaleX(${progressFrac})`,
+                            transition: progressTransitionMs > 0 ? `transform ${progressTransitionMs}ms linear` : 'none',
+                            willChange: 'transform'
+                          }}
                         ></div>
                       </div>
                     )}
@@ -6775,21 +6843,21 @@
 
           const getTimeOfDayTrafficProfile = (timeSeconds, openHour, closeHour) => {
             const hour = timeSeconds / 3600;
-            const hoursSinceOpen = hour - openHour;
-            const hoursUntilClose = closeHour - hour;
-            if (hoursUntilClose <= 1.0) {
-              return { mult: 0.7, label: 'Zárás előtti lecsengés (-30%)', shortLabel: 'Zárás előtt (-30%)' };
+            const span = Math.max(1, closeHour - openHour);
+            const progress = Math.max(0, Math.min(1, (hour - openHour) / span));
+            if (progress < 0.15) {
+              return { mult: 1.15, label: 'Nyitási hullám (+15%)', shortLabel: 'Nyitási roham (+15%)' };
             }
-            if (hour >= 10 && hour < 13) {
-              return { mult: 1.35, label: 'Délelőtti / déli csúcsforgalom (+35%)', shortLabel: 'Déli csúcs (+35%)' };
+            if (progress < 0.38) {
+              return { mult: 1.0, label: 'Egyenletes ügymenet', shortLabel: 'Normál műszak' };
             }
-            if (hoursSinceOpen < 1.0) {
-              return { mult: 1.2, label: 'Nyitási hullám (+20%)', shortLabel: 'Nyitási roham (+20%)' };
+            if (progress < 0.66) {
+              return { mult: 1.25, label: 'Műszak közepi csúcs (+25%)', shortLabel: 'Műszak csúcs (+25%)' };
             }
-            if (hour >= 13) {
-              return { mult: 0.9, label: 'Délutáni ügymenet (-10%)', shortLabel: 'Délutáni (-10%)' };
+            if (progress < 0.85) {
+              return { mult: 0.90, label: 'Műszak végi lecsengés (-10%)', shortLabel: 'Lecsengés (-10%)' };
             }
-            return { mult: 1.0, label: 'Szokásos délelőtti forgalom', shortLabel: 'Normál napszak' };
+            return { mult: 0.75, label: 'Zárás előtti hajrá (-25%)', shortLabel: 'Zárás előtt (-25%)' };
           };
 
           const generateCustomer = (options = {}) => {
@@ -6847,7 +6915,7 @@
                 docPending: false,
                 docTriggered: false,
                 waitTime: 0,
-                maxPatience: 960,
+                maxPatience: 1200,
                 isPlayerTicket: false
               };
             }
@@ -6893,7 +6961,7 @@
             const baseTimeNeeded = Math.floor(Math.random() * (subCase.maxTime - subCase.minTime + 1)) + subCase.minTime;
             const maxPatience = isClerkMode
               ? (1800 + Math.floor(Math.random() * 900))
-              : (hasAppointment ? 480 : (720 + Math.floor(Math.random() * 480)));
+              : (hasAppointment ? 660 : (1020 + Math.floor(Math.random() * 540)));
 
             return {
               id: `${hasAppointment ? 'E-' : ''}${ticketNum}-${Date.now()}-${customerSeqRef.current++}`,
@@ -7197,16 +7265,16 @@
           ]);
 
           useEffect(() => {
-            const flushAutosave = () => {
+            const flushAutosave = (updateState = true) => {
               if (gameModeRef.current !== 'normal') return;
               const gs = gameStateRef.current;
               if (gs !== 'playing' && gs !== 'endOfDay') return;
               const saved = saveCareerAutosave(buildSavePayload(simStateRef.current, setupConfigRef.current));
-              if (saved) setCareerAutosave(saved);
+              if (saved && updateState) setCareerAutosave(saved);
             };
             const timer = setInterval(() => {
               if (gameModeRef.current === 'normal' && gameStateRef.current === 'playing') {
-                flushAutosave();
+                flushAutosave(false);
               }
             }, 15000);
             const onVisibility = () => {
@@ -7534,7 +7602,7 @@
             let startMoney = gameMode === 'normal' ? officeProfile.startMoney : 65000;
             if (gameMode === 'tutorial') startMoney = 180000;
             if (gameMode === 'sandbox') startMoney = 999999999;
-            const startRep = gameMode === 'normal' ? 76 : 82;
+            const startRep = gameMode === 'normal' ? 78 : 82;
 
             let initialQueue = [];
             if (gameMode === 'tutorial') {
@@ -8648,6 +8716,10 @@
           };
 
           const repairAllDesks = () => {
+            if (gameMode === 'normal' && gameState !== 'endOfDay') {
+              addNotification("Karrier módban ez a fejlesztés / csoportos javítás csak a munkanap végén érhető el!", "info");
+              return;
+            }
             const totalCost = getTotalRepairAllCost();
             if (totalCost === 0) return;
             if (gameMode !== 'sandbox' && simState.money < totalCost) {
@@ -8665,6 +8737,10 @@
           };
 
           const buyAutoCoffeeMachine = () => {
+            if (gameMode === 'normal' && gameState !== 'endOfDay') {
+              addNotification("Karrier módban a Hivatali Gyakornok felvétele csak a munkanap végén érhető el!", "info");
+              return;
+            }
             if (simState.autoCoffeeUnlocked) return;
             if (gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE) {
               addNotification(`Nincs elegendő fedezet a Hivatali Gyakornok felvételéhez (${COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft).`, "error");
@@ -8860,10 +8936,10 @@
 
             const tickIntervalMs = gameMode === 'clerk'
               ? 1000
-              : (speed === 60 ? 250 : (speed === 15 ? 200 : 1000));
+              : (speed === 1 ? 1000 : 333);
             const gameSecondsPerTick = gameMode === 'clerk'
               ? (speed === 2 ? 70 : 40)
-              : (speed === 60 ? 15 : (speed === 15 ? 3 : 1));
+              : (speed === 60 ? 20 : (speed === 15 ? 5 : 1));
 
             const interval = setInterval(() => {
               setSimState(state => {
@@ -8871,7 +8947,7 @@
                 const closingTime = cfg.closeHour * 3600;
                 const officeProfile = gameMode === 'normal' ? getOfficeCareerProfile(cfg.selectedOffice) : null;
                 const isTutorialFastWrap = gameMode === 'tutorial' && speed === 60 && (tutorialStepRef.current === 6 || tutorialStepRef.current === 13);
-                const stepSeconds = isTutorialFastWrap ? 45 : gameSecondsPerTick;
+                const stepSeconds = isTutorialFastWrap ? 60 : gameSecondsPerTick;
                 const tutorialStepBlockingClose = gameMode === 'tutorial' && (
                   (state.day === 1 && tutorialStepRef.current < 6) ||
                   (state.day === 2 && tutorialStepRef.current < 13)
@@ -9071,11 +9147,7 @@
                   stats: { ...state.stats },
                   clerkStats: state.clerkStats ? { ...state.clerkStats } : null,
                   queue: state.queue.map(c => ({ ...c })),
-                  desks: state.desks.map(d => ({
-                    ...d,
-                    clerk: d.clerk ? { ...d.clerk } : null,
-                    activeCustomer: d.activeCustomer ? { ...d.activeCustomer } : null
-                  }))
+                  desks: state.desks
                 };
 
                 newState.time += stepSeconds;
@@ -9163,10 +9235,13 @@
                       else if (roll < 0.69) nextWave = TRAFFIC_WAVES.STEADY;
                       else if (roll < 0.89) nextWave = TRAFFIC_WAVES.RUSH;
                       else nextWave = TRAFFIC_WAVES.BUS_ARRIVED;
-                      newState.waveTimer = 600 + Math.floor(Math.random() * 1200);
+                      const isHeavyWave = nextWave.key === 'RUSH' || nextWave.key === 'BUS_ARRIVED';
+                      newState.waveTimer = isHeavyWave
+                        ? (450 + Math.floor(Math.random() * 400))
+                        : (600 + Math.floor(Math.random() * 900));
 
-                      if (nextWave.key === 'BUS_ARRIVED' && activeDesksCount > 0 && secondsLeft > 2400 && newState.queue.length < activeDesksCount * 8) {
-                        const burst = Math.min(5, Math.max(2, Math.floor(activeDesksCount * 0.9)));
+                      if (nextWave.key === 'BUS_ARRIVED' && activeDesksCount > 0 && secondsLeft > 2400 && newState.queue.length < activeDesksCount * 4) {
+                        const burst = Math.min(4, Math.max(2, Math.floor(activeDesksCount * 0.7)));
                         for (let i = 0; i < burst; i++) {
                           const busCust = generateCustomer({
                             currentDay: newState.day,
@@ -9196,8 +9271,12 @@
                 }
 
                 // Ügyfél spawn logika (napszak-görbe + Poisson többes érkezés + progresszív Karrier-skála)
-                let softCap = Math.max(10, activeDesksCount * 5);
-                let hardCap = Math.max(20, activeDesksCount * 10);
+                let softCap = gameMode === 'normal'
+                  ? Math.max(8, activeDesksCount * 4)
+                  : Math.max(10, activeDesksCount * 5);
+                let hardCap = gameMode === 'normal'
+                  ? Math.max(16, activeDesksCount * 7)
+                  : Math.max(20, activeDesksCount * 10);
                 if (newState.day <= 2 && gameMode !== 'sandbox' && gameMode !== 'customer') {
                   softCap = Math.min(softCap, 4 + newState.day * 2);
                   hardCap = softCap + 4;
@@ -9349,7 +9428,7 @@
                   }
                   if (!cust.isPlayerTicket && gameMode !== 'customer' && gameMode !== 'tutorial' && cust.waitTime >= cust.maxPatience) {
                     newState.stats.dailyWalkouts++;
-                    newState.reputation = Math.max(0, newState.reputation - (cust.hasAppointment ? 5 : (gameMode === 'normal' ? 3 : 2)));
+                    newState.reputation = Math.max(0, newState.reputation - (gameMode === 'normal' ? (cust.hasAppointment ? 4 : 2) : (cust.hasAppointment ? 5 : 2)));
                     tickEventsRef.current.push({
                       type: 'notify',
                       msg: `A(z) ${cust.ticket}. sz. ügyfél megunta a várakozást és távozott!`,
@@ -9373,7 +9452,8 @@
                 const repBonus = newState.reputation >= 85 ? 1.15 : 1.0;
                 const playerDeskObj = gameMode === 'clerk' ? newState.desks.find(d => d.isPlayerDesk) : null;
 
-                newState.desks = newState.desks.map(desk => {
+                let anyDeskChanged = false;
+                const mappedDesks = newState.desks.map(desk => {
                   if (gameMode === 'clerk' && desk.isPlayerDesk) {
                     return desk;
                   }
@@ -9532,12 +9612,12 @@
                           if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                           if (gameMode === 'normal') {
                             const waitRatio = (cust.waitTime || 0) / Math.max(1, cust.maxPatience || 900);
-                            if (waitRatio >= 0.88) {
+                            if (waitRatio >= 0.92) {
                               newState.reputation = Math.max(0, newState.reputation - 1);
                               newState.repProgressCounter = 0;
-                            } else if (waitRatio < 0.72) {
+                            } else if (waitRatio < 0.75) {
                               const nextProgress = (newState.repProgressCounter || 0) + 1;
-                              if (nextProgress >= 3) {
+                              if (nextProgress >= 2) {
                                 newState.reputation = Math.min(100, newState.reputation + 1);
                                 newState.repProgressCounter = 0;
                               } else {
@@ -9552,6 +9632,7 @@
                         updatedDesk.activeCustomer = null;
                       }
                     }
+                    anyDeskChanged = true;
                     return updatedDesk;
                   }
 
@@ -9601,8 +9682,12 @@
                       level: 'info'
                     });
                   }
+                  anyDeskChanged = true;
                   return updatedDesk;
                 });
+                if (anyDeskChanged) {
+                  newState.desks = mappedDesks;
+                }
 
                 if (ticketChanged && updatedActiveTicket) {
                   tickEventsRef.current.push({ type: 'ticket', ticket: updatedActiveTicket });
@@ -10022,9 +10107,9 @@
 
           // --- KÖZÖS KOMPONENSEK ---
           const renderLeftIconStrip = () => {
-            const beginnerArticle = PORTAL_NEWS.find(a => a.id === 'beginner_guide') || PORTAL_NEWS[0];
-            const codexArticle = PORTAL_NEWS.find(a => a.title && a.title.startsWith('Teljes Hivatalvezetői Kódex')) || PORTAL_NEWS[1];
-            const iconGuideArticle = PORTAL_NEWS.find(a => a.iconGuide);
+            const beginnerArticle = PORTAL_BEGINNER_ARTICLE;
+            const codexArticle = PORTAL_CODEX_ARTICLE;
+            const iconGuideArticle = PORTAL_ICON_GUIDE_ARTICLE;
             const hasEarnedDiploma = unlockedAchievements.includes('tutorial_graduate') || Boolean(managerDiploma);
 
             const handleSidebarHomeOrLogin = () => {
@@ -10209,9 +10294,9 @@
 
           const renderMobileMenuModal = () => {
             if (!mobileGreyMenuOpen) return null;
-            const beginnerArticle = PORTAL_NEWS.find(a => a.id === 'beginner_guide') || PORTAL_NEWS[0];
-            const codexArticle = PORTAL_NEWS.find(a => a.title && a.title.startsWith('Teljes Hivatalvezetői Kódex')) || PORTAL_NEWS[1];
-            const iconGuideArticle = PORTAL_NEWS.find(a => a.iconGuide);
+            const beginnerArticle = PORTAL_BEGINNER_ARTICLE;
+            const codexArticle = PORTAL_CODEX_ARTICLE;
+            const iconGuideArticle = PORTAL_ICON_GUIDE_ARTICLE;
             const hasEarnedDiploma = unlockedAchievements.includes('tutorial_graduate') || Boolean(managerDiploma);
 
             const handleMobileHomeOrLogin = () => {
@@ -11833,6 +11918,12 @@
                             <span>Napi bevétel:</span>
                             <strong className="text-emerald-700">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong>
                           </div>
+                          <div className="flex justify-between pb-1.5 border-b border-slate-200">
+                            <span className="font-semibold text-slate-700">Jelenlegi tőkeállomány (levonások előtt):</span>
+                            <strong className={`font-mono ${gameMode !== 'sandbox' && simState.money < 0 ? 'text-red-700' : 'text-mo-blue'}`}>
+                              {gameMode === 'sandbox' ? '∞ Ft' : `${simState.money.toLocaleString()} Ft`}
+                            </strong>
+                          </div>
                           <div className="flex justify-between"><span>Tisztviselői alapbér:</span><strong className="text-red-600">-{projectedSalaries.toLocaleString()} Ft</strong></div>
                           {overtimePay > 0 && <div className="flex justify-between"><span>Rendkívüli túlóra:</span><strong className="text-red-600">-{overtimePay.toLocaleString()} Ft</strong></div>}
                           <div className="flex justify-between"><span>Őrség és IT díj:</span><strong className="text-red-600">-{(guardCosts + itCosts).toLocaleString()} Ft</strong></div>
@@ -11844,15 +11935,27 @@
                           )}
                         </div>
                         <div className={`mt-4 border rounded p-3 text-center ${gameMode === 'normal' && projectedAfterWages < 0 ? 'bg-red-50 border-red-300' : 'bg-slate-100 border-slate-300'}`}>
-                          <div className="text-[10px] uppercase font-bold text-slate-500">Jelenlegi tőkeállomány</div>
-                          <div className={`text-2xl font-mono font-extrabold mt-0.5 ${gameMode !== 'sandbox' && simState.money < 0 ? 'text-red-700' : 'text-mo-blue'}`}>
-                            {gameMode === 'sandbox' ? '∞ Ft' : `${simState.money.toLocaleString()} Ft`}
+                          <div className="text-[10px] uppercase font-bold text-slate-500">
+                            {gameMode !== 'sandbox' && gameMode !== 'customer'
+                              ? 'Levonások utáni várható egyenleg'
+                              : 'Jelenlegi tőkeállomány'}
+                          </div>
+                          <div className={`text-2xl font-mono font-extrabold mt-0.5 ${
+                            gameMode === 'sandbox'
+                              ? 'text-mo-blue'
+                              : projectedAfterWages < 0
+                              ? 'text-red-700'
+                              : 'text-emerald-700'
+                          }`}>
+                            {gameMode === 'sandbox'
+                              ? '∞ Ft'
+                              : `${(gameMode !== 'customer' ? projectedAfterWages : simState.money).toLocaleString()} Ft`}
                           </div>
                           {gameMode !== 'sandbox' && gameMode !== 'customer' && (
                             <div className="text-[11px] mt-1.5 pt-1.5 border-t border-slate-300/70 flex justify-between items-center gap-2 text-left">
-                              <span className="text-slate-600 font-semibold">Levonások utáni várható egyenleg:</span>
-                              <strong className={`font-mono shrink-0 ${projectedAfterWages < 0 ? 'text-red-700' : 'text-emerald-700'}`}>
-                                {projectedAfterWages.toLocaleString()} Ft
+                              <span className="text-slate-600 font-semibold">Összes napi levonás:</span>
+                              <strong className="font-mono shrink-0 text-red-600">
+                                -{totalDailyCosts.toLocaleString()} Ft
                               </strong>
                             </div>
                           )}
@@ -12020,7 +12123,7 @@
                       <div className="space-y-2">
                         {gameMode === 'normal' && projectedAfterWages < 0 && (
                           <div className="bg-red-50 border border-red-300 text-red-800 text-[10px] font-bold px-2.5 py-1.5 rounded text-center">
-                            Figyelem: A bérköltség levonása után {projectedAfterWages.toLocaleString()} Ft egyenleggel indul a holnapi nap!
+                            Figyelem: A napi levonások után {projectedAfterWages.toLocaleString()} Ft egyenleggel indul a holnapi nap!
                           </div>
                         )}
                         <button
@@ -12064,7 +12167,7 @@
                               Új ablak várható hatása: +1 párhuzamos ügyfélfogadó kapacitás (~+35–50% napi ügyirat-áteresztőképesség teljes műszakkal).
                             </p>
                             <p className="text-[10px] text-mo-blue font-semibold mt-0.5">
-                              Forgalmi tipp: Nyitás után (+20%) és 10:00–13:00 között (+35%) erősebb a roham — érdemes erre időzíteni a több műszakot!
+                              Forgalmi tipp: Nyitás elején (+15%) és a műszak közepén (+25%) erősebb a roham, a zárás felé (-10% / -25%) csillapodik — bármely nyitvatartásnál hasonló ritmusban!
                             </p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
@@ -13438,7 +13541,7 @@
                   {/* KÖZÉPSŐ PANEL: KORMÁNYABLAK MUNKAÁLLOMÁSOK */}
                   <section className={`flex-1 flex-col gap-2.5 md:gap-3 overflow-y-auto pr-0.5 md:pr-1 scrollbar-thin ${activeTab === 'desks' ? 'flex' : 'hidden md:flex'}`}>
                     {(() => {
-                      const hasDeskTools = gameMode === 'sandbox' || simState.desks.length > 5 || !!simState.autoCoffeeRevealed || !!simState.autoCoffeeUnlocked;
+                      const hasDeskTools = gameMode === 'sandbox' || !!simState.autoCoffeeUnlocked;
                       return (
                         <div className="flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-2 bg-white p-2 md:p-3 rounded border border-slate-300 shadow-sm shrink-0">
                           <div className="flex items-center justify-between gap-2 w-full md:w-auto">
@@ -13474,12 +13577,12 @@
                           {gameMode !== 'customer' && gameMode !== 'clerk' && hasDeskTools && (
                             <div className={`${mobileControlsOpen ? 'flex' : 'hidden'} md:flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200 w-full md:w-auto animate-fade-in`}>
                               <div className="flex flex-wrap items-center gap-1.5">
-                                {simState.desks.length > 5 && (() => {
+                                {gameMode === 'sandbox' && simState.desks.length > 5 && (() => {
                                   const repairAllCost = getTotalRepairAllCost();
                                   return (
                                     <button
                                       onClick={repairAllDesks}
-                                      disabled={repairAllCost === 0 || (gameMode !== 'sandbox' && simState.money < repairAllCost)}
+                                      disabled={repairAllCost === 0}
                                       className="flex-1 md:flex-none bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors"
                                     >
                                       <i className="fa-solid fa-screwdriver-wrench"></i>
@@ -13492,21 +13595,20 @@
                                   );
                                 })()}
 
-                                {(gameMode === 'sandbox' || simState.autoCoffeeRevealed || simState.autoCoffeeUnlocked) && (!simState.autoCoffeeUnlocked ? (
+                                {gameMode === 'sandbox' && !simState.autoCoffeeUnlocked ? (
                                   <button
                                     onClick={buyAutoCoffeeMachine}
-                                    disabled={gameMode !== 'sandbox' && simState.money < COSTS.AUTO_COFFEE_UPGRADE}
                                     title={`Várható eredmény: +15–25% teljesítmény; rohamkor önműködően főz kávét ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért.`}
                                     className="flex-1 md:flex-none bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors"
                                   >
                                     <i className="fa-solid fa-user-graduate"></i>
                                     <span>Hivatali Gyakornok ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)</span>
                                   </button>
-                                ) : (
+                                ) : simState.autoCoffeeUnlocked ? (
                                   <span className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1">
                                     <i className="fa-solid fa-user-graduate text-amber-700"></i> Hivatali Gyakornok Aktív
                                   </span>
-                                ))}
+                                ) : null}
                               </div>
 
                               {gameMode === 'sandbox' && (
@@ -13524,8 +13626,8 @@
                                       <option value="LULL">Ebédidő (0.2x)</option>
                                       <option value="CALM">Csendes (0.45x)</option>
                                       <option value="STEADY">Átlagos (1.0x)</option>
-                                      <option value="RUSH">Torlódás! (2.35x)</option>
-                                      <option value="BUS_ARRIVED">Távolsági busz! (3.1x)</option>
+                                      <option value="RUSH">Torlódás! (1.85x)</option>
+                                      <option value="BUS_ARRIVED">Távolsági busz! (2.25x)</option>
                                     </select>
                                   </div>
 
@@ -13847,6 +13949,7 @@
                             onRepairDesk={repairDeskCb}
                             onTrainClerkSpecial={trainClerkSpecialCb}
                             highlightMissingDoc={gameMode === 'tutorial' && tutorialStep === 4}
+                            progressTransitionMs={speed === 0 ? 0 : (speed === 1 ? 950 : 330)}
                           />
                         );
                       })}
