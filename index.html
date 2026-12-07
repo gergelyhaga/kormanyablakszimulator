@@ -3745,7 +3745,12 @@
                             Oklevél száma: {diploma.serial}
                           </div>
                         </div>
-                        <AltCoatOfArmsIcon className="w-8 h-14 sm:w-9 sm:h-16 shrink-0" />
+                        <img
+                          src="logo.svg"
+                          alt="Kormányablak Szimulátor logó"
+                          className="w-14 h-12 sm:w-16 sm:h-14 object-contain shrink-0"
+                          aria-hidden="true"
+                        />
                       </div>
 
                       <div className="text-center space-y-2">
@@ -15265,48 +15270,6 @@
                 onChangeHolderName={changeDiplomaHolderNameCb}
                 onDownloadPng={downloadDiplomaPngCb}
                 onDownloadPdf={downloadDiplomaPdfCb}
-                onOpenAchievements={openAchievementsFromDiplomaCb}
-                canStartCareer={false}
-              />
-              {renderCareerFinaleModal()}
-              <PrivacyCookieModal
-                isOpen={privacyModalOpen}
-                onClose={closePrivacyModalCb}
-              />
-              <CitizenPassportModal
-                isOpen={passportModalOpen}
-                passport={citizenPassport}
-                onClose={closePassportModalCb}
-                onChangeHolderName={changePassportHolderNameCb}
-                onExportJson={handleExportPassportJsonCb}
-                onTriggerImport={triggerPassportImportCb}
-              />
-              <RatingTerminalModal
-                data={ratingTerminalData}
-                reputation={simState.reputation}
-                officeClosed={simState.time >= setupConfig.closeHour * 3600}
-                onClose={closeRatingTerminalCb}
-                onSubmitRating={submitOfficeRatingCb}
-                onOpenPassport={openPassportFromRatingCb}
-                onNextTicket={openNextTicketFromRatingCb}
-                onExitToMenu={confirmExitToMenuCb}
-              />
-              {renderEnglishEasterEggModal()}
-            </div>
-          );
-        }
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(
-          <>
-            <App />
-            <MobileLongPressTooltip />
-          </>
-        );
-    </script>
-</body>
-</html>
-            onDownloadPdf={downloadDiplomaPdfCb}
                 onOpenAchievements={openAchievementsFromDiplomaCb}
                 canStartCareer={false}
               />
