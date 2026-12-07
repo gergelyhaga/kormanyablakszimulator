@@ -1158,11 +1158,12 @@
         const ALL_REGIONS = RAW_OFFICES_BY_REGION.map(g => g.region);
 
         const ICON_GUIDE_ITEMS = [
+          { icon: "fa-gauge-high", color: "text-mo-blue", title: "Idővezérlés (⏸ • 15× • 60×)", desc: "3 sebességfokozat: ⏸ Szünet, 15× lassított / taktikai áttekintés, valamint 60× fő játéktempó (erre hangolva — 1 valós mp = 1 játékperc)." },
           { icon: "fa-coins", color: "text-amber-500", title: "Hivatali Költségvetés (Ft)", desc: "Az aktuális likvid egyenleg. Ebből fizeti a napi munkabéreket, az új ablakokat, a javításokat és a kávét." },
           { icon: "fa-face-smile", color: "text-emerald-600", title: "Elégedettségi Index (%)", desc: "Az állampolgárok elégedettsége. 85% felett +15% állami jutalék jár minden lezárt ügyirat után!" },
           { icon: "fa-people-group", color: "text-amber-600", title: "Forgalmi Hullám Jelző", desc: "Mutatja a váróterem aktuális terhelését (Csendes, Átlagos, Torlódási hullám, vagy Beérkezett a távolsági busz)." },
           { icon: "fa-server", color: "text-mo-blue", title: "KEK KH Központi Szerver", desc: "Zölden online. Ha pirosan villog (HIBA!), kattintson rá a szerver azonnali újraindításához!" },
-          { icon: "fa-mug-hot", color: "text-amber-700", title: "Hivatali Kávészünet és Gyakornok", desc: "12 000 Ft-ért 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A 3. naptól feloldható Hivatali Gyakornok roham esetén magától, mindössze 4 500 Ft-ért főzi le." },
+          { icon: "fa-mug-hot", color: "text-amber-700", title: "Hivatali Kávészünet és Gyakornok", desc: "12 000 Ft-ért 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A 4. naptól a munkanap végén feloldható Hivatali Gyakornok roham esetén magától, mindössze 4 500 Ft-ért főzi le." },
           { icon: "fa-bell", color: "text-mo-blue", title: "Értesítési Napló", desc: "Minden hivatali esemény, ügyfélpanasz és rendszerüzenet ide kerül, hogy ne takarja ki a munkaterületet." },
           { icon: "fa-bars", color: "text-slate-700", title: "Hivatali Menü", desc: "Innen érhető el a mentés/betöltés (.json), a hang, az akadálymentesített nézet, az ikon-segédlet és a kilépés." },
           { icon: "fa-shield-halved", color: "text-mo-blue", title: "Hivatali Őrszolgálat", desc: "Megvédi a munkaállomásokat a randalírozó, türelmetlen ügyfelek okozta rongálástól." },
@@ -1207,9 +1208,9 @@
                 badge: "1. Lépés",
                 text: "A kezdéshez kattints a bal felső sarokban (mobilon a fejlécben) található kék BEJELENTKEZÉS gombra — vagy használd alul a BEJELENTKEZÉS ÉS INDÍTÁS gombot! A felugró szimulált beléptető nem kér valódi adatot, viszont két vicces módon is átjuthatsz rajta:",
                 bullets: [
-                  { icon: "fa-qrcode", label: "DÁP mobilalkalmazás (gyors belépés):", detail: "Egy kattintásra előugrik a stilizált QR-kód, amelyet a beépített virtuális kéz másodpercek alatt automatikusan beolvas helyetted." },
+                  { icon: "fa-qrcode", label: "DÁP mobilalkalmazás:", detail: "Egy kattintásra előugrik a stilizált QR-kód, amelyet a beépített virtuális kéz másodpercek alatt automatikusan beolvas helyetted." },
                   { icon: "fa-shield-halved", label: "Ügyfélkapu+ minijáték (kihívás):", detail: "Ha szereted az adrenalint, az alulról felbukkanó telefonról kell beírnod a gyorsan lejáró 6 jegyű kódokat — vigyázat, korlátozott próbálkozásod van!" },
-                  { icon: "fa-forward", label: "Visszatérő vezetőknek Gyors belépés:", detail: "A beléptető alsó részén diszkrét „Gyors belépés / Átugrás” gomb is vár, ha többször indítod újra a munkát." }
+                  { icon: "fa-clock-rotate-left", label: "Aktív böngésző-munkamenet:", detail: "Egyszer elég bejelentkezned: amíg nyitva hagyod a böngészőt, nem kér újra DÁP/Ügyfélkapu+ belépést (bármikor kijelentkezhetsz)." }
                 ],
                 tip: "Mindkét belépési mód ugyanabba a játékmód-választóba vezet — semmit nem veszítesz, ha az egyik után kipróbálod a másikat is!"
               },
@@ -1221,7 +1222,7 @@
                 badge: "2. Lépés • Ajánlott",
                 text: "Azonnal a módválasztó tetején az első fő kártya a Hivatalvezetői Betanulás — kezdőként mindenképp ezzel indulj, mert rövid, üresjárat nélküli és rengeteg jutalmat ad:",
                 bullets: [
-                  { icon: "fa-feather-pointed", label: "Oktatási Központ élő mentorral:", detail: "2 pörgős, mindössze 13:00–14:00-ig tartó gyakorló műszak alatt 11 interaktív feladatot oldasz meg — kipróbálod a 15× alap és a 60× gyorsított tempót, a kávéfőzést, a szerver-újraindítást, a hiánypótlást és a nap végi fejlesztéseket." },
+                  { icon: "fa-feather-pointed", label: "Oktatási Központ élő mentorral:", detail: "2 pörgős, mindössze 13:00–14:00-ig tartó gyakorló műszak alatt 11 interaktív feladatot oldasz meg — kipróbálod a 3 sebességfokozatot (⏸ Szünet, 15× lassított, 60× fő tempó), a kávéfőzést, a szerver-újraindítást, a hiánypótlást és a nap végi fejlesztéseket." },
                   { icon: "fa-scroll", label: "Névre szóló Oklevél és Kitüntetés:", detail: "A képzés végén megkapod az Okleveles Hivatalvezető kitüntetést és a személyre szabható, nagy felbontású PNG/PDF-ben letölthető Hivatalvezetői Oklevelet, ahonnan egy kattintással léphetsz tovább a Karrier módba!" }
                 ]
               },
@@ -1254,11 +1255,11 @@
                 iconColor: "text-mo-blue",
                 borderClass: "border-l-mo-blue",
                 badge: "Belépés & Módok",
-                text: "A főoldali BEJELENTKEZÉS gomb a Központi Azonosítási Ügynök szimulált beléptetőjén vezet keresztül. Sikeres azonosítás után először a három fő játékmód jelenik meg prioritási sorrendben, alattuk pedig a két kisebb kiegészítő mód választható.",
+                text: "A főoldali BEJELENTKEZÉS gomb a Központi Azonosítási Ügynök szimulált beléptetőjén vezet keresztül. Sikeres azonosítás után a böngésző nyitva tartása alatt aktív marad a munkamenet (sessionStorage), így nem kell újból bejelentkeznie; a gomb ekkor már JÁTÉKMÓDOK felirattal közvetlenül a módválasztót nyitja.",
                 bullets: [
-                  { icon: "fa-qrcode", label: "DÁP mobilalkalmazás és Gyors belépés:", detail: "Egy kattintással megnyitja a stilizált QR-kódot, amelyet egy virtuális kéz automatikusan beolvas; visszatérőként a diszkrét „Gyors belépés / Átugrás” gomb is azonnal továbbenged." },
+                  { icon: "fa-qrcode", label: "DÁP mobilalkalmazás:", detail: "Egy kattintással megnyitja a stilizált QR-kódot, amelyet egy virtuális kéz automatikusan beolvas; az aktív munkamenet bármikor lezárható a „Kijelentkezés” gombbal." },
                   { icon: "fa-shield-halved", label: "Ügyfélkapu+ alternatíva:", detail: "Pörgős kétfaktoros minijáték — egy alulról felbukkanó telefonról kell beírnia az időre cserélődő 6 jegyű kódokat; ha túl sokszor lejár, a belépés sikertelenül megszakad." },
-                  { icon: "fa-graduation-cap", label: "1. Fő mód — Hivatalvezetői Betanulás (Tutorial):", detail: "Az Oktatási Központ két üresjárat nélküli, pörgős 13:00–14:00-s gyakorló műszakon át vezeti végig — kötelező interaktív feladatokkal a vezérlőkön, a 15×/60× sebességváltón és a nap végi beruházásokon is (180 000 Ft induló tőkével)." },
+                  { icon: "fa-graduation-cap", label: "1. Fő mód — Hivatalvezetői Betanulás (Tutorial):", detail: "Az Oktatási Központ két üresjárat nélküli, pörgős 13:00–14:00-s gyakorló műszakon át vezeti végig — kötelező interaktív feladatokkal a vezérlőkön, a 3 sebességfokozaton (⏸ / 15× / 60×) és a nap végi beruházásokon is (180 000 Ft induló tőkével)." },
                   { icon: "fa-briefcase", label: "2. Fő mód — Hivatalvezetői Karrier:", detail: "A játék gerince: helyszínfüggő induló tőke (55–80 000 Ft), napi rezsi, automatikus mentés, valós gazdálkodás, 4 pontos Országos Mintahivatal cél (utána Végtelen mód) a 322 hazai Kormányablak bármelyikében." },
                   { icon: "fa-ticket", label: "3. Fő mód — Állampolgári Vizit:", detail: "Teljes látogatói élmény sorszámkiadó Kioszkkal, E-Időponttal, várótermi minieseményekkel, 3 lépcsős ügyintézési láncokkal, gyűjthető Útlevél-pecsétekkel és kilépő értékelő terminállal." },
                   { icon: "fa-sliders", label: "Kiegészítő módok (Sandbox & Hivatalnok):", detail: "A Rendkívüli Hatáskör (korlátlan teszthomokozó) és az Ügyintézői Szolgálat (08:00–12:00-s pultos minijáték az 1. ablaknál) kiegészítő extraként választhatók." }
@@ -1304,11 +1305,11 @@
                 iconColor: "text-amber-600",
                 borderClass: "border-l-amber-500",
                 badge: "Ügyfélforgalom",
-                text: "Karrier módban az első két munkanap tudatosan szelídebb forgalommal indul; a 3. naptól érkeznek az első torlódások, a 4. naptól pedig a távolsági busz-mikrorohamok is beindulnak. A 15× normál és a 60× gyorsítás pontosan ugyanannyi ügyfelet generál, mint az 1× sebesség.",
+                text: "Karrier módban az első két munkanap tudatosan szelídebb forgalommal indul; a 3. naptól érkeznek az első torlódások, a 4. naptól pedig a távolsági busz-mikrorohamok is beindulnak. A teljes szimuláció 3 sebességfokozattal (⏸ Szünet, 15× lassított, 60× fő tempó) fut, és a 60× tempóra van hangolva (1 valós mp = 1 játékperc).",
                 bullets: [
                   { icon: "fa-wave-square", label: "5 forgalmi hullám:", detail: "Ebédidő / Átmeneti szünet (0.2x), Csendes ügymenet (0.45x), Átlagos forgalom (1.0x), Torlódási hullám (1.85x) és Távolsági busz (2.25x)." },
                   { icon: "fa-clock", label: "Műszakarányos napszakos ritmus:", detail: "Bármely nyitvatartásnál (pl. 8–13, 11–16 vagy 8–16) azonos arányú a terhelés: nyitás elején +15%, egyenletes délelőtt/kora szakasz, a műszak közepén +25% csúcs, majd zárás felé -10% és -25% lecsengés." },
-                  { icon: "fa-calendar-check", label: "E-Időpontos ügyfelek (E-xxx):", detail: "Előre foglalva a sor elejére ugranak és +35% illetéket fizetnek, viszont rövidebb a türelmük (11 p); két E-xxx behívása után a rendszer garantáltan behív egy sima sorszámot is." },
+                  { icon: "fa-calendar-check", label: "E-Időpontos ügyfelek (E-xxx):", detail: "Előre foglalva a sor elejére ugranak és +35% illetéket fizetnek, viszont rövidebb a türelmük (13 p); két E-xxx behívása után a rendszer garantáltan behív egy sima sorszámot is." },
                   { icon: "fa-file-circle-question", label: "Hiányzó melléklet döntés:", detail: "A pultnál választhat a Helyszíni segítség (+1 500 Ft és +2% Karrier / +3% Betanulás elégedettség, extra idővel) vagy az azonnali Elküldés (üres ablak, elégedettség-csökkenés) között." },
                   { icon: "fa-bolt", label: "Morgolódó és agresszív ügyfelek:", detail: "Ha sokáig várnak, vicces buborékban jelzik a Kijelzőn; aki megunja, távozik, a villám-jelű randalírozók pedig Őrség hiányában károsítják a terminált." }
                 ]
@@ -1399,7 +1400,7 @@
                 text: "A fő módok mellett két kiegészítő játékmód ad extra kikapcsolódást vagy kísérletezési lehetőséget a módválasztó alsó részén:",
                 bullets: [
                   { icon: "fa-infinity", label: "Rendkívüli Hatáskör (Sandbox):", detail: "Korlátlan keret (∞ Ft), azonnal feloldott ügykörök és K-9xx szakrendszerek, kézzel állítható forgalmi hullám és szorzó (0x–4x), valamint +5 Ügyfél és +1 Különleges tesztgombok." },
-                  { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött: egységes színezésű irat- és konfliktuskártyáknál valóban figyelni kell a 2026. 12. 07. referencia-dátumot és a részleteket, szünet (⏸) alatt pedig nem kezelhető ügy!" },
+                  { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött 3 sebességfokozattal (⏸ Szünet, 30× lassított, 60× fő tempó): egységes színezésű irat- és konfliktuskártyáknál valóban figyelni kell a 2026. 12. 07. referencia-dátumot és a részleteket, szünet (⏸) alatt pedig nem kezelhető ügy!" },
                   { icon: "fa-bolt", label: "Energia, fáradtság és Termoszkávé:", detail: "20% energia alatt fáradtság (-25% jutalék), 0%-nál pedig kényszer-kávészünet (+5 perc +50% energia termoszkávéval) lép életbe a pultnál." }
                 ]
               },
@@ -1429,7 +1430,7 @@
                 text: "A szimulátor asztali monitoron és okostelefonon is kényelmesen játszható — mobilon tudatosan szétválasztottuk a kattintható gombokat és a szöveges mutatókat.",
                 bullets: [
                   { icon: "fa-mobile", label: "Telefonos felépítés:", detail: "Mobilon alul fülek váltanak a Kijelző (TV + várakozók), az Ablakok (Pultom) és aktív ügy esetén a Sorszám között; az Eszközök gomb csak akkor jelenik meg, ha valóban van elérhető eszköz." },
-                  { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (15× normál / 60× gyorsítás, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Harang, Menü) látszanak; a kék sávban a nap, pénz, elégedettség, szöveges forgalmi hullám és a várakozók száma szerepel." },
+                  { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (⏸ Szünet / 15× lassított / 60× fő tempó, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Harang, Menü) látszanak; a kék sávban a nap, pénz, elégedettség, szöveges forgalmi hullám és a várakozók száma szerepel." },
                   { icon: "fa-hand-pointer", label: "Hosszú nyomás (Mobilon):", detail: "Érintőképernyőn tartsa kb. fél másodpercig az ujját bármely tulajdonságon (pl. Gyorsgépelő), ablak-szintjelzőn vagy kék sávbeli mutatón, és sötét információs buborékban jelenik meg a magyarázat." },
                   { icon: "fa-floppy-disk", label: "Automatikus mentés és v4 .json csomag:", detail: "Karrier módban automatikus mentés (autosave) védi az állást, a teljes v4 .json export pedig az oklevelet, a 11 kitüntetést és az Útlevelet is menti; a játék sütimentes és akadálymentesített." }
                 ],
@@ -1575,23 +1576,23 @@
             ]
           },
           {
-            title: "Csúcsforgalom-kezelés: Hullámok, Szakvizsga és a 60× gyorsítás",
+            title: "Csúcsforgalom-kezelés: Hullámok, Szakvizsga és a 60× fő tempó",
             category: "GÉPJÁRMŰ ÜGYINTÉZÉS",
-            desc: "Tanuld meg olvasni a forgalmi hullámokat, gyorsítsd az ablakokat Szakvizsgával, és használd bátran a 60× gyorsítást!",
+            desc: "Tanuld meg olvasni a forgalmi hullámokat, gyorsítsd az ablakokat Szakvizsgával, és használd a 3 sebességfokozatot!",
             body: "Amikor beindulnak a nagy átfutású ügykörök — mint a 7. naptól elérhető GÉPJÁRMŰ ÜGYINTÉZÉS (85 000 Ft, akár 6 200 Ft átírási illetékkel) —, már nem elég két lassú pulttal várni a távolsági buszt: profi forgalomkezelésre van szükség.",
             icon: "fa-car",
             color: "from-indigo-700 to-mo-blue-dark",
             sections: [
               {
-                heading: "1. Az 5 forgalmi hullám és a fair 60× gyorsítás",
+                heading: "1. Az 5 forgalmi hullám és a 60× fő játéktempó",
                 icon: "fa-people-group",
                 iconColor: "text-indigo-700",
                 borderClass: "border-l-indigo-600",
                 badge: "Forgalom",
-                text: "A felső sávban (mobilon a kék sávban) folyamatosan látszik a várótermet terhelő hullám — érdemes hozzá igazítani a sebességet:",
+                text: "A felső sávban (mobilon a kék sávban) folyamatosan látszik a várótermet terhelő hullám — a játék a 60× tempóra van hangolva, de bármikor visszalassíthatsz:",
                 bullets: [
                   { icon: "fa-bus", label: "0.2× szünettől 2.25× Távolsági buszig:", detail: "Az első két nap bemelegítő forgalma után a 3. naptól Torlódási hullám (1.85×), a 4. naptól pedig Távolsági busz (2.25×) is befuthat; a műszak közepén pedig alapból +25%-os a forgalmi csúcs." },
-                  { icon: "fa-forward-fast", label: "Korrekt 15× normál és 60× gyorsítás:", detail: "Ha 1×, 15× vagy 60× sebességre kapcsolsz, pontosan ugyanannyi ügyfél érkezik játékidő-arányosan, csupán gyorsabban pörögnek a percek." }
+                  { icon: "fa-forward-fast", label: "3 sebességfokozat (⏸ • 15× • 60×):", detail: "A 60× az alap játéktempó (1 valós mp = 1 játékperc); a 15× a taktikai lassítás, a ⏸ pedig a szünet — minden fokozat pontosan ugyanannyi ügyfelet hoz játékidő-arányosan." }
                 ]
               },
               {
@@ -1659,7 +1660,7 @@
                 text: "Válassz kedved és tapasztalatod szerint — minden fő módban ugyanaz a 322 valós hazai Kormányablak választható:",
                 bullets: [
                   { icon: "fa-graduation-cap", label: "1. Hivatalvezetői Betanulás (Tutorial):", detail: "Az Oktatási Központ baglya 2 pörgős, üresjárat nélküli (13:00–14:00) műszakon és 11 kötelező gyakorlati feladaton vezet végig, a végén névre szóló PNG/PDF Oklevéllel és kitüntetéssel!" },
-                  { icon: "fa-briefcase", label: "2. Hivatalvezetői Karrier:", detail: "A fő stratégiai kampány 65 000 Ft induló tőkével, 2 ablakkal, organikus bővítésekkel, K-9xx rendszerekkel és napi miniszteri rendeletekkel." },
+                  { icon: "fa-briefcase", label: "2. Hivatalvezetői Karrier:", detail: "A fő stratégiai kampány városkategóriától függő 55–80 000 Ft induló tőkével, 2 ablakkal, organikus bővítésekkel, K-9xx rendszerekkel, napi miniszteri rendeletekkel és Országos Mintahivatal főcéllal." },
                   { icon: "fa-ticket", label: "3. Állampolgári Vizit:", detail: "Sorszámkiadó Kioszk, E-Időpont, 3 lépcsős küldetésláncok, Útlevél-pecsétek és kijárati értékelő terminál." },
                   { icon: "fa-sliders", label: "Kiegészítő módok:", detail: "Rendkívüli Hatáskör (korlátlan keretes Sandbox +5 ügyfél gombbal) és Ügyintézői Szolgálat (08:00–12:00-s iratellenőrző és pecsételő minijáték az 1. ablaknál)." }
                 ]
@@ -1722,7 +1723,7 @@
                 text: "A 2. naptól véletlenszerűen életbe léphet Lejárt okmányok hete (+15% okmány-illeték), Hőhullám (-15% ügyféltürelem), ÁSZ Központi Ellenőrzés (85%+ elégedettségnél +25 000 Ft jutalom, 60% alatt 18 000 Ft bírság!) vagy Éjszakai KEK KH frissítés.",
                 bullets: [
                   { icon: "fa-mobile-screen-button", label: "Telefonos hosszú nyomás (Long-Press):", detail: "Mobilon tartsd kb. fél másodpercig az ujjadat bármelyik tulajdonságjelvényen, ablak-szinten vagy felső kék sávbeli mutatón, hogy megjelenjen a részletes magyarázat — pontosan úgy, ahogy gépen egérrel!" },
-                  { icon: "fa-trophy", label: "10 Hivatali Kitüntetés:", detail: "A bal szürke menüből bármikor megnézheted és gyűjtheted a 10 mérföldkövet (köztük az Okleveles Hivatalvezetőt is)." }
+                  { icon: "fa-trophy", label: "11 Hivatali Kitüntetés:", detail: "A bal szürke menüből bármikor megnézheted és gyűjtheted a 11 mérföldkövet (köztük az Okleveles Hivatalvezetőt és az Országos Mintahivatalt is)." }
                 ]
               }
             ]
@@ -2320,10 +2321,10 @@
             lessonNum: 3,
             totalLessons: 11,
             target: 'speed1',
-            title: "3. GYAKORLAT — IDŐVEZÉRLÉS: FOLYTATÁS (▶ 15×)",
-            task: "Az idő megállt! Most indítsa újra a műszakot a Normál játéktempó (▶ 15×) gombbal!",
-            detail: "A ▶ 15× gomb kényelmes normál tempóra állítja vissza az ügyintézést — míg az 1× a valós idejű nézet, ideális nyugodt áttekintéshez.",
-            waitingLabel: "Kattintson a ▶ 15× Normál gombra"
+            title: "3. GYAKORLAT — IDŐVEZÉRLÉS: LASSÍTOTT TEMPÓ (▶ 15×)",
+            task: "Az idő megállt! Most indítsa újra a műszakot a Lassított / Taktikai tempó (▶ 15×) gombbal!",
+            detail: "A játék 3 sebességfokozattal működik: Szünet (⏸), Lassított / Taktikai tempó (▶ 15× — áttekintéshez, hiánypótláshoz) és a fő játéktempó (⏩ 60×, amire a szimuláció hangolva van).",
+            waitingLabel: "Kattintson a ▶ 15× gombra"
           },
           {
             id: 'coffee_boost',
@@ -2356,10 +2357,10 @@
             lessonNum: 6,
             totalLessons: 11,
             target: 'speed60',
-            title: "6. GYAKORLAT — 60× GYORSÍTÁS ÉS 1. MŰSZAK ZÁRÁSA (14:00)",
-            task: "Próbálja ki a gyorsítást! Kattintson a felső sávban a ⏩ (60x) gombra, hogy üresjárat nélkül elérje a 14:00-s zárást!",
-            detail: "A ⏩ gombbal pillanatok alatt pörgetheti a műszakot. Figyelje, ahogy az ablakok sorra lezárják az ügyeket és gyűlik a tőke a nap végi fejlesztésekhez!",
-            waitingLabel: "Kötelező kattintás: ⏩ (60x) gomb"
+            title: "6. GYAKORLAT — 60× FŐ JÁTÉKTEMPÓ ÉS 1. MŰSZAK ZÁRÁSA (14:00)",
+            task: "Kapcsoljon át a fő tempóra! Kattintson a felső sávban a ⏩ 60× gombra, hogy megkezdje az 1. műszak lezárását (14:00)!",
+            detail: "A teljes Kormányablak Szimulátor erre a 60× fő tempóra (1 valós másodperc = 1 játékperc) van hangolva és optimalizálva. Figyelje, ahogy az ablakok sorra lezárják az ügyeket és gyűlik a tőke!",
+            waitingLabel: "Kötelező kattintás: ⏩ 60× gomb"
           },
           {
             id: 'day1_wrapping_up',
@@ -2369,8 +2370,8 @@
             totalLessons: 11,
             target: 'speed60_if_slow',
             title: "6. GYAKORLAT — 1. MŰSZAK LEZÁRÁSA FOLYAMATBAN (14:00)",
-            task: "Szuper! A gyorsítás aktív — másodperceken belül eléri a 14:00-s zárórát, és megnyílik a Nap Végi Fejlesztési Irányítópult!",
-            detail: "Az 1. műszak végén megérkezik az első miniszteri rendelet egy új Állami Ügykör-engedéllyel. Ha lelassított, kattintson újra a ⏩ gombra!",
+            task: "Szuper! A 60× fő tempó aktív — hamarosan eléri a 14:00-s zárórát, és megnyílik a Nap Végi Fejlesztési Irányítópult!",
+            detail: "Az 1. műszak végén megérkezik az első miniszteri rendelet egy új Állami Ügykör-engedéllyel. Ha lelassított, kattintson újra a ⏩ 60× gombra!",
             waitingLabel: "Műszak pörgetése 14:00-ig..."
           },
           {
@@ -2448,10 +2449,10 @@
             lessonNum: 11,
             totalLessons: 11,
             target: 'speed60',
-            title: "11. GYAKORLAT — E-IDŐPONT (+35%) ÉS ZÁRÓ MŰSZAK GYORSÍTÁSA",
-            task: "Megérkezett egy E-xxx elsőbbségi ügyfél (+35% illeték)! Kattintson ismét a ⏩ (60x) gombra a 2. műszak lezárásához (14:00)!",
-            detail: "A kék E-xxx időpontos ügyfelek a sor elejére kerülnek és kiemelt illetéket hoznak. A 14:00-s zárás után megkapja a Hivatalvezetői Betanulás oklevelét, és belevághat a Karrierbe (4 pontos Országos Mintahivatal cél + utána Végtelen mód)!",
-            waitingLabel: "Kattintson a ⏩ (60x) gombra a záráshoz"
+            title: "11. GYAKORLAT — E-IDŐPONT (+35%) ÉS ZÁRÓ MŰSZAK (60×)",
+            task: "Megérkezett egy E-xxx elsőbbségi ügyfél (+35% illeték)! Kattintson ismét a ⏩ 60× gombra a 2. műszak lezárásához (14:00)!",
+            detail: "A kék E-xxx időpontos ügyfelek a sor elejére kerülnek és kiemelt illetéket hoznak. A 60× fő tempón (1 valós mp = 1 játékperc) elért 14:00-s zárás után megkapja a Hivatalvezetői Betanulás oklevelét, és belevághat a Karrierbe (4 pontos Országos Mintahivatal cél + utána Végtelen mód)!",
+            waitingLabel: "Kattintson a ⏩ 60× gombra a záráshoz"
           },
           {
             id: 'day2_wrapping_up',
@@ -2462,7 +2463,7 @@
             target: 'speed60_if_slow',
             title: "11. GYAKORLAT — ZÁRÓ MŰSZAK LEZÁRÁSA FOLYAMATBAN (14:00)",
             task: "Fantasztikus! Figyelje az E-xxx ügyfél kiszolgálását és az új fejlesztések munkáját — másodperceken belül 14:00 és megkapja az oklevelét!",
-            detail: "Ha visszalassított, kattintson újra a ⏩ (60x) gombra a gyors záráshoz.",
+            detail: "Ha visszalassított, kattintson újra a ⏩ 60× gombra a fő játéktempóhoz (60×).",
             waitingLabel: "Záró műszak pörgetése 14:00-ig..."
           }
         ];
@@ -2529,7 +2530,7 @@
         };
 
         const CAREER_AUTOSAVE_KEY = 'kormanyablak_career_autosave_v1';
-        const KAU_SEEN_KEY = 'kormanyablak_kau_seen_v1';
+        const KAU_SESSION_KEY = 'kormanyablak_kau_session_v1';
 
         const loadCareerAutosave = () => {
           try {
@@ -2559,12 +2560,34 @@
           try { localStorage.removeItem(CAREER_AUTOSAVE_KEY); } catch (err) {}
         };
 
-        const hasSeenKauAuth = () => {
-          try { return localStorage.getItem(KAU_SEEN_KEY) === '1'; } catch (err) { return false; }
+        const loadKauSession = () => {
+          try {
+            const raw = sessionStorage.getItem(KAU_SESSION_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || !parsed.authenticated) return null;
+            return {
+              authenticated: true,
+              method: parsed.method === 'ukp' ? 'ukp' : 'dap',
+              loggedInAt: parsed.loggedInAt || null
+            };
+          } catch (err) {
+            return null;
+          }
         };
 
-        const markKauAuthSeen = () => {
-          try { localStorage.setItem(KAU_SEEN_KEY, '1'); } catch (err) {}
+        const saveKauSession = (method = 'dap') => {
+          const session = {
+            authenticated: true,
+            method: method === 'ukp' ? 'ukp' : 'dap',
+            loggedInAt: new Date().toISOString()
+          };
+          try { sessionStorage.setItem(KAU_SESSION_KEY, JSON.stringify(session)); } catch (err) {}
+          return session;
+        };
+
+        const clearKauSession = () => {
+          try { sessionStorage.removeItem(KAU_SESSION_KEY); } catch (err) {}
         };
 
         const formatTime = (seconds) => {
@@ -2869,7 +2892,7 @@
           let alertWaitTone = false;
           if (!isGraduation && step) {
             if ((step.id === 'day1_wrapping_up' || step.id === 'day2_wrapping_up') && speed !== 60) {
-              dynamicWaitLabel = 'Állítsa vissza: kattintson a ⏩ (60x) gombra!';
+              dynamicWaitLabel = 'Állítsa vissza: kattintson a ⏩ 60× gombra!';
               alertWaitTone = true;
             } else if (step.id === 'server_outage') {
               dynamicWaitLabel = serverOffline
@@ -2962,10 +2985,10 @@
                     <div className="flex flex-wrap gap-1.5 text-[10px] sm:text-[11px] font-bold">
                       {[
                         'Napló & Menü',
-                        'Szünet & Normál sebesség',
+                        'Szünet & 15× Lassított tempó',
                         'Presszókávé (+40%)',
                         'Hiánypótlás',
-                        '60× Gyorsítás',
+                        '60× Fő tempó',
                         'Ügykör-engedély',
                         'Ablak Szakvizsga',
                         'Háttérszolgálat (Őr/IT)',
@@ -4468,7 +4491,8 @@
             const nc = nq[i];
             if (pc.id !== nc.id) return false;
             if ((pc.waitTime / Math.max(1, pc.maxPatience) > 0.75) !== (nc.waitTime / Math.max(1, nc.maxPatience) > 0.75)) return false;
-            if (Math.floor(pc.waitTime / 60) !== Math.floor(nc.waitTime / 60)) return false;
+            const waitBucket = nc.isPlayerTicket ? 60 : 300;
+            if (Math.floor(pc.waitTime / waitBucket) !== Math.floor(nc.waitTime / waitBucket)) return false;
             if (pc.grumbleText !== nc.grumbleText) return false;
           }
           if (pq.length > MAX_VISIBLE_QUEUE_PILLS) {
@@ -4980,7 +5004,7 @@
           return code;
         };
 
-        const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onOpenPrivacy, onScanSuccessSound, canQuickSkip = false }) => {
+        const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onOpenPrivacy, onScanSuccessSound }) => {
           const [phase, setPhase] = useState('redirect_in');
           const [authMethod, setAuthMethod] = useState('dap');
           const [scanStage, setScanStage] = useState(0);
@@ -5179,15 +5203,6 @@
                         >
                           Súgó
                         </button>
-                        {canQuickSkip && (
-                          <button
-                            type="button"
-                            onClick={() => onAuthComplete('quick')}
-                            className="text-xs font-bold text-slate-500 hover:text-indigo-700 underline underline-offset-2 transition-colors"
-                          >
-                            Gyors belépés / Átugrás →
-                          </button>
-                        )}
                       </div>
                     </div>
 
@@ -5594,16 +5609,6 @@
                         </p>
                       </div>
                     </div>
-
-                    <div className="flex justify-end pt-0.5">
-                      <button
-                        type="button"
-                        onClick={() => onAuthComplete('quick')}
-                        className="text-[11px] font-bold text-slate-500 hover:text-indigo-700 underline underline-offset-2 transition-colors"
-                      >
-                        Gyors belépés / Átugrás →
-                      </button>
-                    </div>
                   </div>
                 </div>
               </main>
@@ -5659,7 +5664,10 @@
                       <span>2. Helyi adattárolás a saját böngészőjében és .json fájlokban</span>
                     </div>
                     <p>
-                      A játék közben keletkező adatok — így a napi ügyintézési és pénzügyi mutatók, az automatikus Karrier-mentés (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_autosave_v1</code>), a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), a Hivatalvezetői Oklevél adatai (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_diploma_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), a helyi hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>), a gyors belépési állapot (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_seen_v1</code>), valamint a felületi beállítások — <strong>kizárólag az Ön kényelmét és a haladás megjelenítését szolgálják</strong> a saját böngészője helyi tárhelyén (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>).
+                      A játék közben keletkező tartós adatok — így a napi ügyintézési és pénzügyi mutatók, az automatikus Karrier-mentés (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_autosave_v1</code>), a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), a Hivatalvezetői Oklevél adatai (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_diploma_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), valamint a helyi hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>) — <strong>kizárólag az Ön kényelmét és a haladás megjelenítését szolgálják</strong> a saját böngészője helyi tárhelyén (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>).
+                    </p>
+                    <p>
+                      A szimulált KAÜ-bejelentkezés (DÁP / Ügyfélkapu+) aktív állapota (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_session_v1</code>) kizárólag az ideiglenes munkamenet-tárhelyen (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) tárolódik, így amíg nyitva hagyja a böngészőt, nem kell újból végigcsinálnia a belépést; a munkamenet a böngészőlap vagy böngésző bezárásakor — illetve a „Kijelentkezés” gombbal — automatikusan törlődik.
                     </p>
                     <p>
                       Az Ön által kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok szintén kizárólag az Ön eszközén maradnak, azokra az üzemeltetőnek semmilyen rálátása nincs.
@@ -5736,7 +5744,7 @@
                       <span>4. Szimulációs jelleg és teljes adattörlés</span>
                     </div>
                     <p>
-                      A beépített KAÜ / DÁP bejelentkezés és az Állampolgári Útlevél kizárólag szimuláció: valódi személyazonosítás vagy hivatalos adatkezelés nem történik. A böngészőben tárolt adatokat bármikor véglegesen törölheti a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>) kiürítésével, vagy privát/inkognitó módban játszva.
+                      A beépített KAÜ / DÁP bejelentkezés és az Állampolgári Útlevél kizárólag szimuláció: valódi személyazonosítás vagy hivatalos adatkezelés nem történik. A böngészőben tárolt adatokat bármikor véglegesen törölheti a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code> és <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) kiürítésével, vagy privát/inkognitó módban játszva.
                     </p>
                   </div>
 
@@ -5745,16 +5753,6 @@
                     <span>
                       Megjegyzés: a játékban lefőzött hivatali kávé kizárólag digitális, így valódi koffeint és kalóriát nem tartalmaz — az ügyfelek türelmét viszont így is csak ez menti meg, ráadásul még sorszámot sem kell húznia ahhoz, hogy elolvassa ezt a tájékoztatót!
                     </span>
-                  </div>
-
-                  <div className="bg-white border-2 border-slate-200 rounded-lg p-5 flex flex-col items-center justify-center text-center space-y-2 shadow-sm">
-                    <AltCoatOfArmsIcon className="w-36 sm:w-44 h-auto block shrink-0" />
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-mo-blue">
-                      Kormányablak Szimulátor • Hivatalos Alternatív Címer
-                    </div>
-                    <div className="text-[10px] text-slate-500">
-                      A tájékoztató eredetiségét a dossziékoronás csigás címer hitelesíti.
-                    </div>
                   </div>
                 </div>
 
@@ -5982,7 +5980,9 @@
           const [portalSearch, setPortalSearch] = useState('');
           const [selectedNewsArticle, setSelectedNewsArticle] = useState(null);
           const [loginModalOpen, setLoginModalOpen] = useState(false);
-          const [lastAuthMethod, setLastAuthMethod] = useState('dap');
+          const [kauSession, setKauSession] = useState(() => loadKauSession());
+          const isKauAuthenticated = Boolean(kauSession && kauSession.authenticated);
+          const lastAuthMethod = kauSession?.method || 'dap';
           const [englishModalOpen, setEnglishModalOpen] = useState(false);
           const [easterEggLang, setEasterEggLang] = useState('EN');
 
@@ -6143,6 +6143,7 @@
           const actionsRef = useRef({});
           const escapeStateRef = useRef({});
           const speedRef = useRef(speed);
+          const lastChimeAtRef = useRef(0);
           const gameModeRef = useRef(gameMode);
           const gameStateRef = useRef(gameState);
           const audioEnabledRef = useRef(audioEnabled);
@@ -6249,7 +6250,7 @@
                 return;
               }
               if (st.englishModalOpen) { setEnglishModalOpen(false); return; }
-              if (st.ratingTerminalData) { setRatingTerminalData(null); setSpeed(15); return; }
+              if (st.ratingTerminalData) { setRatingTerminalData(null); setSpeed(60); return; }
               if (st.privacyModalOpen) { setPrivacyModalOpen(false); return; }
               if (st.passportModalOpen) { setPassportModalOpen(false); return; }
               if (st.careerFinaleModalOpen) { setCareerFinaleModalOpen(false); return; }
@@ -6361,6 +6362,9 @@
 
           const playChime = () => {
             if (!audioEnabled || !audioCtxRef.current) return;
+            const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+            if (now - lastChimeAtRef.current < 900) return;
+            lastChimeAtRef.current = now;
             try {
               const ctx = audioCtxRef.current;
               const osc = ctx.createOscillator();
@@ -6961,7 +6965,7 @@
             const baseTimeNeeded = Math.floor(Math.random() * (subCase.maxTime - subCase.minTime + 1)) + subCase.minTime;
             const maxPatience = isClerkMode
               ? (1800 + Math.floor(Math.random() * 900))
-              : (hasAppointment ? 660 : (1020 + Math.floor(Math.random() * 540)));
+              : (hasAppointment ? 780 : (1020 + Math.floor(Math.random() * 540)));
 
             return {
               id: `${hasAppointment ? 'E-' : ''}${ticketNum}-${Date.now()}-${customerSeqRef.current++}`,
@@ -7198,7 +7202,7 @@
             setTutorialStep(Math.min(Math.max(0, parsed.tutorialStep || 0), TUTORIAL_STEPS.length - 1));
             const targetState = parsed.gameState === 'endOfDay' ? 'endOfDay' : 'playing';
             setGameState(targetState);
-            setSpeed(targetState === 'endOfDay' ? 0 : (parsed.gameMode === 'clerk' ? 1 : 15));
+            setSpeed(targetState === 'endOfDay' ? 0 : (parsed.gameMode === 'clerk' ? 1 : (parsed.gameMode === 'tutorial' ? 15 : 60)));
             setLoginModalOpen(false);
             setGameMenuOpen(false);
             setMyActiveTicket(null);
@@ -7291,8 +7295,18 @@
 
           const openKauLogin = () => {
             initAudio();
+            if (kauSession && kauSession.authenticated) {
+              setLoginModalOpen(true);
+              return;
+            }
             setLoginModalOpen(false);
             setGameState('kauLogin');
+          };
+
+          const handleKauLogout = () => {
+            clearKauSession();
+            setKauSession(null);
+            setLoginModalOpen(false);
           };
 
           const openImpresszumModal = () => {
@@ -7300,23 +7314,29 @@
               title: 'Impresszum',
               type: 'info',
               message: (
-                <div className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
-                  <p>
-                    <strong>Kormányablak Szimulátor</strong> — rajongói közigazgatási szimulációs webjáték (éles verzió: Netlify; kísérleti tesztverzió: GitHub Pages).
-                  </p>
+                <div className="space-y-3 text-xs text-slate-700 leading-relaxed">
+                  <div className="flex flex-col items-center text-center bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-1.5">
+                    <AltCoatOfArmsIcon className="w-24 sm:w-28 h-auto block shrink-0" />
+                    <div className="text-sm font-extrabold text-slate-900 tracking-tight">
+                      Kormányablak Szimulátor
+                    </div>
+                    <div className="text-[11px] font-semibold text-slate-600">
+                      Közigazgatási szimulációs webalkalmazás
+                    </div>
+                  </div>
                   <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-1.5">
                     <div>
-                      <span className="font-bold text-slate-600">Készítette: </span>
+                      <span className="font-bold text-slate-600">Üzemeltető és fejlesztő: </span>
                       <strong className="text-slate-900">Haga Gergely</strong>
                     </div>
                     <div>
-                      <span className="font-bold text-slate-600">E-mail: </span>
+                      <span className="font-bold text-slate-600">Kapcsolattartási e-mail: </span>
                       <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
                         hagagergo@gmail.com
                       </a>
                     </div>
                     <div>
-                      <span className="font-bold text-slate-600">Projekt GitHub elérhetősége: </span>
+                      <span className="font-bold text-slate-600">Forráskód és projektoldal: </span>
                       <a
                         href="https://github.com/gergelyhaga/kormanyablakszimulator"
                         target="_blank"
@@ -7327,6 +7347,9 @@
                       </a>
                     </div>
                   </div>
+                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                    A Kormányablak Szimulátor független, oktatási és szimulációs célú webalkalmazás. Nem áll kapcsolatban a magyar államigazgatási szervekkel, hivatalos hatósági ügyintézésre nem alkalmas, és valódi személyazonosítást nem végez.
+                  </p>
                 </div>
               )
             });
@@ -7438,7 +7461,7 @@
               citizenVisitCanceledRef.current = false;
               setDailyEventBannerDismissed(false);
               setGameState('playing');
-              setSpeed(15);
+              setSpeed(60);
               setSimState({
                 time: startSec,
                 day: 1,
@@ -7616,7 +7639,7 @@
             setSandboxSpawnMultiplier(1.0);
             setDailyEventBannerDismissed(false);
             setGameState('playing');
-            setSpeed(15);
+            setSpeed(gameMode === 'tutorial' ? 15 : 60);
             setSimState({
               time: effectiveOpen * 3600,
               day: 1,
@@ -8517,7 +8540,7 @@
             if (gameMode !== 'tutorial' || gameState !== 'playing') return;
             if (tutorialStep === 1 && newSpeed === 0) {
               setTutorialStep(2);
-            } else if (tutorialStep === 2 && (newSpeed === 15 || newSpeed === 1)) {
+            } else if (tutorialStep === 2 && newSpeed === 15) {
               if (simState.coffeeBoostLeft > 0) {
                 setSimState(prev => {
                   const desks = prev.desks.map(d => ({ ...d }));
@@ -8537,10 +8560,10 @@
               }
             } else if (tutorialStep === 5 && newSpeed === 60) {
               setTutorialStep(6);
-              addNotification("60× gyorsítás aktív! A műszak pillanatokon belül eléri a 14:00-s zárást.", "success");
+              addNotification("60× fő tempó aktív! A műszak hamarosan eléri a 14:00-s zárást.", "success");
             } else if (tutorialStep === 12 && newSpeed === 60) {
               setTutorialStep(13);
-              addNotification("60× gyorsítás aktív! Másodperceken belül zárul a 2. műszak!", "success");
+              addNotification("60× fő tempó aktív! Pillanatokon belül zárul a 2. műszak!", "success");
             }
           };
 
@@ -8934,12 +8957,10 @@
           useEffect(() => {
             if (gameState !== 'playing' || speed === 0) return;
 
-            const tickIntervalMs = gameMode === 'clerk'
-              ? 1000
-              : (speed === 1 ? 1000 : 333);
+            const tickIntervalMs = gameMode === 'clerk' ? 1000 : 333;
             const gameSecondsPerTick = gameMode === 'clerk'
-              ? (speed === 2 ? 70 : 40)
-              : (speed === 60 ? 20 : (speed === 15 ? 5 : 1));
+              ? (speed === 2 ? 60 : 30)
+              : (speed === 60 ? 20 : 5);
 
             const interval = setInterval(() => {
               setSimState(state => {
@@ -9146,7 +9167,7 @@
                   ...state,
                   stats: { ...state.stats },
                   clerkStats: state.clerkStats ? { ...state.clerkStats } : null,
-                  queue: state.queue.map(c => ({ ...c })),
+                  queue: state.queue.length > 0 ? state.queue.map(c => ({ ...c })) : state.queue,
                   desks: state.desks
                 };
 
@@ -9417,7 +9438,7 @@
                     cust.grumbled = true;
                     const quote = IMPATIENT_QUOTES[Math.floor(Math.random() * IMPATIENT_QUOTES.length)];
                     cust.grumbleText = quote;
-                    if (!newState.lastGrumbleNotifiedAt || Math.abs(newState.time - newState.lastGrumbleNotifiedAt) >= 450) {
+                    if (!newState.lastGrumbleNotifiedAt || Math.abs(newState.time - newState.lastGrumbleNotifiedAt) >= 600) {
                       newState.lastGrumbleNotifiedAt = newState.time;
                       tickEventsRef.current.push({
                         type: 'notify',
@@ -9809,7 +9830,7 @@
                     message: `Túlköltekezte magát a fejlesztésekkel és beruházásokkal: a bérek és rezsi kifizetése után a hivatal egyenlege ${newMoney.toLocaleString()} Ft-ra csökkent! A Magyar Államkincstár első fokon rendkívüli folyószámlahitelt és konszolidációs haladékot engedélyezett — de ha a hiány tartósan fennmarad, a hivatal csődbe megy!`,
                     type: "warning",
                     confirmLabel: "Értettem, megkezdem a konszolidációt",
-                    onConfirm: () => setSpeed(15)
+                    onConfirm: () => setSpeed(60)
                   };
                 } else {
                   insolvencyAlert = {
@@ -9817,7 +9838,7 @@
                     message: `A Kormányablak sorozatban a 2. munkanapot zárja mínuszos egyenleggel (${newMoney.toLocaleString()} Ft)! A Kincstár költségvetési csődbiztost rendelt ki. Ha a következő munkanap zárása után is negatívban marad a mérleg, a hivatalt végleg bezárják!`,
                     type: "error",
                     confirmLabel: "Értettem, utolsó esély",
-                    onConfirm: () => setSpeed(15)
+                    onConfirm: () => setSpeed(60)
                   };
                 }
               } else if (nextInsolvencyDays > 0) {
@@ -9913,7 +9934,7 @@
               setSpeed(0);
               setSystemAlert(insolvencyAlert);
             } else {
-              setSpeed(gameMode === 'clerk' ? 1 : 15);
+              setSpeed(gameMode === 'clerk' ? 1 : (gameMode === 'tutorial' ? 15 : 60));
             }
             if (recoveredFromInsolvency) {
               addNotification("Költségvetési konszolidáció sikeres! A Magyar Államkincstár megszüntette a fokozott felügyeletet.", "success");
@@ -10079,10 +10100,10 @@
                 passportFileInputRef.current.click();
               }
             },
-            closeRatingTerminal: () => { setRatingTerminalData(null); setSpeed(15); },
+            closeRatingTerminal: () => { setRatingTerminalData(null); setSpeed(60); },
             handleSubmitOfficeRating,
             openPassportFromRating: () => { setRatingTerminalData(null); setPassportModalOpen(true); },
-            openNextTicketFromRating: () => { setRatingTerminalData(null); setSpeed(15); openKiosk('home'); },
+            openNextTicketFromRating: () => { setRatingTerminalData(null); setSpeed(60); openKiosk('home'); },
             confirmExitToMenu,
             closeKioskModal: () => setTicketModalOpen(false),
             toggleA11yMode: () => setA11yMode(prev => !prev),
@@ -10100,7 +10121,7 @@
             repairDesk,
             trainClerkSpecial,
             cancelKauLogin: () => setGameState('menu'),
-            completeKauLogin: (method = 'dap') => { markKauAuthSeen(); setLastAuthMethod(method); setGameState('menu'); setLoginModalOpen(true); },
+            completeKauLogin: (method = 'dap') => { const session = saveKauSession(method); setKauSession(session); setGameState('menu'); setLoginModalOpen(true); },
             showKauInfo: (title, message) => setSystemAlert({ title, message, type: 'info' }),
             playScanSound: () => { initAudio(); playChime(); }
           };
@@ -10788,7 +10809,7 @@
                               className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 px-4 rounded shadow-sm flex items-center gap-1.5 transition-colors"
                             >
                               <i className="fa-solid fa-right-to-bracket"></i>
-                              <span>BEJELENTKEZÉS ÉS INDÍTÁS</span>
+                              <span>{isKauAuthenticated ? 'JÁTÉKMÓDOK MEGNYITÁSA' : 'BEJELENTKEZÉS ÉS INDÍTÁS'}</span>
                             </button>
                           )}
                           {showCodexShortcut && (
@@ -10863,8 +10884,23 @@
                       onClick={openKauLogin}
                       className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-[11px] py-2 px-7 rounded-[3px] shadow-sm transition-colors active:scale-95 tracking-wider uppercase"
                     >
-                      BEJELENTKEZÉS
+                      {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
                     </button>
+
+                    {isKauAuthenticated && (
+                      <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-emerald-700">
+                        <i className="fa-solid fa-circle-check text-[9px]"></i>
+                        <span>{lastAuthMethod === 'ukp' ? 'Ügyfélkapu+' : 'DÁP'} aktív</span>
+                        <span className="text-slate-300">•</span>
+                        <button
+                          type="button"
+                          onClick={handleKauLogout}
+                          className="text-slate-500 hover:text-red-600 underline"
+                        >
+                          Kilépés
+                        </button>
+                      </div>
+                    )}
 
                     {careerAutosave && (
                       <button
@@ -10935,7 +10971,7 @@
                           onClick={openKauLogin}
                           className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-1.5 px-3.5 rounded-[3px] shadow-sm shrink-0"
                         >
-                          BEJELENTKEZÉS
+                          {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
                         </button>
                         {renderMobileMenuButton()}
                       </div>
@@ -11148,15 +11184,13 @@
                             <div className="flex flex-wrap items-center gap-2">
                               <h3 className="text-sm font-extrabold uppercase tracking-wide">Központi Azonosítási Ügynök (KAÜ)</h3>
                               <span className="inline-flex items-center gap-1 bg-emerald-400/20 border border-emerald-300/60 text-emerald-200 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">
-                                <i className="fa-solid fa-circle-check"></i> {lastAuthMethod === 'ukp' ? 'Ügyfélkapu+ azonosítva' : (lastAuthMethod === 'quick' ? 'Gyors belépés aktív' : 'DÁP azonosítva')}
+                                <i className="fa-solid fa-circle-check"></i> {lastAuthMethod === 'ukp' ? 'Ügyfélkapu+ aktív munkamenet' : 'DÁP aktív munkamenet'}
                               </span>
                             </div>
                             <p className="text-[11px] text-blue-100 mt-0.5">
                               {lastAuthMethod === 'ukp'
-                                ? 'Sikeres Ügyfélkapu+ bejelentkezés! Válasszon játékmódot a Kormányablak Szimulátor indításához.'
-                                : (lastAuthMethod === 'quick'
-                                    ? 'Gyors belépéssel nyitotta meg a szimulátort. Válasszon játékmódot vagy folytassa mentett karrierjét!'
-                                    : 'Sikeres DÁP bejelentkezés! Válasszon játékmódot a Kormányablak Szimulátor indításához.')}
+                                ? 'Aktív Ügyfélkapu+ munkamenet! A böngésző nyitva tartása alatt nem kell újra bejelentkeznie.'
+                                : 'Aktív DÁP munkamenet! A böngésző nyitva tartása alatt nem kell újra bejelentkeznie.'}
                             </p>
                           </div>
                         </div>
@@ -11223,7 +11257,7 @@
                                 </span>
                               </div>
                               <p className="text-xs text-slate-600 leading-relaxed">
-                                Oktatási Központ gyakorlati képzés: két üresjárat-mentes, pörgős (13:00–14:00) műszakban kötelező interaktív feladatokkal próbál ki minden eszközt — beleértve a 60× gyorsítást és a nap végi beruházásokat is.
+                                Oktatási Központ gyakorlati képzés: két üresjárat-mentes, pörgős (13:00–14:00) műszakban kötelező interaktív feladatokkal próbál ki minden eszközt — mind a 3 sebességfokozatot (Szünet, 15× lassított, 60× fő tempó) és a nap végi beruházásokat is.
                               </p>
                             </div>
                           </button>
@@ -11308,9 +11342,17 @@
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
-                          <span className="text-[11px] text-slate-500">Korábbi hivatali állás folytatása:</span>
+                        <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                           <button
+                            type="button"
+                            onClick={handleKauLogout}
+                            className="bg-white hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-300 hover:border-red-300 font-bold text-xs py-1.5 px-3 rounded flex items-center gap-1.5 transition-colors"
+                            title="KAÜ munkamenet lezárása — következő belépésnél újra választhat DÁP vagy Ügyfélkapu+ között"
+                          >
+                            <i className="fa-solid fa-right-from-bracket"></i> Kijelentkezés
+                          </button>
+                          <button
+                            type="button"
                             onClick={triggerFileLoadDialog}
                             className="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-1.5 px-3 rounded flex items-center gap-1.5"
                           >
@@ -11371,7 +11413,6 @@
                   onShowInfo={showKauInfoCb}
                   onOpenPrivacy={openPrivacyModalCb}
                   onScanSuccessSound={playScanSoundCb}
-                  canQuickSkip={hasSeenKauAuth()}
                 />
                 <PrivacyCookieModal
                   isOpen={privacyModalOpen}
@@ -11520,7 +11561,7 @@
                           </span>
                         </div>
                         <div className="bg-[#d6e4dc] p-3 text-xs text-slate-800 leading-relaxed">
-                          <strong className="text-[#006d42]">Nincs üresjárat — minden funkciót élesben próbál ki!</strong> Két pörgős, <strong>13:00–14:00</strong> órás gyakorló műszak során kötelezően kipróbálja a naplót, a szünetet, a presszókávét, a hiánypótlást, a <strong>60× gyorsítást</strong>, a nap végi beruházásokat (<strong>ügykör, szakvizsga, háttérszolgálat</strong>), valamint a szerverhiba-elhárítást.
+                          <strong className="text-[#006d42]">Nincs üresjárat — minden funkciót élesben próbál ki!</strong> Két pörgős, <strong>13:00–14:00</strong> órás gyakorló műszak során kötelezően kipróbálja a naplót, a <strong>3 sebességfokozatot</strong> (Szünet, 15× lassított, 60× fő tempó), a presszókávét, a hiánypótlást, a nap végi beruházásokat (<strong>ügykör, szakvizsga, háttérszolgálat</strong>), valamint a szerverhiba-elhárítást.
                         </div>
                       </div>
                     )}
@@ -13048,9 +13089,9 @@
                     {gameMode === 'clerk' ? (
                       <>
                         <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
-                          <button onClick={() => setSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Szünet"><i className="fa-solid fa-pause"></i></button>
-                          <button onClick={() => setSpeed(1)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 1 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Normál"><i className="fa-solid fa-play"></i></button>
-                          <button onClick={() => setSpeed(2)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 2 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Gyorsított műszak (2x)"><i className="fa-solid fa-forward-fast"></i></button>
+                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Szünet (⏸)"><i className="fa-solid fa-pause"></i></button>
+                          <button onClick={() => handleSetSpeed(1)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 1 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Lassított (30×)"><i className="fa-solid fa-play text-[9px]"></i><span>30×</span></button>
+                          <button onClick={() => handleSetSpeed(2)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 2 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Hivatali tempó (60×)"><i className="fa-solid fa-forward-fast text-[9px]"></i><span>60×</span></button>
                         </div>
                         <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar">
                           <span className="text-[11px] font-semibold text-slate-700 whitespace-nowrap select-none">
@@ -13072,10 +13113,9 @@
                     ) : gameMode === 'customer' ? (
                       <>
                         <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
-                          <button onClick={() => handleSetSpeed(0)} className={`px-1.5 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Szünet"><i className="fa-solid fa-pause"></i></button>
-                          <button onClick={() => handleSetSpeed(1)} className={`px-1.5 py-1 rounded-md text-[10px] font-extrabold ${speed === 1 ? 'bg-slate-700 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Valós idő (1x)">1×</button>
-                          <button onClick={() => handleSetSpeed(15)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Normál (15x)"><i className="fa-solid fa-play text-[9px]"></i><span>15×</span></button>
-                          <button onClick={() => handleSetSpeed(60)} className={`px-1.5 py-1 rounded-md text-xs font-bold ${speed === 60 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Gyorsítás (60x)"><i className="fa-solid fa-forward-fast"></i></button>
+                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Szünet (⏸)"><i className="fa-solid fa-pause"></i></button>
+                          <button onClick={() => handleSetSpeed(15)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Lassított (15×)"><i className="fa-solid fa-play text-[9px]"></i><span>15×</span></button>
+                          <button onClick={() => handleSetSpeed(60)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 60 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Hivatali fő tempó (60×)"><i className="fa-solid fa-forward-fast text-[9px]"></i><span>60×</span></button>
                         </div>
                         <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar">
                           <span className="text-[11px] font-bold text-slate-700 whitespace-nowrap select-none" title="Ezen Kormányablak aktuális állampolgári hírneve">
@@ -13104,22 +13144,20 @@
                     ) : (
                       <>
                         <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
-                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet: Szimuláció megállítása">
+                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
                             <i className="fa-solid fa-pause"></i>
                           </button>
-                          <button onClick={() => handleSetSpeed(1)} className={`px-1.5 py-1 rounded-md text-[10px] font-extrabold ${speed === 1 ? 'bg-slate-700 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Valós idő (1x)">
-                            1×
-                          </button>
-                          <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Normál játéktempó (15x)">
+                          <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×)">
                             <i className="fa-solid fa-play text-[9px]"></i>
                             <span>15×</span>
                           </button>
                           <button
                             onClick={() => handleSetSpeed(60)}
-                            className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 60 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotFast ? 'tutorial-spotlight' : ''}`}
-                            title="Gyorsítás (60x)"
+                            className={`px-2 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 60 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotFast ? 'tutorial-spotlight' : ''}`}
+                            title="Hivatali fő tempó (60×)"
                           >
-                            <i className="fa-solid fa-forward-fast"></i>
+                            <i className="fa-solid fa-forward-fast text-[9px]"></i>
+                            <span>60×</span>
                           </button>
                         </div>
 
@@ -13326,15 +13364,17 @@
                       </div>
 
                       {gameMode === 'clerk' ? (
-                        <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5">
-                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Szünet">
+                        <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5 gap-0.5">
+                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Szünet (⏸)">
                             <i className="fa-solid fa-pause"></i>
                           </button>
-                          <button onClick={() => handleSetSpeed(1)} className={`px-2 py-1 rounded text-xs ${speed === 1 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Normál sebesség">
-                            <i className="fa-solid fa-play"></i>
+                          <button onClick={() => handleSetSpeed(1)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 1 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Lassított műszak (30×)">
+                            <i className="fa-solid fa-play text-[10px]"></i>
+                            <span>30×</span>
                           </button>
-                          <button onClick={() => handleSetSpeed(2)} className={`px-2 py-1 rounded text-xs ${speed === 2 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Gyorsított műszak (2x)">
-                            <i className="fa-solid fa-forward-fast"></i>
+                          <button onClick={() => handleSetSpeed(2)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 2 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Hivatali műszaktempó (60×)">
+                            <i className="fa-solid fa-forward-fast text-[10px]"></i>
+                            <span>60×</span>
                           </button>
                         </div>
                       ) : (
@@ -13342,17 +13382,14 @@
                           <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
                             <i className="fa-solid fa-pause"></i>
                           </button>
-                          <button onClick={() => handleSetSpeed(1)} className={`px-2 py-1 rounded text-[11px] font-extrabold ${speed === 1 ? 'bg-slate-700 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Valós idő (1x)">
-                            1×
-                          </button>
-                          <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Normál játéktempó (15x)">
+                          <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×)">
                             <i className="fa-solid fa-play text-[10px]"></i>
                             <span>15×</span>
                           </button>
                           <button
                             onClick={() => handleSetSpeed(60)}
                             className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 60 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotFast ? 'tutorial-spotlight' : ''}`}
-                            title="Gyorsítás (60x)"
+                            title="Hivatali fő tempó (60× — erre hangolva)"
                           >
                             <i className="fa-solid fa-forward-fast text-[10px]"></i>
                             <span>60×</span>
@@ -13949,7 +13986,7 @@
                             onRepairDesk={repairDeskCb}
                             onTrainClerkSpecial={trainClerkSpecialCb}
                             highlightMissingDoc={gameMode === 'tutorial' && tutorialStep === 4}
-                            progressTransitionMs={speed === 0 ? 0 : (speed === 1 ? 950 : 330)}
+                            progressTransitionMs={speed === 0 ? 0 : (gameMode === 'clerk' ? 950 : 333)}
                           />
                         );
                       })}
