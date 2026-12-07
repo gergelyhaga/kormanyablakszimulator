@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://kephost.net/t/6vzr8C77eELulsiTCmOHgw.png" rel="icon" type="image/x-icon">
+    <link href="https://gergelyhaga.github.io/kormanyablakszimulator/logopic.png" rel="icon" type="image/png">
     <title>Kormányablak Szimulátor</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
@@ -41,8 +41,8 @@
 
     <!-- FontAwesome Ikonkészlet -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Open Sans & Roboto Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Bunny Fonts (EU, zero-logging): Open Sans & Roboto Mono -->
+    <link href="https://fonts.bunny.net/css?family=open-sans:400,600,700,800|roboto-mono:500,700&display=swap" rel="stylesheet">
 
     <!-- React, ReactDOM és Babel -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -330,6 +330,12 @@
             pointer-events: none;
             animation: ceremonyRingBurst 1.6s ease-out infinite;
             will-change: transform, opacity;
+        }
+        @media (max-width: 639px) {
+            .ceremony-ring-burst {
+                width: 96px;
+                height: 96px;
+            }
         }
         @keyframes ceremonyConfettiFall {
             0% { transform: translate3d(0, -18px, 0) rotate(0deg); opacity: 0; }
@@ -2641,7 +2647,7 @@
           DESK_UPGRADE: 45000
         };
 
-        const BGM_URL = "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3";
+        const BGM_URL = "https://gergelyhaga.github.io/kormanyablakszimulator/audio_1808fbf07a.mp3";
         const MAX_DESKS = 20;
 
         let _officeRatingsCache = null;
@@ -2956,19 +2962,28 @@
           {
             name: 'Netlify, Inc.',
             kind: 'Éles tárhely',
-            role: 'A fő weboldal statikus fájljainak kiszolgálása (Netlify)',
+            role: 'A fő weboldal (kormanyablakszimulator.hu) statikus fájljainak kiszolgálása (Netlify)',
             contact: '101 2nd Street, San Francisco, CA 94105, USA • https://www.netlify.com • E-mail: privacy@netlify.com',
             privacyUrl: 'https://www.netlify.com/privacy/',
             privacyLabel: 'netlify.com/privacy'
           },
           {
             name: 'GitHub, Inc. (GitHub Pages)',
-            kind: 'Forráskód- és kísérleti tárhely',
-            role: 'A projekt nyilvános forráskód-tárhelye (a Netlify közzétételkor innen veszi át a kódot, majd saját szerverein tárolja és szolgálja ki), valamint a kísérleti *.github.io tesztverzió tárhelye',
-            note: 'A fő Netlify-os verzió kiszolgálását már a Netlify saját szerverei végzik; ha Ön nem a github.io-s honlapon van, a GitHub nem jelenik meg élő hosztolóként és a böngészője nem csatlakozik hozzá.',
+            kind: 'Forráskód-, média- és kísérleti tárhely',
+            role: 'A projekt nyilvános forráskódja, a kísérleti *.github.io tesztverzió, valamint az éles oldalon is innen töltődik be a böngészőfül-ikon (logopic.png) és a játék közbeni háttérzene (gergelyhaga.github.io)',
+            note: 'Magát az éles weboldalt a Netlify szolgálja ki; a GitHub Pages-ről a böngészőfül-ikon (logopic.png) oldalbetöltéskor, a háttérzene pedig játék közben, bekapcsolt hangnál töltődik le.',
             contact: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA • https://pages.github.com • E-mail: privacy@github.com',
             privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement',
             privacyLabel: 'GitHub Privacy Statement'
+          },
+          {
+            name: 'Bunny Fonts (BunnyWay d.o.o.)',
+            kind: 'EU külső erőforrás',
+            role: 'Open Sans és Roboto Mono betűtípusok betöltése (fonts.bunny.net)',
+            note: 'Európai uniós (szlovéniai) székhelyű, adatvédelem-központú betűtípus-szolgáltató: zero-logging elven működik, nem tárolja és nem naplózza a látogatók IP-címét, nem helyez el sütiket és nem továbbít adatot harmadik félnek.',
+            contact: 'Dunajska cesta 165, 1000 Ljubljana, Szlovénia (EU) • https://fonts.bunny.net • E-mail: support@bunny.net',
+            privacyUrl: 'https://bunny.net/privacy/',
+            privacyLabel: 'bunny.net/privacy'
           },
           {
             name: 'Tailwind Labs, Inc.',
@@ -2989,14 +3004,6 @@
             privacyLabel: 'cloudflare.com/privacypolicy'
           },
           {
-            name: 'Google Ireland Limited / Google LLC (Google Fonts)',
-            kind: 'Külső erőforrás',
-            role: 'Open Sans és Roboto Mono betűtípusok betöltése (fonts.googleapis.com / fonts.gstatic.com)',
-            contact: 'Gordon House, Barrow Street, Dublin 4, Írország • https://fonts.google.com',
-            privacyUrl: 'https://policies.google.com/privacy',
-            privacyLabel: 'policies.google.com/privacy'
-          },
-          {
             name: 'UNPKG',
             kind: 'Külső erőforrás',
             role: 'React 18, ReactDOM 18 és Babel Standalone könyvtárak betöltése (unpkg.com, Cloudflare CDN-en keresztül)',
@@ -3005,22 +3012,6 @@
             privacyLabel: 'shield.unpkg.com/privacy',
             secondaryUrl: 'https://www.cloudflare.com/privacypolicy/',
             secondaryLabel: 'Cloudflare Privacy Policy'
-          },
-          {
-            name: 'Pixabay (Canva GmbH)',
-            kind: 'Külső erőforrás',
-            role: 'A felület opcionális háttérzenéjének betöltése (cdn.pixabay.com)',
-            contact: 'Donaustraße 13, 89231 Neu-Ulm, Németország • https://pixabay.com • E-mail: privacy@canva.com',
-            privacyUrl: 'https://pixabay.com/service/privacy/',
-            privacyLabel: 'pixabay.com/service/privacy'
-          },
-          {
-            name: 'KepHost.net',
-            kind: 'Külső erőforrás',
-            role: 'Böngészőfül ikon (favicon) betöltése (kephost.net)',
-            contact: 'https://kephost.net • Kapcsolat: https://kephost.net/contact • E-mail: info@kephost.net',
-            privacyUrl: 'https://kephost.net/rules',
-            privacyLabel: 'kephost.net/rules (és az oldal adatvédelmi tájékoztatója)'
           }
         ];
     </script>
@@ -3217,6 +3208,12 @@
           onOpenDiploma,
           onOpenAchievements
         }) => {
+          const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+
+          useEffect(() => {
+            setMobileDetailOpen(false);
+          }, [step?.id]);
+
           const progressPct = isGraduation
             ? 100
             : Math.min(100, Math.round(((step?.lessonNum || 1) / (step?.totalLessons || 11)) * 100));
@@ -3238,37 +3235,42 @@
           return (
             <div className="shrink-0 z-10 shadow-md border-b-2 border-[#00995d] bg-[#d6e4dc] select-none">
               {/* 1. FEHÉR OKTATÁSI FEJLÉCSÁV + BAGOLY JELKÉP */}
-              <div className="bg-white px-3 sm:px-4 py-1.5 sm:py-2 border-b border-[#c5d7cd] flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-white px-2.5 sm:px-4 py-1 sm:py-2 border-b border-[#c5d7cd] flex flex-nowrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <OktatasiBagolyIcon className="w-9 h-9 sm:w-11 sm:h-11 shrink-0" />
+                  <OktatasiBagolyIcon className="w-7 h-7 sm:w-11 sm:h-11 shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-[11px] sm:text-sm font-black tracking-tight text-slate-900 uppercase leading-none">
+                    <div className="text-[11px] sm:text-sm font-black tracking-tight text-slate-900 uppercase leading-none truncate">
                       OKTATÁSI KÖZPONT
                     </div>
-                    <div className="text-[9px] sm:text-[10px] font-bold tracking-wider text-[#007c4b] uppercase mt-0.5 truncate">
+                    <div className="hidden sm:block text-[10px] font-bold tracking-wider text-[#007c4b] uppercase mt-0.5 truncate">
                       Hivatalvezetői Képző • Interaktív Gyakorlati Modulfelület
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="bg-[#00995d] text-white text-[10px] sm:text-[11px] font-extrabold px-2.5 py-1 rounded-sm uppercase tracking-wide shadow-sm a11y-invert">
-                    {isGraduation
-                      ? '✓ Záróvizsga Teljesítve'
-                      : `${step?.lessonNum || 1} / ${step?.totalLessons || 11}. Lépés • ${day}/2. Műszak`}
+                  <span className="bg-[#00995d] text-white text-[10px] sm:text-[11px] font-extrabold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-sm uppercase tracking-wide shadow-sm whitespace-nowrap a11y-invert">
+                    {isGraduation ? (
+                      '✓ Záróvizsga Teljesítve'
+                    ) : (
+                      <>
+                        <span className="sm:hidden">{step?.lessonNum || 1}/{step?.totalLessons || 11} • {day}. nap</span>
+                        <span className="hidden sm:inline">{`${step?.lessonNum || 1} / ${step?.totalLessons || 11}. Lépés • ${day}/2. Műszak`}</span>
+                      </>
+                    )}
                   </span>
                 </div>
               </div>
 
               {/* 2. SMARAGDZÖLD OKTATÁSI MENÜSZALAG ÉS HALADÁSMÉRŐ */}
-              <div className="bg-[#00995d] text-white px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-[#00995d] text-white px-2.5 sm:px-4 py-1 sm:py-1.5 flex items-center justify-between gap-2">
                 <div className="flex-1 min-w-0 flex flex-col gap-1">
-                  <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide leading-tight flex items-center gap-1.5">
+                  <div className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wide leading-tight flex items-center gap-1.5">
                     <i className={`fa-solid ${isGraduation ? 'fa-award' : 'fa-graduation-cap'} shrink-0`}></i>
                     <span className="truncate">
                       {isGraduation ? 'ZÁRÓVIZSGA SIKERES — HIVATALVEZETŐI KÉPESÍTÉS MEGSZEREZVE!' : (step?.title || '')}
                     </span>
                   </div>
-                  <div className="w-full max-w-md bg-[#006d42] h-1.5 rounded-full overflow-hidden a11y-progress-track">
+                  <div className="w-full max-w-md bg-[#006d42] h-1 sm:h-1.5 rounded-full overflow-hidden a11y-progress-track">
                     <div
                       className="h-full bg-white rounded-full a11y-progress-fill"
                       style={{ width: `${progressPct}%` }}
@@ -3281,7 +3283,9 @@
                       <button
                         type="button"
                         onClick={onOpenGuide}
-                        className="bg-white/15 hover:bg-white/25 text-white border border-white/40 font-bold text-[10px] sm:text-[11px] px-2 py-1 rounded-sm flex items-center gap-1"
+                        className="bg-white/15 hover:bg-white/25 text-white border border-white/40 font-bold text-[10px] sm:text-[11px] px-2 py-0.5 sm:py-1 rounded-sm flex items-center gap-1"
+                        title="Ikon-segédlet"
+                        aria-label="Ikon-segédlet"
                       >
                         <i className="fa-solid fa-icons"></i>
                         <span className="hidden sm:inline">Ikon-segédlet</span>
@@ -3291,7 +3295,7 @@
                       <button
                         type="button"
                         onClick={onToggleCollapse}
-                        className="bg-[#007c4b] hover:bg-[#00643d] text-white border border-white/40 font-extrabold text-[10px] sm:text-[11px] px-2.5 py-1 rounded-sm flex items-center gap-1 uppercase tracking-wider"
+                        className="bg-[#007c4b] hover:bg-[#00643d] text-white border border-white/40 font-extrabold text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-sm flex items-center gap-1 uppercase tracking-wider"
                       >
                         <span>{collapsed ? 'KINYIT' : 'BECSUK'}</span>
                         <i className={`fa-solid ${collapsed ? 'fa-chevron-down' : 'fa-chevron-up'}`}></i>
@@ -3303,19 +3307,19 @@
 
               {/* 3. ZSÁLYAZÖLD TEST ÉS FEHÉR AKCIÓKÁRTYÁK */}
               {isGraduation ? (
-                <div className="p-3 sm:p-4 space-y-3">
-                  <div className="bg-white border border-[#b5cbbd] border-l-4 border-l-[#00995d] rounded-sm shadow-sm p-3 sm:p-4 space-y-3">
+                <div className="p-2.5 sm:p-4 space-y-2.5 sm:space-y-3">
+                  <div className="bg-white border border-[#b5cbbd] border-l-4 border-l-[#00995d] rounded-sm shadow-sm p-3 sm:p-4 space-y-2.5 sm:space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <div className="text-sm sm:text-base font-black text-slate-900">
+                        <div className="text-xs sm:text-base font-black text-slate-900">
                           Gratulálunk! Az Oktatási Központ minden gyakorlati feladatát sikeresen teljesítette!
                         </div>
-                        <p className="text-xs text-slate-700 mt-0.5 leading-relaxed">
+                        <p className="text-[11px] sm:text-xs text-slate-700 mt-0.5 leading-relaxed">
                           Mindkét gyakorlati műszakot lezárta, kipróbálta a vezérlést, a nap végi beruházásokat és a kritikus vészhelyzetek elhárítását. Készen áll a <strong>Hivatalvezetői Karrier</strong> elindítására!
                         </p>
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-1.5 text-[10px] sm:text-[11px] font-bold">
+                    <div className="flex flex-wrap gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] font-bold">
                       {[
                         'Napló & Menü',
                         'Szünet & 15× Lassított tempó',
@@ -3327,12 +3331,12 @@
                         'Háttérszolgálat (Őr/IT)',
                         'KEK KH Szerver & E-Időpont'
                       ].map((skill, idx) => (
-                        <span key={idx} className="bg-[#edf5f0] border border-[#00995d]/40 text-[#006d42] px-2 py-0.5 rounded-sm">
+                        <span key={idx} className="bg-[#edf5f0] border border-[#00995d]/40 text-[#006d42] px-1.5 sm:px-2 py-0.5 rounded-sm">
                           ✓ {skill}
                         </span>
                       ))}
                     </div>
-                    <div className="bg-amber-50 border border-amber-400 rounded-sm px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="bg-amber-50 border border-amber-400 rounded-sm px-2.5 sm:px-3 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] sm:text-xs">
                       <div className="flex items-center gap-2 font-extrabold text-amber-950">
                         <i className="fa-solid fa-trophy text-amber-600"></i>
                         <span>Új hivatali kitüntetés feloldva: <strong>Okleveles Hivatalvezető</strong></span>
@@ -3341,18 +3345,18 @@
                         <button
                           type="button"
                           onClick={onOpenAchievements}
-                          className="bg-white hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-[11px] px-2.5 py-1 rounded-sm"
+                          className="w-full sm:w-auto text-center bg-white hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-[11px] px-2.5 py-1 rounded-sm"
                         >
                           Kitüntetések ({10}) →
                         </button>
                       )}
                     </div>
-                    <div className="flex flex-wrap gap-2 pt-1">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">
                       {onOpenDiploma && (
                         <button
                           type="button"
                           onClick={onOpenDiploma}
-                          className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-sm shadow-sm flex items-center gap-1.5 a11y-invert"
+                          className="w-full sm:w-auto justify-center bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs px-4 py-2.5 sm:py-2 rounded-sm shadow-sm flex items-center gap-1.5 a11y-invert"
                         >
                           <i className="fa-solid fa-scroll"></i>
                           <span>Hivatalvezetői Oklevél megtekintése</span>
@@ -3362,7 +3366,7 @@
                         <button
                           type="button"
                           onClick={onStartCareer}
-                          className="bg-[#00995d] hover:bg-[#007c4b] text-white font-extrabold text-xs px-4 py-2 rounded-sm shadow-sm flex items-center gap-1.5 a11y-invert"
+                          className="w-full sm:w-auto justify-center bg-[#00995d] hover:bg-[#007c4b] text-white font-extrabold text-xs px-4 py-2.5 sm:py-2 rounded-sm shadow-sm flex items-center gap-1.5 a11y-invert"
                         >
                           <i className="fa-solid fa-briefcase"></i>
                           <span>Indulhat a Hivatalvezetői Karrier! →</span>
@@ -3372,7 +3376,7 @@
                         <button
                           type="button"
                           onClick={onFinishTutorial}
-                          className="bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] font-bold text-xs px-3.5 py-2 rounded-sm flex items-center gap-1.5"
+                          className="w-full sm:w-auto justify-center bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] font-bold text-xs px-3.5 py-2.5 sm:py-2 rounded-sm flex items-center gap-1.5"
                         >
                           <i className="fa-solid fa-check"></i>
                           <span>Betanulás lezárása és Főmenü</span>
@@ -3382,45 +3386,57 @@
                   </div>
                 </div>
               ) : collapsed ? (
-                <div className="px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-900">
+                <div className="px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-900">
                   <div className="flex items-center gap-2 min-w-0">
                     <i className="fa-solid fa-play text-[#00995d] text-[10px] shrink-0"></i>
                     <span className="truncate">{step?.task}</span>
                   </div>
-                  <span className="text-[10px] font-extrabold text-[#006d42] whitespace-nowrap shrink-0">
+                  <span className={`text-[10px] font-extrabold shrink-0 ${alertWaitTone ? 'text-red-700' : 'hidden sm:inline text-[#006d42] whitespace-nowrap'}`}>
                     {dynamicWaitLabel}
                   </span>
                 </div>
               ) : (
-                <div className="p-2.5 sm:p-3 space-y-2">
-                  <div className="bg-white border border-[#b5cbbd] border-l-4 border-l-[#00995d] rounded-sm shadow-sm p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                      <i className="fa-solid fa-play text-[#00995d] text-sm sm:text-base mt-0.5 shrink-0"></i>
+                <div className="p-2 sm:p-3 space-y-1.5 sm:space-y-2">
+                  <div className="bg-white border border-[#b5cbbd] border-l-4 border-l-[#00995d] rounded-sm shadow-sm p-2 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-start gap-2 sm:gap-2.5 min-w-0 flex-1">
+                      <i className="fa-solid fa-play text-[#00995d] text-xs sm:text-base mt-0.5 shrink-0"></i>
                       <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+                        <div className="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-snug">
                           {step?.task}
                         </div>
-                        <div className="text-[11px] sm:text-xs text-slate-700 leading-snug mt-1">
-                          {step?.detail}
-                        </div>
+                        {step?.detail && (
+                          <div className={`${mobileDetailOpen ? 'block' : 'hidden sm:block'} text-[11px] sm:text-xs text-slate-700 leading-snug mt-1`}>
+                            {step.detail}
+                          </div>
+                        )}
                       </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
                       <span
-                        className={`text-[10px] sm:text-[11px] font-extrabold px-2.5 py-1.5 rounded-sm border flex items-center gap-1.5 whitespace-nowrap ${
+                        className={`text-[10px] sm:text-[11px] font-extrabold px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-sm border flex items-center gap-1.5 whitespace-normal leading-tight ${
                           alertWaitTone
                             ? 'bg-red-50 border-red-400 text-red-700 animate-pulse'
                             : 'bg-[#edf5f0] border-[#00995d]/40 text-[#006d42]'
                         }`}
                       >
-                        <span className={`w-2 h-2 rounded-full ${alertWaitTone ? 'bg-red-600' : 'bg-[#00995d] animate-pulse'}`}></span>
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${alertWaitTone ? 'bg-red-600' : 'bg-[#00995d] animate-pulse'}`}></span>
                         <span>{dynamicWaitLabel}</span>
                       </span>
+                      {step?.detail && (
+                        <button
+                          type="button"
+                          onClick={() => setMobileDetailOpen(prev => !prev)}
+                          className="sm:hidden bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[10px] font-extrabold px-2 py-1 rounded-sm flex items-center gap-1"
+                        >
+                          <i className={`fa-solid ${mobileDetailOpen ? 'fa-chevron-up' : 'fa-circle-info'} text-[9px] text-[#007c4b]`}></i>
+                          <span>{mobileDetailOpen ? 'Kevesebb' : 'Tipp'}</span>
+                        </button>
+                      )}
                       {step?.scrollTarget && onScrollToTarget && (
                         <button
                           type="button"
                           onClick={() => onScrollToTarget(step.scrollTarget)}
-                          className="bg-[#00995d] hover:bg-[#007c4b] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-sm shadow-sm whitespace-nowrap a11y-invert"
+                          className="w-full sm:w-auto text-center bg-[#00995d] hover:bg-[#007c4b] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-sm shadow-sm whitespace-nowrap a11y-invert"
                         >
                           {step.scrollLabel || 'Ugrás a feladathoz ↓'}
                         </button>
@@ -3429,11 +3445,11 @@
                   </div>
 
                   {eodChecklist && (
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2">
                       {eodChecklist.map((item, idx) => (
                         <div
                           key={item.id}
-                          className={`px-2.5 py-1.5 rounded-sm border text-[11px] font-bold flex items-center justify-between gap-2 ${
+                          className={`px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-sm border text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2 ${
                             item.done
                               ? 'bg-white border-[#00995d] text-[#006d42]'
                               : item.active
@@ -3706,9 +3722,9 @@
         }) => {
           if (!isOpen || !diploma) return null;
           return (
-            <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/80 flex items-center justify-center p-2 sm:p-4 z-[65] animate-fade-in">
-              <div className="modal-panel bg-white border-t-4 border-[#00995d] rounded-lg w-full max-w-2xl max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl">
-                <div className="px-4 py-2.5 bg-[#00995d] text-white flex justify-between items-center gap-3 shrink-0">
+            <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/80 flex items-center justify-center p-0 sm:p-4 z-[65] animate-fade-in">
+              <div className="modal-panel bg-white border-t-4 border-[#00995d] rounded-none sm:rounded-lg w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl">
+                <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#00995d] text-white flex justify-between items-center gap-3 shrink-0">
                   <div className="flex items-center gap-2 min-w-0">
                     <i className="fa-solid fa-scroll text-base shrink-0"></i>
                     <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wide truncate">
@@ -3725,36 +3741,36 @@
                   </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-3 sm:p-5 bg-[#d6e4dc] scrollbar-thin">
-                  <div className="relative overflow-hidden bg-[#fffdf7] border-4 border-double border-[#00995d] rounded-lg p-4 sm:p-6 shadow-inner text-slate-900">
+                <div className="flex-1 overflow-y-auto p-2 sm:p-5 bg-[#d6e4dc] scrollbar-thin">
+                  <div className="relative overflow-hidden bg-[#fffdf7] border-2 sm:border-4 border-double border-[#00995d] rounded-lg p-3 sm:p-6 shadow-inner text-slate-900">
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0" aria-hidden="true">
-                      <AltCoatOfArmsIcon outlineOnly={true} className="w-56 h-[27rem] sm:w-64 sm:h-[31rem] opacity-[0.22] diploma-watermark" />
+                      <AltCoatOfArmsIcon outlineOnly={true} className="w-44 h-[21rem] sm:w-64 sm:h-[31rem] opacity-[0.14] sm:opacity-[0.22] diploma-watermark" />
                     </div>
 
-                    <div className="relative z-10 space-y-4">
-                      <div className="flex items-center justify-between gap-3 border-b-2 border-[#00995d]/30 pb-3">
-                        <OktatasiBagolyIcon className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" />
+                    <div className="relative z-10 space-y-3 sm:space-y-4">
+                      <div className="flex items-center justify-between gap-2 sm:gap-3 border-b-2 border-[#00995d]/30 pb-2.5 sm:pb-3">
+                        <OktatasiBagolyIcon className="w-9 h-9 sm:w-14 sm:h-14 shrink-0" />
                         <div className="text-center min-w-0 flex-1">
-                          <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-[#007c4b]">
+                          <div className="text-[9px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-[#007c4b]">
                             Oktatási Központ • Közigazgatási Vizsgabizottság
                           </div>
-                          <h3 className="text-lg sm:text-2xl font-black tracking-wide text-slate-900 uppercase mt-0.5">
+                          <h3 className="text-base sm:text-2xl font-black tracking-wide text-slate-900 uppercase mt-0.5 leading-tight">
                             Hivatalvezetői Oklevél
                           </h3>
-                          <div className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-500 mt-0.5">
+                          <div className="text-[9px] sm:text-[11px] font-mono font-bold text-slate-500 mt-0.5">
                             Oklevél száma: {diploma.serial}
                           </div>
                         </div>
                         <img
                           src="logo.svg"
                           alt="Kormányablak Szimulátor logó"
-                          className="w-14 h-12 sm:w-16 sm:h-14 object-contain shrink-0"
+                          className="w-10 h-9 sm:w-16 sm:h-14 object-contain shrink-0"
                           aria-hidden="true"
                         />
                       </div>
 
                       <div className="text-center space-y-2">
-                        <div className="text-[11px] uppercase font-bold tracking-wider text-slate-500">
+                        <div className="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-slate-500">
                           Kiállítva elismerésül és felhatalmazásul:
                         </div>
                         <div className="max-w-md mx-auto">
@@ -3766,38 +3782,38 @@
                             onChange={(e) => onChangeHolderName?.(e.target.value)}
                             placeholder="Írja be a nevét az oklevélre..."
                             maxLength={48}
-                            className="w-full text-center text-lg sm:text-xl font-extrabold text-[#007c4b] bg-white/85 border-b-2 border-[#00995d] border-x-0 border-t-0 rounded-none px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#00995d]/40"
+                            className="w-full text-center text-base sm:text-xl font-extrabold text-[#007c4b] bg-white/85 border-b-2 border-[#00995d] border-x-0 border-t-0 rounded-none px-2 py-1.5 sm:py-1 focus:outline-none focus:ring-2 focus:ring-[#00995d]/40"
                           />
                           <div className="text-[10px] text-slate-500 mt-1">
                             A fenti név tetszőlegesen átírható — automatikusan mentésre kerül a böngészőben.
                           </div>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-xl mx-auto pt-1">
+                        <p className="text-[11px] sm:text-sm text-slate-700 leading-relaxed max-w-xl mx-auto pt-1">
                           Igazoljuk, hogy a fenti oklevél tulajdonosa az <strong>Oktatási Központ Hivatalvezetői Betanulás</strong> mindkét gyakorló műszakját, a kötelező vezérlőgyakorlatokat, a nap végi fejlesztéseket és a KEK KH vészhelyzeti szimulációt{' '}
                           <strong className="text-[#007c4b]">Kitűnő (5/5), pecsétbiztos eredménnyel</strong> teljesítette, és jogosult bármelyik magyarországi Kormányablak vezetésére.
                         </p>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
-                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-2">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-center text-[10px] sm:text-[11px]">
+                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-1.5 sm:p-2">
                           <div className="text-[9px] uppercase font-bold text-[#006d42]">Gyakorló hivatal</div>
                           <div className="font-extrabold text-slate-900 truncate mt-0.5" title={diploma.officeName}>{diploma.officeName}</div>
                         </div>
-                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-2">
+                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-1.5 sm:p-2">
                           <div className="text-[9px] uppercase font-bold text-[#006d42]">Kiállítás dátuma</div>
                           <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.issuedAt}</div>
                         </div>
-                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-2">
+                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-1.5 sm:p-2">
                           <div className="text-[9px] uppercase font-bold text-[#006d42]">Lezárt ügyiratok</div>
                           <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.totalServed || 0} db</div>
                         </div>
-                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-2">
+                        <div className="bg-[#edf5f0]/85 border border-[#00995d]/30 rounded p-1.5 sm:p-2">
                           <div className="text-[9px] uppercase font-bold text-[#006d42]">Záró elégedettség</div>
                           <div className="font-mono font-extrabold text-slate-900 mt-0.5">{diploma.reputation || 85}%</div>
                         </div>
                       </div>
 
-                      <div className="bg-amber-50/90 border border-amber-400 rounded p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="bg-amber-50/90 border border-amber-400 rounded p-2 sm:p-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] sm:text-xs">
                         <div className="flex items-center gap-2 font-extrabold text-amber-950">
                           <i className="fa-solid fa-trophy text-amber-600 text-sm"></i>
                           <span>Feloldott Kitüntetés: <span className="underline">Okleveles Hivatalvezető</span></span>
@@ -3806,29 +3822,29 @@
                           <button
                             type="button"
                             onClick={onOpenAchievements}
-                            className="bg-white hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-[11px] px-2.5 py-1 rounded"
+                            className="w-full sm:w-auto text-center bg-white hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-[11px] px-2.5 py-1 rounded"
                           >
                             Kitüntetések tábla →
                           </button>
                         )}
                       </div>
 
-                      <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center text-[11px]">
-                        <div className="min-w-[150px]">
-                          <div className="font-serif italic font-bold text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-3">
+                      <div className="pt-2 border-t border-slate-200 grid grid-cols-2 sm:flex sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-center text-[10px] sm:text-[11px]">
+                        <div className="min-w-0 sm:min-w-[150px]">
+                          <div className="font-serif italic font-bold text-xs sm:text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-1 sm:px-3 truncate">
                             Dr. Bélyegző Béla
                           </div>
                           <div className="text-[10px] text-slate-500 mt-0.5">Vizsgabizottsági Elnök</div>
                         </div>
 
-                        <div className="passport-stamp w-20 h-20 rounded-full border-2 border-[#cc1635] bg-white/90 flex flex-col items-center justify-center p-1 shrink-0 select-none">
-                          <span className="text-[8px] font-black uppercase text-[#007c4b] leading-tight">Oktatási Központ</span>
-                          <span className="text-[10px] font-black uppercase text-[#cc1635] tracking-wider my-0.5">HITELES</span>
-                          <span className="text-[8px] font-black uppercase text-[#007c4b] leading-tight">Pecsét</span>
+                        <div className="col-span-2 order-first sm:order-none mx-auto sm:mx-0 passport-stamp w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#cc1635] bg-white/90 flex flex-col items-center justify-center p-1 shrink-0 select-none">
+                          <span className="text-[7px] sm:text-[8px] font-black uppercase text-[#007c4b] leading-tight">Oktatási Központ</span>
+                          <span className="text-[9px] sm:text-[10px] font-black uppercase text-[#cc1635] tracking-wider my-0.5">HITELES</span>
+                          <span className="text-[7px] sm:text-[8px] font-black uppercase text-[#007c4b] leading-tight">Pecsét</span>
                         </div>
 
-                        <div className="min-w-[150px]">
-                          <div className="font-serif italic font-bold text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-3">
+                        <div className="min-w-0 sm:min-w-[150px]">
+                          <div className="font-serif italic font-bold text-xs sm:text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-1 sm:px-3 truncate">
                             Ügyirat Aláíró Zoltán
                           </div>
                           <div className="text-[10px] text-slate-500 mt-0.5">Képzési Főosztályvezető</div>
@@ -3842,12 +3858,12 @@
                   </div>
                 </div>
 
-                <div className="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="p-2.5 sm:p-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0">
+                  <div className="grid grid-cols-2 sm:flex items-center gap-2">
                     <button
                       type="button"
                       onClick={onDownloadPng}
-                      className="bg-white hover:bg-emerald-50 text-slate-800 border border-emerald-400 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                      className="bg-white hover:bg-emerald-50 text-slate-800 border border-emerald-400 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
                     >
                       <i className="fa-solid fa-image text-[#00995d]"></i>
                       <span>PNG letöltése</span>
@@ -3855,18 +3871,18 @@
                     <button
                       type="button"
                       onClick={onDownloadPdf}
-                      className="bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                      className="bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
                     >
                       <i className="fa-solid fa-file-pdf text-[#cc1635]"></i>
                       <span>PDF letöltése</span>
                     </button>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 ml-auto">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:ml-auto">
                     {canStartCareer && onStartCareer && (
                       <button
                         type="button"
                         onClick={onStartCareer}
-                        className="bg-[#00995d] hover:bg-[#007c4b] text-white font-extrabold text-xs py-2 px-4 rounded shadow-sm flex items-center gap-1.5 a11y-invert"
+                        className="bg-[#00995d] hover:bg-[#007c4b] text-white font-extrabold text-xs py-2.5 sm:py-2 px-4 rounded shadow-sm flex items-center justify-center gap-1.5 a11y-invert"
                       >
                         <i className="fa-solid fa-briefcase"></i>
                         <span>Indulhat a Hivatalvezetői Karrier! →</span>
@@ -3875,7 +3891,7 @@
                     <button
                       type="button"
                       onClick={onClose}
-                      className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-4 rounded"
+                      className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2.5 sm:py-2 px-4 rounded flex items-center justify-center"
                     >
                       Bezárás
                     </button>
@@ -3944,16 +3960,16 @@
           const serial = diploma?.serial || 'KA-MH-ARANY';
 
           return (
-            <div role="dialog" aria-modal="true" aria-labelledby="career-finale-title" className="fixed inset-0 bg-slate-950/90 flex items-center justify-center p-2 sm:p-4 z-[65] animate-fade-in">
-              <div className="modal-panel bg-white border-t-4 border-amber-500 rounded-xl w-full max-w-3xl max-h-[95dvh] flex flex-col overflow-hidden shadow-2xl">
+            <div role="dialog" aria-modal="true" aria-labelledby="career-finale-title" className="fixed inset-0 bg-slate-950/90 flex items-center justify-center p-0 sm:p-4 z-[65] animate-fade-in">
+              <div className="modal-panel bg-white border-t-4 border-amber-500 rounded-none sm:rounded-xl w-full max-w-3xl h-[100dvh] sm:h-auto sm:max-h-[95dvh] flex flex-col overflow-hidden shadow-2xl">
                 {/* ÜNNEPÉLYES FELSŐ GÁLA-FEJLÉC */}
-                <div className="px-3.5 py-2.5 sm:px-5 sm:py-3 bg-gradient-to-r from-[#002855] via-mo-blue to-[#003a75] text-white flex flex-wrap items-center justify-between gap-2 shrink-0 border-b border-amber-400/40">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow shrink-0 a11y-invert">
-                      <i className="fa-solid fa-crown text-base"></i>
+                <div className="px-3 py-2 sm:px-5 sm:py-3 bg-gradient-to-r from-[#002855] via-mo-blue to-[#003a75] text-white flex flex-nowrap items-center justify-between gap-2 shrink-0 border-b border-amber-400/40">
+                  <div className="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
+                    <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow shrink-0 a11y-invert">
+                      <i className="fa-solid fa-crown text-xs sm:text-base"></i>
                     </div>
                     <div className="min-w-0">
-                      <h3 id="career-finale-title" className="text-xs sm:text-sm font-black uppercase tracking-wider truncate">
+                      <h3 id="career-finale-title" className="text-[11px] sm:text-sm font-black uppercase tracking-wider truncate">
                         Kormányablak • Országos Díjátadó Gála
                       </h3>
                       <p className="text-[10px] sm:text-[11px] text-amber-200 font-semibold truncate">
@@ -3962,12 +3978,12 @@
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 flex-wrap">
+                  <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                     {onToggleAudio && (
                       <button
                         type="button"
                         onClick={onToggleAudio}
-                        className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-amber-200 transition-colors shrink-0"
+                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-amber-200 transition-colors shrink-0"
                         title={audioEnabled ? 'Díjátadó zene némítása' : 'Díjátadó zene bekapcsolása'}
                         aria-label={audioEnabled ? 'Díjátadó zene némítása' : 'Díjátadó zene bekapcsolása'}
                       >
@@ -3979,7 +3995,7 @@
                       <button
                         type="button"
                         onClick={onReplayFanfare}
-                        className="w-8 h-8 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/40 flex items-center justify-center text-amber-200 transition-colors shrink-0"
+                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/40 flex items-center justify-center text-amber-200 transition-colors shrink-0"
                         title="Díszfanfár újrajátszása"
                         aria-label="Díszfanfár újrajátszása"
                       >
@@ -3990,7 +4006,7 @@
                     <button
                       type="button"
                       onClick={onClose}
-                      className="w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center text-white shrink-0"
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg hover:bg-white/15 flex items-center justify-center text-white shrink-0"
                       title="Bezárás"
                       aria-label="Díjátadó bezárása"
                     >
@@ -4029,13 +4045,13 @@
                         <div className="ceremony-curtain ceremony-curtain-right"></div>
                       </div>
 
-                      <div className="relative z-10 p-4 sm:p-7 flex flex-col items-center text-center space-y-5 min-h-[420px] justify-center">
+                      <div className="relative z-10 p-3 sm:p-7 flex flex-col items-center text-center space-y-3 sm:space-y-5 min-h-full justify-start sm:justify-center">
                         <div className="space-y-1.5 animate-fade-in">
-                          <span className="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/60 text-amber-200 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-widest">
+                          <span className="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/60 text-amber-200 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest">
                             <i className="fa-solid fa-sparkles"></i>
                             <span>Magyarország Kormányablakai • Ünnepélyes Gála</span>
                           </span>
-                          <h4 className="text-xl sm:text-3xl font-black uppercase tracking-wider text-white drop-shadow">
+                          <h4 className="text-lg sm:text-3xl font-black uppercase tracking-wider text-white drop-shadow leading-tight">
                             Ünnepélyes Díjátadó Ceremónia
                           </h4>
                         </div>
@@ -4045,12 +4061,12 @@
                             <>
                               <div className="ceremony-ring-burst" aria-hidden="true"></div>
                               <div className="ceremony-medal-drop relative flex flex-col items-center">
-                                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 p-1.5 shadow-[0_0_32px_rgba(251,191,36,0.55)] flex items-center justify-center border-2 border-white/80">
-                                  <div className="w-full h-full rounded-full bg-white flex flex-col items-center justify-center p-2">
-                                    <AltCoatOfArmsIcon className="w-11 h-16 sm:w-12 sm:h-[72px] shrink-0" />
+                                <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 p-1 sm:p-1.5 shadow-[0_0_32px_rgba(251,191,36,0.55)] flex items-center justify-center border-2 border-white/80">
+                                  <div className="w-full h-full rounded-full bg-white flex flex-col items-center justify-center p-1.5 sm:p-2">
+                                    <AltCoatOfArmsIcon className="w-8 h-12 sm:w-12 sm:h-[72px] shrink-0" />
                                   </div>
                                 </div>
-                                <div className="-mt-3 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-black text-[10px] sm:text-[11px] uppercase tracking-widest px-3.5 py-1 rounded-full border-2 border-slate-900 shadow-lg flex items-center gap-1.5 a11y-invert">
+                                <div className="-mt-2.5 sm:-mt-3 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-black text-[9px] sm:text-[11px] uppercase tracking-widest px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full border-2 border-slate-900 shadow-lg flex items-center gap-1.5 a11y-invert">
                                   <i className="fa-solid fa-crown"></i>
                                   <span>Év Kormányablaka</span>
                                 </div>
@@ -4059,56 +4075,56 @@
                           )}
                         </div>
 
-                        <div className={`space-y-3 max-w-2xl w-full transition-opacity duration-500 ${ceremonyStage >= 2 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-                          <div className="bg-slate-900/80 border-2 border-amber-400/70 rounded-xl p-4 sm:p-5 space-y-2 shadow-xl">
-                            <div className="text-[11px] font-black uppercase tracking-widest text-amber-300">
+                        <div className={`space-y-2.5 sm:space-y-3 max-w-2xl w-full transition-opacity duration-500 ${ceremonyStage >= 2 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+                          <div className="bg-slate-900/80 border-2 border-amber-400/70 rounded-xl p-3 sm:p-5 space-y-1.5 sm:space-y-2 shadow-xl">
+                            <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-amber-300">
                               Kormányablak Hivatalvezetői Testület • Főigazgatói Kinevezés
                             </div>
-                            <div className="text-lg sm:text-2xl font-black text-white tracking-tight">
+                            <div className="text-base sm:text-2xl font-black text-white tracking-tight">
                               {officeName}
                             </div>
-                            <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                            <p className="text-[11px] sm:text-sm text-blue-100 leading-relaxed">
                               Gratulálunk, Főigazgató! Kiváltotta mind a 7 állami ügykört és a 3 K-9xx szakrendszert, legalább {CAREER_FINALE_CONFIG.minDesks} ablakos stabil hivatalt épített fel, és példamutató elégedettséggel, pozitív egyenleggel zárta a kihívást!
                             </p>
                           </div>
 
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
-                            <div className="bg-white/10 border border-white/20 rounded-lg p-2.5">
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2 text-center">
+                            <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                               <div className="text-[9px] uppercase font-bold text-blue-200">Munkanapok</div>
-                              <div className="text-base sm:text-lg font-black font-mono text-amber-300">{daysCompleted}. nap</div>
+                              <div className="text-sm sm:text-lg font-black font-mono text-amber-300 break-words">{daysCompleted}. nap</div>
                             </div>
-                            <div className="bg-white/10 border border-white/20 rounded-lg p-2.5">
+                            <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                               <div className="text-[9px] uppercase font-bold text-blue-200">Lezárt ügyiratok</div>
-                              <div className="text-base sm:text-lg font-black font-mono text-emerald-300">{totalServed.toLocaleString('hu-HU')} db</div>
+                              <div className="text-sm sm:text-lg font-black font-mono text-emerald-300 break-words">{totalServed.toLocaleString('hu-HU')} db</div>
                             </div>
-                            <div className="bg-white/10 border border-white/20 rounded-lg p-2.5">
+                            <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                               <div className="text-[9px] uppercase font-bold text-blue-200">Elégedettség</div>
-                              <div className="text-base sm:text-lg font-black font-mono text-amber-300">{reputation}%</div>
+                              <div className="text-sm sm:text-lg font-black font-mono text-amber-300 break-words">{reputation}%</div>
                             </div>
-                            <div className="bg-white/10 border border-white/20 rounded-lg p-2.5">
+                            <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                               <div className="text-[9px] uppercase font-bold text-blue-200">Tartalék</div>
-                              <div className="text-sm sm:text-base font-black font-mono text-white">{reserveMoney.toLocaleString('hu-HU')} Ft</div>
+                              <div className="text-xs sm:text-base font-black font-mono text-white break-words">{reserveMoney.toLocaleString('hu-HU')} Ft</div>
                             </div>
-                            <div className="bg-white/10 border border-white/20 rounded-lg p-2.5">
+                            <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                               <div className="text-[9px] uppercase font-bold text-blue-200">Ablakok száma</div>
-                              <div className="text-sm sm:text-base font-black font-mono text-white">{desksCount} ablak</div>
+                              <div className="text-xs sm:text-base font-black font-mono text-white break-words">{desksCount} ablak</div>
                             </div>
-                            <div className="bg-white/10 border border-white/20 rounded-lg p-2.5">
+                            <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                               <div className="text-[9px] uppercase font-bold text-blue-200">Kitüntetések</div>
-                              <div className="text-sm sm:text-base font-black font-mono text-amber-200">{unlockedCount} / {totalAchievements}</div>
+                              <div className="text-xs sm:text-base font-black font-mono text-amber-200 break-words">{unlockedCount} / {totalAchievements}</div>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-3.5 sm:p-4 bg-slate-900 border-t border-amber-500/40 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+                    <div className="p-3 sm:p-4 bg-slate-900 border-t border-amber-500/40 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0">
                       <div className="flex flex-wrap items-center gap-2">
                         {!isReplayOnly && onContinueEndless && (
                           <button
                             type="button"
                             onClick={onContinueEndless}
-                            className="px-3.5 py-2 rounded-lg border border-blue-400/60 text-blue-100 hover:bg-white/10 font-bold text-xs flex items-center gap-1.5 transition-colors"
+                            className="w-full sm:w-auto justify-center px-3.5 py-2.5 sm:py-2 rounded-lg border border-blue-400/60 text-blue-100 hover:bg-white/10 font-bold text-xs flex items-center gap-1.5 transition-colors"
                           >
                             <i className="fa-solid fa-infinity"></i>
                             <span>Folytatás Végtelen Üzemmódban</span>
@@ -4119,7 +4135,7 @@
                         type="button"
                         disabled={ceremonyStage < 3}
                         onClick={() => setAct('diploma')}
-                        className={`ml-auto px-5 py-2.5 rounded-lg font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-2 transition-colors a11y-invert ${
+                        className={`w-full sm:w-auto sm:ml-auto justify-center px-4 sm:px-5 py-2.5 rounded-lg font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-2 transition-colors a11y-invert ${
                           ceremonyStage < 3
                             ? 'bg-amber-400/50 text-slate-900/70 cursor-not-allowed'
                             : 'bg-amber-400 hover:bg-amber-300 text-slate-950'
@@ -4135,24 +4151,24 @@
                 {/* 2. FELVONÁS: KORMÁNYABLAK ARANY DÍSZOKLEVÉL (LETÖLTHETŐ PNG / PDF) */}
                 {act === 'diploma' && (
                   <>
-                    <div className="flex-1 overflow-y-auto p-3 sm:p-5 bg-slate-200 scrollbar-thin">
-                      <div className="relative overflow-hidden bg-[#fffdf6] border-4 border-double border-mo-blue ring-2 ring-amber-400/70 rounded-lg p-4 sm:p-6 shadow-inner text-slate-900">
+                    <div className="flex-1 overflow-y-auto p-2 sm:p-5 bg-slate-200 scrollbar-thin">
+                      <div className="relative overflow-hidden bg-[#fffdf6] border-2 sm:border-4 border-double border-mo-blue ring-2 ring-amber-400/70 rounded-lg p-3 sm:p-6 shadow-inner text-slate-900">
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0" aria-hidden="true">
-                          <AltCoatOfArmsIcon outlineOnly={true} className="w-56 h-[27rem] sm:w-64 sm:h-[31rem] opacity-[0.20] diploma-watermark" />
+                          <AltCoatOfArmsIcon outlineOnly={true} className="w-44 h-[21rem] sm:w-64 sm:h-[31rem] opacity-[0.14] sm:opacity-[0.20] diploma-watermark" />
                         </div>
 
-                        <div className="relative z-10 space-y-4">
-                          <div className="flex items-center justify-between gap-3 border-b-2 border-amber-500/40 pb-3">
+                        <div className="relative z-10 space-y-3 sm:space-y-4">
+                          <div className="flex items-start sm:items-center justify-between gap-2 sm:gap-3 border-b-2 border-amber-500/40 pb-2.5 sm:pb-3">
                             <div className="hidden sm:block w-16 shrink-0" aria-hidden="true"></div>
 
-                            <div className="text-center min-w-0 flex-1">
-                              <div className="text-[9px] sm:text-[11px] font-black uppercase tracking-widest text-amber-700">
+                            <div className="text-left sm:text-center min-w-0 flex-1">
+                              <div className="text-[9px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-amber-700">
                                 Kormányablak • Országos Közigazgatási Díjátadó Bizottság
                               </div>
-                              <h4 className="text-base sm:text-2xl font-black tracking-wide text-mo-blue uppercase mt-0.5">
+                              <h4 className="text-base sm:text-2xl font-black tracking-wide text-mo-blue uppercase mt-0.5 leading-tight">
                                 Kormányablak Arany Díszoklevél
                               </h4>
-                              <div className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-600 mt-0.5">
+                              <div className="text-[9px] sm:text-[11px] font-mono font-bold text-slate-600 mt-0.5">
                                 „Az Év Országos Mintahivatala” • Okirat száma: {serial}
                               </div>
                             </div>
@@ -4160,7 +4176,7 @@
                             <img
                               src="logo.svg"
                               alt="Kormányablak Szimulátor logó"
-                              className="w-14 h-12 sm:w-16 sm:h-14 object-contain shrink-0"
+                              className="w-11 h-10 sm:w-16 sm:h-14 object-contain shrink-0"
                               aria-hidden="true"
                             />
                           </div>
@@ -4178,60 +4194,60 @@
                                 onChange={(e) => onChangeHolderName?.(e.target.value)}
                                 placeholder="Írja be a nevét az arany oklevélre..."
                                 maxLength={48}
-                                className="w-full text-center text-lg sm:text-xl font-extrabold text-mo-blue bg-white/90 border-b-2 border-amber-500 border-x-0 border-t-0 rounded-none px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+                                className="w-full text-center text-base sm:text-xl font-extrabold text-mo-blue bg-white/90 border-b-2 border-amber-500 border-x-0 border-t-0 rounded-none px-2 py-1.5 sm:py-1 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
                               />
                               <div className="text-[10px] text-slate-500 mt-1">
                                 A fenti név tetszőlegesen átírható — a letöltött PNG és PDF oklevélre is ez kerül.
                               </div>
                             </div>
-                            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-xl mx-auto pt-1">
+                            <p className="text-[11px] sm:text-sm text-slate-700 leading-relaxed max-w-xl mx-auto pt-1">
                               A <strong>Kormányablak Hivatalvezetői Testülete</strong> ünnepélyesen tanúsítja, hogy az okirat tulajdonosa mind a 7 állami ügykört, a 3 K-9xx szakrendszert és legalább {CAREER_FINALE_CONFIG.minDesks} működő ablakot kiépítve,{' '}
                               <strong className="text-amber-700">példamutató elégedettséggel és szilárd költségvetéssel kiérdemelte az Országos Mintahivatal címet</strong>.
                             </p>
                           </div>
 
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
-                            <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-2">
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-center text-[10px] sm:text-[11px]">
+                            <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-1.5 sm:p-2">
                               <div className="text-[9px] uppercase font-bold text-mo-blue">Kitüntetett hivatal</div>
                               <div className="font-extrabold text-slate-900 truncate mt-0.5" title={officeName}>{officeName}</div>
                             </div>
-                            <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-2">
+                            <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-1.5 sm:p-2">
                               <div className="text-[9px] uppercase font-bold text-mo-blue">Teljesítés • Kiállítás</div>
-                              <div className="font-mono font-extrabold text-slate-900 mt-0.5">{daysCompleted}. nap • {issuedAt}</div>
+                              <div className="font-mono font-extrabold text-slate-900 mt-0.5 break-words">{daysCompleted}. nap • {issuedAt}</div>
                             </div>
-                            <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-2">
+                            <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-1.5 sm:p-2">
                               <div className="text-[9px] uppercase font-bold text-mo-blue">Lezárt ügyiratok</div>
-                              <div className="font-mono font-extrabold text-slate-900 mt-0.5">{totalServed.toLocaleString('hu-HU')} db</div>
+                              <div className="font-mono font-extrabold text-slate-900 mt-0.5 break-words">{totalServed.toLocaleString('hu-HU')} db</div>
                             </div>
-                            <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-2">
+                            <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-1.5 sm:p-2">
                               <div className="text-[9px] uppercase font-bold text-mo-blue">Elégedettség • Tartalék</div>
-                              <div className="font-mono font-extrabold text-slate-900 mt-0.5">{reputation}% • {reserveMoney.toLocaleString('hu-HU')} Ft</div>
+                              <div className="font-mono font-extrabold text-slate-900 mt-0.5 break-words">{reputation}% • {reserveMoney.toLocaleString('hu-HU')} Ft</div>
                             </div>
                           </div>
 
-                          <div className="bg-amber-100/80 border-2 border-amber-400 rounded p-2.5 flex flex-wrap items-center justify-center gap-2 text-xs text-center">
+                          <div className="bg-amber-100/80 border-2 border-amber-400 rounded p-2 sm:p-2.5 flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs text-center leading-snug">
                             <i className="fa-solid fa-crown text-amber-600 text-sm"></i>
                             <span className="font-black text-amber-950 uppercase tracking-wide">
                               Elnyert Főkitüntetés: Országos Mintahivatal — Az Év Kormányablaka
                             </span>
                           </div>
 
-                          <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center text-[11px]">
-                            <div className="min-w-[160px]">
-                              <div className="font-serif italic font-bold text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-3">
+                          <div className="pt-2 border-t border-slate-200 grid grid-cols-2 sm:flex sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-center text-[10px] sm:text-[11px]">
+                            <div className="min-w-0 sm:min-w-[160px]">
+                              <div className="font-serif italic font-bold text-xs sm:text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-1 sm:px-3 truncate">
                                 Dr. Pecsétes Piroska
                               </div>
                               <div className="text-[10px] text-slate-500 mt-0.5">Országos Kormányablak Főigazgató</div>
                             </div>
 
-                            <div className="passport-stamp w-20 h-20 rounded-full border-2 border-mo-blue ring-2 ring-amber-400/70 bg-white/95 flex flex-col items-center justify-center p-1 shrink-0 select-none">
-                              <span className="text-[7.5px] font-black uppercase text-mo-blue leading-tight">Kormányablak</span>
-                              <span className="text-[10px] font-black uppercase text-[#cc1635] tracking-wider my-0.5">ARANY</span>
-                              <span className="text-[7.5px] font-black uppercase text-amber-700 leading-tight">Mintahivatal</span>
+                            <div className="col-span-2 order-first sm:order-none mx-auto sm:mx-0 passport-stamp w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-mo-blue ring-2 ring-amber-400/70 bg-white/95 flex flex-col items-center justify-center p-1 shrink-0 select-none">
+                              <span className="text-[6.5px] sm:text-[7.5px] font-black uppercase text-mo-blue leading-tight">Kormányablak</span>
+                              <span className="text-[9px] sm:text-[10px] font-black uppercase text-[#cc1635] tracking-wider my-0.5">ARANY</span>
+                              <span className="text-[6.5px] sm:text-[7.5px] font-black uppercase text-amber-700 leading-tight">Mintahivatal</span>
                             </div>
 
-                            <div className="min-w-[160px]">
-                              <div className="font-serif italic font-bold text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-3">
+                            <div className="min-w-0 sm:min-w-[160px]">
+                              <div className="font-serif italic font-bold text-xs sm:text-sm text-slate-800 border-b border-slate-400 pb-0.5 px-1 sm:px-3 truncate">
                                 Haga Gergely
                               </div>
                               <div className="text-[10px] text-slate-500 mt-0.5">Kormányablak Szimulátor Alkotója</div>
@@ -4241,12 +4257,12 @@
                       </div>
                     </div>
 
-                    <div className="p-3 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <div className="p-2.5 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0">
+                      <div className="grid grid-cols-2 sm:flex items-center gap-2">
                         <button
                           type="button"
                           onClick={onDownloadPng}
-                          className="bg-white hover:bg-blue-50 text-slate-800 border border-mo-blue font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5 transition-colors"
+                          className="bg-white hover:bg-blue-50 text-slate-800 border border-mo-blue font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5 transition-colors"
                         >
                           <i className="fa-solid fa-image text-mo-blue"></i>
                           <span>PNG letöltése</span>
@@ -4254,19 +4270,19 @@
                         <button
                           type="button"
                           onClick={onDownloadPdf}
-                          className="bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5 transition-colors"
+                          className="bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5 transition-colors"
                         >
                           <i className="fa-solid fa-file-pdf text-[#cc1635]"></i>
                           <span>PDF letöltése</span>
                         </button>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 ml-auto">
+                      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2 sm:ml-auto">
                         {!isReplayOnly && onContinueEndless && (
                           <button
                             type="button"
                             onClick={onContinueEndless}
-                            className="px-3.5 py-2 rounded border-2 border-mo-blue text-mo-blue hover:bg-blue-50 font-extrabold text-xs flex items-center gap-1.5 transition-colors"
+                            className="px-3.5 py-2.5 sm:py-2 rounded border-2 border-mo-blue text-mo-blue hover:bg-blue-50 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors"
                           >
                             <i className="fa-solid fa-infinity"></i>
                             <span>Folytatás Végtelen Üzemmódban</span>
@@ -4275,7 +4291,7 @@
                         <button
                           type="button"
                           onClick={() => setAct('credits')}
-                          className="px-4 py-2 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5 transition-colors a11y-invert"
+                          className="px-4 py-2.5 sm:py-2 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-1.5 transition-colors a11y-invert"
                         >
                           <i className="fa-solid fa-award"></i>
                           <span>{isReplayOnly ? 'Fejlesztői üzenet megtekintése →' : 'Díj átvétele és Befejezés →'}</span>
@@ -4288,55 +4304,55 @@
                 {/* 3. FELVONÁS: FEJLESZTŐI KÖSZÖNŐÜZENET (HAGA GERGELY) + GITHUB + FŐMENÜ */}
                 {act === 'credits' && (
                   <>
-                    <div className="flex-1 overflow-y-auto p-4 sm:p-7 bg-gradient-to-b from-slate-50 to-blue-50/60 scrollbar-thin flex flex-col justify-center">
-                      <div className="bg-white border-2 border-slate-200 border-t-4 border-t-mo-blue rounded-xl p-5 sm:p-7 shadow-md space-y-5 max-w-xl mx-auto w-full text-center">
+                    <div className="flex-1 overflow-y-auto p-3 sm:p-7 bg-gradient-to-b from-slate-50 to-blue-50/60 scrollbar-thin flex flex-col">
+                      <div className="bg-white border-2 border-slate-200 border-t-4 border-t-mo-blue rounded-xl p-4 sm:p-7 shadow-md space-y-3.5 sm:space-y-5 max-w-xl mx-auto my-auto w-full text-center">
                         <div className="flex flex-col items-center space-y-2">
-                          <AltCoatOfArmsIcon className="w-12 h-20 shrink-0" />
+                          <AltCoatOfArmsIcon className="w-9 h-14 sm:w-12 sm:h-20 shrink-0" />
                           <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-300 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">
                             <i className="fa-solid fa-feather-pointed text-amber-600"></i>
-                            <span>Üzenet a fejlesztőtől</span>
+                            <span>Üzenet az alkotótól</span>
                           </span>
-                          <h4 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
+                          <h4 className="text-base sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
                             Köszönöm, hogy végigjátszottad a Kormányablak Szimulátort!
                           </h4>
                         </div>
 
-                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3 text-left">
+                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 sm:p-4 text-[12px] sm:text-sm text-slate-700 leading-relaxed space-y-2.5 sm:space-y-3 text-left">
                           <p>
-                            Kedves Főigazgató!
+                            Tisztelt Főigazgató Úr! Kedves Játékos!
                           </p>
                           <p>
-                            Hálásan köszönöm, hogy időt szántál a játékra, és a(z) <strong>{officeName}</strong> élén végigvitted a teljes hivatali utat — az első két ablakos naptól egészen az <strong>Országos Mintahivatal</strong> rangig ({daysCompleted} munkanap és {totalServed.toLocaleString('hu-HU')} sikeresen elintézett ügyirat).
+                            Hálásan köszönöm, hogy időt szántál a játékra, és ebben a hivatalban (<strong>{officeName}</strong>) végigvitted a teljes hivatali utat — az első két ablakos naptól egészen az <strong>Országos Mintahivatal</strong> rangig. Több, mint {daysCompleted} napot dolgoztál és {totalServed.toLocaleString('hu-HU')} ügyirat kezeléséről gondoskodtál.
                           </p>
                           <p>
-                            Remélem, legalább annyira élvezted a torlódási hullámok, a távolsági buszok, a KEK KH szerverhibák, a hiánypótlások és a napi költségvetés zsonglőrködését, mint amennyi örömöm nekem telt ennek a szimulátornak az elkészítésében.
+                            Remélem, legalább annyira élvezted a torlódási hullámok, a távolsági buszok, a KEK KH szerverhibák, a hiánypótlások és a napi költségvetés zsonglőrködését, mint amennyi örömöm nekem telt ennek a szimulátornak az elkészítésében 😊.
                           </p>
                           <p>
-                            Ha kíváncsi vagy a projekt forráskódjára, az újdonságokra, vagy van egy jó ötleted a folytatáshoz, szeretettel várlak a GitHub-oldalon — alább pedig egy kattintással visszatérhetsz a főmenübe.
+                            Ha kíváncsi vagy a projekt forráskódjára, az újdonságokra, vagy van egy jó ötleted a folytatáshoz, szeretettel várlak a GitHub-oldalon. <b>Köszönöm még egyszer, hogy végigjátszottad a karrier módot!</b>
                           </p>
                         </div>
 
                         <div className="pt-1 flex flex-col items-center">
-                          <div className="font-serif italic font-black text-lg text-mo-blue border-b-2 border-amber-400 px-5 pb-0.5">
+                          <div className="font-serif italic font-black text-base sm:text-lg text-mo-blue border-b-2 border-amber-400 px-5 pb-0.5">
                             Haga Gergely
                           </div>
                           <div className="text-[11px] font-bold text-slate-500 mt-1">
-                            A Kormányablak Szimulátor fejlesztője
+                            A Kormányablak Szimulátor alkotója
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-3.5 sm:p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
+                    <div className="p-3 sm:p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => setAct('diploma')}
-                        className="text-xs font-bold text-slate-600 hover:text-mo-blue underline text-center sm:text-left px-2 py-1"
+                        className="order-last sm:order-first text-xs font-bold text-slate-600 hover:text-mo-blue underline text-center sm:text-left px-2 py-1"
                       >
                         ← Vissza az oklevélhez
                       </button>
 
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:ml-auto">
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 sm:ml-auto">
                         <a
                           href={GITHUB_REPO_URL}
                           target="_blank"
@@ -6346,7 +6362,7 @@
                         Cookie- és helyi adattárolási tájékoztató
                       </h3>
                       <p className="text-[11px] text-blue-100 truncate">
-                        Kormányablak Szimulátor • Átlátható, sütimentes működés
+                        Kormányablak Szimulátor • Sütimentes, átlátható működés
                       </p>
                     </div>
                   </div>
@@ -6364,44 +6380,52 @@
                   <div className="bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-server text-emerald-700"></i>
-                      <span>1. Üzemeltetési környezet, tárhely és sütik (cookie-k) hiánya</span>
+                      <span>1. Adatkezelő, tárhely és sütik hiánya</span>
                     </div>
                     <p>
-                      A <strong>Kormányablak Szimulátor</strong> fő, éles verziója statikus webalkalmazásként a <strong>Netlify</strong> rendszerén fut. A Netlify közzétételkor a projekt nyilvános GitHub-tárhelyéből veszi át az oldal forráskódját, azonban a kész weboldalt már a <strong>saját szerverein tárolja és onnan szolgálja ki</strong> — így a látogatók böngészője az éles oldalon közvetlenül nem csatlakozik a GitHubhoz. A weboldal <strong>nem használ</strong> látogatottságelemző (analitikai), hirdetési, marketing- vagy profilalkotó sütiket és követőkódokat, és az üzemeltető semmilyen felhasználói vagy játékbeli adatot nem gyűjt, nem tárol és nem továbbít külső szerverre vagy adatbázisba.
+                      <span className="font-bold text-slate-900">Adatkezelő / Üzemeltető (GDPR 13. cikk (1) a)):</span> <strong>Haga Gergely</strong> (magánszemély, hobbifejlesztő) • E-mail:{' '}
+                      <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a> • Forráskód:{' '}
+                      <a href="https://github.com/gergelyhaga/kormanyablakszimulator" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold break-all">github.com/gergelyhaga/kormanyablakszimulator</a>.
                     </p>
                     <p>
-                      A <strong>kísérleti funkciókat</strong> tartalmazó tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>)</strong> felületén működik. <strong>Amennyiben Ön nem a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">github.io</code>-s címen nyitja meg az oldalt</strong> (hanem a fő Netlify-os felületen), a GitHub egyáltalán nem jelenik meg élő hosztolóként és nem vesz részt az oldal kiszolgálásában.
+                      A <strong>Kormányablak Szimulátor</strong> éles oldala (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablakszimulator.hu</code>) statikus webalkalmazásként a <strong>Netlify</strong> szerverein fut. A kísérleti tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">*.github.io</code>)</strong> felületén érhető el, és az éles oldalon is a GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">gergelyhaga.github.io</code>) szolgálja ki a böngészőfül-ikont (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logopic.png</code>), valamint a játék közbeni háttérzene MP3 fájlját (ez utóbbi csak akkor töltődik le, ha játék közben be van kapcsolva a hang).
+                    </p>
+                    <p>
+                      Az oldal egyáltalán <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), nincs rajta analitika, hirdetés vagy követőkód, és az üzemeltető semmilyen személyes vagy játékbeli adatot nem gyűjt és nem ment el külső szerverre.
                     </p>
                   </div>
 
                   <div className="bg-white border border-slate-200 border-l-4 border-l-mo-blue rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-floppy-disk text-mo-blue"></i>
-                      <span>2. Helyi adattárolás a saját böngészőjében és .json fájlokban</span>
+                      <span>2. Helyi mentések a saját böngésződben és .json fájlokban</span>
                     </div>
                     <p>
-                      A játék közben keletkező tartós adatok — így a napi ügyintézési és pénzügyi mutatók, az automatikus Karrier-mentés (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_autosave_v1</code>), a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), a Hivatalvezetői Oklevél adatai (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_diploma_v1</code>), a Kormányablak Arany Díszoklevél adatai (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_diploma_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), valamint a helyi hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>) — <strong>kizárólag az Ön kényelmét és a haladás megjelenítését szolgálják</strong> a saját böngészője helyi tárhelyén (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>).
+                      A haladásod és az eredményeid — az automatikus Karrier-mentés (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_autosave_v1</code>), a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), a Hivatalvezetői Oklevél (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_diploma_v1</code>), a Kormányablak Arany Díszoklevél (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_diploma_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), valamint a hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>) — <strong>csak nálad, a saját böngésződ helyi tárhelyén</strong> (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>) maradnak.
                     </p>
                     <p>
-                      A szimulált KAÜ-bejelentkezés (DÁP / Ügyfélkapu+) aktív állapota (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_session_v1</code>) kizárólag az ideiglenes munkamenet-tárhelyen (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) tárolódik, így amíg nyitva hagyja a böngészőt, nem kell újból végigcsinálnia a belépést; a munkamenet a böngészőlap vagy böngésző bezárásakor — illetve a „Kijelentkezés” gombbal — automatikusan törlődik.
+                      A szimulált KAÜ-bejelentkezés (DÁP / Ügyfélkapu+) aktív állapota (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_session_v1</code>) az ideiglenes munkamenet-tárhelyen (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) él, amíg be nem zárod a böngészőlapot (vagy rá nem nyomsz a „Kijelentkezés” gombra).
                     </p>
                     <p>
-                      Az Ön által kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok szintén kizárólag az Ön eszközén maradnak, azokra az üzemeltetőnek semmilyen rálátása nincs.
+                      A kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok is végig a saját gépeden vagy telefonodon maradnak, mi nem látunk rájuk. <strong>Jogalap:</strong> mindez kizárólag a saját eszközödön tárolódik, és az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a játék működéséhez és az általad kért mentésekhez feltétlenül szükséges — ezért nem zaklatunk felugró süti-elfogadó ablakkal.
                     </p>
                   </div>
 
                   <div className="bg-white border border-slate-200 border-l-4 border-l-mo-cyan rounded p-3.5 space-y-2.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-globe text-mo-cyan"></i>
-                      <span>3. Külső szolgáltatók, erőforrások és adatkezelési tájékoztatóik</span>
+                      <span>3. Külső tárhelyek, erőforrások és adatvédelmi tájékoztatóik</span>
                     </div>
-                    <div className="bg-blue-50 border border-blue-200 rounded p-2.5 text-slate-800 space-y-1">
+                    <div className="bg-blue-50 border border-blue-200 rounded p-2.5 text-slate-800 space-y-1.5">
                       <div className="font-extrabold text-mo-blue flex items-center gap-1.5">
                         <i className="fa-solid fa-circle-info"></i>
-                        <span>Fontos technikai tudnivaló a külső fájlokról</span>
+                        <span>Mit töltenek be a külső szerverek — és mit NEM látnak?</span>
                       </div>
                       <p>
-                        Az, hogy a honlap bizonyos külső fájlokat (például betűtípust, ikonkönyvtárat, kódkönyvtárat, böngészőfül-ikont vagy opcionális háttérzenét) külső szerverekről tölt be, <strong>egyáltalán nem jelenti azt, hogy ezek a szolgáltatók hozzáférnek ahhoz, amit Ön ezen a honlapon csinál!</strong> A böngészője kizárólag az adott statikus erőforrást kéri le tőlük (ehhez a hálózati kézbesítéshez szükséges alap technikai adatok, például IP-cím kapcsolódhatnak), de a külső szolgáltatók nem látnak bele a játékmenetbe, a kattintásaiba, az Állampolgári Útlevelébe, a helyi mentéseibe vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaiba, és az üzemeltető ezekhez sem kapcsol semmilyen analitikai adatot.
+                        Az oldal néhány statikus fájlt (betűtípusokat, ikonokat, kódkönyvtárakat, valamint a GitHub Pages-ről a <code className="font-mono text-[11px] bg-white px-1 rounded">logopic.png</code> böngészőfül-ikont és bekapcsolt hangnál a háttérzene MP3 fájlját) külső szerverekről kér le, de <strong>ezek a szolgáltatók egyáltalán nem látnak bele abba, hogy mit játszol!</strong> A csengők, hangeffektek és a díjátadó fanfár a saját böngésződben generálódnak (Web Audio API). A statikus erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím) jutnak el, de nem látják a kattintásaidat, az útleveledet, a mentéseidet vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaidat.
+                      </p>
+                      <p>
+                        <strong>Jogalap és adattovábbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a statikus fájlok kézbesítése az üzemeltető jogos érdekén alapul, hogy az oldal gyorsan és hibátlanul jelenjen meg. A betűtípusokat az EU-s (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> adja. Az USA-beli tárhely- és CDN-szolgáltatóknál (Netlify, GitHub Pages, Cloudflare/cdnjs/Tailwind, UNPKG) a technikai IP-útválasztás védelmét az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános szerződési feltételei (<strong>SCC</strong>) biztosítják.
                       </p>
                     </div>
                     <div className="space-y-2">
@@ -6412,7 +6436,9 @@
                             <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${
                               prov.kind === 'Éles tárhely'
                                 ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                : prov.kind === 'Kísérleti tárhely'
+                                : prov.kind.startsWith('EU')
+                                ? 'bg-teal-100 text-teal-800 border-teal-300'
+                                : prov.kind.toLowerCase().includes('kísérleti')
                                 ? 'bg-amber-100 text-amber-900 border-amber-300'
                                 : 'bg-blue-100 text-mo-blue border-blue-200'
                             }`}>
@@ -6421,8 +6447,16 @@
                           </div>
                           <div className="text-[11px] text-slate-700 font-semibold">{prov.role}</div>
                           {prov.note && (
-                            <div className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-1 font-semibold">
-                              <i className="fa-solid fa-code-branch mr-1 text-amber-700"></i>
+                            <div className={`text-[11px] border rounded px-2 py-1 font-semibold ${
+                              prov.kind.startsWith('EU')
+                                ? 'text-teal-900 bg-teal-50 border-teal-200'
+                                : 'text-amber-900 bg-amber-50 border-amber-200'
+                            }`}>
+                              <i className={`fa-solid mr-1 ${
+                                prov.kind.startsWith('EU')
+                                  ? 'fa-shield-halved text-teal-700'
+                                  : 'fa-code-branch text-amber-700'
+                              }`}></i>
                               {prov.note}
                             </div>
                           )}
@@ -6457,17 +6491,50 @@
                   <div className="bg-white border border-slate-200 border-l-4 border-l-slate-500 rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-user-shield text-slate-600"></i>
-                      <span>4. Szimulációs jelleg és teljes adattörlés</span>
+                      <span>4. Szimuláció, adattörlés, jogaid és panaszlehetőség</span>
                     </div>
                     <p>
-                      A beépített KAÜ / DÁP bejelentkezés és az Állampolgári Útlevél kizárólag szimuláció: valódi személyazonosítás vagy hivatalos adatkezelés nem történik. A böngészőben tárolt adatokat bármikor véglegesen törölheti a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code> és <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) kiürítésével, vagy privát/inkognitó módban játszva.
+                      A beépített KAÜ / DÁP belépés és az Állampolgári Útlevél csak játék és szimuláció: valódi azonosítás vagy hatósági adatkezelés nem történik. A böngészőben tárolt mentéseket bármikor egy kattintással törölheted a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code> és <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) kiürítésével, vagy inkognitó módban játszva.
                     </p>
+                    <p>
+                      <strong>Jogaid és panasztétel (GDPR 13. cikk (2), 77. cikk):</strong> mivel szerveroldalon nem tárolunk rólad látogatói adatokat, a saját mentéseid felett közvetlenül te rendelkezel. Ha e-mailben írsz nekünk (<a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a>), a levelezéseddel kapcsolatban kérhetsz tájékoztatást, törlést vagy tiltakozhatsz az adatkezelés ellen. Panasz esetén a <strong>Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH)</strong> fordulhatsz (1055 Budapest, Falk Miksa utca 9–11. • e-mail:{' '}
+                      <a href="mailto:ugyfelszolgalat@naih.hu" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">ugyfelszolgalat@naih.hu</a> • web:{' '}
+                      <a href="https://www.naih.hu" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">www.naih.hu</a>), illetve bírósághoz is fordulhatsz.
+                    </p>
+                  </div>
+
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-indigo-600 rounded p-3.5 space-y-1.5 shadow-sm">
+                    <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-scale-balanced text-indigo-600"></i>
+                      <span>5. Licencek, források és háttérzene</span>
+                    </div>
+                    <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-700">
+                      <li>
+                        <strong>Háttérzene:</strong>{' '}
+                        <a href="https://pixabay.com/music/beats-lofi-study-calm-peaceful-chill-hop-112191/" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
+                          Lofi Study — Calm Peaceful Chill Hop (Pixabay)
+                        </a>{' '}
+                        (Pixabay Content License — a projekt saját GitHub Pages tárhelyéről kiszolgálva).
+                      </li>
+                      <li>
+                        <strong>Hangeffektek, díjátadó fanfár és grafikák:</strong> a csengők, hangeffektek és a díjátadó fanfár beépített Web Audio API hangok; a szatirikus paródia-címer és a logók (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logo.svg</code>, <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logo.png</code>) saját készítésű alkotások.
+                      </li>
+                      <li>
+                        <strong>Font Awesome 6.4.0 Free</strong> (© Fonticons, Inc.): az ikonok{' '}
+                        <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
+                          CC BY 4.0
+                        </a>, a betűkészletek SIL OFL 1.1, a kódok MIT licenc alatt jelennek meg.
+                      </li>
+                      <li>
+                        <strong>Keretrendszerek és betűtípusok:</strong> React 18 &amp; ReactDOM 18 (MIT), Babel Standalone (MIT), Tailwind CSS (MIT), valamint Open Sans (SIL OFL 1.1) és Roboto Mono (Apache License 2.0) a Bunny Fonts EU-s szolgáltatásából.
+                      </li>
+                    </ul>
                   </div>
 
                   <div className="bg-amber-50 border border-amber-300 rounded p-3 text-amber-950 font-semibold italic flex items-start gap-2">
                     <i className="fa-solid fa-mug-hot text-amber-700 mt-0.5 shrink-0"></i>
                     <span>
-                      Megjegyzés: a játékban lefőzött hivatali kávé kizárólag digitális, így valódi koffeint és kalóriát nem tartalmaz — az ügyfelek türelmét viszont így is csak ez menti meg, ráadásul még sorszámot sem kell húznia ahhoz, hogy elolvassa ezt a tájékoztatót!
+                      Megjegyzés: a játékban lefőzött hivatali kávé kizárólag digitális, így valódi koffeint és kalóriát nem tartalmaz — az ügyfelek türelmét viszont így is csak ez menti meg, ráadásul még sorszámot sem kell húznod ahhoz, hogy elolvasd ezt a tájékoztatót!
                     </span>
                   </div>
                 </div>
@@ -7058,37 +7125,59 @@
             }
           }, [a11yMode]);
 
-          useEffect(() => {
-            const audio = new Audio(BGM_URL);
-            audio.loop = true;
+          const initAudio = () => {
+            try {
+              if (!audioCtxRef.current) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                audioCtxRef.current = new AudioContext();
+              }
+              if (audioCtxRef.current && audioCtxRef.current.state === 'suspended') {
+                audioCtxRef.current.resume().catch(() => {});
+              }
+            } catch (err) {}
+          };
+
+          const getOrCreateBgm = () => {
+            if (!bgmRef.current) {
+              const audio = new Audio(BGM_URL);
+              audio.loop = true;
+              audio.volume = 0.08;
+              audio.preload = 'none';
+              bgmRef.current = audio;
+            }
+            return bgmRef.current;
+          };
+
+          const stopOfficeBgm = () => {
+            if (bgmRef.current) {
+              try { bgmRef.current.pause(); } catch (err) {}
+            }
+          };
+
+          const ensureOfficeBgm = () => {
+            const audio = getOrCreateBgm();
             audio.volume = 0.08;
-            bgmRef.current = audio;
-            return () => {
-              audio.pause();
-              bgmRef.current = null;
-            };
-          }, []);
+            audio.play().catch(() => {});
+          };
 
           useEffect(() => {
-            if (bgmRef.current) {
-              if (audioEnabled && !careerFinaleModalOpen && gameState !== 'menu' && gameState !== 'setup' && gameState !== 'kauLogin') {
-                bgmRef.current.volume = 0.08;
-                bgmRef.current.play().catch(() => {});
-              } else {
-                bgmRef.current.pause();
-              }
+            const shouldPlay = audioEnabled && !careerFinaleModalOpen && gameState !== 'menu' && gameState !== 'setup' && gameState !== 'kauLogin';
+            if (shouldPlay) {
+              ensureOfficeBgm();
+            } else {
+              stopOfficeBgm();
             }
           }, [audioEnabled, gameState, careerFinaleModalOpen]);
 
-          const initAudio = () => {
-            if (!audioCtxRef.current) {
-              const AudioContext = window.AudioContext || window.webkitAudioContext;
-              audioCtxRef.current = new AudioContext();
-            }
-            if (audioCtxRef.current && audioCtxRef.current.state === 'suspended') {
-              audioCtxRef.current.resume().catch(() => {});
-            }
-          };
+          useEffect(() => {
+            return () => {
+              if (bgmRef.current) {
+                try { bgmRef.current.pause(); } catch (err) {}
+                bgmRef.current = null;
+              }
+            };
+          }, []);
 
           const stopCeremonyMusic = () => {
             if (ceremonyMusicStopRef.current) {
@@ -8288,6 +8377,27 @@
                   <p className="text-[11px] text-slate-600 leading-relaxed">
                     A Kormányablak Szimulátor független, oktatási és szimulációs célú webalkalmazás. Nem áll kapcsolatban a magyar államigazgatási szervekkel, hivatalos hatósági ügyintézésre nem alkalmas, és valódi személyazonosítást nem végez.
                   </p>
+                  <p className="text-[10px] text-slate-500 border-t border-slate-200 pt-2 leading-relaxed">
+                    Ikonok: Font Awesome 6 Free (
+                    <a
+                      href="https://fontawesome.com/license/free"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
+                    >
+                      CC BY 4.0
+                    </a>
+                    ) • Keretrendszerek: React, Babel, Tailwind CSS (MIT) • Betűtípusok: Open Sans (SIL OFL 1.1), Roboto Mono (Apache 2.0) via Bunny Fonts • Háttérzene:{' '}
+                    <a
+                      href="https://pixabay.com/music/beats-lofi-study-calm-peaceful-chill-hop-112191/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
+                    >
+                      Lofi Study (Pixabay)
+                    </a>{' '}
+                    • Hangeffektek és fanfár: Web Audio API • Grafikák: egyedi SVG-k.
+                  </p>
                 </div>
               )
             });
@@ -8323,9 +8433,8 @@
 
           const startGame = () => {
             initAudio();
-            if (audioEnabled && bgmRef.current) {
-              bgmRef.current.volume = 0.08;
-              bgmRef.current.play().catch(() => {});
+            if (audioEnabled) {
+              ensureOfficeBgm();
             }
             if (clerkLockTimerRef.current) {
               clearTimeout(clerkLockTimerRef.current);
@@ -8655,7 +8764,7 @@
             setNotificationsOpen(false);
             setInGameGuideOpen(false);
             setMobileGreyMenuOpen(false);
-            if (bgmRef.current) bgmRef.current.pause();
+            stopOfficeBgm();
           };
 
           const openLanguageEasterEgg = (lang = 'EN') => {
@@ -10031,7 +10140,7 @@
                     }
 
                     let employeeOfTheDay = null;
-                    if (gameMode !== 'customer') {
+                    if (gameMode !== 'customer' && gameMode !== 'tutorial') {
                       const topDesk = state.desks
                         .filter(d => d.clerk && (d.clerk.dailyServed || 0) >= 1)
                         .sort((a, b) => (b.clerk.dailyServed || 0) - (a.clerk.dailyServed || 0))[0];
@@ -10963,7 +11072,7 @@
             }
             setCareerFinaleModalOpen(false);
             setSpeed(0);
-            if (bgmRef.current) bgmRef.current.pause();
+            stopOfficeBgm();
             setGameState('menu');
           };
 
@@ -12135,7 +12244,7 @@
                       <button
                         type="button"
                         onClick={() => setPrivacyModalOpen(true)}
-                        className="sm:hidden font-bold text-mo-blue hover:underline truncate"
+                        className="sm:hidden font-semibold text-slate-600 hover:text-mo-blue underline truncate"
                       >
                         Cookie & Adatkezelés
                       </button>
@@ -12156,7 +12265,7 @@
                       <button
                         type="button"
                         onClick={() => setPrivacyModalOpen(true)}
-                        className="hover:text-mo-blue underline text-mo-blue font-bold"
+                        className="hover:text-mo-blue"
                       >
                         Cookie- és adatkezelési tájékoztató
                       </button>
@@ -12842,9 +12951,9 @@
               <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
                 {renderHiddenFileInput()}
                 {renderLeftIconStrip()}
-                <div className="flex-1 p-3 sm:p-4 md:p-6 overflow-y-auto overflow-x-hidden pb-44 md:pb-40">
+                <div className="flex-1 p-2.5 sm:p-4 md:p-6 overflow-y-auto overflow-x-hidden pb-36 md:pb-40">
                   {gameMode === 'tutorial' && simState.day === 1 && TUTORIAL_STEPS[tutorialStep] && (
-                    <div className="max-w-6xl mx-auto mb-4 rounded overflow-hidden shadow-md border border-[#b5cbbd] animate-fade-in">
+                    <div className="max-w-6xl mx-auto mb-3 sm:mb-4 rounded overflow-hidden shadow-md border border-[#b5cbbd] animate-fade-in">
                       <OktatasiTutorialPanel
                         step={TUTORIAL_STEPS[tutorialStep]}
                         day={simState.day}
@@ -12859,7 +12968,7 @@
                     </div>
                   )}
                   {gameMode === 'tutorial' && simState.day >= 2 && (
-                    <div className="max-w-6xl mx-auto mb-4 rounded overflow-hidden shadow-md border border-[#b5cbbd] animate-fade-in">
+                    <div className="max-w-6xl mx-auto mb-3 sm:mb-4 rounded overflow-hidden shadow-md border border-[#b5cbbd] animate-fade-in">
                       <OktatasiTutorialPanel
                         day={simState.day}
                         isGraduation={true}
@@ -12871,7 +12980,7 @@
                       />
                     </div>
                   )}
-                  {summary?.newDecreeItems?.length > 0 && (
+                  {gameMode !== 'tutorial' && summary?.newDecreeItems?.length > 0 && (
                     <div className="max-w-6xl mx-auto mb-4 bg-amber-50 border-2 border-amber-400 border-l-8 border-l-mo-blue rounded shadow p-3.5 flex items-start gap-3 animate-fade-in">
                       <div className="w-8 h-8 rounded bg-mo-blue text-white flex items-center justify-center font-extrabold shrink-0 mt-0.5 text-xs">
                         <i className="fa-solid fa-scroll"></i>
@@ -12887,7 +12996,7 @@
                       </div>
                     </div>
                   )}
-                  {(summary?.auditMessage || summary?.employeeOfTheDay) && (
+                  {gameMode !== 'tutorial' && (summary?.auditMessage || summary?.employeeOfTheDay) && (
                     <div className="max-w-6xl mx-auto mb-4 grid grid-cols-1 md:grid-cols-2 gap-3 animate-fade-in">
                       {summary?.auditMessage && (
                         <div className={`border rounded shadow p-3 flex items-start gap-3 text-xs ${
@@ -12943,10 +13052,10 @@
                       })()}
                     </div>
                   )}
-                  <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 animate-fade-in">
+                  <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-3.5 sm:gap-5 animate-fade-in">
                     {/* BAL OSZLOP: MÉRLEG, SZEMÉLYZET, NYITVATARTÁS */}
                     <div className="space-y-4 min-w-0">
-                      <div className="bg-white border-t-4 border-mo-blue rounded shadow p-4">
+                      <div className="bg-white border-t-4 border-mo-blue rounded shadow p-3 sm:p-4">
                         <div className="flex items-center justify-between gap-2 mb-3">
                           <h2 className="text-base font-extrabold text-mo-blue uppercase">
                             {simState.day}. Munkanap Zárása
@@ -12954,36 +13063,36 @@
                           {renderMobileMenuButton()}
                         </div>
                         <div className="space-y-1.5 text-xs">
-                          <div className="flex justify-between"><span>Lezárt ügyiratok (összesen):</span><strong>{simState.stats.dailyServed} db ({simState.stats.totalServed} db)</strong></div>
-                          <div className="flex justify-between"><span>E-Időpontos ügyfelek:</span><strong>{simState.stats.dailyAppointments} fő</strong></div>
+                          <div className="flex justify-between gap-2"><span>Lezárt ügyiratok (összesen):</span><strong className="shrink-0">{simState.stats.dailyServed} db ({simState.stats.totalServed} db)</strong></div>
+                          <div className="flex justify-between gap-2"><span>E-Időpontos ügyfelek:</span><strong className="shrink-0">{simState.stats.dailyAppointments} fő</strong></div>
                           {(simState.stats.dailySpecialCompleted || 0) > 0 && (
-                            <div className="flex justify-between"><span>Különleges eljárások:</span><strong className="text-purple-700">{simState.stats.dailySpecialCompleted} db</strong></div>
+                            <div className="flex justify-between gap-2"><span>Különleges eljárások:</span><strong className="text-purple-700 shrink-0">{simState.stats.dailySpecialCompleted} db</strong></div>
                           )}
-                          <div className="flex justify-between"><span>Távozott ügyfelek:</span><strong className="text-amber-700">{simState.stats.dailyWalkouts} fő</strong></div>
+                          <div className="flex justify-between gap-2"><span>Távozott ügyfelek:</span><strong className="text-amber-700 shrink-0">{simState.stats.dailyWalkouts} fő</strong></div>
                           {simState.stats.dailyProblems > 0 && (
-                            <div className="flex justify-between"><span>Randalírozó ügyfelek:</span><strong className="text-red-700">{simState.stats.dailyProblems} fő</strong></div>
+                            <div className="flex justify-between gap-2"><span>Randalírozó ügyfelek:</span><strong className="text-red-700 shrink-0">{simState.stats.dailyProblems} fő</strong></div>
                           )}
-                          <div className="flex justify-between"><span>Elégedettségi Index:</span><strong className="text-emerald-700">{simState.reputation}%</strong></div>
-                          <div className="flex justify-between"><span>Aktív ügykörök:</span><strong>{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></div>
-                          <div className="flex justify-between"><span>Őrség / IT Rendszergazda:</span><strong>{simState.guards} fő / {simState.itAdmins} fő</strong></div>
-                          <div className="flex justify-between"><span>Nyitvatartás:</span><strong className="font-mono">{setupConfig.openHour}:00–{setupConfig.closeHour}:00</strong></div>
-                          <div className="flex justify-between border-t border-slate-200 pt-2">
+                          <div className="flex justify-between gap-2"><span>Elégedettségi Index:</span><strong className="text-emerald-700 shrink-0">{simState.reputation}%</strong></div>
+                          <div className="flex justify-between gap-2"><span>Aktív ügykörök:</span><strong className="shrink-0">{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></div>
+                          <div className="flex justify-between gap-2"><span>Őrség / IT Rendszergazda:</span><strong className="shrink-0">{simState.guards} fő / {simState.itAdmins} fő</strong></div>
+                          <div className="flex justify-between gap-2"><span>Nyitvatartás:</span><strong className="font-mono shrink-0">{setupConfig.openHour}:00–{setupConfig.closeHour}:00</strong></div>
+                          <div className="flex justify-between gap-2 border-t border-slate-200 pt-2">
                             <span>Napi bevétel:</span>
-                            <strong className="text-emerald-700">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong>
+                            <strong className="text-emerald-700 shrink-0">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong>
                           </div>
-                          <div className="flex justify-between pb-1.5 border-b border-slate-200">
+                          <div className="flex justify-between gap-2 pb-1.5 border-b border-slate-200">
                             <span className="font-semibold text-slate-700">Jelenlegi tőkeállomány (levonások előtt):</span>
-                            <strong className={`font-mono ${gameMode !== 'sandbox' && simState.money < 0 ? 'text-red-700' : 'text-mo-blue'}`}>
+                            <strong className={`font-mono shrink-0 ${gameMode !== 'sandbox' && simState.money < 0 ? 'text-red-700' : 'text-mo-blue'}`}>
                               {gameMode === 'sandbox' ? '∞ Ft' : `${simState.money.toLocaleString()} Ft`}
                             </strong>
                           </div>
-                          <div className="flex justify-between"><span>Tisztviselői alapbér:</span><strong className="text-red-600">-{projectedSalaries.toLocaleString()} Ft</strong></div>
-                          {overtimePay > 0 && <div className="flex justify-between"><span>Rendkívüli túlóra:</span><strong className="text-red-600">-{overtimePay.toLocaleString()} Ft</strong></div>}
-                          <div className="flex justify-between"><span>Őrség és IT díj:</span><strong className="text-red-600">-{(guardCosts + itCosts).toLocaleString()} Ft</strong></div>
+                          <div className="flex justify-between gap-2"><span>Tisztviselői alapbér:</span><strong className="text-red-600 shrink-0">-{projectedSalaries.toLocaleString()} Ft</strong></div>
+                          {overtimePay > 0 && <div className="flex justify-between gap-2"><span>Rendkívüli túlóra:</span><strong className="text-red-600 shrink-0">-{overtimePay.toLocaleString()} Ft</strong></div>}
+                          <div className="flex justify-between gap-2"><span>Őrség és IT díj:</span><strong className="text-red-600 shrink-0">-{(guardCosts + itCosts).toLocaleString()} Ft</strong></div>
                           {overheadCost > 0 && (
-                            <div className="flex justify-between">
+                            <div className="flex justify-between gap-2">
                               <span>Hivatali rezsi és KEK KH-licenc:</span>
-                              <strong className="text-red-600">-{overheadCost.toLocaleString()} Ft</strong>
+                              <strong className="text-red-600 shrink-0">-{overheadCost.toLocaleString()} Ft</strong>
                             </div>
                           )}
                         </div>
@@ -13210,7 +13319,7 @@
 
                     {/* JOBB OSZLOP: MUNKAÁLLOMÁSOK, HATÁSKÖR-BŐVÍTÉS ÉS KÜLÖNLEGES SZAKRENDSZEREK */}
                     <div className="lg:col-span-2 space-y-4 min-w-0">
-                      <div id="tutorial-eod-desks" className="bg-white border border-slate-300 rounded shadow p-4 flex flex-col">
+                      <div id="tutorial-eod-desks" className="bg-white border border-slate-300 rounded shadow p-3 sm:p-4 flex flex-col">
                         <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3 mb-4">
                           <div className="min-w-0">
                             <h3 className="text-sm font-extrabold text-mo-blue uppercase">
@@ -13219,9 +13328,11 @@
                             <p className="text-[10px] text-slate-500 mt-0.5">
                               Új ablak várható hatása: +1 párhuzamos ügyfélfogadó kapacitás (~+35–50% napi ügyirat-áteresztőképesség teljes műszakkal).
                             </p>
-                            <p className="text-[10px] text-mo-blue font-semibold mt-0.5">
-                              Forgalmi tipp: Nyitás elején (+15%) és a műszak közepén (+25%) erősebb a roham, a zárás felé (-10% / -25%) csillapodik — bármely nyitvatartásnál hasonló ritmusban!
-                            </p>
+                            {gameMode !== 'tutorial' && (
+                              <p className="text-[10px] text-mo-blue font-semibold mt-0.5">
+                                Forgalmi tipp: Nyitás elején (+15%) és a műszak közepén (+25%) erősebb a roham, a zárás felé (-10% / -25%) csillapodik — bármely nyitvatartásnál hasonló ritmusban!
+                              </p>
+                            )}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             {simState.desks.length > 5 && (
@@ -13306,14 +13417,18 @@
                                       <span className="font-bold text-mo-blue">Műszak: {desk.clerk.shiftStart}:00–{desk.clerk.shiftEnd}:00</span>
                                       <span className="text-slate-500">{desk.clerk.shiftEnd - desk.clerk.shiftStart} óra</span>
                                     </div>
-                                    <div className="flex items-center gap-2 text-[10px]">
-                                      <span className="w-12">Kezdés:</span>
-                                      <input type="range" min={setupConfig.openHour} max={setupConfig.closeHour - 1} value={desk.clerk.shiftStart} onChange={(e) => updateShift(desk.id, 'start', parseInt(e.target.value, 10))} className="flex-1 accent-mo-blue" />
-                                    </div>
-                                    <div className="flex items-center gap-2 text-[10px]">
-                                      <span className="w-12">Vége:</span>
-                                      <input type="range" min={setupConfig.openHour + 1} max={setupConfig.closeHour} value={desk.clerk.shiftEnd} onChange={(e) => updateShift(desk.id, 'end', parseInt(e.target.value, 10))} className="flex-1 accent-mo-blue" />
-                                    </div>
+                                    {setupConfig.closeHour - setupConfig.openHour > 1 && (
+                                      <>
+                                        <div className="flex items-center gap-2 text-[10px]">
+                                          <span className="w-12">Kezdés:</span>
+                                          <input type="range" min={setupConfig.openHour} max={setupConfig.closeHour - 1} value={desk.clerk.shiftStart} onChange={(e) => updateShift(desk.id, 'start', parseInt(e.target.value, 10))} className="flex-1 accent-mo-blue" />
+                                        </div>
+                                        <div className="flex items-center gap-2 text-[10px]">
+                                          <span className="w-12">Vége:</span>
+                                          <input type="range" min={setupConfig.openHour + 1} max={setupConfig.closeHour} value={desk.clerk.shiftEnd} onChange={(e) => updateShift(desk.id, 'end', parseInt(e.target.value, 10))} className="flex-1 accent-mo-blue" />
+                                        </div>
+                                      </>
+                                    )}
                                     <div className="flex flex-wrap justify-between items-center gap-1 pt-2 border-t border-slate-200">
                                       {(desk.level || 1) < 3 ? (
                                         <button
@@ -13403,7 +13518,7 @@
                         const unpurchasedCoffee = (simState.autoCoffeeRevealed && !simState.autoCoffeeUnlocked) ? 1 : 0;
                         const totalUnpurchasedVisible = unpurchasedVisibleCats + unpurchasedCoffee;
                         return (
-                          <div id="tutorial-eod-categories" className="bg-white border border-slate-300 rounded shadow p-4">
+                          <div id="tutorial-eod-categories" className="bg-white border border-slate-300 rounded shadow p-3 sm:p-4">
                             <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
                               <div className="min-w-0">
                                 <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
@@ -13412,7 +13527,7 @@
                                 </h3>
                                 <p className="text-[11px] text-slate-500">
                                   Kormányhivatali hatáskör-átruházási okiratok kiváltása magasabb illetékű állami ügyiratok fogadásához ({(simState.unlockedCategories || [1]).length}/{CATEGORIES.length} aktív).
-                                  {gameMode !== 'sandbox' && hiddenCatCount > 0 && (
+                                  {gameMode !== 'sandbox' && gameMode !== 'tutorial' && hiddenCatCount > 0 && (
                                     totalUnpurchasedVisible >= 2
                                       ? ` Jelenleg ${totalUnpurchasedVisible} megvásárolatlan fejlesztés várakozik — újabb rendelet akkor érkezik a nap végén, ha 2-nél kevesebb marad!`
                                       : ` További ${hiddenCatCount} ügykör válik fokozatosan elérhetővé a következő napok végén.`
@@ -13462,7 +13577,7 @@
                       })()}
 
                       {/* KÜLÖNLEGES SZAKRENDSZEREK KIFEJLESZTÉSE (AKKREDITÁCIÓ) */}
-                      {(() => {
+                      {gameMode !== 'tutorial' && (() => {
                         const visibleSpecs = SPECIAL_CASES.filter(spec =>
                           gameMode === 'sandbox' || (simState.revealedSpecials || []).includes(spec.id) || (simState.unlockedSpecialDevs || []).includes(spec.id)
                         );
@@ -13473,7 +13588,7 @@
                         const remainingForNextSpecial = Math.max(0, nextThreshold - purchasedCount);
                         const allSpecialsRevealed = visibleSpecs.length >= SPECIAL_CASES.length;
                         return (
-                          <div className="bg-white border border-purple-300 rounded shadow p-4">
+                          <div className="bg-white border border-purple-300 rounded shadow p-3 sm:p-4">
                             <div className="border-b border-slate-200 pb-2.5 mb-3 flex flex-wrap items-start justify-between gap-2">
                               <div className="min-w-0">
                                 <h3 className="text-sm font-extrabold text-purple-900 uppercase flex items-center gap-1.5">
