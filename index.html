@@ -3938,12 +3938,6 @@
           const issuedAt = diploma?.issuedAt || new Date().toLocaleDateString('hu-HU');
           const serial = diploma?.serial || 'KA-MH-ARANY';
 
-          const steps = [
-            { id: 'ceremony', label: '1. Ceremónia', icon: 'fa-trophy' },
-            { id: 'diploma', label: '2. Oklevél', icon: 'fa-scroll' },
-            { id: 'credits', label: '3. Köszönőüzenet', icon: 'fa-heart' }
-          ];
-
           return (
             <div role="dialog" aria-modal="true" aria-labelledby="career-finale-title" className="fixed inset-0 bg-slate-950/90 flex items-center justify-center p-2 sm:p-4 z-[65] animate-fade-in">
               <div className="modal-panel bg-white border-t-4 border-amber-500 rounded-xl w-full max-w-3xl max-h-[95dvh] flex flex-col overflow-hidden shadow-2xl">
@@ -3964,25 +3958,6 @@
                   </div>
 
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <div className="flex items-center bg-slate-950/40 border border-white/20 rounded-lg p-0.5 gap-0.5">
-                      {steps.map(st => (
-                        <button
-                          key={st.id}
-                          type="button"
-                          onClick={() => setAct(st.id)}
-                          className={`px-2 py-1 rounded text-[10px] sm:text-[11px] font-extrabold flex items-center gap-1 transition-colors ${
-                            act === st.id
-                              ? 'bg-amber-400 text-slate-950 shadow-sm a11y-invert'
-                              : 'text-blue-100 hover:bg-white/10'
-                          }`}
-                        >
-                          <i className={`fa-solid ${st.icon} text-[9px]`}></i>
-                          <span className="hidden sm:inline">{st.label}</span>
-                          <span className="sm:hidden">{st.label.split('.')[0]}.</span>
-                        </button>
-                      ))}
-                    </div>
-
                     {onToggleAudio && (
                       <button
                         type="button"
@@ -4134,23 +4109,19 @@
                             <span>Folytatás Végtelen Üzemmódban</span>
                           </button>
                         )}
-                        {ceremonyStage < 3 && (
-                          <button
-                            type="button"
-                            onClick={() => setCeremonyStage(3)}
-                            className="px-3 py-2 text-[11px] font-bold text-amber-200 hover:text-white underline"
-                          >
-                            Animáció átugrása →
-                          </button>
-                        )}
                       </div>
                       <button
                         type="button"
+                        disabled={ceremonyStage < 3}
                         onClick={() => setAct('diploma')}
-                        className="ml-auto px-5 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-2 transition-colors a11y-invert"
+                        className={`ml-auto px-5 py-2.5 rounded-lg font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-2 transition-colors a11y-invert ${
+                          ceremonyStage < 3
+                            ? 'bg-amber-400/50 text-slate-900/70 cursor-not-allowed'
+                            : 'bg-amber-400 hover:bg-amber-300 text-slate-950'
+                        }`}
                       >
                         <i className="fa-solid fa-scroll"></i>
-                        <span>Kormányablak Oklevél átvétele →</span>
+                        <span>{ceremonyStage < 3 ? 'Díjátadó folyamatban...' : 'Kormányablak Oklevél átvétele →'}</span>
                       </button>
                     </div>
                   </>
@@ -4167,12 +4138,7 @@
 
                         <div className="relative z-10 space-y-4">
                           <div className="flex items-center justify-between gap-3 border-b-2 border-amber-500/40 pb-3">
-                            <img
-                              src="logo.svg"
-                              alt=""
-                              className="w-14 h-12 sm:w-16 sm:h-14 object-contain shrink-0"
-                              aria-hidden="true"
-                            />
+                            <div className="hidden sm:block w-16 shrink-0" aria-hidden="true"></div>
 
                             <div className="text-center min-w-0 flex-1">
                               <div className="text-[9px] sm:text-[11px] font-black uppercase tracking-widest text-amber-700">
@@ -4186,7 +4152,12 @@
                               </div>
                             </div>
 
-                            <AltCoatOfArmsIcon className="w-8 h-14 sm:w-9 sm:h-16 shrink-0" />
+                            <img
+                              src="logo.svg"
+                              alt="Kormányablak Szimulátor logó"
+                              className="w-14 h-12 sm:w-16 sm:h-14 object-contain shrink-0"
+                              aria-hidden="true"
+                            />
                           </div>
 
                           <div className="text-center space-y-2">
@@ -4260,10 +4231,6 @@
                               </div>
                               <div className="text-[10px] text-slate-500 mt-0.5">Kormányablak Szimulátor Alkotója</div>
                             </div>
-                          </div>
-
-                          <div className="border-t border-amber-500/25 pt-2.5 flex items-center justify-center">
-                            <KormanyablakSimLogo />
                           </div>
                         </div>
                       </div>
@@ -7388,9 +7355,7 @@
   <text x="600" y="106" text-anchor="middle" fill="#0f172a" font-family="Georgia, serif" font-size="38" font-weight="bold" letter-spacing="2">HIVATALVEZETŐI OKLEVÉL</text>
   <text x="600" y="130" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="14" font-weight="bold">Oklevél száma: ${serial}</text>
 
-  <g transform="translate(1070, 42) scale(0.39)">
-    ${miniCornerArms}
-  </g>
+  ${buildBrandLogoSvgMarkup('diploma-top', 1052, 50, 78, 68)}
 
   <text x="600" y="192" text-anchor="middle" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" letter-spacing="1.5">KIÁLLÍTVA ELISMERÉSÜL ÉS FELHATALMAZÁSUL:</text>
   <rect x="290" y="210" width="620" height="58" rx="6" fill="#ffffff" fill-opacity="0.88"/>
@@ -7604,7 +7569,6 @@
             const rep = esc(d.reputation || 85);
             const reserve = esc((d.finalMoney || 0).toLocaleString('hu-HU'));
             const outlineWatermark = buildAltCoatOfArmsOutlineMarkup('career-diploma-wm-clip');
-            const miniCornerArms = buildAltCoatOfArmsMiniColorMarkup('career-diploma-mini-clip');
 
             return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840">
@@ -7620,15 +7584,11 @@
   <rect x="38" y="38" width="1124" height="108" fill="#ffffff" fill-opacity="0.92"/>
   <line x1="64" y1="146" x2="1136" y2="146" stroke="#d97706" stroke-opacity="0.55" stroke-width="2"/>
 
-  ${buildBrandLogoSvgMarkup('career-top', 76, 49, 78, 68)}
-
   <text x="600" y="69" text-anchor="middle" fill="#b45309" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" letter-spacing="2.3">KORMÁNYABLAK • ORSZÁGOS KÖZIGAZGATÁSI DÍJÁTADÓ BIZOTTSÁG</text>
   <text x="600" y="106" text-anchor="middle" fill="#004b93" font-family="Georgia, serif" font-size="35" font-weight="bold" letter-spacing="1.8">KORMÁNYABLAK ARANY DÍSZOKLEVÉL</text>
   <text x="600" y="131" text-anchor="middle" fill="#475569" font-family="monospace" font-size="14" font-weight="bold">„Az Év Országos Mintahivatala” • Okirat száma: ${serial}</text>
 
-  <g transform="translate(1068, 43) scale(0.39)">
-    ${miniCornerArms}
-  </g>
+  ${buildBrandLogoSvgMarkup('career-top', 1052, 50, 78, 68)}
 
   <text x="600" y="191" text-anchor="middle" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" letter-spacing="1.5">HIVATALOS ELISMERÉSÜL ÉS KITÜNTETÉSÜL KIÁLLÍTVA:</text>
   <rect x="275" y="209" width="650" height="58" rx="6" fill="#ffffff" fill-opacity="0.9"/>
@@ -7677,13 +7637,6 @@
   <line x1="790" y1="646" x2="1050" y2="646" stroke="#64748b" stroke-width="1.5"/>
   <text x="920" y="636" text-anchor="middle" fill="#0f172a" font-family="Georgia, serif" font-size="22" font-style="italic" font-weight="bold">Haga Gergely</text>
   <text x="920" y="668" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="13">Kormányablak Szimulátor Alkotója</text>
-
-  <line x1="200" y1="726" x2="1000" y2="726" stroke="#d97706" stroke-opacity="0.35" stroke-width="1.5"/>
-  <g transform="translate(495, 740)">
-    ${buildBrandLogoSvgMarkup('career-bot', 0, 0, 48, 42)}
-    <text x="58" y="19" fill="#004b93" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" letter-spacing="0.8">KORMÁNYABLAK</text>
-    <text x="58" y="35" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" letter-spacing="2.8">SZIMULÁTOR</text>
-  </g>
 </svg>`;
           };
 
@@ -15312,6 +15265,48 @@
                 onChangeHolderName={changeDiplomaHolderNameCb}
                 onDownloadPng={downloadDiplomaPngCb}
                 onDownloadPdf={downloadDiplomaPdfCb}
+                onOpenAchievements={openAchievementsFromDiplomaCb}
+                canStartCareer={false}
+              />
+              {renderCareerFinaleModal()}
+              <PrivacyCookieModal
+                isOpen={privacyModalOpen}
+                onClose={closePrivacyModalCb}
+              />
+              <CitizenPassportModal
+                isOpen={passportModalOpen}
+                passport={citizenPassport}
+                onClose={closePassportModalCb}
+                onChangeHolderName={changePassportHolderNameCb}
+                onExportJson={handleExportPassportJsonCb}
+                onTriggerImport={triggerPassportImportCb}
+              />
+              <RatingTerminalModal
+                data={ratingTerminalData}
+                reputation={simState.reputation}
+                officeClosed={simState.time >= setupConfig.closeHour * 3600}
+                onClose={closeRatingTerminalCb}
+                onSubmitRating={submitOfficeRatingCb}
+                onOpenPassport={openPassportFromRatingCb}
+                onNextTicket={openNextTicketFromRatingCb}
+                onExitToMenu={confirmExitToMenuCb}
+              />
+              {renderEnglishEasterEggModal()}
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(
+          <>
+            <App />
+            <MobileLongPressTooltip />
+          </>
+        );
+    </script>
+</body>
+</html>
+            onDownloadPdf={downloadDiplomaPdfCb}
                 onOpenAchievements={openAchievementsFromDiplomaCb}
                 canStartCareer={false}
               />
