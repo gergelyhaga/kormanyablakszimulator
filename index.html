@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="logo.svg" rel="icon" type="image/svg+xml">
-    <link href="logo.png" rel="icon" type="image/png">
+    <link href="https://gergelyhaga.github.io/kormanyablakszimulator/logopic.png" rel="icon" type="image/png">
     <title>Kormányablak Szimulátor</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2970,9 +2969,9 @@
           },
           {
             name: 'GitHub, Inc. (GitHub Pages)',
-            kind: 'Forráskód-, zene- és kísérleti tárhely',
-            role: 'A projekt nyilvános forráskódja, a kísérleti *.github.io tesztverzió, valamint az éles oldalon is innen töltődik be a játék közbeni háttérzene (gergelyhaga.github.io)',
-            note: 'Magát az éles weboldalt a Netlify szolgálja ki; a GitHub Pages-hez az éles oldalon a böngésző csak akkor csatlakozik, amikor játék közben bekapcsolt hanggal elindul a háttérzene.',
+            kind: 'Forráskód-, média- és kísérleti tárhely',
+            role: 'A projekt nyilvános forráskódja, a kísérleti *.github.io tesztverzió, valamint az éles oldalon is innen töltődik be a böngészőfül-ikon (logopic.png) és a játék közbeni háttérzene (gergelyhaga.github.io)',
+            note: 'Magát az éles weboldalt a Netlify szolgálja ki; a GitHub Pages-ről a böngészőfül-ikon (logopic.png) oldalbetöltéskor, a háttérzene pedig játék közben, bekapcsolt hangnál töltődik le.',
             contact: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA • https://pages.github.com • E-mail: privacy@github.com',
             privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement',
             privacyLabel: 'GitHub Privacy Statement'
@@ -6389,7 +6388,7 @@
                       <a href="https://github.com/gergelyhaga/kormanyablakszimulator" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold break-all">github.com/gergelyhaga/kormanyablakszimulator</a>.
                     </p>
                     <p>
-                      A <strong>Kormányablak Szimulátor</strong> éles oldala (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablakszimulator.hu</code>) statikus webalkalmazásként a <strong>Netlify</strong> szerverein fut. A kísérleti tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">*.github.io</code>)</strong> felületén érhető el, és az éles oldalon is a GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">gergelyhaga.github.io</code>) szolgálja ki a játék közbeni háttérzene MP3 fájlját (kizárólag akkor töltődik le, amikor játék közben be van kapcsolva a hang).
+                      A <strong>Kormányablak Szimulátor</strong> éles oldala (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablakszimulator.hu</code>) statikus webalkalmazásként a <strong>Netlify</strong> szerverein fut. A kísérleti tesztverzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">*.github.io</code>)</strong> felületén érhető el, és az éles oldalon is a GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">gergelyhaga.github.io</code>) szolgálja ki a böngészőfül-ikont (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logopic.png</code>), valamint a játék közbeni háttérzene MP3 fájlját (ez utóbbi csak akkor töltődik le, ha játék közben be van kapcsolva a hang).
                     </p>
                     <p>
                       Az oldal egyáltalán <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), nincs rajta analitika, hirdetés vagy követőkód, és az üzemeltető semmilyen személyes vagy játékbeli adatot nem gyűjt és nem ment el külső szerverre.
@@ -6423,7 +6422,7 @@
                         <span>Mit töltenek be a külső szerverek — és mit NEM látnak?</span>
                       </div>
                       <p>
-                        Az oldal néhány statikus fájlt (betűtípusokat, ikonokat, kódkönyvtárakat, illetve játék közben bekapcsolt hangnál a háttérzene MP3 fájlját a GitHub Pages-ről) külső szerverekről kér le, de <strong>ezek a szolgáltatók egyáltalán nem látnak bele abba, hogy mit játszol!</strong> A böngészőfül-ikon (<code className="font-mono text-[11px] bg-white px-1 rounded">logo.svg</code> / <code className="font-mono text-[11px] bg-white px-1 rounded">logo.png</code>) helyben tárolt, a csengők, hangeffektek és a díjátadó fanfár pedig a böngésződben generálódnak (Web Audio API). A statikus erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím) jutnak el, de nem látják a kattintásaidat, az útleveledet, a mentéseidet vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaidat.
+                        Az oldal néhány statikus fájlt (betűtípusokat, ikonokat, kódkönyvtárakat, valamint a GitHub Pages-ről a <code className="font-mono text-[11px] bg-white px-1 rounded">logopic.png</code> böngészőfül-ikont és bekapcsolt hangnál a háttérzene MP3 fájlját) külső szerverekről kér le, de <strong>ezek a szolgáltatók egyáltalán nem látnak bele abba, hogy mit játszol!</strong> A csengők, hangeffektek és a díjátadó fanfár a saját böngésződben generálódnak (Web Audio API). A statikus erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím) jutnak el, de nem látják a kattintásaidat, az útleveledet, a mentéseidet vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaidat.
                       </p>
                       <p>
                         <strong>Jogalap és adattovábbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a statikus fájlok kézbesítése az üzemeltető jogos érdekén alapul, hogy az oldal gyorsan és hibátlanul jelenjen meg. A betűtípusokat az EU-s (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> adja. Az USA-beli tárhely- és CDN-szolgáltatóknál (Netlify, GitHub Pages, Cloudflare/cdnjs/Tailwind, UNPKG) a technikai IP-útválasztás védelmét az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános szerződési feltételei (<strong>SCC</strong>) biztosítják.
