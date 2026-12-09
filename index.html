@@ -7365,6 +7365,26 @@
         });
 
         const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked = false, onMarkRead }) => {
+          const bodyRef = useRef(null);
+          const [scrolledToBottom, setScrolledToBottom] = useState(false);
+
+          const checkScrollBottom = useCallback(() => {
+            const el = bodyRef.current;
+            if (!el) return;
+            if (el.scrollTop + el.clientHeight >= el.scrollHeight - 24) {
+              setScrolledToBottom(true);
+            }
+          }, []);
+
+          useEffect(() => {
+            if (!isOpen) {
+              setScrolledToBottom(false);
+              return;
+            }
+            const t = setTimeout(checkScrollBottom, 80);
+            return () => clearTimeout(t);
+          }, [isOpen, checkScrollBottom]);
+
           if (!isOpen) return null;
           return (
             <div role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[70] animate-fade-in">
@@ -7391,7 +7411,11 @@
                   </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 bg-mo-bg space-y-3 text-xs text-slate-700 leading-relaxed scrollbar-thin">
+                <div
+                  ref={bodyRef}
+                  onScroll={checkScrollBottom}
+                  className="flex-1 overflow-y-auto p-3.5 sm:p-5 bg-mo-bg space-y-3 text-xs text-slate-700 leading-relaxed scrollbar-thin"
+                >
                   <div className="bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded p-3.5 space-y-1.5 shadow-sm">
                     <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
                       <i className="fa-solid fa-server text-emerald-700"></i>
@@ -7564,12 +7588,12 @@
                 <div className="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
                   <span className="text-[10px] text-slate-500 hidden sm:inline">Billentyűzetről az <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-[10px]">Esc</kbd> gombbal is bezárható.</span>
                   <div className="flex items-center gap-2 ml-auto">
-                    {onMarkRead && (
+                    {onMarkRead && (privacyReadUnlocked || scrolledToBottom) && (
                       <button
                         type="button"
                         onClick={onMarkRead}
                         disabled={privacyReadUnlocked}
-                        className={`font-bold text-xs py-1.5 px-4 rounded flex items-center gap-1.5 transition-colors ${
+                        className={`font-bold text-xs py-1.5 px-4 rounded flex items-center gap-1.5 transition-colors animate-fade-in ${
                           privacyReadUnlocked
                             ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-default'
                             : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm a11y-invert'
