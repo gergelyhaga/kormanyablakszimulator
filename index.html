@@ -2423,6 +2423,558 @@
           return `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="0 0 1528 1331" fill-rule="evenodd" clip-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="1.5">${scoped}</svg>`;
         };
 
+        const isStoryMilestoneDay = (day) => {
+          const d = Number(day) || 0;
+          return d === 3 || d === 7 || d === 10 || (d >= 15 && d % 5 === 0);
+        };
+
+        const escSvg = (v) => String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
+        const wrapSvgText = (text, maxChars = 32, maxLines = 2) => {
+          const clean = String(text ?? '').trim().replace(/\s+/g, ' ');
+          if (!clean) return [''];
+          const words = clean.split(' ');
+          const lines = [];
+          let current = '';
+          let idx = 0;
+          while (idx < words.length) {
+            const word = words[idx];
+            if (!current) {
+              if (word.length > maxChars) {
+                current = `${word.slice(0, Math.max(1, maxChars - 1))}…`;
+                idx++;
+              } else {
+                current = word;
+                idx++;
+              }
+            } else if ((current.length + 1 + word.length) <= maxChars) {
+              current = `${current} ${word}`;
+              idx++;
+            } else {
+              lines.push(current);
+              current = '';
+              if (lines.length >= maxLines) break;
+            }
+          }
+          if (current && lines.length < maxLines) {
+            lines.push(current);
+          } else if (idx < words.length && lines.length === maxLines) {
+            const last = lines[maxLines - 1];
+            lines[maxLines - 1] = last.length >= maxChars
+              ? `${last.slice(0, Math.max(1, maxChars - 1))}…`
+              : `${last}…`;
+          }
+          return lines;
+        };
+
+        const formatStoryDuration = (seconds) => {
+          const sec = Math.max(0, Math.round(Number(seconds) || 0));
+          if (sec < 60) return '< 1 perc';
+          const totalMin = Math.floor(sec / 60);
+          if (totalMin < 60) {
+            const remSec = sec % 60;
+            return `${totalMin}p ${remSec}mp`;
+          }
+          const h = Math.floor(totalMin / 60);
+          const m = totalMin % 60;
+          return `${h}ó ${m}p`;
+        };
+
+        const pickOfficeStoryVerdict = (d) => {
+          const day = Number(d.day) || 3;
+          const rep = Math.round(Number(d.reputation) || 0);
+          const totalServed = Number(d.totalServed) || 0;
+          const totalWalkouts = Number(d.totalWalkouts) || 0;
+          const coffees = Number(d.totalCoffeesBrewed) || 0;
+          if (d.careerFinaleCompleted) {
+            return {
+              rank: 'ORSZÁGOS MINTAHIVATAL',
+              subtitle: 'A sorszámhúzás netovábbja: 4/4 miniszteri kritérium kipipálva!',
+              stampTop: 'MINTA',
+              stampMid: 'HIVATAL',
+              stampBot: 'HITELES'
+            };
+          }
+          if (d.mode === 'sandbox') {
+            return {
+              rank: 'KORLÁTLAN BÜROKRÁCIA',
+              subtitle: `Végtelen költségvetésből ${totalServed.toLocaleString('hu-HU')} db ügyirat lepecsételve!`,
+              stampTop: 'SANDBOX',
+              stampMid: `${day}. NAP`,
+              stampBot: 'PECSÉT'
+            };
+          }
+          if (rep >= 90 && totalWalkouts <= 5) {
+            return {
+              rank: 'ARANY PECSÉT FOKOZAT',
+              subtitle: 'Ilyen mosolygós várótermet még a Minisztériumban sem láttak!',
+              stampTop: 'ARANY',
+              stampMid: `${day}. NAP`,
+              stampBot: '90%+'
+            };
+          }
+          if (totalServed >= 500) {
+            return {
+              rank: 'ÜGYIRAT-DARÁLÓ NAGYMESTER',
+              subtitle: `${totalServed.toLocaleString('hu-HU')} db lezárt dosszié — a nyomtató füstöl, de bírja!`,
+              stampTop: 'REKORD',
+              stampMid: `${day}. NAP`,
+              stampBot: 'PÖRGÉS'
+            };
+          }
+          if (coffees >= 6) {
+            return {
+              rank: 'KOFFEIN-ÜZEMŰ KÖZIGAZGATÁS',
+              subtitle: `${coffees} adag hivatali presszó hajtja előre a pecsételőgépezetet!`,
+              stampTop: 'PRESSZÓ',
+              stampMid: `${day}. NAP`,
+              stampBot: '+40%'
+            };
+          }
+          if (rep < 65) {
+            return {
+              rank: 'FRONTÁTTÖRŐ TÚLÉLŐ',
+              subtitle: 'Kemény napok a pult mögött, de a Kormányablak állja a sarat!',
+              stampTop: 'TÚLÉLŐ',
+              stampMid: `${day}. NAP`,
+              stampBot: 'KÜZDŐ'
+            };
+          }
+          if (day <= 3) {
+            return {
+              rank: 'FRISS PECSETTELŐ VEZETŐ',
+              subtitle: 'Az első kritikus napokon sikeresen átrágta magát a hivatal!',
+              stampTop: 'START',
+              stampMid: '3. NAP',
+              stampBot: 'PIPÁLVA'
+            };
+          }
+          if (day <= 7) {
+            return {
+              rank: 'RUTINOS ÜGYINTÉZŐ-VEZÉR',
+              subtitle: 'Egy hét káosz és iktatás után is egyben maradt a váróterem!',
+              stampTop: '1 HÉT',
+              stampMid: '7. NAP',
+              stampBot: 'TELJES'
+            };
+          }
+          if (day <= 10) {
+            return {
+              rank: 'BÜROKRATIKUS HARCMESTER',
+              subtitle: '10 műszak óta verhetetlenül pörögnek a sorszámok!',
+              stampTop: 'JUBILEUM',
+              stampMid: '10. NAP',
+              stampBot: 'HITELES'
+            };
+          }
+          return {
+            rank: 'VETERÁN HIVATALVEZETŐ',
+            subtitle: `${day} munkanapnyi pecsét, kávé és fegyelmezett sorszámkezelés!`,
+            stampTop: 'VETERÁN',
+            stampMid: `${day}. NAP`,
+            stampBot: 'IKTATVA'
+          };
+        };
+
+        const pickCitizenStoryQuip = (d) => {
+          const steps = Array.isArray(d.chainSteps) ? d.chainSteps : [];
+          const waitSec = Number(d.waitSec) || 0;
+          if (steps.length >= 2) {
+            return {
+              badge: `${steps.length} LÉPCSŐS KÜLDETÉS TELJESÍTVE`,
+              headline: `TÚLÉLTEM A ${steps.length}-LÉPCSŐS LABIRINTUST!`,
+              sub: `„A ${steps.length} ablakból ${steps.length}-ot sikeresen kifogtam — jöhet az útlevélpecsét!”`,
+              stampTop: `${steps.length}/${steps.length}`,
+              stampMid: 'LÉPÉS',
+              stampBot: 'PIPÁLVA'
+            };
+          }
+          if (d.hasAppointment) {
+            return {
+              badge: 'E-IDŐPONT ELSŐBBSÉGI BELÉPÉS',
+              headline: 'E-IDŐPONTTAL ELŐZTEM A KORMÁNYABLAKBAN!',
+              sub: '„Beütöttem a 6 jegyű KAÜ-kódot, és máris én voltam a váróterem VIP vendége.”',
+              stampTop: 'E-VIP',
+              stampMid: 'ELINTÉZVE',
+              stampBot: 'GYORS'
+            };
+          }
+          if (waitSec > 0 && waitSec < 300) {
+            return {
+              badge: 'VILLÁMÜGYINTÉZÉS REKORD',
+              headline: 'VILLÁMGYORS ÜGYINTÉZÉS — ILYEN TÉNYLEG VAN?!',
+              sub: '„Még kihűlni sem volt ideje a sorszámpapírnak, máris szólítottak az ablakhoz!”',
+              stampTop: 'VILLÁM',
+              stampMid: 'SIKER',
+              stampBot: 'GYORS'
+            };
+          }
+          if (waitSec >= 1200) {
+            return {
+              badge: 'TÜRELEM-BAJNOK KITÜNTETÉS',
+              headline: 'KIVÁRTAM A SORT — PECSÉT IS JÁRT ÉRTE!',
+              sub: '„Elolvastam kétszer a hirdetőtáblát, de győztem a sorszámhívóval szemben!”',
+              stampTop: 'BAJNOK',
+              stampMid: 'KIVÁRVA',
+              stampBot: 'HITELES'
+            };
+          }
+          if (d.waveKey === 'RUSH' || d.waveKey === 'BUS_ARRIVED') {
+            return {
+              badge: 'CSÚCSFORGALMI TÚLÉLŐ',
+              headline: 'TÚLÉLTEM A HÉTFŐI CSÚCSFORGALMAT!',
+              sub: '„Tömött váróterem, busznyi ügyfél — de az iratomon ott figyel a pecsét!”',
+              stampTop: 'ROHAM',
+              stampMid: 'TÚLÉLVE',
+              stampBot: 'PECSÉT'
+            };
+          }
+          return {
+            badge: 'HIVATALOS ÜGYINTÉZÉS LEZÁRVA',
+            headline: 'SORSZÁMOT HÚZTAM, ELINTÉZTEM, TÚLÉLTEM!',
+            sub: '„Nulla hiánypótlás, tiszta dosszié — mára ennyi bőven elég volt a hivatalból!”',
+            stampTop: 'ÜGYIRAT',
+            stampMid: 'LEZÁRVA',
+            stampBot: 'SIKER'
+          };
+        };
+
+        const buildOfficeStorySvgString = (d) => {
+          const day = Number(d.day) || 3;
+          const modeLabel = d.mode === 'sandbox' ? 'SANDBOX MÓD' : 'KARRIER MÓD';
+          const modeBg = d.mode === 'sandbox' ? '#7c3aed' : '#d97706';
+          const verdict = pickOfficeStoryVerdict(d);
+          const officeLines = wrapSvgText(d.officeName || 'Kormányablak Hivatal', 34, 2);
+          const verdictSubLines = wrapSvgText(verdict.subtitle, 44, 2);
+
+          const totalServed = (Number(d.totalServed) || 0).toLocaleString('hu-HU');
+          const dailyServed = (Number(d.dailyServed) || 0).toLocaleString('hu-HU');
+          const bestDay = (Number(d.bestDayServed) || 0).toLocaleString('hu-HU');
+          const rep = Math.round(Number(d.reputation) || 0);
+          const avgRep = Math.round(Number(d.avgReputation) || rep);
+          const peakRep = Math.round(Number(d.peakReputation) || rep);
+          const moneyStr = d.mode === 'sandbox'
+            ? '∞ Ft'
+            : `${Math.round(Number(d.projectedMoney) || 0).toLocaleString('hu-HU')} Ft`;
+          const moneyFontSize = moneyStr.length > 14 ? 42 : moneyStr.length > 11 ? 48 : 54;
+          const totalIncomeStr = (Number(d.totalIncome) || 0).toLocaleString('hu-HU');
+          const desksCount = Number(d.desksCount) || 0;
+          const hiredClerks = Number(d.hiredClerks) || 0;
+          const unlockedCats = Number(d.unlockedCats) || 1;
+          const totalCats = Number(d.totalCats) || 7;
+          const totalApps = (Number(d.totalAppointments) || 0).toLocaleString('hu-HU');
+          const coffees = Number(d.totalCoffeesBrewed) || 0;
+          const coffeeLiters = (coffees * 0.15).toFixed(1).replace('.', ',');
+          const walkouts = Number(d.totalWalkouts) || 0;
+          const problems = Number(d.totalProblems) || 0;
+          const specials = Number(d.totalSpecialCompleted) || 0;
+          const serverFixes = Number(d.totalServerFixes) || 0;
+          const emp = d.employeeOfTheDay;
+          const highlightLine1 = emp
+            ? `A Nap Dolgozója: ${emp.name} (${emp.deskId}. ablak • ${emp.served} db)`
+            : `Háttérszolgálat: ${d.guards || 0} fő őrség • ${d.itAdmins || 0} IT`;
+          const highlightLine1Wrapped = wrapSvgText(highlightLine1, 42, 1)[0];
+          const highlightLine2 = `Kitüntetések: ${d.achievementsCount || 0}/${d.totalAchievements || 10} db • Nyitva: ${d.openHour || 8}:00–${d.closeHour || 16}:00`;
+          const dayHeadlineSize = day >= 100 ? 70 : 80;
+
+          return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="story-off-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071a36"/>
+      <stop offset="52%" stop-color="#00356b"/>
+      <stop offset="100%" stop-color="#0a2444"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#story-off-bg)"/>
+  <circle cx="960" cy="210" r="310" fill="#009fe3" fill-opacity="0.11"/>
+  <circle cx="110" cy="1440" r="280" fill="#facc15" fill-opacity="0.06"/>
+  <circle cx="940" cy="1760" r="240" fill="#009fe3" fill-opacity="0.09"/>
+
+  <rect x="0" y="0" width="360" height="14" fill="#c81e1e"/>
+  <rect x="360" y="0" width="360" height="14" fill="#ffffff"/>
+  <rect x="720" y="0" width="360" height="14" fill="#00995d"/>
+
+  <rect x="68" y="116" width="376" height="90" rx="20" fill="#ffffff"/>
+  ${buildBrandLogoSvgMarkup('story-off-top', 82, 125, 84, 72)}
+  <text x="178" y="157" fill="#004b93" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" letter-spacing="0.6">KORMÁNYABLAK</text>
+  <text x="178" y="184" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="2.8">SZIMULÁTOR</text>
+
+  <rect x="708" y="131" width="304" height="60" rx="30" fill="${modeBg}"/>
+  <text x="860" y="169" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" letter-spacing="1.6">${escSvg(modeLabel)}</text>
+
+  <text x="540" y="256" text-anchor="middle" fill="#38bdf8" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" letter-spacing="3.5">HIVATALI MÉRFÖLDKŐ JELENTÉS</text>
+  <text x="540" y="342" text-anchor="middle" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="${dayHeadlineSize}" font-weight="bold" letter-spacing="1">${day}. MUNKANAP!</text>
+
+  <rect x="68" y="366" width="944" height="82" rx="18" fill="#0c2b54" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2"/>
+  ${officeLines.length === 1
+    ? `<text x="540" y="405" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold">${escSvg(officeLines[0])}</text>
+       <text x="540" y="434" text-anchor="middle" fill="#93c5fd" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold">${escSvg(d.officeTierLabel || 'Közigazgatási kirendeltség')}</text>`
+    : `<text x="540" y="399" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold">${escSvg(officeLines[0])}</text>
+       <text x="540" y="431" text-anchor="middle" fill="#93c5fd" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold">${escSvg(officeLines[1])}</text>`}
+
+  <rect x="68" y="468" width="944" height="118" rx="22" fill="#172f56" stroke="#facc15" stroke-opacity="0.6" stroke-width="2.5"/>
+  <text x="540" y="511" text-anchor="middle" fill="#facc15" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="29" font-weight="bold" letter-spacing="1">${escSvg(verdict.rank)}</text>
+  ${verdictSubLines.length === 1
+    ? `<text x="540" y="553" text-anchor="middle" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="22">${escSvg(verdictSubLines[0])}</text>`
+    : `<text x="540" y="544" text-anchor="middle" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="20">${escSvg(verdictSubLines[0])}</text>
+       <text x="540" y="570" text-anchor="middle" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="20">${escSvg(verdictSubLines[1])}</text>`}
+
+  <rect x="68" y="610" width="458" height="196" rx="24" fill="#ffffff"/>
+  <rect x="92" y="610" width="410" height="8" rx="4" fill="#009fe3"/>
+  <text x="100" y="656" fill="#004b93" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="1">LEZÁRT ÜGYIRATOK</text>
+  <text x="100" y="726" fill="#0f172a" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="56" font-weight="bold">${escSvg(totalServed)} db</text>
+  <text x="100" y="776" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold">Ma: ${escSvg(dailyServed)} db • Rekord: ${escSvg(bestDay)} db</text>
+
+  <rect x="554" y="610" width="458" height="196" rx="24" fill="#ffffff"/>
+  <rect x="578" y="610" width="410" height="8" rx="4" fill="#10b981"/>
+  <text x="586" y="656" fill="#047857" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="1">ELÉGEDETTSÉGI INDEX</text>
+  <text x="586" y="726" fill="#0f172a" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="58" font-weight="bold">${rep}%</text>
+  <text x="586" y="776" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold">Átlag: ${avgRep}% • Csúcs: ${peakRep}%</text>
+
+  <rect x="68" y="832" width="458" height="196" rx="24" fill="#ffffff"/>
+  <rect x="92" y="832" width="410" height="8" rx="4" fill="#f59e0b"/>
+  <text x="100" y="878" fill="#b45309" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="1">${d.mode === 'sandbox' ? 'SANDBOX KÖLTSÉGVETÉS' : 'VÁRHATÓ EGYENLEG'}</text>
+  <text x="100" y="948" fill="${d.mode !== 'sandbox' && (d.projectedMoney || 0) < 0 ? '#b91c1c' : '#0f172a'}" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="${moneyFontSize}" font-weight="bold">${escSvg(moneyStr)}</text>
+  <text x="100" y="998" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold">Összilleték: ${escSvg(totalIncomeStr)} Ft</text>
+
+  <rect x="554" y="832" width="458" height="196" rx="24" fill="#ffffff"/>
+  <rect x="578" y="832" width="410" height="8" rx="4" fill="#4f46e5"/>
+  <text x="586" y="878" fill="#4338ca" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="1">HIVATALI KAPACITÁS</text>
+  <text x="586" y="948" fill="#0f172a" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="54" font-weight="bold">${desksCount} ablak</text>
+  <text x="586" y="998" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold">${unlockedCats}/${totalCats} ügykör • ${hiredClerks} fő pultos</text>
+
+  <rect x="68" y="1054" width="458" height="132" rx="20" fill="#10294d" stroke="#2c5282" stroke-width="2"/>
+  <text x="98" y="1094" fill="#7dd3fc" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">E-IDŐPONTOS ÜGYFELEK</text>
+  <text x="98" y="1142" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="36" font-weight="bold">${escSvg(totalApps)} fő</text>
+  <text x="98" y="1170" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="17">Digitális előjegyzéssel fogadva</text>
+
+  <rect x="554" y="1054" width="458" height="132" rx="20" fill="#10294d" stroke="#2c5282" stroke-width="2"/>
+  <text x="584" y="1094" fill="#fde68a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">LEFŐZÖTT HIVATALI KÁVÉ</text>
+  <text x="584" y="1142" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="36" font-weight="bold">${coffees} adag</text>
+  <text x="584" y="1170" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="17">Kb. ${escSvg(coffeeLiters)} liter presszó a hajrára</text>
+
+  <rect x="68" y="1206" width="458" height="132" rx="20" fill="#10294d" stroke="#2c5282" stroke-width="2"/>
+  <text x="98" y="1246" fill="#fda4af" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">TÁVOZÓK &amp; BALHÉK</text>
+  <text x="98" y="1294" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="33" font-weight="bold">${walkouts} távozó • ${problems} balhé</text>
+  <text x="98" y="1322" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="17">Összes várótermi türelemvesztés</text>
+
+  <rect x="554" y="1206" width="458" height="132" rx="20" fill="#10294d" stroke="#2c5282" stroke-width="2"/>
+  <text x="584" y="1246" fill="#c4b5fd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">K-9XX &amp; KEK KH MENTÉS</text>
+  <text x="584" y="1294" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="33" font-weight="bold">${specials} K-9xx • ${serverFixes} restart</text>
+  <text x="584" y="1322" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="17">Kiemelt ügyek &amp; szervermentések</text>
+
+  <rect x="68" y="1364" width="944" height="196" rx="24" fill="#0d2240" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="102" y="1414" fill="#facc15" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="1">NAPI KIEMELÉS ÉS STÁTUSZ</text>
+  <text x="102" y="1456" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold">${escSvg(highlightLine1Wrapped)}</text>
+  <text x="102" y="1496" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold">${escSvg(highlightLine2)}</text>
+  <text x="102" y="1532" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="19">Mérföldkő rögzítve: ${escSvg(d.issuedAt || '')}</text>
+
+  <g transform="translate(888, 1462) rotate(-10)">
+    <circle cx="0" cy="0" r="76" fill="#fffdf7" stroke="#c81e1e" stroke-width="5"/>
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#00995d" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="0" y="-22" text-anchor="middle" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold">${escSvg(verdict.stampTop)}</text>
+    <text x="0" y="9" text-anchor="middle" fill="#c81e1e" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="24" font-weight="bold">${escSvg(verdict.stampMid)}</text>
+    <text x="0" y="34" text-anchor="middle" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold">${escSvg(verdict.stampBot)}</text>
+  </g>
+
+  <rect x="68" y="1592" width="944" height="204" rx="28" fill="#ffffff" stroke="#facc15" stroke-width="4"/>
+  <text x="540" y="1646" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" letter-spacing="1.8">TE HÁNY NAPIG BÍRNÁD A PULT MÖGÖTT?</text>
+  <text x="540" y="1718" text-anchor="middle" fill="#004b93" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="47" font-weight="bold" letter-spacing="0.5">kormanyablakszimulator.hu</text>
+  <text x="540" y="1764" text-anchor="middle" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold">Kormányablak Szimulátor • Játssz te is ingyen böngészőből!</text>
+</svg>`;
+        };
+
+        const buildCitizenStorySvgString = (d) => {
+          const quip = pickCitizenStoryQuip(d);
+          const steps = Array.isArray(d.chainSteps) ? d.chainSteps : [];
+          const isChain = steps.length >= 2;
+          const headlineLines = wrapSvgText(quip.headline, 24, 2);
+          const subLines = wrapSvgText(quip.sub, 44, 2);
+          const titleSource = isChain
+            ? (d.chainTitle || 'Többlépcsős ügyintézési lánc')
+            : (d.caseName || d.categoryName || 'Hivatali ügyintézés');
+          const titleLines = wrapSvgText(titleSource, 38, 2);
+          const officeLines = wrapSvgText(d.officeName || 'Kormányablak Hivatal', 34, 1);
+
+          const ticketDisplay = isChain
+            ? steps.map(s => `#${s.ticket || '?'}`).join(' → ')
+            : `#${d.ticket || '101'}`;
+          const ticketFontSize = ticketDisplay.length > 20 ? 30 : ticketDisplay.length > 13 ? 38 : 50;
+
+          const waitLabel = formatStoryDuration(d.waitSec || 0);
+          const elapsedLabel = formatStoryDuration(d.elapsedSec || d.waitSec || 0);
+          const queueBefore = Number(d.queueBefore) || 0;
+          const totalStamps = Number(d.totalStamps) || 0;
+          const totalTrophies = Number(d.totalTrophies) || 0;
+          const totalVisits = Number(d.totalVisits) || 1;
+          const rep = Math.round(Number(d.reputation) || 0);
+
+          let ratingMain = `${rep}%`;
+          let ratingSub = isChain
+            ? `${steps.length} lépés pipa • Hírnév: ${rep}%`
+            : 'Zökkenőmentes ügyintézés ✓';
+          if (d.ratingType === 'happy') {
+            ratingMain = 'Elégedett ✓';
+            ratingSub = `Hivatal hírneve: ${rep}% (+4%)`;
+          } else if (d.ratingType === 'neutral') {
+            ratingMain = 'Semleges •';
+            ratingSub = `Hivatal hírneve: ${rep}%`;
+          } else if (d.ratingType === 'sad') {
+            ratingMain = 'Elégedetlen !';
+            ratingSub = `Hivatal hírneve: ${rep}% (-6%)`;
+          }
+
+          const newStamps = Array.isArray(d.newStamps) ? d.newStamps : [];
+          const newTrophies = Array.isArray(d.newTrophies) ? d.newTrophies : [];
+          const rewardItems = [
+            ...newStamps.map(s => `Pecsét: ${s}`),
+            ...newTrophies.map(t => `Trófea: ${t}`)
+          ];
+          const rewardText = rewardItems.length > 0
+            ? rewardItems.join(' • ')
+            : 'Minden pecsét a helyén — dosszié iktatva a zsebbe!';
+          const rewardLines = wrapSvgText(rewardText, 52, 2);
+
+          const chainRowsMarkup = isChain
+            ? steps.slice(0, 3).map((st, idx) => {
+                const y = 804 + idx * 45;
+                const stepLabel = String(st.stepTitle || st.caseName || 'Lépés').replace(/^\d+\.\s*/, '');
+                const rowTxt = `${idx + 1}. ${stepLabel} — #${st.ticket || '?'} (${st.deskId || 1}. ablak • ${st.clerkName || 'Ügyintéző'})`;
+                const clipped = wrapSvgText(rowTxt, 60, 1)[0];
+                return `<text x="104" y="${y}" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold">${escSvg(clipped)}</text>`;
+              }).join('\n  ')
+            : `<text x="104" y="814" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold">Ügyintéző: ${escSvg(d.deskId || 1)}. sz. ablak — ${escSvg(d.clerkName || 'Ügyintéző')}</text>
+               <text x="104" y="858" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold">Ügykör: ${escSvg(d.categoryName || 'Ügyintézés')} • ${d.hasAppointment ? 'E-Időpont elsőbbség ✓' : 'Helyszíni sorszám'}</text>
+               <text x="104" y="902" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold">Státusz: Hiánypótlás nélkül lezárva és lepecsételve</text>`;
+
+          return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="story-cit-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1d3a"/>
+      <stop offset="52%" stop-color="#133863"/>
+      <stop offset="100%" stop-color="#0d2547"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#story-cit-bg)"/>
+  <circle cx="950" cy="240" r="290" fill="#38bdf8" fill-opacity="0.12"/>
+  <circle cx="130" cy="1480" r="260" fill="#facc15" fill-opacity="0.06"/>
+
+  <rect x="0" y="0" width="360" height="14" fill="#c81e1e"/>
+  <rect x="360" y="0" width="360" height="14" fill="#ffffff"/>
+  <rect x="720" y="0" width="360" height="14" fill="#00995d"/>
+
+  <rect x="68" y="116" width="376" height="90" rx="20" fill="#ffffff"/>
+  ${buildBrandLogoSvgMarkup('story-cit-top', 82, 125, 84, 72)}
+  <text x="178" y="157" fill="#004b93" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" letter-spacing="0.6">KORMÁNYABLAK</text>
+  <text x="178" y="184" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="2.8">SZIMULÁTOR</text>
+
+  <rect x="648" y="131" width="364" height="60" rx="30" fill="${isChain ? '#4f46e5' : '#0284c7'}"/>
+  <text x="830" y="169" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" letter-spacing="1.4">${escSvg(isChain ? 'TÖBBLÉPCSŐS LÁNC' : 'ÁLLAMPOLGÁRI VIZIT')}</text>
+
+  <text x="540" y="254" text-anchor="middle" fill="#7dd3fc" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" letter-spacing="2.6">${escSvg(quip.badge)}</text>
+  ${headlineLines.length === 1
+    ? `<text x="540" y="330" text-anchor="middle" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="44" font-weight="bold">${escSvg(headlineLines[0])}</text>`
+    : `<text x="540" y="314" text-anchor="middle" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="42" font-weight="bold">${escSvg(headlineLines[0])}</text>
+       <text x="540" y="366" text-anchor="middle" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="42" font-weight="bold">${escSvg(headlineLines[1])}</text>`}
+  ${subLines.length === 1
+    ? `<text x="540" y="424" text-anchor="middle" fill="#fde68a" font-family="Arial, Helvetica, sans-serif" font-size="23" font-style="italic" font-weight="bold">${escSvg(subLines[0])}</text>`
+    : `<text x="540" y="410" text-anchor="middle" fill="#fde68a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-style="italic" font-weight="bold">${escSvg(subLines[0])}</text>
+       <text x="540" y="440" text-anchor="middle" fill="#fde68a" font-family="Arial, Helvetica, sans-serif" font-size="22" font-style="italic" font-weight="bold">${escSvg(subLines[1])}</text>`}
+
+  <rect x="68" y="472" width="944" height="476" rx="24" fill="#fffdf7" stroke="#004b93" stroke-width="3"/>
+  <rect x="68" y="472" width="944" height="70" rx="20" fill="#004b93"/>
+  <rect x="68" y="516" width="944" height="26" fill="#004b93"/>
+  <text x="104" y="517" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="bold">${escSvg(officeLines[0])}</text>
+  <text x="976" y="517" text-anchor="end" fill="#7dd3fc" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1.4">SORSZÁM IGAZOLÁS</text>
+
+  <text x="104" y="582" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1.2">${isChain ? 'SORSZÁMOK ÚTVONALA' : 'KISORSZÁMOZOTT JEGY'}</text>
+  <text x="104" y="644" fill="#004b93" font-family="'Courier New', Courier, monospace" font-size="${ticketFontSize}" font-weight="bold">${escSvg(ticketDisplay)}</text>
+  ${titleLines.length === 1
+    ? `<text x="104" y="704" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="bold">${escSvg(titleLines[0])}</text>`
+    : `<text x="104" y="694" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold">${escSvg(titleLines[0])}</text>
+       <text x="104" y="728" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold">${escSvg(titleLines[1])}</text>`}
+
+  <g transform="translate(888, 634) rotate(-9)">
+    <circle cx="0" cy="0" r="70" fill="#ffffff" stroke="#cc1635" stroke-width="5"/>
+    <circle cx="0" cy="0" r="59" fill="none" stroke="#00995d" stroke-width="2.5" stroke-dasharray="5 3"/>
+    <text x="0" y="-19" text-anchor="middle" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold">${escSvg(quip.stampTop)}</text>
+    <text x="0" y="9" text-anchor="middle" fill="#cc1635" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="20" font-weight="bold">${escSvg(quip.stampMid)}</text>
+    <text x="0" y="31" text-anchor="middle" fill="#007c4b" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold">${escSvg(quip.stampBot)}</text>
+  </g>
+
+  <line x1="100" y1="756" x2="980" y2="756" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10 8"/>
+  ${chainRowsMarkup}
+
+  <rect x="68" y="974" width="458" height="172" rx="22" fill="#10294d" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="98" y="1016" fill="#7dd3fc" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">VÁRAKOZÁS A SORBAN</text>
+  <text x="98" y="1076" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="44" font-weight="bold">${escSvg(waitLabel)}</text>
+  <text x="98" y="1116" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold">Teljes vizit: ${escSvg(elapsedLabel)}</text>
+
+  <rect x="554" y="974" width="458" height="172" rx="22" fill="#10294d" stroke="#facc15" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="584" y="1016" fill="#fde68a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">ELŐTTEM A SORBAN</text>
+  <text x="584" y="1076" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="44" font-weight="bold">${queueBefore} fő</text>
+  <text x="584" y="1116" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold">${d.hasAppointment ? 'E-Időponttal előzve ✓' : isChain ? `${steps.length} ablakos ügyintézés` : 'Normál sorszámos várakozás'}</text>
+
+  <rect x="68" y="1168" width="458" height="172" rx="22" fill="#10294d" stroke="#34d399" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="98" y="1210" fill="#6ee7b7" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">ÁLLAMPOLGÁRI ÚTLEVÉL</text>
+  <text x="98" y="1270" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="35" font-weight="bold">${totalStamps} pecsét • ${totalTrophies} trófea</text>
+  <text x="98" y="1310" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold">Összes látogatás: ${totalVisits} alkalom</text>
+
+  <rect x="554" y="1168" width="458" height="172" rx="22" fill="#10294d" stroke="#fb7185" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="584" y="1210" fill="#fda4af" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="1">${d.ratingType ? 'ÉRTÉKELÉSED &amp; HÍRNÉV' : 'HIVATALI ELÉGEDETTSÉG'}</text>
+  <text x="584" y="1270" fill="#ffffff" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="38" font-weight="bold">${escSvg(ratingMain)}</text>
+  <text x="584" y="1310" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold">${escSvg(ratingSub)}</text>
+
+  <rect x="68" y="1364" width="944" height="196" rx="24" fill="#0d2240" stroke="#facc15" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="102" y="1412" fill="#facc15" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="1">ÚTLEVÉL BEJEGYZÉS • ${escSvg(d.holderName || 'Mintapolgár')}</text>
+  ${rewardLines.length === 1
+    ? `<text x="102" y="1464" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold">${escSvg(rewardLines[0])}</text>`
+    : `<text x="102" y="1454" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold">${escSvg(rewardLines[0])}</text>
+       <text x="102" y="1488" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold">${escSvg(rewardLines[1])}</text>`}
+  <text x="102" y="1532" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="19">Igazolás kelte: ${escSvg(d.issuedAt || '')}</text>
+
+  <rect x="68" y="1592" width="944" height="204" rx="28" fill="#ffffff" stroke="#facc15" stroke-width="4"/>
+  <text x="540" y="1646" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" letter-spacing="1.8">TE MENNYIT VÁRNÁL A SORSZÁMODRA?</text>
+  <text x="540" y="1718" text-anchor="middle" fill="#004b93" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="47" font-weight="bold" letter-spacing="0.5">kormanyablakszimulator.hu</text>
+  <text x="540" y="1764" text-anchor="middle" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold">Kormányablak Szimulátor • Állampolgári Mód</text>
+</svg>`;
+        };
+
+        const buildStoryCardSvgString = (data) => {
+          if (!data) return '';
+          return data.kind === 'citizen' ? buildCitizenStorySvgString(data) : buildOfficeStorySvgString(data);
+        };
+
+        const renderStoryCardToCanvas = (svgString) => {
+          const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              canvas.width = 1080;
+              canvas.height = 1920;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                reject(new Error('Canvas context unavailable'));
+                return;
+              }
+              ctx.fillStyle = '#071a36';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas);
+            };
+            img.onerror = () => reject(new Error('Story SVG rasterization failed'));
+            img.src = dataUrl;
+          });
+        };
+
         const createDefaultCareerDiploma = (officeName = 'Kormányablak Mintahivatal', holderName = 'Tisztelt Főigazgató', meta = {}) => ({
           serial: `KA-MH-${new Date().getFullYear()}/${Math.floor(10000 + Math.random() * 89999)}`,
           holderName,
@@ -4473,9 +5025,10 @@
           );
         });
 
-        const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClose, onSubmitRating, onOpenPassport, onNextTicket, onExitToMenu }) => {
+        const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClose, onSubmitRating, onOpenPassport, onNextTicket, onExitToMenu, onOpenStoryCard }) => {
           if (!data) return null;
           const d = data;
+          const isChainFinished = Array.isArray(d.chainSteps) && d.chainSteps.length >= 2;
           return (
             <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-2 sm:p-4 z-[60] animate-fade-in">
               <div className="modal-panel kiosk-bezel w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl p-2 sm:p-3 text-slate-100 shadow-2xl">
@@ -4495,7 +5048,9 @@
                 <div className="bg-white text-slate-800 rounded-xl border-2 border-slate-900 overflow-hidden">
                   <div className="bg-gradient-to-r from-mo-blue to-sky-700 text-white px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold uppercase tracking-wide">Ügyintézés Lezárva ({d.ticket})</div>
+                      <div className="text-xs font-extrabold uppercase tracking-wide">
+                        {isChainFinished ? `Ügylánc Teljesítve (${d.chainSteps.length} lépés)` : `Ügyintézés Lezárva (${d.ticket})`}
+                      </div>
                       <div className="text-[11px] text-sky-100 mt-0.5 truncate">
                         {d.officeName} • {d.deskId}. ablak ({d.clerkName})
                       </div>
@@ -4572,6 +5127,17 @@
                             <span className="text-[9px] sm:text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">-6% hírnév</span>
                           </button>
                         </div>
+
+                        {onOpenStoryCard && (
+                          <button
+                            type="button"
+                            onClick={onOpenStoryCard}
+                            className="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300 font-bold text-[11px] py-2 px-3 rounded-lg flex items-center justify-center gap-1.5"
+                          >
+                            <i className="fa-solid fa-mobile-screen-button text-indigo-700"></i>
+                            <span>9:16 Insta Story Kártya (Full HD PNG) • tipp: előbb értékelhetsz is!</span>
+                          </button>
+                        )}
                       </div>
                     ) : (
                       <div className="space-y-3 text-center animate-fade-in">
@@ -4586,6 +5152,17 @@
                             </span>
                           </div>
                         </div>
+
+                        {onOpenStoryCard && (
+                          <button
+                            type="button"
+                            onClick={onOpenStoryCard}
+                            className="w-full bg-gradient-to-r from-indigo-600 via-mo-blue to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-lg shadow flex items-center justify-center gap-2"
+                          >
+                            <i className="fa-solid fa-share-nodes"></i>
+                            <span>9:16 Insta Story Kártya Mentése (Full HD PNG)</span>
+                          </button>
+                        )}
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                           <button
@@ -4610,6 +5187,122 @@
                         </div>
                       </div>
                     )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        });
+
+        const ShareStoryModal = memo(({ data, onClose, onDownloadPng, onNotify }) => {
+          const [sharing, setSharing] = useState(false);
+          const svgString = useMemo(() => (data ? buildStoryCardSvgString(data) : ''), [data]);
+          const previewUrl = useMemo(
+            () => (svgString ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString) : ''),
+            [svgString]
+          );
+          if (!data) return null;
+
+          const canWebShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+          const isCitizen = data.kind === 'citizen';
+          const headerTitle = isCitizen
+            ? 'Állampolgári 9:16 Insta Story Kártya'
+            : `${data.day}. Nap — 9:16 Insta Story Kártya`;
+
+          const handleWebShare = async () => {
+            if (!svgString || sharing) return;
+            setSharing(true);
+            try {
+              const canvas = await renderStoryCardToCanvas(svgString);
+              const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+              if (!blob) throw new Error('PNG blob unavailable');
+              const fname = isCitizen
+                ? `kormanyablak-allampolgar-story.png`
+                : `kormanyablak-${data.mode === 'sandbox' ? 'sandbox' : 'karrier'}-${data.day || 1}-nap-story.png`;
+              const file = new File([blob], fname, { type: 'image/png' });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  files: [file],
+                  title: 'Kormányablak Szimulátor • 9:16 Story',
+                  text: 'kormanyablakszimulator.hu'
+                });
+              } else {
+                await onDownloadPng?.(data);
+              }
+            } catch (err) {
+              if (err?.name !== 'AbortError') {
+                await onDownloadPng?.(data);
+                onNotify?.('A közvetlen megosztás helyett a 9:16 PNG letöltésre került!', 'info');
+              }
+            } finally {
+              setSharing(false);
+            }
+          };
+
+          return (
+            <div role="dialog" aria-modal="true" aria-labelledby="story-modal-title" className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-2.5 sm:p-4 z-[75] animate-fade-in">
+              <div className="modal-panel bg-slate-900 border-2 border-amber-400/70 rounded-2xl w-full max-w-md max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl text-white">
+                <div className="px-4 py-3 bg-gradient-to-r from-mo-blue via-sky-800 to-indigo-900 border-b border-white/15 flex items-center justify-between gap-2 shrink-0">
+                  <div className="min-w-0">
+                    <h3 id="story-modal-title" className="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white truncate flex items-center gap-1.5">
+                      <i className="fa-solid fa-camera-retro text-amber-300"></i>
+                      <span className="truncate">{headerTitle}</span>
+                    </h3>
+                    <p className="text-[10px] sm:text-[11px] text-sky-200 truncate">
+                      Full HD 1080×1920 PNG • kormanyablakszimulator.hu
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Story ablak bezárása"
+                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0"
+                  >
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-3 sm:p-4 flex flex-col items-center justify-center bg-slate-950/80">
+                  {previewUrl && (
+                    <img
+                      src={previewUrl}
+                      alt="9:16 Full HD Story előnézet"
+                      className="h-[52dvh] sm:h-[58dvh] max-h-[540px] w-auto max-w-full rounded-xl shadow-2xl border border-white/20 object-contain"
+                    />
+                  )}
+                </div>
+
+                <div className="p-3 sm:p-4 bg-slate-900 border-t border-white/15 space-y-2.5 shrink-0">
+                  <div className={`grid gap-2 ${canWebShare ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+                    <button
+                      type="button"
+                      onClick={() => onDownloadPng?.(data)}
+                      className="w-full bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-500 hover:to-yellow-500 text-slate-950 font-extrabold text-xs py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2"
+                    >
+                      <i className="fa-solid fa-download"></i>
+                      <span>PNG letöltése (1080×1920)</span>
+                    </button>
+                    {canWebShare && (
+                      <button
+                        type="button"
+                        onClick={handleWebShare}
+                        disabled={sharing}
+                        className="w-full bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-700 hover:to-indigo-700 disabled:opacity-60 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2"
+                      >
+                        <i className="fa-solid fa-share-from-square"></i>
+                        <span>{sharing ? 'Előkészítés...' : 'Megosztás (Insta Story)'}</span>
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+                    <span>9:16 álló formátum • Insta Story / TikTok / Messenger kompatibilis</span>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="text-slate-300 hover:text-white font-bold underline shrink-0"
+                    >
+                      Bezárás
+                    </button>
                   </div>
                 </div>
               </div>
@@ -6798,6 +7491,7 @@
           const [clerkActionLock, setClerkActionLock] = useState(false);
           const [citizenWaitEvent, setCitizenWaitEvent] = useState(null);
           const [ratingTerminalData, setRatingTerminalData] = useState(null);
+          const [storyCardModalData, setStoryCardModalData] = useState(null);
           const [kioskInitialView, setKioskInitialView] = useState('home');
           const [dailyEventBannerDismissed, setDailyEventBannerDismissed] = useState(false);
           const [unlockedAchievements, setUnlockedAchievements] = useState(() => {
@@ -6897,7 +7591,18 @@
               dailyWalkouts: 0,
               dailyAppointments: 0,
               dailySpecialCompleted: 0,
-              totalServed: 0
+              totalServed: 0,
+              totalIncome: 0,
+              totalWalkouts: 0,
+              totalProblems: 0,
+              totalAppointments: 0,
+              totalSpecialCompleted: 0,
+              totalCoffeesBrewed: 0,
+              totalServerFixes: 0,
+              bestDayServed: 0,
+              peakReputation: 0,
+              reputationSum: 0,
+              reputationDays: 0
             }
           });
 
@@ -6962,6 +7667,7 @@
           escapeStateRef.current = {
             gameState,
             systemAlert,
+            storyCardModalData,
             ratingTerminalData,
             passportModalOpen,
             careerFinaleModalOpen,
@@ -7038,6 +7744,7 @@
                 return;
               }
               if (st.englishModalOpen) { setEnglishModalOpen(false); return; }
+              if (st.storyCardModalData) { setStoryCardModalData(null); return; }
               if (st.ratingTerminalData) { setRatingTerminalData(null); setSpeed(60); return; }
               if (st.privacyModalOpen) { setPrivacyModalOpen(false); return; }
               if (st.passportModalOpen) { setPassportModalOpen(false); return; }
@@ -7092,6 +7799,9 @@
           const submitOfficeRatingCb = useCallback((type) => actionsRef.current.handleSubmitOfficeRating?.(type), []);
           const openPassportFromRatingCb = useCallback(() => actionsRef.current.openPassportFromRating?.(), []);
           const openNextTicketFromRatingCb = useCallback(() => actionsRef.current.openNextTicketFromRating?.(), []);
+          const openCitizenStoryCardCb = useCallback(() => actionsRef.current.openCitizenStoryCard?.(), []);
+          const closeStoryCardModalCb = useCallback(() => actionsRef.current.setStoryCardModalData?.(null), []);
+          const downloadStoryPngCb = useCallback((payload) => actionsRef.current.handleDownloadStoryPng?.(payload), []);
           const confirmExitToMenuCb = useCallback(() => actionsRef.current.confirmExitToMenu?.(), []);
           const closeKioskModalCb = useCallback(() => actionsRef.current.closeKioskModal?.(), []);
           const toggleA11yModeCb = useCallback(() => actionsRef.current.toggleA11yMode?.(), []);
@@ -7806,6 +8516,118 @@
             }
           };
 
+          const buildOfficeStoryPayload = (stateSnapshot = simStateRef.current, cfgSnapshot = setupConfigRef.current, modeSnapshot = gameModeRef.current) => {
+            const mode = modeSnapshot === 'sandbox' ? 'sandbox' : 'normal';
+            const st = stateSnapshot?.stats || {};
+            const selectedOffice = cfgSnapshot?.selectedOffice;
+            const rep = Math.round(Number(stateSnapshot?.reputation) || 0);
+            const repDays = Number(st.reputationDays) || 0;
+            const avgReputation = repDays > 0 ? Math.round((Number(st.reputationSum) || 0) / repDays) : rep;
+            const projectedMoney = mode === 'sandbox'
+              ? 999999999
+              : ((Number(stateSnapshot?.money) || 0) - getPendingEndOfDayCosts(stateSnapshot, cfgSnapshot).totalCosts);
+            return {
+              kind: 'office',
+              day: Number(stateSnapshot?.day) || 1,
+              mode,
+              careerFinaleCompleted: !!stateSnapshot?.careerFinaleCompleted,
+              officeName: selectedOffice?.name || 'Kormányablak Hivatal',
+              officeTierLabel: getOfficeCareerProfile(selectedOffice).shortLabel,
+              totalServed: Number(st.totalServed) || 0,
+              dailyServed: Number(st.dailyServed) || 0,
+              bestDayServed: Math.max(Number(st.bestDayServed) || 0, Number(st.dailyServed) || 0),
+              reputation: rep,
+              avgReputation,
+              peakReputation: Math.max(Number(st.peakReputation) || 0, rep),
+              projectedMoney,
+              totalIncome: Math.max(Number(st.totalIncome) || 0, Number(st.dailyIncome) || 0),
+              desksCount: (stateSnapshot?.desks || []).length,
+              hiredClerks: (stateSnapshot?.desks || []).filter(dk => !!dk.clerk).length,
+              unlockedCats: mode === 'sandbox' ? CATEGORIES.length : (stateSnapshot?.unlockedCategories || [1]).length,
+              totalCats: CATEGORIES.length,
+              totalAppointments: Math.max(Number(st.totalAppointments) || 0, Number(st.dailyAppointments) || 0),
+              totalCoffeesBrewed: Number(st.totalCoffeesBrewed) || 0,
+              totalWalkouts: Math.max(Number(st.totalWalkouts) || 0, Number(st.dailyWalkouts) || 0),
+              totalProblems: Math.max(Number(st.totalProblems) || 0, Number(st.dailyProblems) || 0),
+              totalSpecialCompleted: Math.max(Number(st.totalSpecialCompleted) || 0, Number(st.dailySpecialCompleted) || 0),
+              totalServerFixes: Number(st.totalServerFixes) || 0,
+              employeeOfTheDay: stateSnapshot?.endOfDaySummary?.employeeOfTheDay || null,
+              guards: Number(stateSnapshot?.guards) || 0,
+              itAdmins: Number(stateSnapshot?.itAdmins) || 0,
+              achievementsCount: (unlockedAchRef.current || []).length,
+              totalAchievements: ACHIEVEMENTS.length,
+              openHour: cfgSnapshot?.openHour || 8,
+              closeHour: stateSnapshot?.endOfDaySummary?.closeHourSnapshot || cfgSnapshot?.closeHour || 16,
+              issuedAt: new Date().toLocaleDateString('hu-HU')
+            };
+          };
+
+          const buildCitizenStoryPayload = (ratingSnapshot) => {
+            if (!ratingSnapshot) return null;
+            const pass = citizenPassportRef.current || createDefaultCitizenPassport();
+            const rep = typeof ratingSnapshot.afterRep === 'number'
+              ? ratingSnapshot.afterRep
+              : Math.round(Number(simStateRef.current?.reputation) || 0);
+            return {
+              kind: 'citizen',
+              ticket: ratingSnapshot.ticket || '101',
+              officeName: ratingSnapshot.officeName || setupConfigRef.current?.selectedOffice?.name || 'Kormányablak Hivatal',
+              deskId: ratingSnapshot.deskId || 1,
+              clerkName: ratingSnapshot.clerkName || 'Ügyintéző',
+              caseName: ratingSnapshot.caseName || 'Hivatali ügyintézés',
+              categoryName: ratingSnapshot.categoryName || 'Ügyintézés',
+              chainTitle: ratingSnapshot.chainTitle || null,
+              chainSteps: Array.isArray(ratingSnapshot.chainSteps) ? ratingSnapshot.chainSteps : null,
+              waitSec: Number(ratingSnapshot.waitSec) || 0,
+              elapsedSec: Number(ratingSnapshot.elapsedSec) || Number(ratingSnapshot.waitSec) || 0,
+              queueBefore: Number(ratingSnapshot.queueBefore) || 0,
+              hasAppointment: !!ratingSnapshot.hasAppointment,
+              waveKey: ratingSnapshot.waveKey || 'STEADY',
+              ratingType: ratingSnapshot.ratingType || null,
+              reputation: rep,
+              newStamps: Array.isArray(ratingSnapshot.newStamps) ? ratingSnapshot.newStamps : [],
+              newTrophies: Array.isArray(ratingSnapshot.newTrophies) ? ratingSnapshot.newTrophies : [],
+              holderName: pass.holderName || 'Mintapolgár',
+              totalStamps: Object.keys(pass.stamps || {}).length,
+              totalTrophies: (pass.trophies || []).length,
+              totalVisits: Math.max(1, Number(pass.totalVisits) || 1),
+              issuedAt: new Date().toLocaleDateString('hu-HU')
+            };
+          };
+
+          const openOfficeStoryCard = () => setStoryCardModalData(buildOfficeStoryPayload(simStateRef.current, setupConfigRef.current, gameModeRef.current));
+
+          const openCitizenStoryCard = () => {
+            const rd = ratingTerminalDataRef.current;
+            if (!rd) return;
+            setStoryCardModalData(buildCitizenStoryPayload(rd));
+          };
+
+          const handleDownloadStoryPng = async (payload) => {
+            if (!payload) return;
+            const svgString = buildStoryCardSvgString(payload);
+            const fileName = payload.kind === 'citizen'
+              ? (Array.isArray(payload.chainSteps) && payload.chainSteps.length >= 2
+                  ? 'kormanyablak-allampolgar-ugylanc-story.png'
+                  : 'kormanyablak-allampolgar-story.png')
+              : `kormanyablak-${payload.mode === 'sandbox' ? 'sandbox' : 'karrier'}-${payload.day || 1}-nap-story.png`;
+            try {
+              const canvas = await renderStoryCardToCanvas(svgString);
+              const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+              const url = blob ? URL.createObjectURL(blob) : canvas.toDataURL('image/png');
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = fileName;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              if (blob) setTimeout(() => URL.revokeObjectURL(url), 1000);
+              addNotification('9:16 Full HD Story kártya letöltve (.png)!', 'success');
+            } catch (err) {
+              addNotification('Nem sikerült elkészíteni a 9:16 PNG Story kártyát.', 'error');
+            }
+          };
+
           useEffect(() => {
             if (gameMode !== 'normal') return;
             if (gameState !== 'playing' && gameState !== 'endOfDay') return;
@@ -8223,6 +9045,17 @@
                 dailyAppointments: 0,
                 dailySpecialCompleted: 0,
                 totalServed: 0,
+                totalIncome: 0,
+                totalWalkouts: 0,
+                totalProblems: 0,
+                totalAppointments: 0,
+                totalSpecialCompleted: 0,
+                totalCoffeesBrewed: 0,
+                totalServerFixes: 0,
+                bestDayServed: 0,
+                peakReputation: 0,
+                reputationSum: 0,
+                reputationDays: 0,
                 ...(s.stats || {})
               }
             });
@@ -8233,6 +9066,7 @@
             setLoginModalOpen(false);
             setGameMenuOpen(false);
             setMyActiveTicket(null);
+            setStoryCardModalData(null);
             setNotifications([]);
             setNotificationLog([]);
             setUnreadNotifications(0);
@@ -8541,8 +9375,9 @@
                 purchasedDevelopmentsCount: 0,
                 consecutiveAppointmentCalls: 0,
                 insolvencyDays: 0,
-                stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
+                stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
               });
+              setStoryCardModalData(null);
               setMyActiveTicket(null);
               setNotifications([]);
               setNotificationLog([]);
@@ -8629,8 +9464,9 @@
                 purchasedDevelopmentsCount: 0,
                 consecutiveAppointmentCalls: 0,
                 insolvencyDays: 0,
-                stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
+                stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
               });
+              setStoryCardModalData(null);
               setMyActiveTicket(null);
               setNotifications([]);
               setNotificationLog([]);
@@ -8719,8 +9555,9 @@
               purchasedDevelopmentsCount: 0,
               consecutiveAppointmentCalls: 0,
               insolvencyDays: 0,
-              stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0 }
+              stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
             });
+            setStoryCardModalData(null);
             setMyActiveTicket(null);
             setNotifications([]);
             setNotificationLog([]);
@@ -8757,6 +9594,7 @@
             setActiveCitizenChain(null);
             setActiveBooking(null);
             setRatingTerminalData(null);
+            setStoryCardModalData(null);
             setPassportModalOpen(false);
             citizenVisitCanceledRef.current = false;
             setExitModalOpen(false);
@@ -8947,6 +9785,9 @@
               caseName: subCase.name,
               joinedTime: nowTime,
               elapsedTime: 0,
+              calledAt: null,
+              waitSec: 0,
+              queueBefore,
               status: 'waiting',
               calledAtDesk: null,
               servedByClerk: null,
@@ -8985,7 +9826,9 @@
               chainId: chain.id,
               stepIndex: 0,
               usedAppointment: hasAppointment,
-              lastHandover: null
+              lastHandover: null,
+              startedAt: simStateRef.current.time,
+              completedSteps: []
             };
             activeCitizenChainRef.current = nextChain;
             setActiveCitizenChain(nextChain);
@@ -9055,17 +9898,40 @@
               ? CITIZEN_CASE_CHAINS.find(c => c.id === finishedTicket.chainId)
               : null;
             const stepIdx = finishedTicket.chainStepIndex || 0;
+            const stepWaitSec = typeof finishedTicket.waitSec === 'number'
+              ? finishedTicket.waitSec
+              : Math.max(0, (finishedTicket.finishedAt || 0) - (finishedTicket.joinedTime || 0));
+            const stepElapsedSec = typeof finishedTicket.elapsedTime === 'number' && finishedTicket.elapsedTime > 0
+              ? finishedTicket.elapsedTime
+              : Math.max(stepWaitSec, (finishedTicket.finishedAt || 0) - (finishedTicket.joinedTime || 0));
+            const stepRecord = {
+              stepIndex: stepIdx,
+              ticket: finishedTicket.ticket,
+              stepTitle: chain?.steps?.[stepIdx]?.stepTitle || '',
+              caseName: finishedTicket.caseName,
+              categoryName: finishedTicket.categoryName,
+              deskId: finishedTicket.finishedAtDesk || 1,
+              clerkName: finishedTicket.finishedClerk || 'Ügyintéző',
+              waitSec: stepWaitSec,
+              elapsedSec: stepElapsedSec,
+              queueBefore: finishedTicket.queueBefore || 0
+            };
 
             if (chain && stepIdx < chain.steps.length - 1) {
               const completedStep = chain.steps[stepIdx];
               const nextStepIdx = stepIdx + 1;
               awardCitizenProgress({ stampsToAward, officeName });
-              setActiveCitizenChain(prev => ({
+              const prevChain = activeCitizenChainRef.current;
+              const nextChainState = {
                 chainId: chain.id,
                 stepIndex: nextStepIdx,
-                usedAppointment: prev?.usedAppointment || !!finishedTicket.hasAppointment,
-                lastHandover: completedStep.clerkHandover
-              }));
+                usedAppointment: prevChain?.usedAppointment || !!finishedTicket.hasAppointment,
+                lastHandover: completedStep.clerkHandover,
+                startedAt: prevChain?.startedAt ?? finishedTicket.joinedTime ?? 0,
+                completedSteps: [...(prevChain?.completedSteps || []), stepRecord]
+              };
+              activeCitizenChainRef.current = nextChainState;
+              setActiveCitizenChain(nextChainState);
               addNotification(`${completedStep.clerkHandover} Nyissa meg a Kioszkot a(z) ${nextStepIdx + 1}. sorszámhoz!`, 'info');
               if (window.innerWidth < 768) setActiveTab('ticket');
               return;
@@ -9090,11 +9956,28 @@
             ) {
               trophyIds.push('monday_rush_survivor');
             }
-            if (finishedTicket.hasAppointment || activeCitizenChainRef.current?.usedAppointment) {
+            const prevChainFinal = activeCitizenChainRef.current;
+            const hadAppointment = !!(finishedTicket.hasAppointment || prevChainFinal?.usedAppointment);
+            if (hadAppointment) {
               trophyIds.push('e_appointment_pro');
             }
 
+            const allChainSteps = chain
+              ? [...(prevChainFinal?.completedSteps || []), stepRecord]
+              : null;
+            const totalWaitSec = allChainSteps
+              ? allChainSteps.reduce((sum, s) => sum + (s.waitSec || 0), 0)
+              : stepWaitSec;
+            const chainStartedAt = chain
+              ? (prevChainFinal?.startedAt ?? finishedTicket.joinedTime ?? 0)
+              : (finishedTicket.joinedTime || 0);
+            const totalElapsedSec = Math.max(totalWaitSec, (finishedTicket.finishedAt || 0) - chainStartedAt);
+            const totalQueueBefore = allChainSteps
+              ? allChainSteps.reduce((sum, s) => sum + (s.queueBefore || 0), 0)
+              : (finishedTicket.queueBefore || 0);
+
             const rewardRes = awardCitizenProgress({ stampsToAward, trophyIds, addVisit: true, officeName });
+            activeCitizenChainRef.current = null;
             setActiveCitizenChain(null);
             setSpeed(0);
             setRatingTerminalData({
@@ -9103,8 +9986,18 @@
               officeName,
               deskId: finishedTicket.finishedAtDesk || 1,
               clerkName: finishedTicket.finishedClerk || 'Ügyintéző',
+              caseName: finishedTicket.caseName || 'Hivatali ügyintézés',
+              categoryName: finishedTicket.categoryName || 'Ügyintézés',
+              chainTitle: chain?.title || null,
+              chainSteps: allChainSteps,
+              waitSec: totalWaitSec,
+              elapsedSec: totalElapsedSec,
+              queueBefore: totalQueueBefore,
+              hasAppointment: hadAppointment,
+              waveKey: finishedTicket.finishedWaveKey || finishedTicket.drawnWaveKey || 'STEADY',
               newStamps: rewardRes.newStampTitles,
               newTrophies: rewardRes.newTrophyTitles,
+              ratingType: null,
               submitted: false
             });
           };
@@ -9133,6 +10026,7 @@
             setRatingTerminalData(prev => prev ? {
               ...prev,
               submitted: true,
+              ratingType,
               beforeRep,
               afterRep,
               delta,
@@ -9465,7 +10359,11 @@
                 ...prev,
                 serverStatus: 'online',
                 serverFixTimer: 0,
-                queue: nextQueue
+                queue: nextQueue,
+                stats: {
+                  ...prev.stats,
+                  totalServerFixes: (prev.stats.totalServerFixes || 0) + 1
+                }
               };
             });
             addNotification("KEK KH Központi Szerver sikeresen újraindítva!", "success");
@@ -9501,7 +10399,11 @@
                 money: gameMode === 'sandbox' ? prev.money : prev.money - brewCost,
                 coffeeBoostLeft: 1800,
                 desks,
-                queue
+                queue,
+                stats: {
+                  ...prev.stats,
+                  totalCoffeesBrewed: (prev.stats.totalCoffeesBrewed || 0) + 1
+                }
               };
             });
             addNotification(
@@ -9551,6 +10453,7 @@
                 stats: {
                   ...prev.stats,
                   dailyIncome: prev.stats.dailyIncome + moneyDelta,
+                  totalIncome: (prev.stats.totalIncome || 0) + moneyDelta,
                   dailyServed: prev.stats.dailyServed + servedDelta
                 }
               };
@@ -9965,6 +10868,7 @@
                   setMyActiveTicket(null);
                   setActiveCitizenChain(null);
                   setRatingTerminalData(null);
+                  setStoryCardModalData(null);
                   setSystemAlert(ev.citizenCutShort ? {
                     title: "GAME OVER — A Kormányablak bezárt (16:00)!",
                     message: ev.reason === 'chain'
@@ -9988,6 +10892,13 @@
                     }
                   }
                   setGameState('endOfDay');
+                  if (
+                    (gameMode === 'normal' || gameMode === 'sandbox') &&
+                    isStoryMilestoneDay(simState.day) &&
+                    !(gameMode === 'normal' && evaluateCareerFinaleUnlock(simState, setupConfig))
+                  ) {
+                    setStoryCardModalData(buildOfficeStoryPayload(simState, setupConfig, gameMode));
+                  }
                 }
               } else if (ev.type === 'allBroken') {
                 setSpeed(0);
@@ -10194,6 +11105,13 @@
                       revealedSpecials: nextRevealedSpecials,
                       autoCoffeeRevealed: nextAutoCoffeeRevealed,
                       lastDecreeDay: nextLastDecreeDay,
+                      stats: {
+                        ...state.stats,
+                        bestDayServed: Math.max(state.stats.bestDayServed || 0, state.stats.dailyServed || 0),
+                        peakReputation: Math.max(state.stats.peakReputation || 0, state.reputation || 0),
+                        reputationSum: (state.stats.reputationSum || 0) + (state.reputation || 0),
+                        reputationDays: (state.stats.reputationDays || 0) + 1
+                      },
                       endOfDaySummary: {
                         salaries,
                         guardCosts,
@@ -10264,6 +11182,7 @@
                       newState.serverFixTimer -= stepSeconds;
                       if (newState.serverFixTimer <= 0) {
                         newState.serverStatus = 'online';
+                        newState.stats.totalServerFixes = (newState.stats.totalServerFixes || 0) + 1;
                         tickEventsRef.current.push({
                           type: 'notify',
                           msg: "KEK KH Központi Szerver helyreállt!",
@@ -10424,6 +11343,7 @@
                   if (gameMode === 'sandbox' || newState.money >= internCoffeeCost) {
                     if (gameMode !== 'sandbox') newState.money -= internCoffeeCost;
                     newState.coffeeBoostLeft = 1800;
+                    newState.stats.totalCoffeesBrewed = (newState.stats.totalCoffeesBrewed || 0) + 1;
                     tickEventsRef.current.push({
                       type: 'notify',
                       msg: `A Hivatali Gyakornok rohamot észlelt és lefőzte a friss presszót (-${internCoffeeCost.toLocaleString()} Ft, +40% sebesség 30 percig).`,
@@ -10496,6 +11416,7 @@
                   }
                   if (!cust.isPlayerTicket && gameMode !== 'customer' && gameMode !== 'tutorial' && cust.waitTime >= cust.maxPatience) {
                     newState.stats.dailyWalkouts++;
+                    newState.stats.totalWalkouts = (newState.stats.totalWalkouts || 0) + 1;
                     newState.reputation = Math.max(0, newState.reputation - (gameMode === 'normal' ? (cust.hasAppointment ? 4 : 2) : (cust.hasAppointment ? 5 : 2)));
                     tickEventsRef.current.push({
                       type: 'notify',
@@ -10575,10 +11496,16 @@
 
                         if (isThisPlayer) {
                           const clerkLabel = updatedDesk.clerk?.name || `${updatedDesk.id}. sz. Ügyintéző`;
+                          const computedWaitSec = typeof ticketSource.waitSec === 'number' && ticketSource.waitSec > 0
+                            ? ticketSource.waitSec
+                            : (typeof ticketSource.calledAt === 'number'
+                                ? Math.max(0, ticketSource.calledAt - (ticketSource.joinedTime || ticketSource.calledAt))
+                                : Math.max(0, newState.time - (ticketSource.joinedTime || newState.time)));
                           updatedActiveTicket = {
                             ...ticketSource,
                             status: 'finished',
                             calledAtDesk: null,
+                            waitSec: computedWaitSec,
                             elapsedTime: Math.max(0, newState.time - (ticketSource.joinedTime || newState.time))
                           };
                           ticketChanged = true;
@@ -10599,7 +11526,10 @@
                           });
                         }
 
-                        if (cust.hasAppointment) newState.stats.dailyAppointments++;
+                        if (cust.hasAppointment) {
+                          newState.stats.dailyAppointments++;
+                          newState.stats.totalAppointments = (newState.stats.totalAppointments || 0) + 1;
+                        }
 
                         if (cust.isSpecial && cust.specialId) {
                           const spec = SPECIAL_CASES.find(s => s.id === cust.specialId);
@@ -10610,8 +11540,10 @@
                             const fullSpecialReward = Math.round((cust.type.baseReward + (cust.specialBonus || 0) + bureaucratBonus) * repBonus * feeMult);
                             newState.money += fullSpecialReward;
                             newState.stats.dailyIncome += fullSpecialReward;
+                            newState.stats.totalIncome = (newState.stats.totalIncome || 0) + fullSpecialReward;
                             newState.stats.dailyServed++;
                             newState.stats.dailySpecialCompleted = (newState.stats.dailySpecialCompleted || 0) + 1;
+                            newState.stats.totalSpecialCompleted = (newState.stats.totalSpecialCompleted || 0) + 1;
                             newState.stats.totalServed++;
                             if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                             newState.reputation = Math.min(100, newState.reputation + 2);
@@ -10628,6 +11560,7 @@
                             if (!hasTraining) missingParts.push(`${updatedDesk.id}. ablak ügyintézői képzése («${spec?.trainingName || 'Szakképesítés'}»)`);
                             newState.money += fallback;
                             newState.stats.dailyIncome += fallback;
+                            newState.stats.totalIncome = (newState.stats.totalIncome || 0) + fallback;
                             newState.stats.dailyServed++;
                             newState.stats.totalServed++;
                             if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
@@ -10641,6 +11574,7 @@
                           }
                         } else if (cust.isProblematic) {
                           newState.stats.dailyProblems++;
+                          newState.stats.totalProblems = (newState.stats.totalProblems || 0) + 1;
                           if (newState.guards > 0) {
                             tickEventsRef.current.push({
                               type: 'notify',
@@ -10649,6 +11583,7 @@
                             });
                             newState.money += reward;
                             newState.stats.dailyIncome += reward;
+                            newState.stats.totalIncome = (newState.stats.totalIncome || 0) + reward;
                             newState.stats.dailyServed++;
                             newState.stats.totalServed++;
                             if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
@@ -10660,6 +11595,7 @@
                             });
                             newState.money += reward;
                             newState.stats.dailyIncome += reward;
+                            newState.stats.totalIncome = (newState.stats.totalIncome || 0) + reward;
                             newState.stats.dailyServed++;
                             newState.stats.totalServed++;
                             if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
@@ -10675,6 +11611,7 @@
                         } else {
                           newState.money += reward;
                           newState.stats.dailyIncome += reward;
+                          newState.stats.totalIncome = (newState.stats.totalIncome || 0) + reward;
                           newState.stats.dailyServed++;
                           newState.stats.totalServed++;
                           if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
@@ -10737,9 +11674,14 @@
                   const ticketSource = updatedActiveTicket || activeTicket;
                   const isThisPlayer = ticketSource && (ticketSource.customerId ? nextCust.id === ticketSource.customerId : nextCust.isPlayerTicket);
                   if (isThisPlayer) {
+                    const ticketWaitSec = typeof ticketSource.calledAt === 'number'
+                      ? Math.max(0, ticketSource.calledAt - (ticketSource.joinedTime || ticketSource.calledAt))
+                      : Math.max(0, newState.time - (ticketSource.joinedTime || newState.time));
                     updatedActiveTicket = {
                       ...ticketSource,
                       status: 'called',
+                      calledAt: newState.time,
+                      waitSec: ticketWaitSec,
                       calledAtDesk: updatedDesk.id,
                       servedByClerk: updatedDesk.clerk?.name || `${updatedDesk.id}. sz. Ügyintéző`
                     };
@@ -10869,6 +11811,7 @@
                     type: "error"
                   });
                   setSpeed(0);
+                  setStoryCardModalData(null);
                   setGameState('menu');
                   return;
                 } else if (nextInsolvencyDays === 1) {
@@ -10975,6 +11918,7 @@
               };
             });
 
+            setStoryCardModalData(null);
             setMyActiveTicket(null);
             setGameState('playing');
             if (insolvencyAlert) {
@@ -11190,6 +12134,9 @@
             handleSubmitOfficeRating,
             openPassportFromRating: () => { setRatingTerminalData(null); setPassportModalOpen(true); },
             openNextTicketFromRating: () => { setRatingTerminalData(null); setSpeed(60); openKiosk('home'); },
+            setStoryCardModalData,
+            openCitizenStoryCard,
+            handleDownloadStoryPng,
             confirmExitToMenu,
             closeKioskModal: () => setTicketModalOpen(false),
             toggleA11yMode: () => setA11yMode(prev => !prev),
@@ -13052,6 +13999,32 @@
                       })()}
                     </div>
                   )}
+                  {(gameMode === 'normal' || gameMode === 'sandbox') && isStoryMilestoneDay(simState.day) && (
+                    <div className="max-w-6xl mx-auto mb-4 bg-gradient-to-r from-slate-900 via-mo-blue-dark to-indigo-950 border-2 border-amber-400 rounded-lg shadow-lg p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white animate-fade-in">
+                      <div className="flex items-start sm:items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold shrink-0 text-base shadow">
+                          <i className="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs sm:text-sm font-extrabold text-amber-300 uppercase tracking-wide flex flex-wrap items-center gap-1.5">
+                            <span>{simState.day}. Munkanap — Mérföldkő Story Kártya!</span>
+                            <span className="text-[10px] font-mono bg-white/15 text-sky-200 border border-white/20 px-1.5 py-0.5 rounded">1080×1920 • 9:16</span>
+                          </div>
+                          <p className="text-[11px] sm:text-xs text-slate-200 mt-0.5 leading-snug">
+                            Készült egy Insta Story-kompatibilis Full HD PNG összefoglaló a hivatalod eddigi rekordjairól és érdekességeiről!
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={openOfficeStoryCard}
+                        className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs py-2 px-4 rounded-lg shadow shrink-0 flex items-center justify-center gap-2 a11y-invert"
+                      >
+                        <i className="fa-solid fa-share-nodes"></i>
+                        <span>9:16 Story Kártya Megnyitása</span>
+                      </button>
+                    </div>
+                  )}
                   <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-3.5 sm:gap-5 animate-fade-in">
                     {/* BAL OSZLOP: MÉRLEG, SZEMÉLYZET, NYITVATARTÁS */}
                     <div className="space-y-4 min-w-0">
@@ -13710,6 +14683,12 @@
                   onChangeHolderName={changePassportHolderNameCb}
                   onExportJson={handleExportPassportJsonCb}
                   onTriggerImport={triggerPassportImportCb}
+                />
+                <ShareStoryModal
+                  data={storyCardModalData}
+                  onClose={closeStoryCardModalCb}
+                  onDownloadPng={downloadStoryPngCb}
+                  onNotify={addNotificationCb}
                 />
                 {renderEnglishEasterEggModal()}
               </div>
@@ -15410,6 +16389,13 @@
                 onOpenPassport={openPassportFromRatingCb}
                 onNextTicket={openNextTicketFromRatingCb}
                 onExitToMenu={confirmExitToMenuCb}
+                onOpenStoryCard={openCitizenStoryCardCb}
+              />
+              <ShareStoryModal
+                data={storyCardModalData}
+                onClose={closeStoryCardModalCb}
+                onDownloadPng={downloadStoryPngCb}
+                onNotify={addNotificationCb}
               />
               {renderEnglishEasterEggModal()}
             </div>
