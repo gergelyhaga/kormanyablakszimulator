@@ -2947,7 +2947,7 @@
   <rect x="68" y="1592" width="944" height="204" rx="28" fill="#ffffff" stroke="#facc15" stroke-width="4"/>
   <text x="540" y="1646" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" letter-spacing="1.8">TE MENNYIT VÁRNÁL A SORSZÁMODRA?</text>
   <text x="540" y="1718" text-anchor="middle" fill="#004b93" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="47" font-weight="bold" letter-spacing="0.5">kormanyablakszimulator.hu</text>
-  <text x="540" y="1764" text-anchor="middle" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold">Kormányablak Szimulátor • Állampolgári Mód</text>
+  <text x="540" y="1764" text-anchor="middle" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold"> Állampolgári Mód</text>
 </svg>`;
         };
 
@@ -5542,7 +5542,7 @@
               if (navigator.canShare({ files: [file] })) {
                 await navigator.share({
                   files: [file],
-                  title: 'Kormányablak Szimulátor • Eredmény',
+                  title: ' Eredmény',
                   text: 'kormanyablakszimulator.hu'
                 });
               } else {
@@ -7369,7 +7369,7 @@
                         Cookie- és helyi adattárolási tájékoztató
                       </h3>
                       <p className="text-[11px] text-blue-100 truncate">
-                        Kormányablak Szimulátor • Sütimentes, átlátható működés
+                        Kormányablak Szimulátor
                       </p>
                     </div>
                   </div>
@@ -7390,7 +7390,7 @@
                       <span>1. Adatkezelő, tárhely és sütik hiánya</span>
                     </div>
                     <p>
-                      <span className="font-bold text-slate-900">Adatkezelő / Üzemeltető (GDPR 13. cikk (1) a)):</span> <strong>Haga Gergely</strong> (magánszemély, hobbifejlesztő) • E-mail:{' '}
+                      <span className="font-bold text-slate-900">Adatkezelő / Üzemeltető (GDPR 13. cikk (1) a)):</span> <strong>Haga Gergely</strong> (magánszemély) • E-mail:{' '}
                       <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a> • Forráskód:{' '}
                       <a href="https://github.com/gergelyhaga/kormanyablakszimulator" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold break-all">github.com/gergelyhaga/kormanyablakszimulator</a>.
                     </p>
@@ -7398,7 +7398,7 @@
                       A <strong>Kormányablak Szimulátor</strong> éles főoldala (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablakszimulator.hu</code>) teljes mértékben a <strong>Cloudflare Pages</strong> infrastruktúráján fut statikus webalkalmazásként. A fejlesztői (<strong>dev</strong>) verzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">*.github.io</code>)</strong> felületén érhető el, és az éles oldalon is a GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">gergelyhaga.github.io</code>) szolgálja ki a böngészőfül-ikont (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logopic.png</code>), valamint a játék közbeni háttérzene MP3 fájlját (ez utóbbi csak akkor töltődik le, ha játék közben be van kapcsolva a hang).
                     </p>
                     <p>
-                      Az oldal egyáltalán <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), nincs rajta analitika, hirdetés vagy követőkód, és az üzemeltető semmilyen személyes vagy játékbeli adatot nem gyűjt és nem ment el külső szerverre.
+                      Az oldal egyáltalán <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), nincs rajta analitika, hirdetés vagy követőkód, és az üzemeltető a játékmenet során semmilyen személyes vagy játékbeli adatot nem gyűjt és nem ment el külső szerverre.
                     </p>
                   </div>
 
@@ -7408,13 +7408,13 @@
                       <span>2. Helyi mentések a saját böngésződben és .json fájlokban</span>
                     </div>
                     <p>
-                      A haladásod és az eredményeid — az automatikus Karrier-mentés (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_autosave_v1</code>), a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), a Hivatalvezetői Oklevél (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_diploma_v1</code>), a Kormányablak Arany Díszoklevél (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_diploma_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), valamint a hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>) — <strong>csak nálad, a saját böngésződ helyi tárhelyén</strong> (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>) maradnak.
+                      A haladásod és az eredményeid — így az automatikus Karrier-mentés (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_autosave_v1</code>), a megszerzett hivatali kitüntetések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_achievements_v1</code>), a Hivatalvezetői Oklevél (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_diploma_v1</code>), a Kormányablak Arany Díszoklevél (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_career_diploma_v1</code>), az Állampolgári Útlevél pecsétjei, trófeái és választott neve (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_citizen_passport_v1</code>), valamint a hivatalértékelések (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_office_ratings_v1</code>) — <strong>csak nálad, a saját böngésződ helyi tárhelyén</strong> (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code>) maradnak.
                     </p>
                     <p>
                       A szimulált KAÜ-bejelentkezés (DÁP / Ügyfélkapu+) aktív állapota (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_session_v1</code>) az ideiglenes munkamenet-tárhelyen (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) él, amíg be nem zárod a böngészőlapot (vagy rá nem nyomsz a „Kijelentkezés” gombra).
                     </p>
                     <p>
-                      A kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok is végig a saját gépeden vagy telefonodon maradnak, mi nem látunk rájuk. <strong>Jogalap:</strong> mindez kizárólag a saját eszközödön tárolódik, és az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a játék működéséhez és az általad kért mentésekhez feltétlenül szükséges — ezért nem zaklatunk felugró süti-elfogadó ablakkal.
+                      A kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok is végig a saját gépeden vagy telefonodon maradnak, mi nem látunk rájuk. <strong>Jogalap:</strong> mindez kizárólag a saját eszközödön tárolódik, és az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a játék működéséhez és az általad kért mentésekhez feltétlenül szükséges — ezért nem jelenítünk meg felugró süti-elfogadó ablakot.
                     </p>
                   </div>
 
@@ -7426,13 +7426,13 @@
                     <div className="bg-blue-50 border border-blue-200 rounded p-2.5 text-slate-800 space-y-1.5">
                       <div className="font-extrabold text-mo-blue flex items-center gap-1.5">
                         <i className="fa-solid fa-circle-info"></i>
-                        <span>Mit töltenek be a külső szerverek — és mit NEM látnak?</span>
+                        <span>Mit töltenek be a külső szerverek — és mihez nem férnek hozzá?</span>
                       </div>
                       <p>
-                        Az oldal néhány statikus fájlt (betűtípusokat, ikonokat, kódkönyvtárakat, valamint a GitHub Pages-ről a <code className="font-mono text-[11px] bg-white px-1 rounded">logopic.png</code> böngészőfül-ikont és bekapcsolt hangnál a háttérzene MP3 fájlját) külső szerverekről kér le, de <strong>ezek a szolgáltatók egyáltalán nem látnak bele abba, hogy mit játszol!</strong> A csengők, hangeffektek és a díjátadó fanfár a saját böngésződben generálódnak (Web Audio API). A statikus erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím) jutnak el, de nem látják a kattintásaidat, az útleveledet, a mentéseidet vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaidat.
+                        Az oldal néhány statikus fájlt (betűtípusokat, ikonokat, kódkönyvtárakat, valamint a GitHub Pages-ről a <code className="font-mono text-[11px] bg-white px-1 rounded">logopic.png</code> böngészőfül-ikont és bekapcsolt hangnál a háttérzene MP3 fájlját) külső szerverekről kér le, de <strong>ezek a szolgáltatók nem férnek hozzá a játékállapothoz, a mentéseidhez vagy a belső játékbeli eseményeidhez.</strong> A csengők, hangeffektek és a díjátadó fanfár a saját böngésződben generálódnak (Web Audio API). A statikus erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím, böngészőadatok és a kért erőforrás címe) jutnak el, de nem látják a kattintásaidat, az útleveledet, a mentéseidet vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaidat.
                       </p>
                       <p>
-                        <strong>Jogalap és adattovábbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a statikus fájlok kézbesítése az üzemeltető jogos érdekén alapul, hogy az oldal gyorsan és hibátlanul jelenjen meg. A betűtípusokat az EU-s (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> adja. Az USA-beli tárhely- és CDN-szolgáltatóknál (Cloudflare Pages/cdnjs/Tailwind, GitHub Pages, UNPKG) a technikai IP-útválasztás védelmét az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános szerződési feltételei (<strong>SCC</strong>) biztosítják.
+                        <strong>Jogalap és adattovábbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a statikus fájlok kézbesítése az üzemeltető jogos érdekén alapul, hogy az oldal gyorsan és hibátlanul jelenjen meg. A betűtípusokat az EU-s (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> adja. Az USA-beli tárhely- és CDN-szolgáltatóknál (Cloudflare Pages/cdnjs/Tailwind, GitHub Pages, UNPKG) a technikai adatátvitel védelmét az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános szerződési feltételei (<strong>SCC</strong>) biztosítják.
                       </p>
                     </div>
                     <div className="space-y-2">
@@ -7501,7 +7501,7 @@
                       <span>4. Szimuláció, adattörlés, jogaid és panaszlehetőség</span>
                     </div>
                     <p>
-                      A beépített KAÜ / DÁP belépés és az Állampolgári Útlevél csak játék és szimuláció: valódi azonosítás vagy hatósági adatkezelés nem történik. A böngészőben tárolt mentéseket bármikor egy kattintással törölheted a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code> és <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) kiürítésével, vagy inkognitó módban játszva.
+                      A beépített KAÜ / DÁP belépés és az Állampolgári Útlevél csak szatirikus játék és szimuláció: valódi azonosítás vagy hatósági adatkezelés nem történik. A böngészőben tárolt mentéseket bármikor egy kattintással törölheted a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code> és <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) kiürítésével, vagy inkognitó módban játszva.
                     </p>
                     <p>
                       <strong>Jogaid és panasztétel (GDPR 13. cikk (2), 77. cikk):</strong> mivel szerveroldalon nem tárolunk rólad látogatói adatokat, a saját mentéseid felett közvetlenül te rendelkezel. Ha e-mailben írsz nekünk (<a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a>), a levelezéseddel kapcsolatban kérhetsz tájékoztatást, törlést vagy tiltakozhatsz az adatkezelés ellen. Panasz esetén a <strong>Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH)</strong> fordulhatsz (1055 Budapest, Falk Miksa utca 9–11. • e-mail:{' '}
@@ -9554,7 +9554,7 @@
                   </div>
                   <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-1.5">
                     <div>
-                      <span className="font-bold text-slate-600">Üzemeltető és fejlesztő: </span>
+                      <span className="font-bold text-slate-600">Üzemeltető és alkotó: </span>
                       <strong className="text-slate-900">Haga Gergely</strong>
                     </div>
                     <div>
