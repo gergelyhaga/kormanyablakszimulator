@@ -382,20 +382,20 @@
         }
         @keyframes ohSpotlightPulse {
             0%, 100% {
-                outline: 3px solid #00995d;
+                outline: 3.5px solid #facc15;
                 outline-offset: 2px;
-                box-shadow: 0 0 0 0 rgba(0, 153, 93, 0.55);
+                box-shadow: 0 0 0 3px rgba(0, 153, 93, 0.7), 0 0 0 6px rgba(250, 204, 21, 0.35);
             }
             50% {
-                outline: 3px solid #cc1635;
+                outline: 4px solid #00995d;
                 outline-offset: 4px;
-                box-shadow: 0 0 0 7px rgba(0, 153, 93, 0);
+                box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.65), 0 0 12px 4px rgba(0, 153, 93, 0.45);
             }
         }
         .tutorial-spotlight {
             position: relative;
             z-index: 25;
-            animation: ohSpotlightPulse 1.25s ease-in-out infinite;
+            animation: ohSpotlightPulse 1.2s ease-in-out infinite;
         }
         html.a11y-mode .tutorial-spotlight {
             outline: 3px dashed #ffff00 !important;
@@ -3018,11 +3018,22 @@
             day: 1,
             lessonNum: 1,
             totalLessons: 11,
+            showBriefing: true,
             target: 'log_or_menu',
             title: "1. GYAKORLAT — ÉRTESÍTÉSI NAPLÓ ÉS HIVATALI MENÜ",
-            task: "Kattintson a felső sávban a csengő (🔔) vagy a „Menü” (☰) gombra az üzenetek és beállítások megtekintéséhez!",
-            detail: "A csengőnél látja a teljes hivatali eseménynaplót. A Menüben (☰) található a teljes .json mentés/betöltés (karrier, kitüntetések, oklevél, útlevél), a hang, a nagy kontrasztú akadálymentes nézet, és az Ikon-segédlet; a Karrier haladása automatikusan is mentődik.",
-            waitingLabel: "Kattintson a kiemelt 🔔 vagy ☰ gombra"
+            welcomeIntro: "Két rövid gyakorló műszakon (13:00–14:00) át végigpróbálod egy valódi Kormányablak irányításának minden gombját. Semmit sem tudsz elrontani — minden lépésnél megmutatjuk, mit miért csinálsz és hol találod a gombot!",
+            shortTask: "Nyisd meg a jobb felső sarokban a Csengő (🔔) vagy a Menü (☰) gombot!",
+            task: "Nyisd meg az Értesítési naplót (🔔) vagy a Hivatali Menüt (☰)!",
+            why: "Itt látod visszamenőleg, ha egy ügyfél mérgesen távozott, randalírozott vagy leállt a szerver — és a Menüben mentheted le fájlba (.json) az eredményeidet.",
+            detail: "A Karrier haladását a böngésző automatikusan is menti, de a Menüben exportálhatsz teljes mentést, kapcsolhatsz hangot/zenét, nagy kontrasztú akadálymentes nézetet és Ikon-segédletet.",
+            whereMobile: "A képernyő legfelső fehér sávjának jobb szélén találod a harang (🔔) ikont és mellette a kék „Menü” gombot.",
+            whereDesktop: "A jobb felső sarokban, a sebességválasztó mellett találod a kék harang (🔔) és a „Menü” (☰) gombot.",
+            ctaLabel: "Értem, megnyitom a naplót / menüt! →",
+            buttonPreviews: [
+              { variant: 'bell', icon: 'fa-bell', label: 'Értesítések' },
+              { variant: 'blue', icon: 'fa-bars', label: 'Menü' }
+            ],
+            waitingLabel: "Kattints a villogó 🔔 vagy Menü gombra"
           },
           {
             id: 'pause_sim',
@@ -3030,11 +3041,20 @@
             day: 1,
             lessonNum: 2,
             totalLessons: 11,
+            showBriefing: true,
             target: 'speed0',
             title: "2. GYAKORLAT — IDŐVEZÉRLÉS: SZÜNET (⏸)",
-            task: "Állítsa meg a hivatali időt! Kattintson a felső sávban a Szünet (⏸) gombra!",
-            detail: "Csúcsidőben a Szünet (⏸) gombbal bármikor megállíthatja a szimulációt, hogy nyugodtan átnézze az ablakokat, az ügyintézők tulajdonságait (mobilon hosszú nyomással!) és a várósort.",
-            waitingLabel: "Kattintson a ⏸ Szünet gombra"
+            shortTask: "Állítsd meg az időt a felső „⏸ Szünet” gombbal!",
+            task: "Állítsd meg a hivatali időt a „⏸ Szünet” gombra kattintva!",
+            why: "Csúcsforgalomban percek alatt feltorlódhat a váróterem. Ha bármikor megnyomod a Szünetet (⏸), az óra megáll, az ügyfelek türelme nem fogy tovább, te pedig nyugodtan átgondolhatod a következő lépést.",
+            detail: "Szünet alatt is megnézheted az ügyintézők tulajdonságait (mobilon tartsd rajtuk az ujjad!), és pontosan átláthatod, melyik ablakban mi történik.",
+            whereMobile: "A felső fehér fejléc 2. sorának bal szélén keresd a keretes, villogó „⏸ Szünet” gombot.",
+            whereDesktop: "A felső fehér sávban, a sötétkék digitális óra mellett balra/jobbra látható sebességválasztó bal szélső „⏸ Szünet” gombjára kattints.",
+            ctaLabel: "Értem, megállítom az időt! →",
+            buttonPreviews: [
+              { variant: 'pause', icon: 'fa-pause', label: 'Szünet' }
+            ],
+            waitingLabel: "Kattints a ⏸ Szünet gombra"
           },
           {
             id: 'resume_sim',
@@ -3042,11 +3062,20 @@
             day: 1,
             lessonNum: 3,
             totalLessons: 11,
+            showBriefing: true,
             target: 'speed1',
-            title: "3. GYAKORLAT — IDŐVEZÉRLÉS: LASSÍTOTT TEMPÓ (▶ 15×)",
-            task: "Az idő megállt! Most indítsa újra a műszakot a Lassított / Taktikai tempó (▶ 15×) gombbal!",
-            detail: "A játék 3 sebességfokozattal működik: Szünet (⏸), Lassított / Taktikai tempó (▶ 15× — áttekintéshez, hiánypótláshoz) és a fő játéktempó (⏩ 60×, amire a szimuláció hangolva van).",
-            waitingLabel: "Kattintson a ▶ 15× gombra"
+            title: "3. GYAKORLAT — LASSÍTOTT TEMPÓ (▶ 15×)",
+            shortTask: "Indítsd újra az időt a kék „▶ 15×” (Lassított tempó) gombbal!",
+            task: "Indítsd újra a műszakot lassított ütemben: kattints a kék „▶ 15×” gombra!",
+            why: "A játéknak 3 sebessége van: Szünet (⏸), Lassított/Taktikai tempó (▶ 15×) és a normál Fő tempó (⏩ 60×). A 15× lassítás akkor aranyat ér, amikor egyszerre több hiánypótlás vagy vészhelyzet jön, és lassítva akarsz reagálni anélkül, hogy teljesen megállnál.",
+            detail: "Fontos: a gomb közvetlenül a Szünet (⏸) mellett van! (A jobb szélső ⏩ 60× a gyorsított fő tempó, arra kicsit később váltunk.)",
+            whereMobile: "A felső fejléc 2. sorában, közvetlenül a piros Szünet (⏸) mellett középen van a „▶ 15×” gomb.",
+            whereDesktop: "A sebességválasztó dobozban, közvetlenül a ⏸ gomb mellett középen találod a „▶ 15×” gombot.",
+            ctaLabel: "Értem, elindítom 15×-ös tempóval! →",
+            buttonPreviews: [
+              { variant: 'blue', icon: 'fa-play', label: '15×' }
+            ],
+            waitingLabel: "Kattints a középső ▶ 15× gombra"
           },
           {
             id: 'coffee_boost',
@@ -3054,11 +3083,20 @@
             day: 1,
             lessonNum: 4,
             totalLessons: 11,
+            showBriefing: true,
             target: 'coffee',
             title: "4. GYAKORLAT — HIVATALI KÁVÉSZÜNET (+40% SEBESSÉG)",
-            task: "Pörgesse fel az ügyintézőket! Kattintson a felső sávban a „Kávé (12e Ft)” (☕) gombra!",
-            detail: "A presszókávé 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. Később, a 4. naptól nap végén Hivatali Gyakornok is felvehető, aki roham esetén magától, mindössze 4 500 Ft-ért főzi le.",
-            waitingLabel: "Kattintson a ☕ Kávé gombra"
+            shortTask: "Főzz presszókávét (+40% sebesség) a barna „☕ Kávé (12e Ft)” gombbal!",
+            task: "Rendelj kávészünetet az ügyintézőknek a „☕ Kávé (12e Ft)” gombra kattintva!",
+            why: "Ha megtelik a váróterem és az ügyfelek türelme fogyni kezd, egy adag kávé azonnal +40%-kal felgyorsítja MINDEN nyitott ablak munkáját 30 játékpercre. Így hamarabb elfogy a sor, több illetéket szedsz be és megelőzöd a panaszokat!",
+            detail: "A 4. munkanaptól a nap végén Hivatali Gyakornokot is felvehetsz, aki roham esetén magától főzi le ugyanezt a kávét mindössze 4 500 Ft-ért.",
+            whereMobile: "A felső fejléc 2. sorának jobb oldalán keresd a barna „☕ Kávé (12e Ft)” gombot.",
+            whereDesktop: "A felső fejlécben a digitális óra bal oldalán találod a bögre ikonos „☕ Kávé (12e Ft)” gombot.",
+            ctaLabel: "Értem, főzök egy kávét! →",
+            buttonPreviews: [
+              { variant: 'coffee', icon: 'fa-mug-hot', label: 'Kávé (12e Ft)' }
+            ],
+            waitingLabel: "Kattints a barna ☕ Kávé gombra"
           },
           {
             id: 'missing_doc',
@@ -3066,11 +3104,21 @@
             day: 1,
             lessonNum: 5,
             totalLessons: 11,
+            showBriefing: true,
             target: 'missingDoc',
             title: "5. GYAKORLAT — HIÁNYZÓ MELLÉKLET KEZELÉSE",
-            task: "Az egyik ablaknál hiányzik egy melléklet! Kattintson az ablakon a „Segítség (+1500 Ft)” vagy az „Elküldés” gombra!",
-            detail: "Helyszíni segítséggel +1 500 Ft extra illetéket és +3% elégedettséget nyer (Karrier módban +2%, +90 mp ügyintézés), míg elküldéssel azonnal felszabadítja az ablakot (-4% elégedettség).",
-            waitingLabel: "Döntsön a kiemelt ablak kártyáján"
+            shortTask: "Az egyik ablaknál papír hiányzik — kattints a „Segítség (+1500 Ft)” vagy az „Elküldés” gombra!",
+            task: "Oldd meg az ügyfél hiányzó iratát az egyik munkaállomáson megjelenő sárga dobozban!",
+            why: "Előfordul, hogy egy állampolgár otthon hagy egy nyomtatványt — ilyenkor a többi ügyfél várakozása miatt döntened kell:\n• „Segítség (+1500 Ft)”: segítünk kitölteni → extra +1 500 Ft bevétel és +3% elégedettség (Karrierben +2%), de tovább tart az ügy.\n• „Elküldés”: az ablak azonnal felszabadul a következő ügyfélnek, viszont -4% elégedettségbe kerül.",
+            detail: "Ha nem vagy biztos benne, most válaszd nyugodtan a kék „Segítség (+1500 Ft)” gombot — az ad plusz pénzt és jobb értékelést is!",
+            whereMobile: "Automatikusan átváltunk az „Ablakok” fülre és odagörgetünk — csak nyomd meg a villogó sárga dobozban valamelyik gombot!",
+            whereDesktop: "Középen a „Munkaállomások” egyik kártyáján villog a sárga doboz — ott válaszd a „Segítség (+1500 Ft)” vagy az „Elküldés” gombot.",
+            ctaLabel: "Értem, odaugrok az ablakhoz! →",
+            buttonPreviews: [
+              { variant: 'blue', label: 'Segítség (+1500 Ft)' },
+              { variant: 'redOutline', label: 'Elküldés' }
+            ],
+            waitingLabel: "Dönts a villogó sárga ablak-dobozban"
           },
           {
             id: 'fast_forward_day1',
@@ -3078,11 +3126,20 @@
             day: 1,
             lessonNum: 6,
             totalLessons: 11,
+            showBriefing: true,
             target: 'speed60',
-            title: "6. GYAKORLAT — 60× FŐ JÁTÉKTEMPÓ ÉS 1. MŰSZAK ZÁRÁSA (14:00)",
-            task: "Kapcsoljon át a fő tempóra! Kattintson a felső sávban a ⏩ 60× gombra, hogy megkezdje az 1. műszak lezárását (14:00)!",
-            detail: "A teljes Kormányablak Szimulátor erre a 60× fő tempóra (1 valós másodperc = 1 játékperc) van hangolva és optimalizálva. Figyelje, ahogy az ablakok sorra lezárják az ügyeket és gyűlik a tőke!",
-            waitingLabel: "Kötelező kattintás: ⏩ 60× gomb"
+            title: "6. GYAKORLAT — 60× FŐ TEMPÓ ÉS 1. MŰSZAK ZÁRÁSA",
+            shortTask: "Kapcsolj fő játéktempóra (⏩ 60×), hogy elérd a 14:00-s napzárást!",
+            task: "Kapcsolj át a 60× Fő játéktempóra a világoskék „⏩ 60×” gombra kattintva!",
+            why: "A teljes Kormányablak Szimulátor erre a 60× sebességre van hangolva (1 valós másodperc = 1 játékperc). Miután az előbb 15×-ös lassításon megnézted az ablakokat, most pörgessük fel a műszak végét a 14:00-s záróráig!",
+            detail: "A zárás után megnyílik a Nap Végi Irányítópult, ahol a ma megkeresett pénzedet új fejlesztésekbe fektetheted be.",
+            whereMobile: "A felső fejléc 2. sorában, a ⏸ és ▶ 15× gombok jobb szélén van a világoskék/fehér „⏩ 60×” gomb.",
+            whereDesktop: "A felső sebességválasztó jobb szélén kattints a dupla nyilas „⏩ 60×” gombra.",
+            ctaLabel: "Értem, felpörgetem 60×-ra! →",
+            buttonPreviews: [
+              { variant: 'cyan', icon: 'fa-forward-fast', label: '60×' }
+            ],
+            waitingLabel: "Kattints a jobb oldali ⏩ 60× gombra"
           },
           {
             id: 'day1_wrapping_up',
@@ -3090,10 +3147,19 @@
             day: 1,
             lessonNum: 6,
             totalLessons: 11,
+            showBriefing: false,
             target: 'speed60_if_slow',
             title: "6. GYAKORLAT — 1. MŰSZAK LEZÁRÁSA FOLYAMATBAN (14:00)",
-            task: "Szuper! A 60× fő tempó aktív — hamarosan eléri a 14:00-s zárórát, és megnyílik a Nap Végi Fejlesztési Irányítópult!",
-            detail: "Az 1. műszak végén megérkezik az első miniszteri rendelet egy új Állami Ügykör-engedéllyel. Ha lelassított, kattintson újra a ⏩ 60× gombra!",
+            shortTask: "Szuper! Hamarosan 14:00 és megnyílik a Nap Végi Fejlesztési Irányítópult.",
+            task: "A 60× fő tempó aktív — másodperceken belül elérjük a 14:00-s zárórát, és elköltjük a mai bevételt fejlesztésekre!",
+            why: "Minden munkanap végén lezárjuk a kaput, kifizetjük az ügyintézők bérét, a maradék tőkéből pedig fejleszthetjük a hivatalt a másnapi nagyobb bevételhez.",
+            detail: "Ha közben lelassítottál vagy megállítottad az időt, egyszerűen nyomd meg újra a „⏩ 60×” gombot.",
+            whereMobile: "Várd meg a 14:00-t (ha megállt az óra, nyomd meg felül a ⏩ 60× gombot).",
+            whereDesktop: "Várd meg a 14:00-s napzárást (ha megálltál, kattints a ⏩ 60× gombra).",
+            ctaLabel: "Értem, pöröghet 14:00-ig! →",
+            buttonPreviews: [
+              { variant: 'cyan', icon: 'fa-forward-fast', label: '60×' }
+            ],
             waitingLabel: "Műszak pörgetése 14:00-ig..."
           },
           {
@@ -3102,13 +3168,22 @@
             day: 1,
             lessonNum: 7,
             totalLessons: 11,
+            showBriefing: true,
             target: 'catUnlock',
             scrollTarget: 'tutorial-eod-categories',
             scrollLabel: "Ugrás az ügykör-engedélyhez ↓",
             title: "7. GYAKORLAT — ÚJ ÁLLAMI ÜGYKÖR-ENGEDÉLY KIVÁLTÁSA",
-            task: "Fektesse be a tőkéjét! Kattintson a „TULAJDON, LAKCÍM” kártyán az „Engedély kiváltása (35 000 Ft)” gombra!",
-            detail: "Az új állami ügykörök magasabb illetéket hoznak. Karrier módban az új engedélyek napokhoz kötve, legalább 2 napos ütemezéssel nyílnak meg (ha 2-nél kevesebb megvásárolatlan lehetőség marad; az 5. naptól pedig minden 3. fejlesztés K-9xx szakrendszert is felold!).",
-            waitingLabel: "Váltsa ki a TULAJDON, LAKCÍM ügykört"
+            shortTask: "Görgess a „TULAJDON, LAKCÍM” dobozhoz és nyomd meg a kék „Engedély kiváltása” gombot!",
+            task: "Váltsd ki az új „TULAJDON, LAKCÍM” ügykört az „Engedély kiváltása (35 000 Ft)” gombbal!",
+            why: "Az alap Okmányirodai ügyek keveset fizetnek. Ahhoz, hogy növekedjen a hivatal bevétele, nap végén új állami ügykör-engedélyeket kell megvásárolni — a Tulajdon & Lakcím ügyfelek sokkal magasabb illetéket hoznak holnaptól!",
+            detail: "Karrier módban miniszteri rendeletekkel fokozatosan jelennek meg újabb ügykörök (és az 5. naptól minden 3. fejlesztés K-9xx szakrendszert is felold).",
+            whereMobile: "A „Tovább” gombra nyomva rögtön odagörgetünk — keresd a zöld keretes kártyában a kék „Engedély kiváltása (35 000 Ft)” gombot!",
+            whereDesktop: "A jobb oldali oszlop alsó részén találod az „Állami Ügykör-engedélyek” dobozban a TULAJDON, LAKCÍM kártyát és rajta a kék gombot.",
+            ctaLabel: "Értem, ugrás az engedélyhez! ↓",
+            buttonPreviews: [
+              { variant: 'blue', label: 'Engedély kiváltása (35 000 Ft)' }
+            ],
+            waitingLabel: "Váltsd ki a TULAJDON, LAKCÍM ügykört"
           },
           {
             id: 'eod_upgrade_desk',
@@ -3116,13 +3191,22 @@
             day: 1,
             lessonNum: 8,
             totalLessons: 11,
+            showBriefing: true,
             target: 'deskUpgrade',
             scrollTarget: 'tutorial-eod-desks',
             scrollLabel: "Ugrás a munkaállomásokhoz ↓",
-            title: "8. GYAKORLAT — ÜGYINTÉZŐI SZAKVIZSGA (ABLAK FEJLESZTÉSE)",
-            task: "Gyorsítsa fel egyik ablakát tartósan! Kattintson bármelyik munkaállomáson a kék „Szakvizsga (45 000 Ft)” gombra!",
-            detail: "Minden Szakvizsga szint tartósan +20% ügyintézési sebességet ad az adott ablaknak (max. 3. szintig), és ez is beleszámít a 3-as K-9xx különleges szakrendszer mérföldkőbe.",
-            waitingLabel: "Végezzen Szakvizsgát az egyik ablaknál"
+            title: "8. GYAKORLAT — ÜGYINTÉZŐI SZAKVIZSGA (ABLAK GYORSÍTÁSA)",
+            shortTask: "Gyorsítsd fel az egyik ablakot a kék „Szakvizsga (45 000 Ft)” gombbal!",
+            task: "Képezd tovább egyik munkaállomásodat a kék „Szakvizsga (45 000 Ft)” gombra kattintva!",
+            why: "Egy Szakvizsga egyszeri befektetés, ami örökre +20%-kal gyorsítja az adott ablak munkáját (max. 3. szintig). Így az ügyintéződ bérköltsége nem nő, viszont sokkal több ügyfelet szolgál ki naponta!",
+            detail: "Karrierben a Szakvizsgák is beleszámítanak a minden 3. fejlesztés után járó K-9xx szakrendszer feloldásba.",
+            whereMobile: "A gombra nyomva automatikusan az ablakok kártyáihoz ugrunk — bármelyik ablak alján kattints a kék „Szakvizsga (45 000 Ft)” gombra!",
+            whereDesktop: "A jobb oldalon, a „Munkaállomások és Beosztások” dobozban valamelyik ablak kártyájának alján kattints a világoskék „Szakvizsga” gombra.",
+            ctaLabel: "Értem, ugrás a Szakvizsgához! ↓",
+            buttonPreviews: [
+              { variant: 'sky', label: 'Szakvizsga (45 000 Ft)' }
+            ],
+            waitingLabel: "Végezz Szakvizsgát az egyik ablaknál"
           },
           {
             id: 'eod_hire_support',
@@ -3130,13 +3214,22 @@
             day: 1,
             lessonNum: 9,
             totalLessons: 11,
+            showBriefing: true,
             target: 'hireSupport',
             scrollTarget: 'tutorial-eod-support',
             scrollLabel: "Ugrás a háttérszolgálathoz ↓",
             title: "9. GYAKORLAT — HIVATALI HÁTTÉRSZOLGÁLAT (ŐRSÉG / IT)",
-            task: "Vegyen fel legalább 1 fő Hivatali Őrt (vagy IT Rendszergazdát) a „Hivatali Háttérszolgálat” doboz zöld „+” gombjával!",
-            detail: "A Hivatali Őrség (22 000 Ft/nap) automatikusan megfékezi a randalírozó ügyfeleket (megóvva a terminálokat), az IT Rendszergazda (26 000 Ft/nap) pedig automatikusan javítja a KEK KH szerverhibákat.",
-            waitingLabel: "Kattintson a + gombra az Őrségnél vagy IT-nál"
+            shortTask: "Vegyél fel 1 fő Őrt vagy IT-st a „Hivatali Háttérszolgálat” zöld „+ Felvesz” gombjával!",
+            task: "Vegyél fel legalább 1 fő Hivatali Őrt vagy IT Rendszergazdát a zöld „+ Felvesz” gombbal!",
+            why: "A hivatalban két állandó veszély leselkedik rád:\n• Hivatali Őrség (22 000 Ft/nap): magától megfékezi a randalírozó ügyfeleket, hogy ne törjék össze a drága pult-terminálokat.\n• IT Rendszergazda (26 000 Ft/nap): ha lefagy a központi KEK KH szerver, automatikusan újraindítja helyetted.",
+            detail: "Most bármelyikből elég 1 főt felvenni (bőven van fedezet). A 2. napon élőben is látni fogod a szerverhibát!",
+            whereMobile: "A „Tovább” gomb megmutatja a dobozt — nyomd meg az egyik villogó zöld „+ Felvesz” gombot!",
+            whereDesktop: "A bal oldali oszlop közepén, a „Hivatali Háttérszolgálat” dobozban kattints az egyik zöld „+ Felvesz” gombra.",
+            ctaLabel: "Értem, felveszek háttérembert! ↓",
+            buttonPreviews: [
+              { variant: 'emerald', label: '+ Felvesz' }
+            ],
+            waitingLabel: "Kattints az egyik + Felvesz gombra"
           },
           {
             id: 'eod_start_day2',
@@ -3144,13 +3237,22 @@
             day: 1,
             lessonNum: 9,
             totalLessons: 11,
+            showBriefing: true,
             target: 'nextDayBtn',
             scrollTarget: 'tutorial-eod-nextday',
             scrollLabel: "Ugrás a 2. nap indításához ↓",
             title: "FEJLESZTÉSEK KÉSZEN! — 2. MUNKANAP INDÍTÁSA",
-            task: "Minden kötelező beruházást elvégzett! Kattintson a zöld „Következő Munkanap Indítása →” gombra!",
-            detail: "A bal oldali „Levonások utáni várható egyenleg” mutatja, mennyi tőkével indul a 2. nap (Karrier módban a bér mellett a napi hivatali rezsi és KEK KH-licenc is ebből vonódik le). A 2. műszakban már érkeznek a magasabb illetékű TULAJDON, LAKCÍM ügyfelek, és dolgozik a 2. szintű ablak is!",
-            waitingLabel: "Indítsa el a 2. munkanapot"
+            shortTask: "Szuper! Indítsd el a zöld „Következő Munkanap Indítása →” gombbal a 2. műszakot!",
+            task: "Indítsd el a 2. gyakorló műszakot a zöld „Következő Munkanap Indítása →” gombbal!",
+            why: "Minden napindításkor automatikusan levonódik a napi bér, rezsi és háttérszolgálati díj, cserébe viszont megnyit a hivatal és munkába állnak a most megvásárolt fejlesztések (TULAJDON, LAKCÍM ügyfelek + gyorsított ablak).",
+            detail: "Már csak 2 gyors feladat van hátra a záróműszakban, és tiéd a névre szóló Hivatalvezetői Oklevél!",
+            whereMobile: "Rögtön odagörgetünk — nyomd meg a nagy zöld „Következő Munkanap Indítása →” gombot!",
+            whereDesktop: "A bal oszlop alján kattints a zöld „Következő Munkanap Indítása →” gombra.",
+            ctaLabel: "Értem, indulhat a 2. nap! ↓",
+            buttonPreviews: [
+              { variant: 'emerald', label: 'Következő Munkanap Indítása →' }
+            ],
+            waitingLabel: "Indítsd el a 2. munkanapot"
           },
           {
             id: 'server_outage',
@@ -3158,11 +3260,20 @@
             day: 2,
             lessonNum: 10,
             totalLessons: 11,
+            showBriefing: true,
             target: 'serverReboot',
             title: "10. GYAKORLAT — KEK KH KÖZPONTI SZERVERHIBA!",
-            task: "Vészhelyzet! A KEK KH központi szerver leállt (vagy pillanatokon belül leáll) — kattintson a felső sávban villogó piros „SZERVER HIBA!” gombra!",
-            detail: "Szerverleállás alatt az ablakok csak 30%-os sebességgel dolgoznak. Kézi újraindítással azonnal elháríthatja a hibát, Karrier módban pedig az IT Rendszergazda intézi automatikusan.",
-            waitingLabel: "Kattintson a piros SZERVER HIBA! gombra"
+            shortTask: "Leállt a központi szerver! Nyomd meg felül a piros „Szerver hiba!” gombot!",
+            task: "Indítsd újra kézzel a leállt KEK KH szervert a villogó piros „Szerver hiba!” gombbal!",
+            why: "Ha összeomlik a KEK KH központi rendszer, minden ablak sebessége azonnal 30%-ra zuhan, és pillanatok alatt elszabadul a várótermi káosz. Kézi újraindítással azonnal elháríthatod (Karrierben az IT Rendszergazda intézi helyetted, most viszont gyakoroljuk a vészhelyzeti gombot!).",
+            detail: "Amint bezárod ezt az ablakot, szándékosan előidézzük a szerverhibát, hogy azonnal lásd és meg tudd nyomni a villogó piros gombot.",
+            whereMobile: "A képernyő felső fejlécének 2. sorában fog villogni a piros „Szerver hiba!” gomb — nyomj rá!",
+            whereDesktop: "A felső fejlécben, az óra mellett balra fog pirosan villogni a „SZERVER HIBA!” gomb — kattints rá!",
+            ctaLabel: "Értem, újraindítom a szervert! →",
+            buttonPreviews: [
+              { variant: 'redPulse', icon: 'fa-server', label: 'Szerver hiba!' }
+            ],
+            waitingLabel: "Kattints a piros „Szerver hiba!” gombra"
           },
           {
             id: 'fast_forward_day2',
@@ -3170,11 +3281,20 @@
             day: 2,
             lessonNum: 11,
             totalLessons: 11,
+            showBriefing: true,
             target: 'speed60',
             title: "11. GYAKORLAT — E-IDŐPONT (+35%) ÉS ZÁRÓ MŰSZAK (60×)",
-            task: "Megérkezett egy E-xxx elsőbbségi ügyfél (+35% illeték)! Kattintson ismét a ⏩ 60× gombra a 2. műszak lezárásához (14:00)!",
-            detail: "A kék E-xxx időpontos ügyfelek a sor elejére kerülnek és kiemelt illetéket hoznak. A 60× fő tempón (1 valós mp = 1 játékperc) elért 14:00-s zárás után megkapja a Hivatalvezetői Betanulás oklevelét, és belevághat a Karrierbe (4 pontos Országos Mintahivatal cél + utána Végtelen mód)!",
-            waitingLabel: "Kattintson a ⏩ 60× gombra a záráshoz"
+            shortTask: "Utolsó kattintás: kapcsold be a „⏩ 60×” fő tempót az oklevélért!",
+            task: "Kapcsolj át 60× fő tempóra a „⏩ 60×” gombbal, hogy befejezd a 2. műszakot és megkapd az Okleveledet!",
+            why: "A szerver újraindult, és közben befutott egy kék E-xxx (E-Időpontos) VIP ügyfél is! Ők előre foglaltak időpontot, ezért a sor elejére kerülnek és +35%-kal magasabb illetéket fizetnek. Most nézzük meg őket élesben 60× sebességen 14:00-ig!",
+            detail: "14:00-kor véget ér a betanulás: megkapod a névre szóló PNG/PDF Hivatalvezetői Oklevelet és indulhat az igazi Karrier!",
+            whereMobile: "A felső fehér sáv 2. sorának jobb szélén nyomd meg a „⏩ 60×” gombot.",
+            whereDesktop: "A felső sebességválasztó jobb szélén kattints a „⏩ 60×” gombra.",
+            ctaLabel: "Értem, indítom a záró 60× tempót! →",
+            buttonPreviews: [
+              { variant: 'cyan', icon: 'fa-forward-fast', label: '60×' }
+            ],
+            waitingLabel: "Kattints a ⏩ 60× gombra az oklevélért"
           },
           {
             id: 'day2_wrapping_up',
@@ -3182,10 +3302,19 @@
             day: 2,
             lessonNum: 11,
             totalLessons: 11,
+            showBriefing: false,
             target: 'speed60_if_slow',
             title: "11. GYAKORLAT — ZÁRÓ MŰSZAK LEZÁRÁSA FOLYAMATBAN (14:00)",
-            task: "Fantasztikus! Figyelje az E-xxx ügyfél kiszolgálását és az új fejlesztések munkáját — másodperceken belül 14:00 és megkapja az oklevelét!",
-            detail: "Ha visszalassított, kattintson újra a ⏩ 60× gombra a fő játéktempóhoz (60×).",
+            shortTask: "Fantasztikus! Másodperceken belül 14:00 és megérkezik az Okleveled!",
+            task: "Figyeld a kék E-xxx időpontos ügyfél (+35% illeték) és a felújított ablakok munkáját — mindjárt 14:00 és véget ér a képzés!",
+            why: "Az E-Időpontos és új ügykörös ügyfelekkel együtt az ablakod már teljes erőbedobással pörög, pontosan úgy, mint a Hivatalvezetői Karrier módban.",
+            detail: "Ha közben megállítottad vagy lelassítottad az órát, nyomd meg újra a „⏩ 60×” gombot.",
+            whereMobile: "Várd meg a 14:00-t (szükség esetén nyomd meg felül a ⏩ 60× gombot).",
+            whereDesktop: "Várd meg a 14:00-s zárást (szükség esetén kattints a ⏩ 60× gombra).",
+            ctaLabel: "Értem, várom az oklevelet! →",
+            buttonPreviews: [
+              { variant: 'cyan', icon: 'fa-forward-fast', label: '60×' }
+            ],
             waitingLabel: "Záró műszak pörgetése 14:00-ig..."
           }
         ];
@@ -3751,6 +3880,9 @@
           collapsed,
           onToggleCollapse,
           onOpenGuide,
+          onOpenBriefing,
+          mobileNeedsDesksTab = false,
+          onJumpToDesksTab,
           eodChecklist,
           onScrollToTarget,
           isGraduation = false,
@@ -3777,8 +3909,8 @@
               alertWaitTone = true;
             } else if (step.id === 'server_outage') {
               dynamicWaitLabel = serverOffline
-                ? 'RIASZTÁS! Kattintson a piros SZERVER HIBA! gombra!'
-                : 'Várakozás a KEK KH szerverhibára (~1 mp)...';
+                ? 'RIASZTÁS! Kattintson a piros „Szerver hiba!” gombra!'
+                : 'Várakozás a KEK KH szerverhibára...';
               alertWaitTone = serverOffline;
             }
           }
@@ -3940,20 +4072,32 @@
                 <div className="px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-900">
                   <div className="flex items-center gap-2 min-w-0">
                     <i className="fa-solid fa-play text-[#00995d] text-[10px] shrink-0"></i>
-                    <span className="truncate">{step?.task}</span>
+                    <span className="truncate">{step?.shortTask || step?.task}</span>
                   </div>
-                  <span className={`text-[10px] font-extrabold shrink-0 ${alertWaitTone ? 'text-red-700' : 'hidden sm:inline text-[#006d42] whitespace-nowrap'}`}>
-                    {dynamicWaitLabel}
-                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {onOpenBriefing && (
+                      <button
+                        type="button"
+                        onClick={onOpenBriefing}
+                        className="bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] font-extrabold text-[10px] px-2 py-0.5 rounded-sm flex items-center gap-1 shrink-0"
+                      >
+                        <i className="fa-solid fa-circle-question"></i>
+                        <span className="hidden sm:inline">Magyarázat</span>
+                      </button>
+                    )}
+                    <span className={`text-[10px] font-extrabold shrink-0 ${alertWaitTone ? 'text-red-700' : 'hidden sm:inline text-[#006d42] whitespace-nowrap'}`}>
+                      {dynamicWaitLabel}
+                    </span>
+                  </div>
                 </div>
               ) : (
                 <div className="p-2 sm:p-3 space-y-1.5 sm:space-y-2">
                   <div className="bg-white border border-[#b5cbbd] border-l-4 border-l-[#00995d] rounded-sm shadow-sm p-2 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-start gap-2 sm:gap-2.5 min-w-0 flex-1">
-                      <i className="fa-solid fa-play text-[#00995d] text-xs sm:text-base mt-0.5 shrink-0"></i>
+                      <i className="fa-solid fa-bullseye text-[#00995d] text-xs sm:text-base mt-0.5 shrink-0"></i>
                       <div className="min-w-0">
                         <div className="text-[11px] sm:text-sm font-extrabold text-slate-900 leading-snug">
-                          {step?.task}
+                          {step?.shortTask || step?.task}
                         </div>
                         {step?.detail && (
                           <div className={`${mobileDetailOpen ? 'block' : 'hidden sm:block'} text-[11px] sm:text-xs text-slate-700 leading-snug mt-1`}>
@@ -3973,6 +4117,25 @@
                         <span className={`w-2 h-2 rounded-full shrink-0 ${alertWaitTone ? 'bg-red-600' : 'bg-[#00995d] animate-pulse'}`}></span>
                         <span>{dynamicWaitLabel}</span>
                       </span>
+                      {onOpenBriefing && (
+                        <button
+                          type="button"
+                          onClick={onOpenBriefing}
+                          className="bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] text-[10px] sm:text-[11px] font-extrabold px-2.5 py-1 sm:py-1.5 rounded-sm flex items-center gap-1 shadow-sm"
+                        >
+                          <i className="fa-solid fa-circle-question text-[10px]"></i>
+                          <span>Magyarázat / Hol van?</span>
+                        </button>
+                      )}
+                      {mobileNeedsDesksTab && onJumpToDesksTab && (
+                        <button
+                          type="button"
+                          onClick={onJumpToDesksTab}
+                          className="md:hidden bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-sm shadow-sm flex items-center gap-1 animate-pulse"
+                        >
+                          <span>Ugrás az Ablakok fülre →</span>
+                        </button>
+                      )}
                       {step?.detail && (
                         <button
                           type="button"
@@ -3998,9 +4161,11 @@
                   {eodChecklist && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2">
                       {eodChecklist.map((item, idx) => (
-                        <div
+                        <button
+                          type="button"
                           key={item.id}
-                          className={`px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-sm border text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2 ${
+                          onClick={() => item.scrollTarget && onScrollToTarget?.(item.scrollTarget)}
+                          className={`text-left cursor-pointer hover:bg-[#edf5f0] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-sm border text-[10px] sm:text-[11px] font-bold flex items-center justify-between gap-2 ${
                             item.done
                               ? 'bg-white border-[#00995d] text-[#006d42]'
                               : item.active
@@ -4010,14 +4175,167 @@
                         >
                           <span className="truncate">{idx + 1}. {item.label}</span>
                           <span className={`shrink-0 font-extrabold ${item.done ? 'text-[#00995d]' : item.active ? 'text-[#cc1635]' : 'text-slate-400'}`}>
-                            {item.done ? '✓ Kész' : item.active ? 'Aktuális ▸' : 'Hátravan'}
+                            {item.done ? '✓ Kész' : item.active ? 'Aktuális ▸' : 'Ugrás ↓'}
                           </span>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   )}
                 </div>
               )}
+            </div>
+          );
+        });
+
+        const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
+          if (!isOpen || !step) return null;
+          const progressPct = Math.min(100, Math.round(((step.lessonNum || 1) / (step.totalLessons || 11)) * 100));
+          const previews = Array.isArray(step.buttonPreviews) ? step.buttonPreviews : [];
+
+          const getPreviewClass = (variant) => {
+            switch (variant) {
+              case 'bell':
+                return 'bg-white text-mo-blue border-2 border-mo-blue/50';
+              case 'blue':
+                return 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert';
+              case 'pause':
+                return 'bg-white text-slate-800 border-2 border-slate-400';
+              case 'cyan':
+                return 'bg-mo-cyan text-white border border-sky-600 a11y-invert';
+              case 'coffee':
+                return 'bg-amber-600 text-white border border-amber-800 a11y-invert';
+              case 'sky':
+                return 'bg-sky-600 text-white border border-sky-800 a11y-invert';
+              case 'emerald':
+                return 'bg-emerald-600 text-white border border-emerald-800 a11y-invert';
+              case 'redPulse':
+                return 'bg-red-600 text-white border-2 border-red-800 animate-pulse a11y-invert';
+              case 'redOutline':
+                return 'bg-white text-red-700 border-2 border-red-400';
+              default:
+                return 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert';
+            }
+          };
+
+          const renderBtnPreview = (btn, idx) => (
+            <React.Fragment key={idx}>
+              {idx > 0 && (
+                <span className="text-[11px] font-black uppercase text-amber-800 px-1">vagy</span>
+              )}
+              <span
+                aria-hidden="true"
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold shadow-sm tutorial-spotlight pointer-events-none select-none ${getPreviewClass(btn.variant)}`}
+              >
+                {btn.icon && <i className={`fa-solid ${btn.icon}`}></i>}
+                <span>{btn.label}</span>
+              </span>
+            </React.Fragment>
+          );
+
+          return (
+            <div role="dialog" aria-modal="true" aria-labelledby="tutorial-briefing-title" className="fixed inset-0 bg-slate-950/80 z-[72] flex items-center justify-center p-2 sm:p-4 animate-fade-in">
+              <div className="modal-panel bg-white rounded-2xl border-2 border-[#00995d] w-full max-w-lg max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl text-slate-800">
+                <div className="bg-[#00995d] text-white px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2.5 shrink-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="bg-white rounded-full p-0.5 shrink-0 shadow-sm">
+                      <OktatasiBagolyIcon className="w-8 h-8 sm:w-10 sm:h-10" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-black uppercase tracking-wider text-emerald-100 flex items-center gap-1.5">
+                        <span>OKTATÁSI KÖZPONT • {step.lessonNum || 1}/{step.totalLessons || 11}. LECKE</span>
+                        <span className="bg-black/20 px-1.5 py-0.5 rounded">{day}/2. műszak</span>
+                      </div>
+                      <h3 id="tutorial-briefing-title" className="text-xs sm:text-sm font-black uppercase tracking-tight text-white truncate mt-0.5">
+                        {step.title}
+                      </h3>
+                      <div className="w-40 sm:w-56 bg-[#006d42] h-1.5 rounded-full overflow-hidden mt-1.5 a11y-progress-track">
+                        <div className="h-full bg-white rounded-full a11y-progress-fill" style={{ width: `${progressPct}%` }}></div>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Oktató ablak bezárása"
+                    className="w-8 h-8 rounded-full bg-black/20 hover:bg-black/35 text-white flex items-center justify-center shrink-0"
+                  >
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto bg-[#f4f8f5] p-3.5 sm:p-5 space-y-3 scrollbar-thin">
+                  {step.welcomeIntro && (
+                    <div className="bg-emerald-50 border border-[#00995d]/50 rounded-xl p-3 text-xs text-slate-800 leading-relaxed flex items-start gap-2.5">
+                      <i className="fa-solid fa-graduation-cap text-[#007c4b] text-base mt-0.5 shrink-0"></i>
+                      <div>
+                        <div className="font-black text-[#006d42] mb-0.5">Üdvözöl az Oktatási Központ!</div>
+                        <p>{step.welcomeIntro}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="bg-white border border-[#b5cbbd] border-l-4 border-l-[#00995d] rounded-xl p-3 sm:p-3.5 shadow-sm space-y-1">
+                    <div className="text-[11px] font-black uppercase tracking-wide text-[#007c4b]">
+                      🎯 Mit gyakorlunk most?
+                    </div>
+                    <p className="text-xs sm:text-sm font-extrabold text-slate-900 leading-relaxed">
+                      {step.task}
+                    </p>
+                  </div>
+
+                  <div className="bg-white border border-blue-200 border-l-4 border-l-mo-blue rounded-xl p-3 sm:p-3.5 shadow-sm space-y-1.5">
+                    <div className="text-[11px] font-black uppercase tracking-wide text-mo-blue">
+                      💡 Miért fontos ez a játékban?
+                    </div>
+                    <p className="text-xs text-slate-800 leading-relaxed font-medium">
+                      {step.why}
+                    </p>
+                    {step.detail && (
+                      <div className="bg-blue-50/80 border border-blue-200 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-700 leading-snug">
+                        <strong className="text-mo-blue">Tipp:</strong> {step.detail}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="bg-amber-50 border-2 border-amber-400 rounded-xl p-3 sm:p-3.5 space-y-2.5">
+                    <div className="text-[11px] font-black uppercase tracking-wide text-amber-900 text-center">
+                      👆 Ezt a gombot keresd és nyomd meg:
+                    </div>
+                    {previews.length > 0 && (
+                      <div className="bg-white/90 border border-amber-200 rounded-lg py-3 px-2 flex flex-wrap items-center justify-center gap-2.5">
+                        {previews.map((btn, idx) => renderBtnPreview(btn, idx))}
+                      </div>
+                    )}
+                    <div className="md:hidden bg-white/80 border border-amber-200 rounded-lg px-2.5 py-2 text-xs text-slate-800 leading-snug">
+                      <span className="font-black text-amber-900 block mb-0.5">
+                        <i className="fa-solid fa-mobile-screen-button mr-1"></i>Hol találod mobilon:
+                      </span>
+                      {step.whereMobile}
+                    </div>
+                    <div className="hidden md:block bg-white/80 border border-amber-200 rounded-lg px-2.5 py-2 text-xs text-slate-800 leading-snug">
+                      <span className="font-black text-amber-900 block mb-0.5">
+                        <i className="fa-solid fa-desktop mr-1"></i>Hol találod gépen:
+                      </span>
+                      {step.whereDesktop}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-3 sm:p-4 bg-white border-t border-slate-200 space-y-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="w-full bg-[#00995d] hover:bg-[#007c4b] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 a11y-invert"
+                  >
+                    <span>{step.ctaLabel || 'Értem, kipróbálom! →'}</span>
+                  </button>
+                  <div className="text-[10px] sm:text-[11px] text-center text-slate-500 font-semibold">
+                    {step.phase === 'playing'
+                      ? 'Az idő megállt, amíg olvasol — a gomb után rögtön kipróbálhatod!'
+                      : 'A gombra nyomva automatikusan a megfelelő feladathoz görgetünk!'}
+                  </div>
+                </div>
+              </div>
             </div>
           );
         });
@@ -6234,7 +6552,12 @@
                     )}
 
                     {desk.activeCustomer.docPending && gameMode !== 'customer' ? (
-                      <div className={`w-full bg-amber-100 border border-amber-400 rounded p-1.5 mb-1 text-center ${highlightMissingDoc ? 'tutorial-spotlight' : ''}`}>
+                      <div className={`tutorial-missing-doc-box w-full bg-amber-100 border border-amber-400 rounded p-1.5 mb-1 text-center ${highlightMissingDoc ? 'tutorial-spotlight' : ''}`}>
+                        {highlightMissingDoc && (
+                          <div className="text-[10px] font-black uppercase bg-[#00995d] text-white rounded px-1.5 py-0.5 mb-1">
+                            👆 AKTUÁLIS FELADAT — Válassz a két gomb közül!
+                          </div>
+                        )}
                         <div className="text-[9px] font-extrabold text-amber-900 mb-1">
                           <i className="fa-solid fa-stamp mr-1"></i> Hiányzó melléklet / nyilatkozat!
                         </div>
@@ -7474,6 +7797,7 @@
           // UI ablakok és panelek
           const [tutorialStep, setTutorialStep] = useState(0);
           const [tutorialCollapsed, setTutorialCollapsed] = useState(false);
+          const [tutorialBriefingOpen, setTutorialBriefingOpen] = useState(false);
           const [szechenyiDismissed, setSzechenyiDismissed] = useState(false);
           const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
           const [mobileGreyMenuOpen, setMobileGreyMenuOpen] = useState(false);
@@ -7625,6 +7949,7 @@
           const sandboxMultRef = useRef(1.0);
           const notificationsOpenRef = useRef(false);
           const tutorialStepRef = useRef(0);
+          const tutorialBriefingShownKeyRef = useRef(null);
           const setupConfigRef = useRef(setupConfig);
           const customerSeqRef = useRef(1);
           const tickEventsRef = useRef([]);
@@ -7669,6 +7994,7 @@
             gameState,
             systemAlert,
             storyCardModalData,
+            tutorialBriefingOpen,
             ratingTerminalData,
             passportModalOpen,
             careerFinaleModalOpen,
@@ -7703,6 +8029,49 @@
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
           };
 
+          const openTutorialBriefing = () => setTutorialBriefingOpen(true);
+
+          const closeTutorialBriefing = () => {
+            setTutorialBriefingOpen(false);
+            const step = TUTORIAL_STEPS[tutorialStepRef.current];
+            if (!step) return;
+            if (step.scrollTarget) {
+              setTimeout(() => scrollToTutorialAnchor(step.scrollTarget), 80);
+            }
+            if (step.id === 'missing_doc') {
+              setActiveTab('desks');
+              setTimeout(() => {
+                const el = document.querySelector('.tutorial-missing-doc-box');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }, 80);
+            }
+            if (step.id === 'server_outage') {
+              if (simStateRef.current.serverStatus === 'online') {
+                setSimState(prev => prev.serverStatus === 'online'
+                  ? { ...prev, serverStatus: 'offline', serverFixTimer: 9999 }
+                  : prev
+                );
+                addNotification('KEK KH Központi Szerver leállt! Kattintson a felső piros „Szerver hiba!” gombra!', 'error');
+              }
+              if (speedRef.current === 0) setSpeed(15);
+            }
+          };
+
+          useEffect(() => {
+            if (gameMode !== 'tutorial') return;
+            if (gameState !== 'playing' && !(gameState === 'endOfDay' && simState.day === 1)) return;
+            const step = TUTORIAL_STEPS[tutorialStep];
+            if (!step || !step.showBriefing) return;
+            if (step.phase !== gameState) return;
+            if (step.day && step.day !== simState.day) return;
+            if (notificationsOpen || gameMenuOpen || inGameGuideOpen || diplomaModalOpen || achievementsModalOpen || exitModalOpen || privacyModalOpen || systemAlert) return;
+            const key = `${simState.day}:${step.id}`;
+            if (tutorialBriefingShownKeyRef.current !== key) {
+              tutorialBriefingShownKeyRef.current = key;
+              setTutorialBriefingOpen(true);
+            }
+          }, [gameMode, gameState, simState.day, tutorialStep, notificationsOpen, gameMenuOpen, inGameGuideOpen, diplomaModalOpen, achievementsModalOpen, exitModalOpen, privacyModalOpen, systemAlert]);
+
           useEffect(() => {
             setTutorialCollapsed(false);
           }, [tutorialStep]);
@@ -7716,7 +8085,7 @@
 
           useEffect(() => {
             if (gameMode !== 'tutorial' || gameState !== 'playing') return;
-            if (tutorialStep === 1 && speed === 0) {
+            if (tutorialStep === 1 && speed === 0 && !tutorialBriefingOpen && !notificationsOpen && !gameMenuOpen) {
               setTutorialStep(2);
             } else if (tutorialStep === 4 && !simState.desks.some(d => d.activeCustomer?.docPending)) {
               setSimState(prev => {
@@ -7732,7 +8101,7 @@
                 return { ...prev, desks };
               });
             }
-          }, [gameMode, gameState, tutorialStep, speed, simState.desks]);
+          }, [gameMode, gameState, tutorialStep, speed, simState.desks, tutorialBriefingOpen, notificationsOpen, gameMenuOpen]);
 
           useEffect(() => {
             const handleKeyDown = (e) => {
@@ -7746,6 +8115,7 @@
               }
               if (st.englishModalOpen) { setEnglishModalOpen(false); return; }
               if (st.storyCardModalData) { setStoryCardModalData(null); return; }
+              if (st.tutorialBriefingOpen) { actionsRef.current.closeTutorialBriefing?.(); return; }
               if (st.ratingTerminalData) { setRatingTerminalData(null); setSpeed(60); return; }
               if (st.privacyModalOpen) { setPrivacyModalOpen(false); return; }
               if (st.passportModalOpen) { setPassportModalOpen(false); return; }
@@ -7803,6 +8173,8 @@
           const openCitizenStoryCardCb = useCallback(() => actionsRef.current.openCitizenStoryCard?.(), []);
           const closeStoryCardModalCb = useCallback(() => actionsRef.current.setStoryCardModalData?.(null), []);
           const downloadStoryPngCb = useCallback((payload) => actionsRef.current.handleDownloadStoryPng?.(payload), []);
+          const openTutorialBriefingCb = useCallback(() => actionsRef.current.openTutorialBriefing?.(), []);
+          const closeTutorialBriefingCb = useCallback(() => actionsRef.current.closeTutorialBriefing?.(), []);
           const confirmExitToMenuCb = useCallback(() => actionsRef.current.confirmExitToMenu?.(), []);
           const closeKioskModalCb = useCallback(() => actionsRef.current.closeKioskModal?.(), []);
           const toggleA11yModeCb = useCallback(() => actionsRef.current.toggleA11yMode?.(), []);
@@ -9064,6 +9436,8 @@
             setGameMenuOpen(false);
             setMyActiveTicket(null);
             setStoryCardModalData(null);
+            setTutorialBriefingOpen(false);
+            tutorialBriefingShownKeyRef.current = null;
             setNotifications([]);
             setNotificationLog([]);
             setUnreadNotifications(0);
@@ -9375,6 +9749,8 @@
                 stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
               });
               setStoryCardModalData(null);
+              setTutorialBriefingOpen(false);
+              tutorialBriefingShownKeyRef.current = null;
               setMyActiveTicket(null);
               setNotifications([]);
               setNotificationLog([]);
@@ -9464,6 +9840,8 @@
                 stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
               });
               setStoryCardModalData(null);
+              setTutorialBriefingOpen(false);
+              tutorialBriefingShownKeyRef.current = null;
               setMyActiveTicket(null);
               setNotifications([]);
               setNotificationLog([]);
@@ -9555,6 +9933,8 @@
               stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
             });
             setStoryCardModalData(null);
+            setTutorialBriefingOpen(false);
+            tutorialBriefingShownKeyRef.current = null;
             setMyActiveTicket(null);
             setNotifications([]);
             setNotificationLog([]);
@@ -9592,6 +9972,8 @@
             setActiveBooking(null);
             setRatingTerminalData(null);
             setStoryCardModalData(null);
+            setTutorialBriefingOpen(false);
+            tutorialBriefingShownKeyRef.current = null;
             setPassportModalOpen(false);
             citizenVisitCanceledRef.current = false;
             setExitModalOpen(false);
@@ -10471,6 +10853,7 @@
           const handleOpenNotifications = () => {
             setNotificationsOpen(true);
             if (gameMode === 'tutorial' && gameState === 'playing' && tutorialStep === 0) {
+              if (speedRef.current === 0) setSpeed(15);
               setTutorialStep(1);
             }
           };
@@ -10478,6 +10861,7 @@
           const handleOpenGameMenu = () => {
             setGameMenuOpen(true);
             if (gameMode === 'tutorial' && gameState === 'playing' && tutorialStep === 0) {
+              if (speedRef.current === 0) setSpeed(15);
               setTutorialStep(1);
             }
           };
@@ -10485,32 +10869,49 @@
           const handleSetSpeed = (newSpeed) => {
             setSpeed(newSpeed);
             if (gameMode !== 'tutorial' || gameState !== 'playing') return;
-            if (tutorialStep === 1 && newSpeed === 0) {
-              setTutorialStep(2);
-            } else if (tutorialStep === 2 && newSpeed === 15) {
-              if (simState.coffeeBoostLeft > 0) {
-                setSimState(prev => {
-                  const desks = prev.desks.map(d => ({ ...d }));
-                  const targetDesk = desks.find(d => d.activeCustomer && !d.activeCustomer.docPending);
-                  if (targetDesk) {
-                    targetDesk.activeCustomer = { ...targetDesk.activeCustomer, hasMissingDoc: true, docPending: true, docTriggered: true };
-                  } else if (desks[0]) {
-                    const docCust = generateCustomer({ forceMissingDoc: true, currentDay: 1, unlockedCategories: prev.unlockedCategories });
-                    desks[0].activeCustomer = { ...docCust, hasMissingDoc: true, docPending: true, docTriggered: true, calledAt: prev.time };
-                  }
-                  return { ...prev, desks };
-                });
-                setActiveTab('desks');
-                setTutorialStep(4);
+            if (tutorialStep === 1) {
+              if (newSpeed === 0) {
+                setTutorialStep(2);
               } else {
-                setTutorialStep(3);
+                addNotification("Most a Szünet (⏸) gombot próbáljuk ki — kattints a bal szélső ⏸ Szünet gombra!", "info");
               }
-            } else if (tutorialStep === 5 && newSpeed === 60) {
-              setTutorialStep(6);
-              addNotification("60× fő tempó aktív! A műszak hamarosan eléri a 14:00-s zárást.", "success");
-            } else if (tutorialStep === 12 && newSpeed === 60) {
-              setTutorialStep(13);
-              addNotification("60× fő tempó aktív! Pillanatokon belül zárul a 2. műszak!", "success");
+            } else if (tutorialStep === 2) {
+              if (newSpeed === 15) {
+                if (simState.coffeeBoostLeft > 0) {
+                  setSimState(prev => {
+                    const desks = prev.desks.map(d => ({ ...d }));
+                    const targetDesk = desks.find(d => d.activeCustomer && !d.activeCustomer.docPending);
+                    if (targetDesk) {
+                      targetDesk.activeCustomer = { ...targetDesk.activeCustomer, hasMissingDoc: true, docPending: true, docTriggered: true };
+                    } else if (desks[0]) {
+                      const docCust = generateCustomer({ forceMissingDoc: true, currentDay: 1, unlockedCategories: prev.unlockedCategories });
+                      desks[0].activeCustomer = { ...docCust, hasMissingDoc: true, docPending: true, docTriggered: true, calledAt: prev.time };
+                    }
+                    return { ...prev, desks };
+                  });
+                  setActiveTab('desks');
+                  setTutorialStep(4);
+                } else {
+                  setTutorialStep(3);
+                }
+              } else if (newSpeed === 60) {
+                addNotification("Ez a 60× fő tempó! Most kattints a középső ▶ 15× (Lassított) gombra a gyakorlathoz!", "info");
+              } else if (newSpeed === 0) {
+                addNotification("Az idő jelenleg áll — kattints a középső ▶ 15× gombra az elindításhoz!", "info");
+              }
+            } else if (tutorialStep === 5 || tutorialStep === 12) {
+              if (newSpeed === 60) {
+                const isDay2 = tutorialStep === 12;
+                setTutorialStep(isDay2 ? 13 : 6);
+                addNotification(
+                  isDay2
+                    ? "60× fő tempó aktív! Pillanatokon belül zárul a 2. műszak!"
+                    : "60× fő tempó aktív! A műszak hamarosan eléri a 14:00-s zárást.",
+                  "success"
+                );
+              } else {
+                addNotification("A műszak lezárásához kattints a jobb oldali ⏩ 60× (Fő tempó) gombra!", "info");
+              }
             }
           };
 
@@ -10910,7 +11311,7 @@
           }, [simState]);
 
           useEffect(() => {
-            if (gameState !== 'playing' || speed === 0) return;
+            if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen) return;
 
             const tickIntervalMs = gameMode === 'clerk' ? 1000 : 333;
             const gameSecondsPerTick = gameMode === 'clerk'
@@ -11716,7 +12117,7 @@
             }, tickIntervalMs);
 
             return () => clearInterval(interval);
-          }, [gameState, speed, gameMode]);
+          }, [gameState, speed, gameMode, tutorialBriefingOpen]);
 
           const getExpectedDailySalaries = (desks) => {
             return desks.reduce((sum, desk) => {
@@ -11747,6 +12148,8 @@
             if (gameMode === 'tutorial' && simState.day >= 2) {
               grantTutorialDiplomaAndAchievement(simState);
             }
+            setTutorialBriefingOpen(false);
+            tutorialBriefingShownKeyRef.current = null;
             setDiplomaModalOpen(false);
             setGameMode('normal');
             setSetupConfig(prev => ({ ...prev, openHour: 8, closeHour: 16 }));
@@ -11757,6 +12160,7 @@
             if (gameMode === 'tutorial' && simState.day === 1) {
               const pendingStepIdx = computeTutorialEodStep(simState);
               if (pendingStepIdx < 10) {
+                if (tutorialStep !== pendingStepIdx) setTutorialStep(pendingStepIdx);
                 addNotification("A 2. munkanap indítása előtt végezze el mindhárom kötelező betanulási fejlesztést (Ügykör-engedély, Szakvizsga, Háttérszolgálat)!", "info");
                 const pendingStep = TUTORIAL_STEPS[pendingStepIdx];
                 if (pendingStep?.scrollTarget) scrollToTutorialAnchor(pendingStep.scrollTarget);
@@ -11766,6 +12170,8 @@
 
             if (gameMode === 'tutorial' && simState.day >= 2) {
               grantTutorialDiplomaAndAchievement(simState);
+              setTutorialBriefingOpen(false);
+              tutorialBriefingShownKeyRef.current = null;
               setDiplomaModalOpen(false);
               setSystemAlert({
                 title: "Betanulás Befejezve!",
@@ -11853,6 +12259,7 @@
             }
 
             if (gameMode === 'tutorial' && nextDay === 2) {
+              setTutorialBriefingOpen(false);
               setTutorialStep(11);
               setTutorialCollapsed(false);
             }
@@ -12134,6 +12541,8 @@
             setStoryCardModalData,
             openCitizenStoryCard,
             handleDownloadStoryPng,
+            openTutorialBriefing,
+            closeTutorialBriefing,
             confirmExitToMenu,
             closeKioskModal: () => setTicketModalOpen(false),
             toggleA11yMode: () => setA11yMode(prev => !prev),
@@ -13884,9 +14293,9 @@
             ];
             const allFinaleCriteriaMet = gameMode === 'normal' && finaleCriteria.every(c => c.done);
             const eodTutorialChecklist = gameMode === 'tutorial' && simState.day === 1 ? [
-              { id: 'cat', label: 'Ügykör-engedély (TULAJDON, LAKCÍM)', done: (simState.unlockedCategories || [1]).length >= 2, active: tutorialStep === 7 },
-              { id: 'desk', label: 'Ablak Szakvizsga (+20% sebesség)', done: simState.desks.some(d => (d.level || 1) >= 2), active: tutorialStep === 8 },
-              { id: 'support', label: 'Háttérszolgálat (Őrség vagy IT +)', done: (simState.guards || 0) + (simState.itAdmins || 0) >= 1, active: tutorialStep === 9 }
+              { id: 'cat', label: 'Ügykör-engedély (TULAJDON, LAKCÍM)', done: (simState.unlockedCategories || [1]).length >= 2, active: tutorialStep === 7, scrollTarget: 'tutorial-eod-categories' },
+              { id: 'desk', label: 'Ablak Szakvizsga (+20% sebesség)', done: simState.desks.some(d => (d.level || 1) >= 2), active: tutorialStep === 8, scrollTarget: 'tutorial-eod-desks' },
+              { id: 'support', label: 'Háttérszolgálat (Őrség vagy IT +)', done: (simState.guards || 0) + (simState.itAdmins || 0) >= 1, active: tutorialStep === 9, scrollTarget: 'tutorial-eod-support' }
             ] : null;
             const eodPendingCount = eodTutorialChecklist ? eodTutorialChecklist.filter(c => !c.done).length : 0;
             const tutEodDone = eodPendingCount === 0;
@@ -13908,6 +14317,7 @@
                         onOpenGuide={() => { setInGameGuideOpen(true); setGameMenuOpen(true); }}
                         eodChecklist={eodTutorialChecklist}
                         onScrollToTarget={scrollToTutorialAnchor}
+                        onOpenBriefing={openTutorialBriefingCb}
                       />
                     </div>
                   )}
@@ -14172,18 +14582,31 @@
                       )}
 
                       {/* ŐRSÉG, IT ÉS HIVATALI GYAKORNOK */}
-                      <div id="tutorial-eod-support" className="bg-white border border-slate-300 rounded shadow p-4 space-y-3 text-xs">
+                      <div id="tutorial-eod-support" className={`bg-white border rounded shadow p-4 space-y-3 text-xs ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
+                        {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 && (
+                          <div className="bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
+                            <i className="fa-solid fa-hand-point-down text-[#00995d]"></i>
+                            <span>AKTUÁLIS FELADAT (9/11): Kattints az egyik zöld „+ Felvesz” gombra (Őrség vagy IT)!</span>
+                          </div>
+                        )}
                         <h3 className="font-extrabold text-slate-800 uppercase">Hivatali Háttérszolgálat</h3>
                         <div className="space-y-1">
-                          <div className="flex items-center justify-between">
+                          <div className="flex items-center justify-between gap-2">
                             <div>
                               <div className="font-bold"><i className="fa-solid fa-shield-halved text-mo-blue mr-1"></i> Hivatali Őrség</div>
                               <div className="text-[10px] text-slate-500">{COSTS.GUARD_HIRE.toLocaleString()} Ft / nap / fő</div>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 shrink-0">
                               <button onClick={fireGuard} className="w-7 h-7 rounded bg-red-100 text-red-700 font-bold">-</button>
                               <span className="font-mono font-bold w-6 text-center">{simState.guards}</span>
-                              <button onClick={hireGuard} className={`w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? 'tutorial-spotlight' : ''}`}>+</button>
+                              <button
+                                onClick={hireGuard}
+                                className={gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9
+                                  ? 'px-2.5 h-8 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] whitespace-nowrap tutorial-spotlight'
+                                  : 'w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold'}
+                              >
+                                {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? '+ Felvesz' : '+'}
+                              </button>
                             </div>
                           </div>
                           <div className="text-[10px] text-slate-600 bg-slate-50 border border-slate-200 rounded px-2 py-1 leading-snug">
@@ -14191,15 +14614,22 @@
                           </div>
                         </div>
                         <div className="space-y-1 border-t border-slate-200 pt-2">
-                          <div className="flex items-center justify-between">
+                          <div className="flex items-center justify-between gap-2">
                             <div>
                               <div className="font-bold"><i className="fa-solid fa-server text-mo-cyan mr-1"></i> IT Rendszergazda</div>
                               <div className="text-[10px] text-slate-500">{COSTS.IT_ADMIN_HIRE.toLocaleString()} Ft / nap / fő</div>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 shrink-0">
                               <button onClick={fireItAdmin} className="w-7 h-7 rounded bg-red-100 text-red-700 font-bold">-</button>
                               <span className="font-mono font-bold w-6 text-center">{simState.itAdmins}</span>
-                              <button onClick={hireItAdmin} className={`w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? 'tutorial-spotlight' : ''}`}>+</button>
+                              <button
+                                onClick={hireItAdmin}
+                                className={gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9
+                                  ? 'px-2.5 h-8 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] whitespace-nowrap tutorial-spotlight'
+                                  : 'w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold'}
+                              >
+                                {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? '+ Felvesz' : '+'}
+                              </button>
                             </div>
                           </div>
                           <div className="text-[10px] text-slate-600 bg-slate-50 border border-slate-200 rounded px-2 py-1 leading-snug">
@@ -14289,7 +14719,13 @@
 
                     {/* JOBB OSZLOP: MUNKAÁLLOMÁSOK, HATÁSKÖR-BŐVÍTÉS ÉS KÜLÖNLEGES SZAKRENDSZEREK */}
                     <div className="lg:col-span-2 space-y-4 min-w-0">
-                      <div id="tutorial-eod-desks" className="bg-white border border-slate-300 rounded shadow p-3 sm:p-4 flex flex-col">
+                      <div id="tutorial-eod-desks" className={`bg-white border rounded shadow p-3 sm:p-4 flex flex-col ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 8 ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
+                        {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 8 && (
+                          <div className="mb-2.5 bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
+                            <i className="fa-solid fa-hand-point-down text-[#00995d]"></i>
+                            <span>AKTUÁLIS FELADAT (8/11): Kattints bármelyik ablak alján a kék „Szakvizsga” gombra!</span>
+                          </div>
+                        )}
                         <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-3 mb-4">
                           <div className="min-w-0">
                             <h3 className="text-sm font-extrabold text-mo-blue uppercase">
@@ -14488,7 +14924,13 @@
                         const unpurchasedCoffee = (simState.autoCoffeeRevealed && !simState.autoCoffeeUnlocked) ? 1 : 0;
                         const totalUnpurchasedVisible = unpurchasedVisibleCats + unpurchasedCoffee;
                         return (
-                          <div id="tutorial-eod-categories" className="bg-white border border-slate-300 rounded shadow p-3 sm:p-4">
+                          <div id="tutorial-eod-categories" className={`bg-white border rounded shadow p-3 sm:p-4 ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 7 ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
+                            {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 7 && (
+                              <div className="mb-2.5 bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
+                                <i className="fa-solid fa-hand-point-down text-[#00995d]"></i>
+                                <span>AKTUÁLIS FELADAT (7/11): Kattints lent a kék „Engedély kiváltása” gombra!</span>
+                              </div>
+                            )}
                             <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
                               <div className="min-w-0">
                                 <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
@@ -14686,6 +15128,12 @@
                   onClose={closeStoryCardModalCb}
                   onDownloadPng={downloadStoryPngCb}
                   onNotify={addNotificationCb}
+                />
+                <TutorialBriefingModal
+                  isOpen={gameMode === 'tutorial' && simState.day === 1 && tutorialBriefingOpen}
+                  step={TUTORIAL_STEPS[tutorialStep]}
+                  day={simState.day}
+                  onClose={closeTutorialBriefingCb}
                 />
                 {renderEnglishEasterEggModal()}
               </div>
@@ -15241,8 +15689,9 @@
                     ) : (
                       <>
                         <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
-                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
+                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold inline-flex items-center gap-1 ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
                             <i className="fa-solid fa-pause"></i>
+                            {tutSpotPause && <span className="text-[10px] font-extrabold">Szünet</span>}
                           </button>
                           <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×)">
                             <i className="fa-solid fa-play text-[9px]"></i>
@@ -15476,8 +15925,9 @@
                         </div>
                       ) : (
                         <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5 gap-0.5">
-                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
+                          <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs inline-flex items-center ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
                             <i className="fa-solid fa-pause"></i>
+                            {tutSpotPause && <span className="ml-1 font-extrabold">Szünet</span>}
                           </button>
                           <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×)">
                             <i className="fa-solid fa-play text-[10px]"></i>
@@ -15663,6 +16113,15 @@
                     collapsed={tutorialCollapsed}
                     onToggleCollapse={() => setTutorialCollapsed(prev => !prev)}
                     onOpenGuide={() => { setInGameGuideOpen(true); setGameMenuOpen(true); }}
+                    onOpenBriefing={openTutorialBriefingCb}
+                    mobileNeedsDesksTab={tutorialStep === 4 && activeTab !== 'desks'}
+                    onJumpToDesksTab={() => {
+                      setActiveTab('desks');
+                      setTimeout(() => {
+                        const el = document.querySelector('.tutorial-missing-doc-box');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      }, 60);
+                    }}
                   />
                 )}
 
@@ -16283,9 +16742,19 @@
                       <span>{activeCitizenChain ? 'Köv. lépés' : '+ Kioszk'}</span>
                     </button>
                   )}
-                  <button onClick={() => setActiveTab('desks')} className={`flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'desks' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
+                  <button
+                    onClick={() => setActiveTab('desks')}
+                    className={`flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${
+                      activeTab === 'desks'
+                        ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert'
+                        : (gameMode === 'tutorial' && tutorialStep === 4 ? 'tutorial-spotlight bg-amber-50 text-amber-900' : 'text-slate-500')
+                    }`}
+                  >
                     <i className={`fa-solid ${gameMode === 'clerk' ? 'fa-stamp' : 'fa-desktop'}`}></i>
                     <span className="truncate">{gameMode === 'clerk' ? 'Pultom' : 'Ablakok'}</span>
+                    {gameMode === 'tutorial' && tutorialStep === 4 && activeTab !== 'desks' && (
+                      <span className="w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-black flex items-center justify-center animate-pulse shrink-0">!</span>
+                    )}
                   </button>
                   {(myActiveTicket || activeCitizenChain) && (
                     <button onClick={() => setActiveTab('ticket')} className={`relative flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'ticket' ? 'text-emerald-700 border-t-2 border-emerald-600 bg-emerald-50/70 a11y-invert' : 'text-emerald-600'}`}>
@@ -16393,6 +16862,12 @@
                 onClose={closeStoryCardModalCb}
                 onDownloadPng={downloadStoryPngCb}
                 onNotify={addNotificationCb}
+              />
+              <TutorialBriefingModal
+                isOpen={gameMode === 'tutorial' && tutorialBriefingOpen}
+                step={TUTORIAL_STEPS[tutorialStep]}
+                day={simState.day}
+                onClose={closeTutorialBriefingCb}
               />
               {renderEnglishEasterEggModal()}
             </div>
