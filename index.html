@@ -2040,6 +2040,13 @@
             title: 'Országos Mintahivatal',
             desc: 'Teljesítette a Karrier mód 4 pontos Főigazgatói Fináléját.',
             icon: 'fa-crown'
+          },
+          {
+            id: 'privacy_reader',
+            title: 'Ügyvédjelölt',
+            desc: 'Végigolvasta az Adatkezelési és Cookie-tájékoztatót, és rányomott az „Elolvastam” gombra.',
+            icon: 'fa-scale-balanced',
+            secret: true
           }
         ];
 
@@ -5274,6 +5281,7 @@
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {ACHIEVEMENTS.map(ach => {
                       const unlocked = unlockedAchievements.includes(ach.id);
+                      const isHiddenSecret = Boolean(ach.secret && !unlocked);
                       return (
                         <div
                           key={ach.id}
@@ -5288,12 +5296,12 @@
                               ? 'bg-amber-400 text-slate-950 border-amber-500'
                               : 'bg-slate-100 text-slate-400 border-slate-300'
                           }`}>
-                            <i className={`fa-solid ${unlocked ? ach.icon : 'fa-lock'} text-base`}></i>
+                            <i className={`fa-solid ${unlocked ? ach.icon : (isHiddenSecret ? 'fa-question' : 'fa-lock')} text-base`}></i>
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center justify-between gap-1">
                               <div className={`text-xs font-extrabold ${unlocked ? 'text-slate-900' : 'text-slate-600'}`}>
-                                {ach.title}
+                                {isHiddenSecret ? '????' : ach.title}
                               </div>
                               <span className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded ${
                                 unlocked ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-500'
@@ -5301,7 +5309,7 @@
                                 {unlocked ? '✓ Megszerezve' : 'Zárolt'}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-600 mt-1 leading-snug">{ach.desc}</p>
+                            <p className="text-[11px] text-slate-600 mt-1 leading-snug">{isHiddenSecret ? '????' : ach.desc}</p>
                             {ach.id === 'tutorial_graduate' && unlocked && onOpenDiploma && (
                               <button
                                 type="button"
@@ -7356,7 +7364,7 @@
           );
         });
 
-        const PrivacyCookieModal = memo(({ isOpen, onClose }) => {
+        const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked = false, onMarkRead }) => {
           if (!isOpen) return null;
           return (
             <div role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[70] animate-fade-in">
@@ -7546,15 +7554,39 @@
                   </div>
                 </div>
 
-                <div className="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+                {privacyReadUnlocked && (
+                  <div className="px-3.5 py-2 bg-emerald-50 border-t border-emerald-200 flex items-center justify-center gap-2 text-[11px] font-extrabold text-emerald-900 shrink-0">
+                    <i className="fa-solid fa-trophy text-amber-500"></i>
+                    <span>Kitüntetés feloldva: „Ügyvédjelölt” (Államigazgatási Kitüntetések és Mérföldkövek)</span>
+                  </div>
+                )}
+
+                <div className="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
                   <span className="text-[10px] text-slate-500 hidden sm:inline">Billentyűzetről az <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-[10px]">Esc</kbd> gombbal is bezárható.</span>
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-5 rounded ml-auto"
-                  >
-                    Bezárás
-                  </button>
+                  <div className="flex items-center gap-2 ml-auto">
+                    {onMarkRead && (
+                      <button
+                        type="button"
+                        onClick={onMarkRead}
+                        disabled={privacyReadUnlocked}
+                        className={`font-bold text-xs py-1.5 px-4 rounded flex items-center gap-1.5 transition-colors ${
+                          privacyReadUnlocked
+                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-default'
+                            : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm a11y-invert'
+                        }`}
+                      >
+                        <i className={`fa-solid ${privacyReadUnlocked ? 'fa-circle-check' : 'fa-check'}`}></i>
+                        <span>{privacyReadUnlocked ? 'Elolvasva ✓' : 'Elolvastam'}</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-5 rounded"
+                    >
+                      Bezárás
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -8155,6 +8187,7 @@
           const closeCareerFinaleModalCb = useCallback(() => actionsRef.current.closeCareerFinaleModal?.(), []);
           const openPrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(true), []);
           const closePrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(false), []);
+          const acknowledgePrivacyCb = useCallback(() => actionsRef.current.acknowledgePrivacyPolicy?.(), []);
           const closePassportModalCb = useCallback(() => actionsRef.current.setPassportModalOpen?.(false), []);
           const changePassportHolderNameCb = useCallback((val) => actionsRef.current.updatePassportHolderName?.(val), []);
           const handleExportPassportJsonCb = useCallback(() => actionsRef.current.handleExportPassportJson?.(), []);
@@ -12533,6 +12566,7 @@
             handleDownloadDiplomaPng,
             handleDownloadDiplomaPdf,
             setPrivacyModalOpen,
+            acknowledgePrivacyPolicy: () => unlockAchievement('privacy_reader'),
             setPassportModalOpen,
             updatePassportHolderName: handlePassportHolderNameChange,
             handleExportPassportJson,
@@ -13866,6 +13900,8 @@
                 <PrivacyCookieModal
                   isOpen={privacyModalOpen}
                   onClose={closePrivacyModalCb}
+                  privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
+                  onMarkRead={acknowledgePrivacyCb}
                 />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
@@ -13897,6 +13933,8 @@
                 <PrivacyCookieModal
                   isOpen={privacyModalOpen}
                   onClose={closePrivacyModalCb}
+                  privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
+                  onMarkRead={acknowledgePrivacyCb}
                 />
                 {renderSystemAlertModal()}
               </>
@@ -14247,6 +14285,8 @@
                 <PrivacyCookieModal
                   isOpen={privacyModalOpen}
                   onClose={closePrivacyModalCb}
+                  privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
+                  onMarkRead={acknowledgePrivacyCb}
                 />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
@@ -15228,6 +15268,8 @@
                 <PrivacyCookieModal
                   isOpen={privacyModalOpen}
                   onClose={closePrivacyModalCb}
+                  privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
+                  onMarkRead={acknowledgePrivacyCb}
                 />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
@@ -15377,6 +15419,8 @@
                 <PrivacyCookieModal
                   isOpen={privacyModalOpen}
                   onClose={closePrivacyModalCb}
+                  privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
+                  onMarkRead={acknowledgePrivacyCb}
                 />
                 <CitizenPassportModal
                   isOpen={passportModalOpen}
@@ -16951,6 +16995,8 @@
               <PrivacyCookieModal
                 isOpen={privacyModalOpen}
                 onClose={closePrivacyModalCb}
+                privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
+                onMarkRead={acknowledgePrivacyCb}
               />
               <CitizenPassportModal
                 isOpen={passportModalOpen}
