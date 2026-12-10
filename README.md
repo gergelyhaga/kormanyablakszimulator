@@ -1,8 +1,7 @@
 <p align="center">
-  <img src="logo.png" alt="logo" width="10%">
+  <img src="logo_horizontal.png" alt="logo" width="40%">
 </p>
 
-# Kormányablak Szimulátor
 > Sorszámok, hiánypótlások és ügyintézési káosz – állj be a pult mögé, és tartsd mozgásban a sort!
 
 [![Játékállapot](https://img.shields.io/badge/állapot-játszható-2ea44f)](https://github.com/gergelyhaga/kormanyablakszimulator)
