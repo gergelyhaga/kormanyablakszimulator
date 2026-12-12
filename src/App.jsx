@@ -1415,7 +1415,7 @@ function App() {
             >
               CC BY 4.0
             </a>
-            ) • Keretrendszerek: React, Babel, Tailwind CSS (MIT) • Betűtípusok: Open Sans (SIL OFL 1.1), Roboto Mono (Apache 2.0) via Bunny Fonts • Háttérzene:{' '}
+            ) • Keretrendszerek: React, Vite, Tailwind CSS (MIT) • Betűtípusok: Open Sans (SIL OFL 1.1), Roboto Mono (Apache 2.0) via Bunny Fonts • Háttérzene:{' '}
             <a
               href="https://pixabay.com/music/beats-lofi-study-calm-peaceful-chill-hop-112191/"
               target="_blank"
