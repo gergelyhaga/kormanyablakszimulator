@@ -1,0 +1,415 @@
+import { AchievementsModal } from '../components/AchievementsModal';
+import { OktatasiBagolyIcon } from '../components/BrandIcons';
+import { CitizenPassportModal } from '../components/CitizenPassportModal';
+import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
+import { OfficeSelectorList } from '../components/OfficeSelectorList';
+import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
+import { CATEGORIES } from '../data/categories';
+import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from '../data/citizenMode';
+import { ALL_REGIONS, REAL_OFFICES } from '../data/offices';
+import { generateBookingPin, getOfficeCareerProfile } from '../engine/simulation';
+import { getSavedOfficeReputation } from '../engine/storage';
+
+export default function SetupView({
+  achievementsModalOpen,
+  acknowledgePrivacyCb,
+  changeDiplomaHolderNameCb,
+  changePassportHolderNameCb,
+  citizenPassport,
+  citizenSetupConfig,
+  closeAchievementsModalCb,
+  closeDiplomaModalCb,
+  closePassportModalCb,
+  closePrivacyModalCb,
+  diplomaModalOpen,
+  downloadDiplomaPdfCb,
+  downloadDiplomaPngCb,
+  filteredOffices,
+  gameMode,
+  handleCloseHourChange,
+  handleExportPassportJsonCb,
+  handleOpenHourChange,
+  managerDiploma,
+  officeRegionFilter,
+  officeSearch,
+  openAchievementsFromDiplomaCb,
+  openCareerDiplomaFromAchievementsCb,
+  openDiplomaFromAchievementsCb,
+  passportModalOpen,
+  privacyModalOpen,
+  renderCareerFinaleModal,
+  renderEnglishEasterEggModal,
+  renderHiddenFileInput,
+  renderLeftIconStrip,
+  renderMobileMenuButton,
+  renderMobileMenuModal,
+  renderNewsArticleModal,
+  renderPassportFileInput,
+  renderSystemAlertModal,
+  renderSzechenyiBadge,
+  selectOfficeCb,
+  setCitizenSetupConfig,
+  setGameState,
+  setOfficeRegionFilter,
+  setOfficeSearch,
+  setPassportModalOpen,
+  setupConfig,
+  startGame,
+  triggerPassportImportCb,
+  unlockedAchievements,
+}) {
+  return (
+    <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
+      {renderHiddenFileInput()}
+      {renderLeftIconStrip()}
+      <div className="flex-1 p-2.5 sm:p-4 md:p-8 overflow-y-auto pb-36">
+        <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3.5 sm:p-5 md:p-7 space-y-6 animate-fade-in">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <h2 className="text-xl font-extrabold text-mo-blue">Hivatali Helyszín és Működési Rend</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => setGameState('menu')}
+                className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-1.5 rounded"
+              >
+                ← Vissza a portálra
+              </button>
+              {renderMobileMenuButton()}
+            </div>
+          </div>
+
+          {/* VÁRMEGYE ÉS KERESŐ */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Vármegye / Budapest</label>
+              <select
+                value={officeRegionFilter}
+                onChange={(e) => setOfficeRegionFilter(e.target.value)}
+                className="w-full border border-slate-300 rounded px-3 py-2 text-xs font-bold bg-white"
+              >
+                <option value="ALL">Összes vármegye ({REAL_OFFICES.length} Kormányablak)</option>
+                {ALL_REGIONS.map(r => (
+                  <option key={r} value={r}>{r}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Keresés (település, irányítószám, utca)</label>
+              <input
+                type="text"
+                value={officeSearch}
+                onChange={(e) => setOfficeSearch(e.target.value)}
+                placeholder="Pl. Szeged, 1133, Kossuth..."
+                className="w-full border border-slate-300 rounded px-3 py-2 text-xs"
+              />
+            </div>
+          </div>
+
+          {/* KORMÁNYABLAK LISTA */}
+          <OfficeSelectorList
+            offices={filteredOffices}
+            selectedOfficeId={setupConfig.selectedOffice?.id}
+            onSelectOffice={selectOfficeCb}
+          />
+
+          {/* NYITVATARTÁS (Karrier és Sandbox módban) */}
+          {(gameMode === 'normal' || gameMode === 'sandbox') && (
+            <div className="bg-slate-50 border border-slate-200 rounded p-4">
+              <div className="text-xs font-extrabold text-slate-700 uppercase mb-3">Napi Hivatali Nyitvatartás</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-3">
+                  <span className="text-xs font-bold text-slate-600">Nyitás:</span>
+                  <div className="flex items-center gap-2">
+                    <button onClick={() => handleOpenHourChange(Math.max(6, setupConfig.openHour - 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                    <span className="font-mono font-extrabold text-lg text-mo-blue">{setupConfig.openHour.toString().padStart(2, '0')}:00</span>
+                    <button onClick={() => handleOpenHourChange(Math.min(12, setupConfig.openHour + 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-3">
+                  <span className="text-xs font-bold text-slate-600">Zárás:</span>
+                  <div className="flex items-center gap-2">
+                    <button onClick={() => handleCloseHourChange(Math.max(setupConfig.openHour + 2, setupConfig.closeHour - 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                    <span className="font-mono font-extrabold text-lg text-mo-blue">{setupConfig.closeHour.toString().padStart(2, '0')}:00</span>
+                    <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {gameMode === 'normal' && (() => {
+            const prof = getOfficeCareerProfile(setupConfig.selectedOffice);
+            return (
+              <div className="bg-blue-50/70 border border-mo-blue/30 rounded p-3.5 space-y-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
+                    <i className="fa-solid fa-building-columns"></i>
+                    <span>Választott Hivatal Karrier-profilja</span>
+                  </span>
+                  <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded border ${prof.badgeClass}`}>
+                    {prof.label}
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-700 leading-snug">{prof.desc}</p>
+                <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                  <div className="bg-white border border-slate-200 rounded p-2">
+                    <div className="text-[9px] uppercase font-bold text-slate-500">Kezdőtőke</div>
+                    <div className="font-mono font-extrabold text-mo-blue">{prof.startMoney.toLocaleString()} Ft</div>
+                  </div>
+                  <div className="bg-white border border-slate-200 rounded p-2">
+                    <div className="text-[9px] uppercase font-bold text-slate-500">Ügyfélforgalom</div>
+                    <div className="font-mono font-extrabold text-slate-800">{Math.round(prof.trafficMult * 100)}%</div>
+                  </div>
+                  <div className="bg-white border border-slate-200 rounded p-2">
+                    <div className="text-[9px] uppercase font-bold text-slate-500">Napi alaprezsi</div>
+                    <div className="font-mono font-extrabold text-red-700">{prof.baseRent.toLocaleString()} Ft+</div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {gameMode === 'tutorial' && (
+            <div className="border-2 border-[#00995d] rounded overflow-hidden shadow-sm">
+              <div className="bg-white px-3 py-2 flex items-center justify-between gap-2 border-b border-[#c5d7cd]">
+                <div className="flex items-center gap-2.5">
+                  <OktatasiBagolyIcon className="w-9 h-9 shrink-0" />
+                  <div>
+                    <div className="text-xs font-black text-slate-900 uppercase tracking-tight leading-none">
+                      OKTATÁSI KÖZPONT
+                    </div>
+                    <div className="text-[10px] font-bold text-[#007c4b] uppercase tracking-wider mt-0.5">
+                      Hivatalvezetői Betanulás • Képzési Program
+                    </div>
+                  </div>
+                </div>
+                <span className="bg-[#00995d] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-sm uppercase a11y-invert">
+                  Gyakorlati mód
+                </span>
+              </div>
+              <div className="bg-[#d6e4dc] p-3 text-xs text-slate-800 leading-relaxed">
+                <strong className="text-[#006d42]">Nincs üresjárat — próbáljon ki minden funkciót élesben!</strong> Két pörgős <strong>gyakorló műszak</strong> során kötelezően kipróbálja a Hivatali Menüt, a <strong>3 sebességfokozatot</strong>, a presszókávét, a hiánypótlást, a nap végi beruházásokat (<strong>ügykör, szakvizsga, háttérszolgálat</strong>), valamint a szerverhiba-elhárítást.
+              </div>
+            </div>
+          )}
+
+          {gameMode === 'clerk' && (
+            <div className="bg-indigo-50 border border-indigo-300 rounded p-3.5 text-xs text-indigo-950">
+              <strong>Ügyintézői Szolgálat (Hivatalnok Mód):</strong> Üljön be a <strong>1. számú ablak</strong> mögé egy <strong>08:00–12:00</strong> órás délelőtti műszakra! Hívja be az állampolgárokat, ellenőrizze az okmányokat, válassza ki a helyes pecsétet, és szerezze meg a Járási Hivatalvezető elismerését!
+            </div>
+          )}
+
+          {gameMode === 'customer' && (() => {
+            const savedRep = getSavedOfficeReputation(setupConfig.selectedOffice?.id);
+            return (
+              <div className="bg-sky-50/70 border-2 border-mo-cyan rounded-lg p-4 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2.5">
+                  <div>
+                    <div className="text-xs font-extrabold text-mo-blue uppercase tracking-wide flex items-center gap-1.5">
+                      <i className="fa-solid fa-calendar-days text-mo-cyan"></i>
+                      <span>Belépési Mód — Helyszíni Sorszám vagy E-Időpont</span>
+                    </div>
+                    <div className="text-[11px] text-slate-600 mt-0.5">
+                      Kiválasztott hivatal hírneve: <strong className={`font-mono ${savedRep >= 75 ? 'text-emerald-700' : savedRep >= 45 ? 'text-amber-700' : 'text-red-700'}`}>{savedRep}%</strong>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPassportModalOpen(true)}
+                    className="bg-white hover:bg-red-50 text-red-900 border border-red-300 px-2.5 py-1.5 rounded text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm"
+                  >
+                    <i className="fa-solid fa-passport text-red-700"></i>
+                    <span>Útlevél ({Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS} pecsét)</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'walkin' }))}
+                    className={`p-3 rounded-lg border-2 text-left transition-colors ${
+                      citizenSetupConfig.mode === 'walkin'
+                        ? 'bg-white border-mo-blue shadow-md a11y-invert'
+                        : 'bg-white/60 border-slate-300 hover:border-mo-blue/60'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 font-extrabold text-xs text-slate-800">
+                      <span><i className="fa-solid fa-person-walking mr-1.5 text-mo-blue"></i>Helyszíni „Beeső” Ügyfél</span>
+                      {citizenSetupConfig.mode === 'walkin' && <i className="fa-solid fa-circle-check text-mo-blue"></i>}
+                    </div>
+                    <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                      Szabadon választott érkezési napszak és bármilyen helyszíni ügykör vagy többablakos lánc (normál várakozási idővel).
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'eAppointment' }))}
+                    className={`p-3 rounded-lg border-2 text-left transition-colors ${
+                      citizenSetupConfig.mode === 'eAppointment'
+                        ? 'bg-white border-mo-cyan shadow-md a11y-invert'
+                        : 'bg-white/60 border-slate-300 hover:border-mo-cyan/60'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 font-extrabold text-xs text-slate-800">
+                      <span><i className="fa-solid fa-calendar-check mr-1.5 text-mo-cyan"></i>Előzetes E-Időpontfoglalás</span>
+                      {citizenSetupConfig.mode === 'eAppointment' && <i className="fa-solid fa-circle-check text-mo-cyan"></i>}
+                    </div>
+                    <p className="text-[11px] text-slate-600 mt-1 leading-snug">
+                      Kap egy 6 jegyű KAÜ PIN-kódot egy fix idősávra: a kioszkban beütve <strong>E-xxx elsőbbségi</strong> sorszámot kap!
+                    </p>
+                  </button>
+                </div>
+
+                {citizenSetupConfig.mode === 'walkin' ? (
+                  <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-2">
+                    <label className="text-[11px] font-extrabold text-slate-700 uppercase block">
+                      Érkezési időpont / Várótermi hangulat:
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {CITIZEN_WALKIN_PRESETS.map(preset => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => setCitizenSetupConfig(prev => ({ ...prev, walkinPreset: preset.id }))}
+                          className={`px-3 py-2 rounded border text-left text-xs transition-colors ${
+                            citizenSetupConfig.walkinPreset === preset.id
+                              ? 'bg-blue-50 border-mo-blue font-extrabold text-mo-blue a11y-invert'
+                              : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span>{preset.label}</span>
+                            <span className="font-mono text-[10px] opacity-80">{preset.timeLabel}</span>
+                          </div>
+                          <div className="text-[10px] font-normal text-slate-500 mt-0.5">{preset.hint}</div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="bg-white border border-mo-cyan/60 rounded-lg p-3.5 space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-[11px] font-extrabold text-slate-700 uppercase block mb-1">Lefoglalt idősáv:</label>
+                        <select
+                          value={citizenSetupConfig.slotIndex}
+                          onChange={(e) => setCitizenSetupConfig(prev => ({ ...prev, slotIndex: parseInt(e.target.value, 10) }))}
+                          className="w-full border border-slate-300 rounded px-2.5 py-2 text-xs font-bold bg-slate-50"
+                        >
+                          {CITIZEN_E_APPOINTMENT_SLOTS.map((slot, idx) => (
+                            <option key={idx} value={idx}>{slot.label} ({slot.desc})</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-extrabold text-slate-700 uppercase block mb-1">Ügyintézés tárgya:</label>
+                        <select
+                          value={citizenSetupConfig.bookingKind === 'chain' ? `chain:${citizenSetupConfig.bookingChainId}` : `cat:${citizenSetupConfig.bookingCategoryId}`}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (val.startsWith('chain:')) {
+                              setCitizenSetupConfig(prev => ({ ...prev, bookingKind: 'chain', bookingChainId: val.slice(6) }));
+                            } else {
+                              setCitizenSetupConfig(prev => ({ ...prev, bookingKind: 'category', bookingCategoryId: parseInt(val.slice(4), 10) }));
+                            }
+                          }}
+                          className="w-full border border-slate-300 rounded px-2.5 py-2 text-xs font-bold bg-slate-50"
+                        >
+                          <optgroup label="Normál hatósági ügykörök">
+                            {CATEGORIES.map(c => (
+                              <option key={c.id} value={`cat:${c.id}`}>{c.code} — {c.name}</option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="Többlépcsős ügyintézési láncok (1. lépés)">
+                            {CITIZEN_CASE_CHAINS.map(ch => (
+                              <option key={ch.id} value={`chain:${ch.id}`}>LÁNC — {ch.title}</option>
+                            ))}
+                          </optgroup>
+                        </select>
+                      </div>
+                    </div>
+
+                    {citizenSetupConfig.bookingKind === 'chain' && citizenSetupConfig.slotIndex >= 3 && (
+                      <div className="bg-red-50 border border-red-300 text-red-900 rounded px-3 py-2 text-[11px] leading-snug flex items-start gap-2">
+                        <i className="fa-solid fa-clock text-red-600 mt-0.5 shrink-0"></i>
+                        <span>
+                          <strong>Késői idősáv figyelmeztetés:</strong> A Kormányablak <strong>16:00-kor bezár</strong>, és a 2–3. lépésnél már normál sorba kerül! Ha zárásig nem ér végig a láncon, a látogatás félbeszakad (Game Over).
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="bg-amber-50 border border-amber-300 rounded px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div>
+                        <span className="text-amber-900 font-bold">KAÜ Foglalási PIN-kódja:</span>{' '}
+                        <strong className="font-mono text-base text-slate-900 bg-white px-2 py-0.5 rounded border border-amber-300 ml-1">{citizenSetupConfig.pin}</strong>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setCitizenSetupConfig(prev => ({ ...prev, pin: generateBookingPin() }))}
+                        className="text-[11px] font-bold text-mo-blue hover:underline flex items-center gap-1"
+                      >
+                        <i className="fa-solid fa-rotate"></i> Új PIN generálása
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
+          <div className="flex justify-end gap-3 pt-2">
+            <button
+              onClick={startGame}
+              className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95"
+            >
+              {gameMode === 'customer' ? 'Belépés a Kormányablakba →' : 'Hivatal Megnyitása →'}
+            </button>
+          </div>
+        </div>
+      </div>
+      {renderPassportFileInput()}
+      {renderSzechenyiBadge()}
+      {renderSystemAlertModal()}
+      {renderNewsArticleModal()}
+      {renderMobileMenuModal()}
+      <AchievementsModal
+        isOpen={achievementsModalOpen}
+        unlockedAchievements={unlockedAchievements}
+        onClose={closeAchievementsModalCb}
+        onOpenDiploma={openDiplomaFromAchievementsCb}
+        onOpenCareerDiploma={openCareerDiplomaFromAchievementsCb}
+      />
+      <ManagerDiplomaModal
+        isOpen={diplomaModalOpen}
+        diploma={managerDiploma}
+        onClose={closeDiplomaModalCb}
+        onChangeHolderName={changeDiplomaHolderNameCb}
+        onDownloadPng={downloadDiplomaPngCb}
+        onDownloadPdf={downloadDiplomaPdfCb}
+        onOpenAchievements={openAchievementsFromDiplomaCb}
+        canStartCareer={false}
+      />
+      {renderCareerFinaleModal()}
+      <PrivacyCookieModal
+        isOpen={privacyModalOpen}
+        onClose={closePrivacyModalCb}
+        privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
+        onMarkRead={acknowledgePrivacyCb}
+      />
+      <CitizenPassportModal
+        isOpen={passportModalOpen}
+        passport={citizenPassport}
+        onClose={closePassportModalCb}
+        onChangeHolderName={changePassportHolderNameCb}
+        onExportJson={handleExportPassportJsonCb}
+        onTriggerImport={triggerPassportImportCb}
+      />
+      {renderEnglishEasterEggModal()}
+    </div>
+  );
+}
