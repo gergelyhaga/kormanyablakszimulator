@@ -98,7 +98,7 @@ const DocumentPortraitSvg = ({ seed = {}, sizeClass = 'w-16 h-20 sm:w-20 sm:h-24
 };
 
 const HungarianIdCard = ({ doc, large = false }) => (
-  <div className="relative overflow-hidden rounded-xl border-2 border-sky-400/80 bg-gradient-to-br from-[#d9eef8] via-[#edf7ec] to-[#f9f4df] text-slate-900 shadow-sm select-none">
+  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-xl border-2 border-sky-400/80 bg-gradient-to-br from-[#d9eef8] via-[#edf7ec] to-[#f9f4df] text-slate-900 shadow-sm select-none flex flex-col justify-between">
     {/* Felső nemzeti trikolór csík */}
     <div className="flex items-start justify-between gap-2 px-2.5 pt-2 pb-1 bg-gradient-to-r from-[#cfe8f6] via-[#ebf6f3] to-[#f4f1de] border-b border-sky-300/70">
       <div className="flex items-start gap-2 min-w-0 flex-1">
@@ -122,7 +122,7 @@ const HungarianIdCard = ({ doc, large = false }) => (
     </div>
 
     {/* Törzstartalom */}
-    <div className={`relative ${large ? 'p-3.5 sm:p-4 gap-3.5' : 'p-2.5 gap-2.5'} flex items-stretch`}>
+    <div className={`relative flex-1 ${large ? 'p-3.5 sm:p-4 gap-3.5' : 'p-2.5 gap-2.5'} flex items-stretch`}>
       {/* Bal fotó + függőleges okmányazonosító + kis szellemkép */}
       <div className="flex flex-col items-center justify-between shrink-0 relative">
         <div className="flex items-center gap-0.5">
@@ -204,7 +204,7 @@ const HungarianIdCard = ({ doc, large = false }) => (
 );
 
 const HungarianDriverLicenseCard = ({ doc, large = false }) => (
-  <div className="relative overflow-hidden rounded-xl border-2 border-pink-300 bg-gradient-to-br from-[#fdf2f7] via-[#fbe4ef] to-[#f8d7e6] text-slate-900 shadow-sm select-none">
+  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-xl border-2 border-pink-300 bg-gradient-to-br from-[#fdf2f7] via-[#fbe4ef] to-[#f8d7e6] text-slate-900 shadow-sm select-none flex flex-col justify-between">
     {/* Felső fejléc */}
     <div className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-1">
       <EuFlagBadge code="H" compact={!large} />
@@ -222,7 +222,7 @@ const HungarianDriverLicenseCard = ({ doc, large = false }) => (
     </div>
 
     {/* Törzstartalom */}
-    <div className={`${large ? 'p-3 sm:p-4 gap-3' : 'p-2.5 gap-2'} flex items-stretch`}>
+    <div className={`flex-1 ${large ? 'p-3 sm:p-4 gap-3' : 'p-2.5 gap-2'} flex items-stretch`}>
       {/* Bal fotó + H ovál */}
       <div className="flex flex-col items-center justify-between shrink-0 gap-1.5">
         <div className="relative">
@@ -297,7 +297,7 @@ const HungarianDriverLicenseCard = ({ doc, large = false }) => (
 );
 
 const HungarianPassportCard = ({ doc, large = false }) => (
-  <div className="relative overflow-hidden rounded-xl border-2 border-teal-500/60 bg-gradient-to-br from-[#e0eff0] via-[#efeae4] to-[#dcebe8] text-slate-900 shadow-sm select-none">
+  <div className="w-full sm:aspect-[125/88] relative overflow-hidden rounded-xl border-2 border-teal-500/60 bg-gradient-to-br from-[#e0eff0] via-[#efeae4] to-[#dcebe8] text-slate-900 shadow-sm select-none flex flex-col justify-between">
     {/* Felső fejléc */}
     <div className="px-2.5 pt-1.5 pb-1 border-b border-teal-600/30 text-center">
       <div className={`${large ? 'text-xs sm:text-sm' : 'text-[10px]'} font-serif font-black tracking-[0.28em] text-slate-700 uppercase`}>
@@ -305,7 +305,7 @@ const HungarianPassportCard = ({ doc, large = false }) => (
       </div>
     </div>
 
-    <div className={`${large ? 'p-3 sm:p-3.5 gap-3' : 'p-2 gap-2'} flex items-start`}>
+    <div className={`flex-1 ${large ? 'p-3 sm:p-3.5 gap-3' : 'p-2 gap-2'} flex items-start`}>
       {/* Bal oszlop: ÚTLEVÉL / PASSPORT + fotó */}
       <div className="flex flex-col items-center shrink-0 gap-1">
         <div className="text-center leading-none">
@@ -395,7 +395,7 @@ const HungarianPassportCard = ({ doc, large = false }) => (
 );
 
 const HungarianAddressCard = ({ card, large = false }) => (
-  <div className="relative overflow-hidden rounded-xl border-2 border-emerald-500/70 bg-gradient-to-br from-[#e7f5ee] via-[#f1faf6] to-[#e4f0f5] text-slate-900 shadow-sm select-none flex flex-col justify-between">
+  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-xl border-2 border-emerald-500/70 bg-gradient-to-br from-[#e7f5ee] via-[#f1faf6] to-[#e4f0f5] text-slate-900 shadow-sm select-none flex flex-col justify-between">
     <div className="px-2.5 pt-2 pb-1.5 bg-gradient-to-r from-emerald-700 to-teal-700 text-white flex items-center justify-between gap-2">
       <div className="flex items-center gap-2 min-w-0">
         <AltCoatOfArmsIcon className="w-4 h-6 inline-block shrink-0" />
@@ -488,6 +488,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
         setInspectedDoc(null);
       }
     };
@@ -526,11 +527,11 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
         </div>
       </div>
 
-      <div className={`grid grid-cols-1 ${task.addressCard ? 'lg:grid-cols-3' : 'lg:grid-cols-2'} gap-2.5 items-stretch`}>
+      <div className="flex flex-wrap items-start justify-center lg:justify-start gap-3">
         <button
           type="button"
           onClick={() => setInspectedDoc('id')}
-          className="text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-blue rounded-xl"
+          className="w-full max-w-[355px] shrink-0 text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-blue rounded-xl"
           title="Kattintson az igazolvány nagyításához"
         >
           {renderIdentityCard(false)}
@@ -543,7 +544,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
           <button
             type="button"
             onClick={() => setInspectedDoc('address')}
-            className="text-left group relative focus:outline-none focus:ring-2 focus:ring-emerald-600 rounded-xl flex"
+            className="w-full max-w-[340px] shrink-0 text-left group relative focus:outline-none focus:ring-2 focus:ring-emerald-600 rounded-xl flex"
             title="Kattintson a lakcímkártya nagyításához"
           >
             <div className="w-full flex flex-col">
@@ -558,7 +559,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
         <button
           type="button"
           onClick={() => setInspectedDoc('paper')}
-          className="text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-blue rounded-xl flex"
+          className="w-full sm:max-w-[380px] lg:flex-1 lg:min-w-[270px] lg:max-w-[420px] text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-blue rounded-xl flex"
           title="Kattintson az ügyirat nagyításához"
         >
           <div className="w-full flex flex-col">
@@ -575,6 +576,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
         <div
           role="dialog"
           aria-modal="true"
+          data-clerk-doc-modal="true"
           onClick={() => setInspectedDoc(null)}
           className="fixed inset-0 bg-slate-950/75 z-[68] flex items-center justify-center p-3 sm:p-6 animate-fade-in"
         >
@@ -594,9 +596,11 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
               <span className="font-mono text-[11px] text-blue-100">Ma: {refDateLabel}</span>
             </div>
             <div className="p-4 bg-mo-bg">
-              {inspectedDoc === 'id' && renderIdentityCard(true)}
-              {inspectedDoc === 'address' && task.addressCard && <HungarianAddressCard card={task.addressCard} large={true} />}
-              {inspectedDoc === 'paper' && <CasePaperCard paper={task.casePaper} large={true} />}
+              <div className="w-full max-w-[460px] mx-auto">
+                {inspectedDoc === 'id' && renderIdentityCard(true)}
+                {inspectedDoc === 'address' && task.addressCard && <HungarianAddressCard card={task.addressCard} large={true} />}
+                {inspectedDoc === 'paper' && <CasePaperCard paper={task.casePaper} large={true} />}
+              </div>
             </div>
             <div className="px-4 py-2.5 bg-white border-t border-slate-200 flex justify-end">
               <button

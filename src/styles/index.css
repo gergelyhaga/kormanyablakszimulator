@@ -390,20 +390,7 @@ html.a11y-mode .diploma-watermark { opacity: 0.12 !important; }
 }
 @media (max-width: 767px) {
     .szechenyi-corner.szechenyi-playing {
-        bottom: 3rem;
-        z-index: 35;
-        width: 235px;
-        height: 136px;
-        border-top-left-radius: 136px;
-        padding: 10px 12px;
-    }
-}
-@media (max-width: 640px) {
-    .szechenyi-corner.szechenyi-playing {
-        width: 210px;
-        height: 120px;
-        border-top-left-radius: 120px;
-        padding: 8px 10px;
+        display: none !important;
     }
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }

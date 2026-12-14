@@ -475,7 +475,7 @@ export default function MenuView({
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      Teljes értékű költségvetési és személyzeti gazdálkodás: fokozatosan feloldható ügykörök, különleges K-9xx eljárások, napi miniszteri rendeletek, tisztviselői tulajdonságok és kitüntetések.
+                      Teljes értékű költségvetési és személyzeti gazdálkodás: fokozatosan feloldható ügykörök, különleges K-9xx eljárások, váratlan események, tisztviselői tulajdonságok és kitüntetések.
                     </p>
                   </div>
                 </button>
@@ -534,7 +534,7 @@ export default function MenuView({
                       <span>Ügyintézői Szolgálat (Hivatalnok)</span>
                     </div>
                     <p className="text-[11px] text-slate-500 leading-snug">
-                      Rövid, 08:00–12:00-s pult-minijáték az 1. ablaknál: iratellenőrzés, pecsételés és konfliktuskezelés.
+                      08:00–12:00-s pultos szolgálat az 1. ablaknál: valósághű személyi, jogosítvány, útlevél, feltételes lakcímkártya és egyedi ügylapok ellenőrzése.
                     </p>
                   </button>
                 </div>

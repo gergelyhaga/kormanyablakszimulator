@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AchievementsModal } from './components/AchievementsModal';
+import { AchievementUnlockToast } from './components/AchievementUnlockToast';
 import { AltCoatOfArmsIcon } from './components/BrandIcons';
 import { CareerFinaleModal } from './components/CareerFinaleModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
@@ -74,6 +76,15 @@ function App() {
   const [storyCardModalData, setStoryCardModalData] = useState(null);
   const [kioskInitialView, setKioskInitialView] = useState('home');
   const [dailyEventBannerDismissed, setDailyEventBannerDismissed] = useState(false);
+  const [achievementToastQueue, setAchievementToastQueue] = useState([]);
+  const topAchievementToastKey = achievementToastQueue[0]?.key || null;
+  useEffect(() => {
+    if (!topAchievementToastKey) return;
+    const timer = setTimeout(() => {
+      setAchievementToastQueue(prev => prev.slice(1));
+    }, 6500);
+    return () => clearTimeout(timer);
+  }, [topAchievementToastKey]);
   const [unlockedAchievements, setUnlockedAchievements] = useState(() => {
     try {
       const saved = localStorage.getItem('kormanyablak_achievements_v1');
@@ -244,6 +255,7 @@ function App() {
   a11yModeRef.current = a11yMode;
   escapeStateRef.current = {
     gameState,
+    gameMode,
     systemAlert,
     storyCardModalData,
     tutorialBriefingOpen,
@@ -351,8 +363,31 @@ function App() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key !== 'Escape') return;
       const st = escapeStateRef.current;
+      const targetTag = (e.target?.tagName || '').toLowerCase();
+      const isTyping = targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select' || Boolean(e.target?.isContentEditable);
+      const hasOpenModal = Boolean(
+        st.systemAlert || st.englishModalOpen || st.storyCardModalData || st.tutorialBriefingOpen ||
+        st.ratingTerminalData || st.privacyModalOpen || st.passportModalOpen || st.careerFinaleModalOpen ||
+        st.diplomaModalOpen || st.achievementsModalOpen || st.selectedNewsArticle || st.loginModalOpen ||
+        st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen
+      );
+
+      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === '1' || e.key === '2' || e.key === '3')) {
+        if (st.gameState === 'playing' && !hasOpenModal && !document.querySelector('[data-clerk-doc-modal="true"]')) {
+          const nextSpeed = e.key === '1'
+            ? 0
+            : e.key === '2'
+            ? (st.gameMode === 'clerk' ? 1 : 15)
+            : (st.gameMode === 'clerk' ? 2 : 60);
+          e.preventDefault();
+          actionsRef.current.handleSetSpeed?.(nextSpeed);
+        }
+        return;
+      }
+
+      if (e.key !== 'Escape') return;
+      if (document.querySelector('[data-clerk-doc-modal="true"]')) return;
       if (st.systemAlert) {
         const cb = st.systemAlert.onConfirm;
         setSystemAlert(null);
@@ -375,6 +410,10 @@ function App() {
       if (st.gameMenuOpen) { setGameMenuOpen(false); setInGameGuideOpen(false); return; }
       if (st.mobileGreyMenuOpen) { setMobileGreyMenuOpen(false); return; }
       if (st.gameState === 'kauLogin') { setGameState('menu'); return; }
+      if (st.gameState === 'playing' && !isTyping) {
+        e.preventDefault();
+        actionsRef.current.handleOpenGameMenu?.();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -581,7 +620,33 @@ function App() {
       localStorage.setItem('kormanyablak_achievements_v1', JSON.stringify(next));
     } catch (err) {}
     addNotification(`Új hivatali kitüntetés megszerezve: „${ach.title}”!`, 'success');
+    setAchievementToastQueue(prev => [
+      ...prev,
+      {
+        key: `${ach.id}-${Date.now()}-${Math.random()}`,
+        id: ach.id,
+        title: ach.title,
+        desc: ach.desc,
+        icon: ach.icon
+      }
+    ]);
   };
+
+  const dismissAchievementToast = useCallback(() => {
+    setAchievementToastQueue(prev => prev.slice(1));
+  }, []);
+
+  const openAchievementsFromToast = useCallback(() => {
+    setAchievementToastQueue(prev => prev.slice(1));
+    setPrivacyModalOpen(false);
+    setGameMenuOpen(false);
+    setInGameGuideOpen(false);
+    setSelectedNewsArticle(null);
+    setDiplomaModalOpen(false);
+    setPassportModalOpen(false);
+    setStoryCardModalData(null);
+    setAchievementsModalOpen(true);
+  }, []);
 
   const grantTutorialDiplomaAndAchievement = (stateSnapshot = simStateRef.current) => {
     unlockAchievement('tutorial_graduate');
@@ -973,10 +1038,14 @@ function App() {
     const appointmentChance = isTutorial ? 0.15 : (currentDay === 1 ? 0.08 : 0.18);
     const hasAppointment = forceAppointment || (!isClientMode && Math.random() < appointmentChance);
 
-    const missingDocChance = (isClientMode || isTutorial) ? 0.0 : (currentDay <= 1 ? 0.05 : 0.14);
+    const missingDocChance = (isClientMode || isTutorial)
+      ? 0.0
+      : ((currentDay <= 1 ? 0.05 : 0.14) + (dailyEventId === 'PAPER_SHORTAGE' ? 0.10 : 0));
     const hasMissingDoc = forceMissingDoc || Math.random() < missingDocChance;
 
-    const eventFeeMult = (dailyEventId === 'EXPIRED_DOCS' && category.id === 1) ? 1.15 : 1.0;
+    const eventFeeMult = (dailyEventId === 'EXPIRED_DOCS' && category.id === 1)
+      ? 1.15
+      : (dailyEventId === 'ONLINE_OUTAGE' ? 1.10 : 1.0);
     const baseTimeNeeded = Math.floor(Math.random() * (subCase.maxTime - subCase.minTime + 1)) + subCase.minTime;
     const maxPatience = isClerkMode
       ? (1800 + Math.floor(Math.random() * 900))
@@ -2571,15 +2640,17 @@ function App() {
 
   const handleResolveMissingDoc = (deskId, action) => {
     const assistRepGain = gameMode === 'normal' ? 2 : 3;
+    const assistReward = simStateRef.current.dailyEvent?.id === 'PAPER_SHORTAGE' ? 2500 : 1500;
     setSimState(prev => {
       let moneyDelta = 0;
       let repDelta = 0;
       let servedDelta = 0;
+      const effAssistReward = prev.dailyEvent?.id === 'PAPER_SHORTAGE' ? 2500 : 1500;
 
       const desks = prev.desks.map(d => {
         if (d.id !== deskId || !d.activeCustomer) return d;
         if (action === 'assist') {
-          moneyDelta = 1500;
+          moneyDelta = effAssistReward;
           repDelta = assistRepGain;
           return {
             ...d,
@@ -2611,7 +2682,7 @@ function App() {
     });
 
     if (action === 'assist') {
-      addNotification(`Helyszíni hiánypótlás sikeres (+1 500 Ft illeték, +${assistRepGain}% elégedettség).`, "success");
+      addNotification(`Helyszíni hiánypótlás sikeres (+${assistReward.toLocaleString()} Ft illeték, +${assistRepGain}% elégedettség).`, "success");
     } else {
       addNotification("Ügyfél hiánypótlásra elküldve, ablak felszabadítva (-4% elégedettség).", "info");
     }
@@ -3459,7 +3530,8 @@ function App() {
               const dayScale = 1 + Math.min(0.85, (newState.day - 4) * 0.11);
               baseRate = (0.0014 + activeDesksCount * 0.00175) * dayScale;
             }
-            spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * (officeProfile ? officeProfile.trafficMult : 1.0);
+            const onlineOutageMult = newState.dailyEvent?.id === 'ONLINE_OUTAGE' ? 1.25 : 1.0;
+            spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * (officeProfile ? officeProfile.trafficMult : 1.0) * onlineOutageMult;
           } else if (gameMode === 'clerk') {
             const baseRate = 0.004 + activeDesksCount * 0.0022;
             spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult;
@@ -4344,7 +4416,9 @@ function App() {
     closeCareerFinaleModal: () => {
       stopCeremonyMusic();
       setCareerFinaleModalOpen(false);
-    }
+    },
+    handleSetSpeed,
+    handleOpenGameMenu
   };
 
   const renderCareerFinaleModal = () => (
@@ -4792,7 +4866,7 @@ function App() {
       return (
         <button
           onClick={() => setSzechenyiDismissed(false)}
-          className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 flex items-center gap-1`}
+          className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 items-center gap-1 ${gameState === 'playing' ? 'hidden md:flex' : 'flex'}`}
         >
           <span>SZÉCHENYI 3000</span>
           <i className="fa-solid fa-chevron-up text-[9px]"></i>
@@ -5104,9 +5178,10 @@ function App() {
   }, [gameState, officeRegionFilter, officeSearch]);
 
 
-  if (gameState === 'menu') {
-    return (
-      <MenuView
+  const renderActiveView = () => {
+    if (gameState === 'menu') {
+      return (
+        <MenuView
         achievementsModalOpen={achievementsModalOpen}
         acknowledgePrivacyCb={acknowledgePrivacyCb}
         careerAutosave={careerAutosave}
@@ -5181,6 +5256,13 @@ function App() {
           onClose={closePrivacyModalCb}
           privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
           onMarkRead={acknowledgePrivacyCb}
+        />
+        <AchievementsModal
+          isOpen={achievementsModalOpen}
+          unlockedAchievements={unlockedAchievements}
+          onClose={closeAchievementsModalCb}
+          onOpenDiploma={openDiplomaFromAchievementsCb}
+          onOpenCareerDiploma={openCareerDiplomaFromAchievementsCb}
         />
         {renderSystemAlertModal()}
       </>
@@ -5505,6 +5587,19 @@ function App() {
       tutorialStep={tutorialStep}
       unlockedAchievements={unlockedAchievements}
     />
+    );
+  };
+
+  return (
+    <>
+      {renderActiveView()}
+      <AchievementUnlockToast
+        item={achievementToastQueue[0] || null}
+        queueCount={achievementToastQueue.length}
+        onDismiss={dismissAchievementToast}
+        onOpenAchievements={openAchievementsFromToast}
+      />
+    </>
   );
 }
 

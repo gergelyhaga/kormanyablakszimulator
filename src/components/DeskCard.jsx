@@ -15,7 +15,8 @@ export const DeskCard = memo(({
   onRepairDesk,
   onTrainClerkSpecial,
   highlightMissingDoc = false,
-  progressTransitionMs = 0
+  progressTransitionMs = 0,
+  assistReward = 1500
 }) => {
   const isHired = !!desk.clerk;
   const isDoingOvertime = isClerkOnShift && isOvertimeNow;
@@ -189,7 +190,7 @@ export const DeskCard = memo(({
                     onClick={() => onResolveMissingDoc(desk.id, 'assist')}
                     className="flex-1 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] md:text-[9px] font-bold py-1.5 md:py-1 rounded shadow-sm"
                   >
-                    Segítség (+1500 Ft)
+                    Segítség (+{assistReward.toLocaleString()} Ft)
                   </button>
                   <button
                     onClick={() => onResolveMissingDoc(desk.id, 'reject')}

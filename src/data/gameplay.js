@@ -12,7 +12,7 @@ export const DAILY_EVENTS = [
   {
     id: 'EXPIRED_DOCS',
     title: 'Lejárt okmányok hete',
-    desc: 'Országos okmánycsere-kampány: aznap lényegesen több az Okmányok-ügyfél, de +15% az illeték!',
+    desc: 'Országos okmánycsere-kampány: ma lényegesen több az Okmányok-ügyfél, de +15% az illeték!',
     icon: 'fa-id-card',
     badge: 'bg-blue-50 text-mo-blue border-blue-300'
   },
@@ -36,6 +36,20 @@ export const DAILY_EVENTS = [
     desc: 'Központi frissítés utóhatása: ma 2× gyakoribb a szerverhiba, de az IT Rendszergazda duplán gyorsan elhárítja!',
     icon: 'fa-server',
     badge: 'bg-red-50 text-red-950 border-red-300'
+  },
+  {
+    id: 'ONLINE_OUTAGE',
+    title: 'Ügyfélkapu+ / E-ügyintézés leállás',
+    desc: 'Akadozik az online felület, ezért +25%-kal több állampolgár érkezik személyesen — cserébe ma minden lezárt ügy +10% extra illetéket hoz!',
+    icon: 'fa-globe',
+    badge: 'bg-orange-50 text-orange-950 border-orange-400'
+  },
+  {
+    id: 'PAPER_SHORTAGE',
+    title: 'Nyomtatvány- és tonerhiány',
+    desc: 'Összekeveredtek a formanyomtatványok: gyakoribb a hiányzó melléklet (+10%), de a helyszíni segítség ma +2 500 Ft-ot fizet (+1 000 Ft bónusz)!',
+    icon: 'fa-print',
+    badge: 'bg-teal-50 text-teal-950 border-teal-400'
   }
 ];
 

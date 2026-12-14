@@ -14,7 +14,7 @@ export const TUTORIAL_STEPS = [
     why: "A Hivatali Menü a vezérlőközpont: itt tudja kézzel fájlba (.json) menteni és visszatölteni a haladását, hangot/zenét kapcsolni, nagy kontrasztú akadálymentes nézetre váltani, valamint megnyitni a Kitüntetéseket és az Ikon-segédletet.",
     detail: "A Karrier haladását a böngésző automatikusan is menti, de fontosabb napok után a Menüben bármikor exportálhat biztonsági mentést.",
     whereMobile: "A képernyő legfelső fehér sávjának jobb szélén találja a kék „Menü” (☰) gombot.",
-    whereDesktop: "A jobb felső sarokban, a sebességválasztó mellett találja a „Menü” (☰) gombot.",
+    whereDesktop: "A jobb felső sarokban, a sebességválasztó mellett találja a „Menü” (☰) gombot — PC-n az „Esc” billentyűvel is bármikor megnyithatja vagy bezárhatja!",
     ctaLabel: "Értem, megnyitom a menüt! →",
     buttonPreviews: [
       { variant: 'blue', icon: 'fa-bars', label: 'Menü' }
@@ -35,7 +35,7 @@ export const TUTORIAL_STEPS = [
     why: "Csúcsforgalomban percek alatt feltorlódhat a váróterem. Ha bármikor megnyomja a Szünetet (⏸), az óra megáll, az ügyfelek türelme nem fogy tovább, ön pedig nyugodtan átgondolhatja a következő lépést.",
     detail: "Szünet alatt is megnézheti az ügyintézők tulajdonságait <strong>(mobilon tartsa rajta az ujját!)</strong>, és pontosan átláthatja, melyik ablakban mi történik.",
     whereMobile: "A felső fehér fejléc 2. sorának bal szélén keresse a keretes, villogó „⏸ Szünet” gombot.",
-    whereDesktop: "A felső fehér sávban, a sötétkék digitális óra mellett balra/jobbra látható sebességválasztó bal szélső „⏸ Szünet” gombjára kattintson.",
+    whereDesktop: "A felső fehér sávban, a sötétkék digitális óra mellett balra/jobbra látható sebességválasztó bal szélső „⏸ Szünet” gombjára kattintson (PC-n az „1” billentyűvel is azonnal megállíthatja az időt!).",
     ctaLabel: "Értem, megállítom az időt! →",
     buttonPreviews: [
       { variant: 'pause', icon: 'fa-pause', label: 'Szünet' }
@@ -56,7 +56,7 @@ export const TUTORIAL_STEPS = [
     why: "A játéknak 3 sebessége van: Szünet (⏸), Lassított/Taktikai tempó (▶ 15×) és a normál Fő tempó (⏩ 60×). A 15× lassítás akkor aranyat ér, amikor egyszerre több hiánypótlás vagy vészhelyzet jön, és lassítva szeretne reagálni anélkül, hogy teljesen megállna.",
     detail: "Fontos: a gomb közvetlenül a Szünet (⏸) mellett van! (A jobb szélső ⏩ 60× a gyorsított fő tempó, arra kicsit később váltunk.)",
     whereMobile: "A felső fejléc 2. sorában, közvetlenül a piros Szünet (⏸) mellett középen van a „▶ 15×” gomb.",
-    whereDesktop: "A sebességválasztó dobozban, közvetlenül a ⏸ gomb mellett középen találja a „▶ 15×” gombot.",
+    whereDesktop: "A sebességválasztó dobozban, közvetlenül a ⏸ gomb mellett középen találja a „▶ 15×” gombot (PC-n a „2” billentyűvel válthat 15× tempóra — az 1 / 2 / 3 gombokkal bármikor irányíthatja a sebességet!).",
     ctaLabel: "Értem, elindítom 15×-ös tempóval! →",
     buttonPreviews: [
       { variant: 'blue', icon: 'fa-play', label: '15×' }
@@ -120,7 +120,7 @@ export const TUTORIAL_STEPS = [
     why: "A teljes Kormányablak Szimulátor erre a 60× sebességre van hangolva (1 valós másodperc = 1 játékperc).",
     detail: "A zárás után megnyílik a Nap Végi Irányítópult, ahol a ma megkeresett pénzét új fejlesztésekbe fektetheti be.",
     whereMobile: "A felső fejléc 2. sorában, a ⏸ és ▶ 15× gombok jobb szélén van a világoskék/fehér „⏩ 60×” gomb.",
-    whereDesktop: "A felső sebességválasztó jobb szélén kattintson a dupla nyilas „⏩ 60×” gombra.",
+    whereDesktop: "A felső sebességválasztó jobb szélén kattintson a dupla nyilas „⏩ 60×” gombra — PC-n a „3” billentyűvel is azonnal 60× fő tempóra kapcsolhat!",
     ctaLabel: "Értem, felpörgetem 60×-ra! →",
     buttonPreviews: [
       { variant: 'cyan', icon: 'fa-forward-fast', label: '60×' }

@@ -728,32 +728,32 @@ export default function PlayingView({
 
               {gameMode === 'clerk' ? (
                 <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5 gap-0.5">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Szünet (⏸)">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Szünet (⏸) [Billentyű: 1]">
                     <i className="fa-solid fa-pause"></i>
                   </button>
-                  <button onClick={() => handleSetSpeed(1)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 1 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Lassított műszak (30×)">
+                  <button onClick={() => handleSetSpeed(1)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 1 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Lassított műszak (30×) [Billentyű: 2]">
                     <i className="fa-solid fa-play text-[10px]"></i>
                     <span>30×</span>
                   </button>
-                  <button onClick={() => handleSetSpeed(2)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 2 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Hivatali műszaktempó (60×)">
+                  <button onClick={() => handleSetSpeed(2)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 2 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Hivatali műszaktempó (60×) [Billentyű: 3]">
                     <i className="fa-solid fa-forward-fast text-[10px]"></i>
                     <span>60×</span>
                   </button>
                 </div>
               ) : (
                 <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5 gap-0.5">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs inline-flex items-center ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs inline-flex items-center ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸) [Billentyű: 1]">
                     <i className="fa-solid fa-pause"></i>
                     {tutSpotPause && <span className="ml-1 font-extrabold">Szünet</span>}
                   </button>
-                  <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×)">
+                  <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×) [Billentyű: 2]">
                     <i className="fa-solid fa-play text-[10px]"></i>
                     <span>15×</span>
                   </button>
                   <button
                     onClick={() => handleSetSpeed(60)}
                     className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 60 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotFast ? 'tutorial-spotlight' : ''}`}
-                    title="Hivatali fő tempó (60× — erre hangolva)"
+                    title="Hivatali fő tempó (60× — erre hangolva) [Billentyű: 3]"
                   >
                     <i className="fa-solid fa-forward-fast text-[10px]"></i>
                     <span>60×</span>
@@ -764,7 +764,7 @@ export default function PlayingView({
               <button
                 onClick={handleOpenGameMenu}
                 className={`flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 hover:bg-mo-blue text-slate-700 hover:text-white rounded border border-slate-300 text-xs font-bold transition-colors ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
-                title="Hivatali Menü (Beállítások, Mentés, Súgó, Kilépés)"
+                title="Hivatali Menü (Beállítások, Mentés, Súgó, Kilépés) [Billentyű: Esc]"
               >
                 <i className="fa-solid fa-bars"></i>
                 <span>Menü</span>
@@ -887,20 +887,20 @@ export default function PlayingView({
           </>
         )}
 
-        {/* NAPI MINISZTERI ESEMÉNY SÁV */}
+        {/* NAPI VÁRATLAN ESEMÉNY SÁV */}
         {gameMode === 'normal' && simState.dailyEvent && !dailyEventBannerDismissed && (
           <div className={`px-3 md:px-4 py-1 md:py-1.5 border-b flex items-center justify-between gap-2 text-[10px] md:text-[11px] shrink-0 animate-fade-in ${simState.dailyEvent.badge}`}>
             <div className="flex items-center gap-2 min-w-0">
               <i className={`fa-solid ${simState.dailyEvent.icon} text-xs shrink-0`}></i>
               <div className="min-w-0 leading-snug">
-                <strong className="uppercase mr-1.5">Napi Rendelet — {simState.dailyEvent.title}:</strong>
+                <strong className="uppercase mr-1.5">Váratlan esemény — {simState.dailyEvent.title}:</strong>
                 <span>{simState.dailyEvent.desc}</span>
               </div>
             </div>
             <button
               onClick={() => setDailyEventBannerDismissed(true)}
               className="bg-black/10 hover:bg-black/20 rounded px-1.5 py-0.5 text-xs font-bold shrink-0"
-              title="Napi esemény elrejtése"
+              title="Váratlan esemény elrejtése"
             >
               ✕
             </button>
@@ -1325,6 +1325,7 @@ export default function PlayingView({
                     onTrainClerkSpecial={trainClerkSpecialCb}
                     highlightMissingDoc={gameMode === 'tutorial' && tutorialStep === 4}
                     progressTransitionMs={speed === 0 ? 0 : (gameMode === 'clerk' ? 950 : 333)}
+                    assistReward={simState.dailyEvent?.id === 'PAPER_SHORTAGE' ? 2500 : 1500}
                   />
                 );
               })}
