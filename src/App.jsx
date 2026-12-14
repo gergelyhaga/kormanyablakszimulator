@@ -58,7 +58,6 @@ function App() {
   const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
   const [mobileGreyMenuOpen, setMobileGreyMenuOpen] = useState(false);
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [inGameGuideOpen, setInGameGuideOpen] = useState(false);
   const [ticketModalOpen, setTicketModalOpen] = useState(false);
   const [exitModalOpen, setExitModalOpen] = useState(false);
@@ -188,8 +187,6 @@ function App() {
   });
 
   const [notifications, setNotifications] = useState([]);
-  const [notificationLog, setNotificationLog] = useState([]);
-  const [unreadNotifications, setUnreadNotifications] = useState(0);
 
   const simStateRef = useRef(simState);
   const myActiveTicketRef = useRef(myActiveTicket);
@@ -203,7 +200,6 @@ function App() {
   const citizenVisitCanceledRef = useRef(false);
   const sandboxOverrideRef = useRef('AUTO');
   const sandboxMultRef = useRef(1.0);
-  const notificationsOpenRef = useRef(false);
   const tutorialStepRef = useRef(0);
   const tutorialBriefingShownKeyRef = useRef(null);
   const setupConfigRef = useRef(setupConfig);
@@ -262,15 +258,9 @@ function App() {
     englishModalOpen,
     exitModalOpen,
     ticketModalOpen,
-    notificationsOpen,
     gameMenuOpen,
     mobileGreyMenuOpen
   };
-
-  useEffect(() => {
-    notificationsOpenRef.current = notificationsOpen;
-    if (notificationsOpen) setUnreadNotifications(0);
-  }, [notificationsOpen]);
 
   const computeTutorialEodStep = (st) => {
     if ((st.unlockedCategories || [1]).length < 2) return 7;
@@ -320,13 +310,13 @@ function App() {
     if (!step || !step.showBriefing) return;
     if (step.phase !== gameState) return;
     if (step.day && step.day !== simState.day) return;
-    if (notificationsOpen || gameMenuOpen || inGameGuideOpen || diplomaModalOpen || achievementsModalOpen || exitModalOpen || privacyModalOpen || systemAlert) return;
+    if (gameMenuOpen || inGameGuideOpen || diplomaModalOpen || achievementsModalOpen || exitModalOpen || privacyModalOpen || systemAlert) return;
     const key = `${simState.day}:${step.id}`;
     if (tutorialBriefingShownKeyRef.current !== key) {
       tutorialBriefingShownKeyRef.current = key;
       setTutorialBriefingOpen(true);
     }
-  }, [gameMode, gameState, simState.day, tutorialStep, notificationsOpen, gameMenuOpen, inGameGuideOpen, diplomaModalOpen, achievementsModalOpen, exitModalOpen, privacyModalOpen, systemAlert]);
+  }, [gameMode, gameState, simState.day, tutorialStep, gameMenuOpen, inGameGuideOpen, diplomaModalOpen, achievementsModalOpen, exitModalOpen, privacyModalOpen, systemAlert]);
 
   useEffect(() => {
     setTutorialCollapsed(false);
@@ -341,7 +331,7 @@ function App() {
 
   useEffect(() => {
     if (gameMode !== 'tutorial' || gameState !== 'playing') return;
-    if (tutorialStep === 1 && speed === 0 && !tutorialBriefingOpen && !notificationsOpen && !gameMenuOpen) {
+    if (tutorialStep === 1 && speed === 0 && !tutorialBriefingOpen && !gameMenuOpen) {
       setTutorialStep(2);
     } else if (tutorialStep === 4 && !simState.desks.some(d => d.activeCustomer?.docPending)) {
       setSimState(prev => {
@@ -357,7 +347,7 @@ function App() {
         return { ...prev, desks };
       });
     }
-  }, [gameMode, gameState, tutorialStep, speed, simState.desks, tutorialBriefingOpen, notificationsOpen, gameMenuOpen]);
+  }, [gameMode, gameState, tutorialStep, speed, simState.desks, tutorialBriefingOpen, gameMenuOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -382,7 +372,6 @@ function App() {
       if (st.loginModalOpen) { setLoginModalOpen(false); return; }
       if (st.exitModalOpen) { setExitModalOpen(false); return; }
       if (st.ticketModalOpen) { setTicketModalOpen(false); return; }
-      if (st.notificationsOpen) { setNotificationsOpen(false); return; }
       if (st.gameMenuOpen) { setGameMenuOpen(false); setInGameGuideOpen(false); return; }
       if (st.mobileGreyMenuOpen) { setMobileGreyMenuOpen(false); return; }
       if (st.gameState === 'kauLogin') { setGameState('menu'); return; }
@@ -578,11 +567,7 @@ function App() {
     const id = Date.now() + Math.random();
     const timeStr = formatTime(simStateRef.current.time);
     const entry = { id, msg, type, time: timeStr };
-    setNotificationLog(prev => [entry, ...prev].slice(0, 40));
     setNotifications([entry]);
-    if (!notificationsOpenRef.current) {
-      setUnreadNotifications(prev => prev + 1);
-    }
   };
 
   const unlockAchievement = (id) => {
@@ -1262,8 +1247,6 @@ function App() {
     setEodDesksCollapseTipDismissed(false);
     setEodNoticesCollapsed(false);
     setNotifications([]);
-    setNotificationLog([]);
-    setUnreadNotifications(0);
     addNotification(customToast || `Mentés betöltve! (${cfg.selectedOffice?.name || 'Kormányablak'} — ${s.day}. nap)`, "success");
   };
 
@@ -1576,10 +1559,7 @@ function App() {
       tutorialBriefingShownKeyRef.current = null;
       setMyActiveTicket(null);
       setNotifications([]);
-      setNotificationLog([]);
-      setUnreadNotifications(0);
       setGameMenuOpen(false);
-      setNotificationsOpen(false);
       setSetupConfig(prev => ({ ...prev, openHour: 8, closeHour: 16 }));
       addNotification(
         bookingObj
@@ -1667,10 +1647,7 @@ function App() {
       tutorialBriefingShownKeyRef.current = null;
       setMyActiveTicket(null);
       setNotifications([]);
-      setNotificationLog([]);
-      setUnreadNotifications(0);
       setGameMenuOpen(false);
-      setNotificationsOpen(false);
       addNotification(`${office.name}: Belépett az 1. ablak ügyintézői szolgálatába (08:00–12:00). Hívja be az első állampolgárt!`, "info");
       return;
     }
@@ -1763,10 +1740,7 @@ function App() {
     setEodNoticesCollapsed(false);
     setMyActiveTicket(null);
     setNotifications([]);
-    setNotificationLog([]);
-    setUnreadNotifications(0);
     setGameMenuOpen(false);
-    setNotificationsOpen(false);
     addNotification(
       gameMode === 'sandbox'
         ? `${office.name}: Rendkívüli Hatáskör aktiválva — minden állami ügykör elérhető (${effectiveOpen}:00–${effectiveClose}:00).`
@@ -1807,7 +1781,6 @@ function App() {
     citizenVisitCanceledRef.current = false;
     setExitModalOpen(false);
     setGameMenuOpen(false);
-    setNotificationsOpen(false);
     setInGameGuideOpen(false);
     setMobileGreyMenuOpen(false);
     stopOfficeBgm();
@@ -2379,6 +2352,7 @@ function App() {
       };
 
       if (pTask.step === 'docCheck') {
+        const defectSuffix = pTask.defectReason ? ` (${pTask.defectReason})` : '';
         if (action === pTask.docExpectedAction) {
           if (action === 'reject') {
             const newStreak = nextClerkStats.streak + 1;
@@ -2388,7 +2362,7 @@ function App() {
             finishCase(
               true,
               earned,
-              `Jogos elutasítás (${activeCust.ticket}): lejárt/érvénytelen okmány kiszűrve! (+${earned.toLocaleString()} Ft jutalék${fatigueNote})`,
+              `Jogos elutasítás (${activeCust.ticket}): ${pTask.defectReason || 'lejárt/érvénytelen okmány kiszűrve'}! (+${earned.toLocaleString()} Ft jutalék${fatigueNote})`,
               'success'
             );
           } else {
@@ -2406,9 +2380,9 @@ function App() {
           nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 8);
           let errMsg = `Alaki hiba (${activeCust.ticket})!`;
           if (pTask.docExpectedAction === 'reject') {
-            errMsg = `Alaki hiba (${activeCust.ticket}): érvénytelen vagy lejárt okmányt engedett át! Elutasítás lett volna helyes.`;
+            errMsg = `Alaki hiba (${activeCust.ticket}): érvénytelen vagy lejárt okmányt engedett át${defectSuffix}! Elutasítás lett volna helyes.`;
           } else if (pTask.docExpectedAction === 'assist') {
-            errMsg = `Alaki hiba (${activeCust.ticket}): hiányzó melléklet maradt figyelmen kívül! Hiánypótlás kellett volna.`;
+            errMsg = `Alaki hiba (${activeCust.ticket}): hiányzó melléklet maradt figyelmen kívül${defectSuffix}! Hiánypótlás kellett volna.`;
           } else {
             errMsg = `Indokolatlan akadékoskodás (${activeCust.ticket}): az ügyfél minden irata rendben volt!`;
           }
@@ -2648,13 +2622,7 @@ function App() {
     }
   };
 
-  const handleOpenNotifications = () => {
-    setNotificationsOpen(true);
-    if (gameMode === 'tutorial' && gameState === 'playing' && tutorialStep === 0) {
-      if (speedRef.current === 0) setSpeed(15);
-      setTutorialStep(1);
-    }
-  };
+
 
   const handleOpenGameMenu = () => {
     setGameMenuOpen(true);
@@ -5458,7 +5426,6 @@ function App() {
       handleExportPassportJsonCb={handleExportPassportJsonCb}
       handleManualServerReboot={handleManualServerReboot}
       handleOpenGameMenu={handleOpenGameMenu}
-      handleOpenNotifications={handleOpenNotifications}
       handleResolveCitizenEvent={handleResolveCitizenEvent}
       handleSandboxWaveSelect={handleSandboxWaveSelect}
       handleSaveGameToFile={handleSaveGameToFile}
@@ -5471,9 +5438,7 @@ function App() {
       managerDiploma={managerDiploma}
       mobileControlsOpen={mobileControlsOpen}
       myActiveTicket={myActiveTicket}
-      notificationLog={notificationLog}
       notifications={notifications}
-      notificationsOpen={notificationsOpen}
       openAchievementsFromDiplomaCb={openAchievementsFromDiplomaCb}
       openCareerDiplomaFromAchievementsCb={openCareerDiplomaFromAchievementsCb}
       openCitizenStoryCardCb={openCitizenStoryCardCb}
@@ -5511,9 +5476,6 @@ function App() {
       setInGameGuideOpen={setInGameGuideOpen}
       setMobileControlsOpen={setMobileControlsOpen}
       setMyActiveTicket={setMyActiveTicket}
-      setNotificationLog={setNotificationLog}
-      setNotifications={setNotifications}
-      setNotificationsOpen={setNotificationsOpen}
       setPassportModalOpen={setPassportModalOpen}
       setPrivacyModalOpen={setPrivacyModalOpen}
       setSandboxSpawnMultiplier={setSandboxSpawnMultiplier}
@@ -5542,7 +5504,6 @@ function App() {
       tutorialCollapsed={tutorialCollapsed}
       tutorialStep={tutorialStep}
       unlockedAchievements={unlockedAchievements}
-      unreadNotifications={unreadNotifications}
     />
   );
 }

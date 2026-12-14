@@ -78,7 +78,6 @@ export const ICON_GUIDE_ITEMS = [
   { icon: "fa-people-group", color: "text-amber-600", title: "Forgalmi Hullám Jelző", desc: "Mutatja a váróterem aktuális terhelését (Csendes, Átlagos, Torlódási hullám, vagy Beérkezett a távolsági busz)." },
   { icon: "fa-server", color: "text-mo-blue", title: "KEK KH Központi Szerver", desc: "Zölden online. Ha pirosan villog (HIBA!), kattintson rá a szerver azonnali újraindításához!" },
   { icon: "fa-mug-hot", color: "text-amber-700", title: "Hivatali Kávészünet és Gyakornok", desc: "12 000 Ft-ért 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A 4. naptól a munkanap végén feloldható Hivatali Gyakornok roham esetén magától, mindössze 4 500 Ft-ért főzi le." },
-  { icon: "fa-bell", color: "text-mo-blue", title: "Értesítési Napló", desc: "Minden hivatali esemény, ügyfélpanasz és rendszerüzenet ide kerül, hogy ne takarja ki a munkaterületet." },
   { icon: "fa-bars", color: "text-slate-700", title: "Hivatali Menü", desc: "Innen érhető el a mentés/betöltés (.json), a hang, az akadálymentesített nézet, az ikon-segédlet és a kilépés." },
   { icon: "fa-shield-halved", color: "text-mo-blue", title: "Hivatali Őrszolgálat", desc: "Megvédi a munkaállomásokat a randalírozó, türelmetlen ügyfelek okozta rongálástól." },
   { icon: "fa-stamp", color: "text-amber-700", title: "Hiányzó Melléklet", desc: "Ügyintézés közben megjelenő döntés: segíthet helyben kitölteni (+1 500 Ft és +elégedettség), vagy elküldheti az ügyfelet." },
@@ -344,7 +343,7 @@ export const PORTAL_NEWS = [
         text: "A szimulátor asztali monitoron és okostelefonon is kényelmesen játszható — mobilon tudatosan szétválasztottuk a kattintható gombokat és a szöveges mutatókat.",
         bullets: [
           { icon: "fa-mobile", label: "Telefonos felépítés:", detail: "Mobilon alul fülek váltanak a Kijelző (TV + várakozók), az Ablakok (Pultom) és aktív ügy esetén a Sorszám között; az Eszközök gomb csak akkor jelenik meg, ha valóban van elérhető eszköz." },
-          { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (⏸ Szünet / 15× lassított / 60× fő tempó, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Harang, Menü) látszanak; a kék sávban a nap, pénz, elégedettség, szöveges forgalmi hullám és a várakozók száma szerepel." },
+          { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (⏸ Szünet / 15× lassított / 60× fő tempó, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Menü) látszanak; a friss üzenetek mobilon röviden az alsó sáv felett, PC-n pedig az alsó állapotsorban jelennek meg, a kék sávban pedig a nap, pénz, elégedettség, szöveges forgalmi hullám és a várakozók száma szerepel." },
           { icon: "fa-hand-pointer", label: "Hosszú nyomás (Mobilon):", detail: "Érintőképernyőn tartsa kb. fél másodpercig az ujját bármely tulajdonságon (pl. Gyorsgépelő), ablak-szintjelzőn vagy kék sávbeli mutatón, és sötét információs buborékban jelenik meg a magyarázat." },
           { icon: "fa-floppy-disk", label: "Automatikus mentés és v4 .json csomag:", detail: "Karrier módban automatikus mentés (autosave) védi az állást, a teljes v4 .json export pedig az oklevelet, a 11 kitüntetést és az Útlevelet is menti; a játék sütimentes és akadálymentesített." }
         ],

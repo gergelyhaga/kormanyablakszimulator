@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { AchievementsModal } from '../components/AchievementsModal';
 import { AltCoatOfArmsIcon } from '../components/BrandIcons';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
+import { ClerkDocumentDesk } from '../components/ClerkDocumentDesk';
 import { DeskCard } from '../components/DeskCard';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
@@ -67,7 +69,6 @@ export default function PlayingView({
   handleExportPassportJsonCb,
   handleManualServerReboot,
   handleOpenGameMenu,
-  handleOpenNotifications,
   handleResolveCitizenEvent,
   handleSandboxWaveSelect,
   handleSaveGameToFile,
@@ -80,9 +81,7 @@ export default function PlayingView({
   managerDiploma,
   mobileControlsOpen,
   myActiveTicket,
-  notificationLog,
   notifications,
-  notificationsOpen,
   openAchievementsFromDiplomaCb,
   openCareerDiplomaFromAchievementsCb,
   openCitizenStoryCardCb,
@@ -120,9 +119,6 @@ export default function PlayingView({
   setInGameGuideOpen,
   setMobileControlsOpen,
   setMyActiveTicket,
-  setNotificationLog,
-  setNotifications,
-  setNotificationsOpen,
   setPassportModalOpen,
   setPrivacyModalOpen,
   setSandboxSpawnMultiplier,
@@ -151,10 +147,21 @@ export default function PlayingView({
   tutorialCollapsed,
   tutorialStep,
   unlockedAchievements,
-  unreadNotifications,
 }) {
+  const [mobileToastDismissedId, setMobileToastDismissedId] = useState(null);
+  const latestNoticeId = notifications[0]?.id || null;
+  const latestNoticeType = notifications[0]?.type || 'info';
+
+  useEffect(() => {
+    if (!latestNoticeId) return;
+    setMobileToastDismissedId(null);
+    const delay = latestNoticeType === 'error' ? 5500 : 4500;
+    const timer = setTimeout(() => setMobileToastDismissedId(latestNoticeId), delay);
+    return () => clearTimeout(timer);
+  }, [latestNoticeId, latestNoticeType]);
+
   const isTutorialPlaying = gameMode === 'tutorial';
-  const tutSpotLog = isTutorialPlaying && tutorialStep === 0;
+  const tutSpotMenu = isTutorialPlaying && tutorialStep === 0;
   const tutSpotPause = isTutorialPlaying && tutorialStep === 1;
   const tutSpotPlay = isTutorialPlaying && tutorialStep === 2;
   const tutSpotCoffee = isTutorialPlaying && tutorialStep === 3;
@@ -211,57 +218,7 @@ export default function PlayingView({
         onSwitchMobileTicketTab={switchMobileTicketTabCb}
       />
 
-      {/* ÉRTESÍTÉSI NAPLÓ MODAL */}
-      {notificationsOpen && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
-          <div className="modal-panel bg-white border-t-4 border-mo-blue rounded w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
-              <div className="flex items-center gap-2.5">
-                <i className="fa-solid fa-bell text-mo-cyan"></i>
-                <div>
-                  <h3 className="text-sm font-extrabold uppercase tracking-wide">Hivatali Értesítési Napló</h3>
-                  <p className="text-[10px] text-blue-100">Legutóbbi {notificationLog.length} esemény időrendben</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                {notificationLog.length > 0 && (
-                  <button
-                    onClick={() => { setNotificationLog([]); setNotifications([]); }}
-                    className="text-[10px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded font-bold"
-                  >
-                    Ürítés
-                  </button>
-                )}
-                <button onClick={() => setNotificationsOpen(false)} className="w-7 h-7 rounded hover:bg-white/10 flex items-center justify-center text-white">
-                  <i className="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-            </div>
 
-            <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-mo-bg scrollbar-thin">
-              {notificationLog.length === 0 ? (
-                <div className="py-10 text-center text-xs text-slate-500 italic">
-                  Még nem érkezett hivatali értesítés ezen a munkanapon.
-                </div>
-              ) : (
-                notificationLog.map(n => (
-                  <div key={n.id} className={`p-2.5 rounded border-l-4 bg-white border border-slate-200 shadow-sm flex items-start gap-2.5 ${
-                    n.type === 'error' ? 'border-l-red-600' : n.type === 'success' ? 'border-l-emerald-600' : 'border-l-mo-blue'
-                  }`}>
-                    <i className={`fa-solid mt-0.5 text-sm ${
-                      n.type === 'error' ? 'fa-triangle-exclamation text-red-600' : n.type === 'success' ? 'fa-circle-check text-emerald-600' : 'fa-circle-info text-mo-blue'
-                    }`}></i>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs font-semibold text-slate-800 leading-snug">{n.msg}</div>
-                      <div className="text-[10px] font-mono text-slate-400 mt-0.5">{n.time}</div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* HIVATALI MENÜ MODAL */}
       {gameMenuOpen && (
@@ -450,7 +407,7 @@ export default function PlayingView({
         {/* FELSŐ PORTÁL FEJLÉC */}
         <header className="bg-white border-b-2 border-mo-blue px-2.5 md:px-5 py-1.5 md:py-2 flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-1.5 md:gap-2 shrink-0 shadow-sm z-20">
 
-          {/* 1. SOR: Hivatal neve + Mobil Óra/Harang/Menü */}
+          {/* 1. SOR: Hivatal neve + Mobil Óra/Menü */}
           <div className="flex items-center justify-between gap-2 w-full md:w-auto">
             <div className="flex items-center gap-2 min-w-0 pr-1 md:pr-2 md:border-r border-slate-200">
               <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-red-50 border border-red-200 flex items-center justify-center shrink-0">
@@ -479,21 +436,8 @@ export default function PlayingView({
                 <span>{formatTime(simState.time)}</span>
               </span>
               <button
-                onClick={handleOpenNotifications}
-                className={`relative px-2 py-1 bg-white hover:bg-blue-50 text-mo-blue rounded-lg border-2 border-mo-blue/40 shadow-sm text-xs active:translate-y-[1px] ${tutSpotLog ? 'tutorial-spotlight' : ''}`}
-                title="Értesítési napló: Kattintson az üzenetek megnyitásához"
-                aria-label="Értesítési napló"
-              >
-                <i className="fa-solid fa-bell"></i>
-                {unreadNotifications > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[9px] font-extrabold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center a11y-invert">
-                    {unreadNotifications > 9 ? '9+' : unreadNotifications}
-                  </span>
-                )}
-              </button>
-              <button
                 onClick={handleOpenGameMenu}
-                className={`px-2.5 py-1 bg-mo-blue hover:bg-mo-blue-dark text-white rounded-lg border border-mo-blue-dark shadow-sm text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] a11y-invert ${tutSpotLog ? 'tutorial-spotlight' : ''}`}
+                className={`px-2.5 py-1 bg-mo-blue hover:bg-mo-blue-dark text-white rounded-lg border border-mo-blue-dark shadow-sm text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] a11y-invert ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
                 title="Hivatali Menü: Beállítások, Mentés, Súgó és Kilépés"
               >
                 <i className="fa-solid fa-bars"></i>
@@ -818,21 +762,8 @@ export default function PlayingView({
               )}
 
               <button
-                onClick={handleOpenNotifications}
-                className={`relative flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 hover:bg-blue-50 text-mo-blue rounded border border-slate-300 text-xs font-bold transition-colors ${tutSpotLog ? 'tutorial-spotlight' : ''}`}
-                title="Értesítési napló megnyitása"
-              >
-                <i className="fa-solid fa-bell"></i>
-                {unreadNotifications > 0 && (
-                  <span className="bg-red-600 text-white text-[10px] font-extrabold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center a11y-invert">
-                    {unreadNotifications > 9 ? '9+' : unreadNotifications}
-                  </span>
-                )}
-              </button>
-
-              <button
                 onClick={handleOpenGameMenu}
-                className={`flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 hover:bg-mo-blue text-slate-700 hover:text-white rounded border border-slate-300 text-xs font-bold transition-colors ${tutSpotLog ? 'tutorial-spotlight' : ''}`}
+                className={`flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 hover:bg-mo-blue text-slate-700 hover:text-white rounded border border-slate-300 text-xs font-bold transition-colors ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
                 title="Hivatali Menü (Beállítások, Mentés, Súgó, Kilépés)"
               >
                 <i className="fa-solid fa-bars"></i>
@@ -1287,29 +1218,7 @@ export default function PlayingView({
 
                       {pTask.step === 'docCheck' && (
                         <div className="space-y-2.5">
-                          <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold text-slate-700">
-                            <span>
-                              <i className="fa-solid fa-folder-open text-mo-blue mr-1.5"></i>
-                              Ellenőrizze figyelmesen az adatokat és érvényességeket, majd döntsön:
-                            </span>
-                            <span className="text-[10px] font-mono bg-slate-100 border border-slate-300 px-2 py-0.5 rounded text-slate-700">
-                              Hivatali dátum: {CLERK_REF_DATE_LABEL}
-                            </span>
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            {pTask.docs.map((doc, dIdx) => (
-                              <div
-                                key={dIdx}
-                                className="p-2.5 rounded border border-slate-300 bg-slate-50 text-slate-900 text-[11px] flex flex-col justify-between gap-1"
-                              >
-                                <span className="font-extrabold leading-snug text-mo-blue">{doc.label}</span>
-                                <div className="space-y-0.5 text-[10px] text-slate-700">
-                                  <div className="font-mono">{doc.line1}</div>
-                                  <div className="font-semibold">{doc.line2}</div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
+                          <ClerkDocumentDesk task={pTask} refDateLabel={CLERK_REF_DATE_LABEL} />
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
                             <button
                               onClick={() => handleClerkAction('approve')}
@@ -1603,6 +1512,49 @@ export default function PlayingView({
           )}
         </main>
 
+        {/* MOBIL ÉLŐ ÉRTESÍTÉS (TOAST) */}
+        {notifications[0] && mobileToastDismissedId !== notifications[0].id && (
+          <div className="md:hidden fixed bottom-[calc(3.4rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-[45] pointer-events-none flex justify-center">
+            <div
+              role="status"
+              aria-live="polite"
+              onClick={() => setMobileToastDismissedId(notifications[0].id)}
+              className={`pointer-events-auto w-full max-w-md bg-white border border-slate-300 border-l-4 rounded-lg shadow-lg px-3 py-2 flex items-center gap-2.5 animate-fade-in cursor-pointer ${
+                notifications[0].type === 'error'
+                  ? 'border-l-red-600'
+                  : notifications[0].type === 'success'
+                    ? 'border-l-emerald-600'
+                    : 'border-l-mo-blue'
+              }`}
+            >
+              <i
+                className={`fa-solid text-sm shrink-0 ${
+                  notifications[0].type === 'error'
+                    ? 'fa-triangle-exclamation text-red-600'
+                    : notifications[0].type === 'success'
+                      ? 'fa-circle-check text-emerald-600'
+                      : 'fa-circle-info text-mo-blue'
+                }`}
+              ></i>
+              <div className="min-w-0 flex-1 text-[11px] leading-snug text-slate-800 line-clamp-2">
+                <strong className="font-mono text-[10px] text-slate-400 mr-1.5">[{notifications[0].time}]</strong>
+                <span className="font-semibold">{notifications[0].msg}</span>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setMobileToastDismissedId(notifications[0].id);
+                }}
+                aria-label="Értesítés bezárása"
+                className="w-6 h-6 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0"
+              >
+                <i className="fa-solid fa-xmark text-xs"></i>
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* MOBIL ALSÓ NAVIGÁCIÓS SÁV */}
         <div className="md:hidden fixed bottom-0 left-0 right-0 min-h-[3rem] pb-[env(safe-area-inset-bottom)] bg-white border-t border-slate-300 shadow-[0_-2px_10px_rgba(0,0,0,0.08)] flex z-40">
           <button onClick={() => setActiveTab('display')} className={`flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'display' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
@@ -1642,11 +1594,7 @@ export default function PlayingView({
 
         {/* ASZTALI ALSÓ ÁLLAPOTSOR */}
         <footer className="hidden md:flex bg-white border-t border-slate-300 px-5 py-2 justify-between items-center text-xs shrink-0 z-20 gap-4">
-          <button
-            onClick={handleOpenNotifications}
-            className={`text-slate-600 hover:text-mo-blue flex items-center gap-2 min-w-0 text-left truncate ${tutSpotLog ? 'tutorial-spotlight rounded px-1.5 py-0.5' : ''}`}
-            title="Kattintson a teljes értesítési napló megnyitásához"
-          >
+          <div className="text-slate-600 flex items-center gap-2 min-w-0 text-left truncate">
             <span className={`w-2 h-2 rounded-full shrink-0 ${notifications[0]?.type === 'error' ? 'bg-red-600' : notifications[0]?.type === 'success' ? 'bg-emerald-600' : 'bg-mo-blue'}`}></span>
             <span className="truncate">
               {notifications[0] ? (
@@ -1660,7 +1608,7 @@ export default function PlayingView({
                 </>
               )}
             </span>
-          </button>
+          </div>
           {(gameMode === 'customer' || gameMode === 'sandbox') && (
             <div className="flex items-center gap-2 mr-48 shrink-0">
               {gameMode === 'customer' && (

@@ -1,5 +1,17 @@
 import { CATEGORIES } from '../data/categories';
-import { CLERK_CONFLICT_QUOTES, CLERK_CUSTOMER_NAMES } from '../data/clerkMode';
+import {
+  CLERK_ADDRESS_CITIES,
+  CLERK_AUTHORITIES,
+  CLERK_BIRTHPLACES,
+  CLERK_CASE_SPECS,
+  CLERK_CONFLICT_QUOTES,
+  CLERK_FEMALE_GIVEN_NAMES,
+  CLERK_LICENSE_CATEGORIES,
+  CLERK_MALE_GIVEN_NAMES,
+  CLERK_PASSPORT_MONTHS,
+  CLERK_STREET_NAMES,
+  CLERK_SURNAMES
+} from '../data/clerkMode';
 import { CLERK_NAME_POOL, CLERK_TRAITS } from '../data/gameplay';
 import { OFFICE_CAREER_TIERS } from '../data/offices';
 
@@ -32,8 +44,208 @@ export const generateClerkProfile = (usedNames = []) => {
   return { name, traitId, dailyServed: 0 };
 };
 
+const pickFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const randInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+const randDigits = (len) => Array.from({ length: len }, () => randInt(0, 9)).join('');
+const pickLetters = (len) => {
+  const alpha = 'ABCDEFGHJKLMNPRSTUVWXYZ';
+  return Array.from({ length: len }, () => alpha[randInt(0, alpha.length - 1)]).join('');
+};
+
+const stripAccentsAscii = (str) => String(str || '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toUpperCase()
+  .replace(/[^A-Z0-9 ]/g, '');
+
+const calcMrzCheckDigit = (str) => {
+  const weights = [7, 3, 1];
+  let sum = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    let v = 0;
+    if (ch >= '0' && ch <= '9') v = ch.charCodeAt(0) - 48;
+    else if (ch >= 'A' && ch <= 'Z') v = ch.charCodeAt(0) - 55;
+    sum += v * weights[i % 3];
+  }
+  return String(sum % 10);
+};
+
+const buildPassportMrz = (surname, givenName, docNumber, dobObj, sexChar, expObj) => {
+  const cleanSur = stripAccentsAscii(surname).replace(/\s+/g, '<');
+  const cleanGiv = stripAccentsAscii(givenName).replace(/\s+/g, '<');
+  const rawLine1 = `P<HUN${cleanSur}<<${cleanGiv}`;
+  const mrzLine1 = rawLine1.slice(0, 44).padEnd(44, '<');
+
+  const doc9 = docNumber.slice(0, 9).padEnd(9, '<');
+  const cd1 = calcMrzCheckDigit(doc9);
+  const dob6 = `${String(dobObj.year).slice(-2)}${String(dobObj.month).padStart(2, '0')}${String(dobObj.day).padStart(2, '0')}`;
+  const cd2 = calcMrzCheckDigit(dob6);
+  const exp6 = `${String(expObj.year).slice(-2)}${String(expObj.month).padStart(2, '0')}${String(expObj.day).padStart(2, '0')}`;
+  const cd3 = calcMrzCheckDigit(exp6);
+  const filler14 = '<<<<<<<<<<<<<<';
+  const cdOptional = '0';
+  const cdComposite = calcMrzCheckDigit(`${doc9}${cd1}${dob6}${cd2}${exp6}${cd3}${filler14}${cdOptional}`);
+  const mrzLine2 = `${doc9}${cd1}HUN${dob6}${cd2}${sexChar}${exp6}${cd3}${filler14}${cdOptional}${cdComposite}`;
+  return { mrzLine1, mrzLine2 };
+};
+
+const formatDateForDoc = (kind, d) => {
+  const dd = String(d.day).padStart(2, '0');
+  const mm = String(d.month).padStart(2, '0');
+  if (kind === 'id_card') return `${dd} ${mm} ${d.year}`;
+  if (kind === 'driver_license') return `${d.year}.${mm}.${dd}.`;
+  const monLabel = CLERK_PASSPORT_MONTHS[(d.month - 1) % 12];
+  return `${dd} ${monLabel} ${String(d.year).slice(-2)}`;
+};
+
+const buildIdentityObject = (kind, person, opts = {}) => {
+  const expObj = opts.expired
+    ? pickFrom([
+        { year: 2023, month: 8, day: 21 },
+        { year: 2024, month: 11, day: 2 },
+        { year: 2025, month: 3, day: 18 },
+        { year: 2026, month: 4, day: 9 }
+      ])
+    : pickFrom([
+        { year: 2028, month: 6, day: 30 },
+        { year: 2029, month: 9, day: 22 },
+        { year: 2030, month: 3, day: 11 },
+        { year: 2031, month: 5, day: 14 },
+        { year: 2032, month: 10, day: 18 }
+      ]);
+
+  const issueObj = {
+    year: Math.max(2016, expObj.year - (kind === 'id_card' ? 6 : 10)),
+    month: expObj.month,
+    day: expObj.day
+  };
+
+  const docNumber = kind === 'id_card'
+    ? `${randDigits(6)}${pickLetters(2)}`
+    : kind === 'driver_license'
+    ? `${pickLetters(2)}${randDigits(6)}`
+    : `B${pickFrom(['D', 'P', 'G', 'K'])}${randDigits(7)}`;
+
+  const kindLabel = kind === 'id_card'
+    ? 'Személyazonosító igazolvány'
+    : kind === 'driver_license'
+    ? 'Vezetői engedély'
+    : 'Útlevél';
+
+  const holderName = opts.overrideName || person.fullName;
+  const parts = holderName.split(' ');
+  const surname = parts[0] || person.surname;
+  const givenName = parts.slice(1).join(' ') || person.givenName;
+  const birthName = opts.overrideName ? `${surname} ${givenName}` : person.birthName;
+
+  const { mrzLine1, mrzLine2 } = buildPassportMrz(
+    surname,
+    givenName,
+    docNumber,
+    person.dobObj,
+    person.sex,
+    expObj
+  );
+
+  return {
+    kind,
+    kindLabel,
+    holderName,
+    surname,
+    givenName,
+    birthName,
+    sexLabel: person.sex === 'F' ? 'N / F' : 'F / M',
+    dobDisplay: formatDateForDoc(kind, person.dobObj),
+    issueDisplay: formatDateForDoc(kind, issueObj),
+    expiryDisplay: formatDateForDoc(kind, expObj),
+    expiryCompareLabel: `${expObj.year}. ${String(expObj.month).padStart(2, '0')}. ${String(expObj.day).padStart(2, '0')}.`,
+    docNumber,
+    can: randDigits(6),
+    authority: pickFrom(CLERK_AUTHORITIES.slice(0, 2)),
+    birthPlace: person.birthPlace,
+    categories: opts.categories || pickFrom(CLERK_LICENSE_CATEGORIES),
+    signatureName: `${surname} ${givenName}`,
+    portraitSeed: person.portraitSeed,
+    mrzLine1,
+    mrzLine2
+  };
+};
+
+const DEFAULT_CLERK_CASE_SPEC = {
+  requiresAddressCard: false,
+  formCode: 'KOZ-UGY-00',
+  paperTitle: 'Kormányablak Általános Ügyfélszolgálati Adatlap',
+  issuerLine: 'Járási Hivatal • Általános Iktató',
+  buildFields: (c) => [
+    { label: 'Iktatási szám', value: `JH-2026/${c.randDigits(5)}` },
+    { label: 'Kérelem típusa', value: 'Egyedi hatósági beadvány' },
+    { label: 'Befizetett illeték', value: 'Igazolás mellékelve' }
+  ],
+  validStamp: { label: 'Kérelmező aláírása', value: 'Saját kezűleg aláírva' },
+  missingDefect: {
+    fieldLabel: 'Kérelmező aláírása',
+    missingValue: '— (hiányzik az ügyfél aláírása)',
+    reason: 'Az ügyiratról hiányzik a kérelmező aláírása!'
+  }
+};
+
+const makeRandomPerson = (excludeFullName = null) => {
+  let surname, givenName, fullName;
+  do {
+    const isFemale = Math.random() < 0.5;
+    surname = pickFrom(CLERK_SURNAMES);
+    givenName = pickFrom(isFemale ? CLERK_FEMALE_GIVEN_NAMES : CLERK_MALE_GIVEN_NAMES);
+    const hasSecond = Math.random() < 0.22;
+    if (hasSecond) {
+      const extra = pickFrom(isFemale ? CLERK_FEMALE_GIVEN_NAMES : CLERK_MALE_GIVEN_NAMES);
+      if (extra !== givenName) givenName = `${givenName} ${extra}`;
+    }
+    fullName = `${surname} ${givenName}`;
+    var sex = isFemale ? 'F' : 'M';
+  } while (excludeFullName && fullName === excludeFullName);
+
+  const dobObj = {
+    year: randInt(1958, 2006),
+    month: randInt(1, 12),
+    day: randInt(1, 28)
+  };
+  const birthPlace = pickFrom(CLERK_BIRTHPLACES);
+  const cityA = pickFrom(CLERK_ADDRESS_CITIES);
+  const cityB = pickFrom(CLERK_ADDRESS_CITIES);
+  const address = `${cityA.zip} ${cityA.city}, ${pickFrom(CLERK_STREET_NAMES)} ${randInt(2, 94)}.`;
+  const altAddress = `${cityB.zip} ${cityB.city}, ${pickFrom(CLERK_STREET_NAMES)} ${randInt(2, 94)}.`;
+  const birthSurname = (sex === 'F' && Math.random() < 0.25) ? pickFrom(CLERK_SURNAMES) : surname;
+  const hairTones = ['#1e293b', '#451a03', '#78350f', '#64748b', '#52525b'];
+  const skinTones = ['#e2e8f0', '#d4d4d8', '#cbd5e1'];
+  const shirtTones = ['#334155', '#475569', '#1e293b', '#3f3f46'];
+
+  return {
+    sex,
+    surname,
+    givenName,
+    fullName,
+    birthName: `${birthSurname} ${givenName}`,
+    dobObj,
+    birthPlace,
+    address,
+    altAddress,
+    portraitSeed: {
+      sex,
+      hairStyle: randInt(0, 5),
+      hairTone: pickFrom(hairTones),
+      skinTone: pickFrom(skinTones),
+      glasses: Math.random() < 0.28,
+      facialHair: sex === 'M' && Math.random() < 0.35,
+      shirtTone: pickFrom(shirtTones)
+    }
+  };
+};
+
 export const buildClerkTask = (customer) => {
-  const citizenName = CLERK_CUSTOMER_NAMES[Math.floor(Math.random() * CLERK_CUSTOMER_NAMES.length)];
+  const person = makeRandomPerson();
+  const otherPerson = makeRandomPerson(person.fullName);
+  const citizenName = person.fullName;
   const correctCategoryId = customer.categoryId || 1;
   const correctCat = CATEGORIES.find(c => c.id === correctCategoryId) || CATEGORIES[0];
   const distractorCats = CATEGORIES.filter(c => c.id !== correctCat.id);
@@ -60,7 +272,11 @@ export const buildClerkTask = (customer) => {
     return {
       citizenName,
       step: 'conflict',
-      docs: [],
+      idDoc: null,
+      addressCard: null,
+      casePaper: null,
+      requiresAddressCard: false,
+      defectReason: '',
       docExpectedAction: null,
       expectedAction,
       quote: quotes[Math.floor(Math.random() * quotes.length)],
@@ -70,60 +286,79 @@ export const buildClerkTask = (customer) => {
     };
   }
 
-  const validDates = ['2028. 05. 14.', '2029. 09. 22.', '2030. 03. 11.', '2027. 11. 30.'];
-  const expiredDates = ['2024. 11. 02.', '2025. 03. 18.', '2026. 04. 09.', '2023. 08. 21.'];
-  const pickValidDate = () => validDates[Math.floor(Math.random() * validDates.length)];
-  const pickExpiredDate = () => expiredDates[Math.floor(Math.random() * expiredDates.length)];
+  const caseName = customer.type?.name || '';
+  const caseSpec = CLERK_CASE_SPECS[caseName] || DEFAULT_CLERK_CASE_SPEC;
+  const allowedIds = caseSpec.allowedIdTypes || ['id_card', 'driver_license', 'passport'];
+  const idType = pickFrom(allowedIds);
 
   const roll = Math.random();
   let docExpectedAction = 'approve';
-  const docs = [
-    {
-      label: 'Személyazonosító igazolvány',
-      line1: `Érvényesség: ${pickValidDate()}`,
-      line2: 'Okmányállapot: Aktív, hitelesített chip'
-    },
-    {
-      label: 'Lakcímigazoló kártya',
-      line1: `Kiállítás dátuma: 2022. 06. 15.`,
-      line2: 'Bejelentett lakcím: Aktív, ép plasztik'
-    },
-    {
-      label: `${correctCat.name} formanyomtatvány`,
-      line1: 'Típus: Beadványi alapcsomag',
-      line2: 'Melléklet: Aláírva, hitelesítve'
-    }
-  ];
+  if (roll < 0.24) docExpectedAction = 'reject';
+  else if (roll < 0.48 || customer.hasMissingDoc) docExpectedAction = 'assist';
 
-  if (roll < 0.22) {
-    docExpectedAction = 'reject';
-    const badIdx = Math.random() < 0.65 ? 0 : 1;
-    if (badIdx === 0) {
-      docs[0] = {
-        label: docs[0].label,
-        line1: `Érvényesség: ${pickExpiredDate()}`,
-        line2: 'Okmányállapot: Hatályát vesztett plasztik'
-      };
+  let idDoc = buildIdentityObject(idType, person, { expired: false });
+  let addressCard = caseSpec.requiresAddressCard
+    ? {
+        holderName: person.fullName,
+        address: person.address,
+        docNo: `${randDigits(6)}${pickLetters(2)}`,
+        issueDate: `${randInt(2019, 2025)}. ${String(randInt(1, 12)).padStart(2, '0')}. ${String(randInt(1, 28)).padStart(2, '0')}.`,
+        statusText: 'Aktív állandó lakóhely'
+      }
+    : null;
+
+  const paperCtx = {
+    address: person.address,
+    altAddress: person.altAddress,
+    otherPersonName: otherPerson.fullName,
+    pick: pickFrom,
+    randDigits,
+    pickLetters
+  };
+
+  let casePaper = {
+    formCode: caseSpec.formCode,
+    paperTitle: caseSpec.paperTitle,
+    issuerLine: caseSpec.issuerLine,
+    applicantName: person.fullName,
+    fields: caseSpec.buildFields(paperCtx),
+    stampRow: { ...caseSpec.validStamp }
+  };
+
+  let defectReason = '';
+
+  if (docExpectedAction === 'reject') {
+    const defectRoll = Math.random();
+    if (defectRoll < 0.55) {
+      idDoc = buildIdentityObject(idType, person, { expired: true });
+      defectReason = `A bemutatott ${idDoc.kindLabel.toLowerCase()} lejárt (${idDoc.expiryCompareLabel})!`;
+    } else if (defectRoll < 0.80 || !addressCard) {
+      idDoc = buildIdentityObject(idType, person, { expired: false, overrideName: otherPerson.fullName });
+      defectReason = `Személyazonossági néveltérés: a bemutatott okmány ${otherPerson.fullName} nevére szól, nem ${person.fullName} nevére!`;
+    } else if (Math.random() < 0.5) {
+      addressCard.statusText = 'ÉRVÉNYTELENÍTETT (fiktivált lakcím)';
+      defectReason = 'A bemutatott lakcímkártya érvénytelenített / fiktivált státuszú!';
     } else {
-      docs[1] = {
-        label: docs[1].label,
-        line1: `Bejelentés dátuma: ${pickExpiredDate()}`,
-        line2: 'Állapot: Sérült / érvénytelenített kártya'
-      };
+      addressCard.holderName = otherPerson.fullName;
+      defectReason = `A lakcímkártya más személy (${otherPerson.fullName}) nevére van kiállítva!`;
     }
-  } else if (roll < 0.46 || customer.hasMissingDoc) {
-    docExpectedAction = 'assist';
-    docs[2] = {
-      label: `${correctCat.name} formanyomtatvány`,
-      line1: 'Típus: Beadványi alapcsomag',
-      line2: 'Melléklet: Hiányzó aláírás / csatolmány'
+  } else if (docExpectedAction === 'assist') {
+    const missingSpec = caseSpec.missingDefect || DEFAULT_CLERK_CASE_SPEC.missingDefect;
+    casePaper.stampRow = {
+      label: missingSpec.fieldLabel,
+      value: missingSpec.missingValue
     };
+    defectReason = missingSpec.reason;
   }
 
   return {
     citizenName,
     step: 'docCheck',
-    docs,
+    idDoc,
+    addressCard,
+    casePaper,
+    requiresAddressCard: !!caseSpec.requiresAddressCard,
+    defectReason,
     docExpectedAction,
     expectedAction: null,
     quote: '',

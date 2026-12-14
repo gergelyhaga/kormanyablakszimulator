@@ -141,7 +141,7 @@ export const OktatasiTutorialPanel = memo(({
             </div>
             <div className="flex flex-wrap gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] font-bold">
               {[
-                'Napló & Menü',
+                'Hivatali Menü',
                 'Szünet & 15× Lassított tempó',
                 'Presszókávé (+40%)',
                 'Hiánypótlás',
@@ -331,8 +331,6 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
 
   const getPreviewClass = (variant) => {
     switch (variant) {
-      case 'bell':
-        return 'bg-white text-mo-blue border-2 border-mo-blue/50';
       case 'blue':
         return 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert';
       case 'pause':

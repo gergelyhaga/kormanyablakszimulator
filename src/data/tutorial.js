@@ -1,26 +1,25 @@
 export const TUTORIAL_STEPS = [
   {
-    id: 'open_log',
+    id: 'open_menu',
     phase: 'playing',
     day: 1,
     lessonNum: 1,
     totalLessons: 11,
     showBriefing: true,
-    target: 'log_or_menu',
-    title: "1. GYAKORLAT — ÉRTESÍTÉSI NAPLÓ ÉS HIVATALI MENÜ",
+    target: 'menu',
+    title: "1. GYAKORLAT — HIVATALI MENÜ ÉS BEÁLLÍTÁSOK",
     welcomeIntro: "Két rövid gyakorló műszakon (13:00–14:00) át végigpróbálja egy valódi Kormányablak irányításának minden gombját. Semmit sem tud elrontani — minden lépésnél megmutatjuk, mit miért csinál és hol találja a megfelelő gombot!",
-    shortTask: "Nyissa meg a jobb felső sarokban a Csengő (🔔) vagy a Menü (☰) gombot!",
-    task: "Nyissa meg az Értesítési naplót (🔔) vagy a Hivatali Menüt (☰)!",
-    why: "Itt látja visszamenőleg, ha egy ügyfél mérgesen távozott, randalírozott vagy leállt a szerver — és a Menüben mentheti le fájlba (.json) az eredményeit.",
-    detail: "A Karrier haladását a böngésző automatikusan is menti, de a Menüben exportálhat teljes mentést, kapcsolhat hangot/zenét, nagy kontrasztú akadálymentes nézetet és Ikon-segédletet.",
-    whereMobile: "A képernyő legfelső fehér sávjának jobb szélén találja a harang (🔔) ikont és mellette a kék „Menü” gombot.",
-    whereDesktop: "A jobb felső sarokban, a sebességválasztó mellett találja a kék harang (🔔) és a „Menü” (☰) gombot.",
-    ctaLabel: "Értem, megnyitom a naplót / menüt! →",
+    shortTask: "Nyissa meg a jobb felső sarokban a kék „Menü” (☰) gombot!",
+    task: "Nyissa meg a Hivatali Menüt (☰) a jobb felső sarokban!",
+    why: "A Hivatali Menü a vezérlőközpont: itt tudja kézzel fájlba (.json) menteni és visszatölteni a haladását, hangot/zenét kapcsolni, nagy kontrasztú akadálymentes nézetre váltani, valamint megnyitni a Kitüntetéseket és az Ikon-segédletet.",
+    detail: "A Karrier haladását a böngésző automatikusan is menti, de fontosabb napok után a Menüben bármikor exportálhat biztonsági mentést.",
+    whereMobile: "A képernyő legfelső fehér sávjának jobb szélén találja a kék „Menü” (☰) gombot.",
+    whereDesktop: "A jobb felső sarokban, a sebességválasztó mellett találja a „Menü” (☰) gombot.",
+    ctaLabel: "Értem, megnyitom a menüt! →",
     buttonPreviews: [
-      { variant: 'bell', icon: 'fa-bell', label: 'Értesítések' },
       { variant: 'blue', icon: 'fa-bars', label: 'Menü' }
     ],
-    waitingLabel: "Kattintson a villogó 🔔 vagy Menü gombra"
+    waitingLabel: "Kattintson a villogó Menü (☰) gombra"
   },
   {
     id: 'pause_sim',
@@ -209,7 +208,7 @@ export const TUTORIAL_STEPS = [
     shortTask: "Vegyen fel 1 fő Őrt vagy IT-st a „Hivatali Háttérszolgálat” zöld „+ Felvesz” gombjával!",
     task: "Vegyen fel legalább 1 fő Hivatali Őrt vagy IT Rendszergazdát a zöld „+ Felvesz” gombbal!",
     why: "A hivatalban két állandó veszély leselkedik önre:\n• Hivatali Őrség (22 000 Ft/nap): magától megfékezi a randalírozó ügyfeleket, hogy ne törjék össze a drága pult-terminálokat.\n• IT Rendszergazda (26 000 Ft/nap): ha lefagy a központi KEK KH szerver, automatikusan újraindítja ön helyett.",
-    detail: "Most bármelyikből elég 1 főt felvenni (bőven van fedezet). A 2. napon élőben is látni fogja a szerverhibát!",
+    detail: "Most bármelyikből elég 1 főt felvenni (bőven van fedezet). <strong>Bennfentes hivatali tipp:</strong> a valódi karrierben <strong>1-nél több biztonsági őrnek</strong> nincs értelme (a második már csak a fikusz mellett kávézna és focieredményeket elemezne napi 22 000 Ft-ért, mert 1 őr is minden randalírozót megfékez), és <strong>3-nál több informatikus</strong> sem hoz gyorsulást (a 4. rendszergazda már csak a routert bámulná és passziánszozna, mert 3 főnél elérik a villámgyors újraindítás fizikai határát!). A 2. napon élőben is látni fogja a szerverhibát!",
     whereMobile: "A „Tovább” gomb megmutatja a dobozt — nyomja meg az egyik villogó zöld „+ Felvesz” gombot!",
     whereDesktop: "A bal oldali oszlop közepén, a „Hivatali Háttérszolgálat” dobozban kattintson az egyik zöld „+ Felvesz” gombra.",
     ctaLabel: "Értem, felveszek háttérembert! ↓",
