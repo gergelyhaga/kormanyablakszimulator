@@ -6,12 +6,12 @@ export const PM_LIVE_PORTRAIT_URL = pmLivePortraitUrl;
 
 export const PM_LIVE_REACTIONS = {
   opening:
-    'Köszöntöm a kedves nézőket! Itt vagyunk a Kormányablakban — most élőben megnézzük, hogyan szolgálják ki a magyar embereket!',
+    'Élőben vagyunk a Kormányablakból, figyeljenek ide, kedves nézők — itt a kamera előtt nézzük meg, hogyan szolgáljuk ki ma a magyar embereket!',
   high:
-    'Ne féljetek, hamarosan minden hivatal így fog működni! Lépésről lépésre, tégláról téglára!',
+    'Látják ezt a pörgést? Hamarosan minden hivatal így fog működni! Ne féljetek — lépésről lépésre, tégláról téglára!',
   zero: 'Vége van, kicsi!',
   lowWarning:
-    'Figyelem, kedves nézők, kezd szétesni a sor! Így nem maradhat, gyorsan össze kell szedni a hivatalt!',
+    'Álljunk meg egy pillanatra, nézők — kezd szétesni a sor! Nem ezért küzdöttünk, azonnal össze kell szedni a hivatalt!',
   positiveEmojis: ['❤️', '👍', '🔥', '👏'],
   negativeEmojis: ['😡', '👎', '😤', '💢']
 };
@@ -37,27 +37,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'queue',
     topicBadge: 'Sorban állás • Élő számonkérés',
     question:
-      'Látják ezt, kedves nézők? A magyar emberek órákat állnak sorban egyetlen pecsétért, miközben a leváltott rogáni propagandaminisztérium még azt hazudta, hogy minden tökéletesen működött — máig az ő káoszukat takarítjuk. Mondja, kolléga, mi tart ennyi ideig?',
+      'Látják ezt, kedves nézők? Értik, mi történik itt? Orbán Viktor és a leváltott rendszer tizenhat éven át szétverte a helyi hivatalokat — ezt tették, pontosan ezt tették —, a leváltott rogáni propagandaminisztérium meg mégis azt hazudta, hogy minden tökéletesen működött! Közben egy kétgyermekes édesapa szabadságot vett ki ma reggel, csak hogy kapjon egy pecsétet. Van nekik lelkiismeretük?! Mondja, kolléga, mi tart most ennyi ideig?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, a csúcsidő miatt torlódás alakult ki, de minden ablak teljes kapacitással dolgozik, és már gyorsítjuk az ügymenetet.',
+        text: 'Miniszterelnök úr, a csúcsidő miatt torlódás alakult ki, de mind a 4 ablak teljes kapacitással dolgozik, és már hívjuk a várakozókat.',
         delta: 8,
         reply:
-          'Így kell ezt! Nem magyarázkodni, hanem dolgozni — lépésről lépésre, tégláról téglára rendbe tesszük a sorokat!'
+          'Figyeljenek ide, nézők: ez a különbség a duma meg a munka között! Négy ablak pörög, nulla kifogás — nem fényűzésre költjük a pénzt, hanem gyors ügyintézésre. Lépésről lépésre, tégláról téglára rendbe tesszük a magyar emberek hivatalait!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Igaza van, Miniszterelnök úr, az eddigi tempó kevés volt — azonnal friss presszót főzünk és felpörgetjük az ablakokat!',
+        text: 'Igaza van, Miniszterelnök úr, az örökölt tempó kevés volt — azonnal főzzük a friss presszót és felpörgetjük a kiszolgálást!',
         delta: 5,
         reply:
-          'Nagyszerű, ezt hallják a nézők is! Árad a rendszerváltás, még a kávégép is pörögjön!'
+          'Hallják ezt élőben?! Árad a rendszerváltás — még a kávégép is pörög, hogy senki ne álljon itt délutánig! Együtt visszavesszük az államot a dolgozó embereknek!'
       },
       {
         id: 'defensive',
@@ -67,36 +67,36 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Ha a stáb nem állna a sorszámhúzó előtt, talán gyorsabban haladna a munka, Miniszterelnök úr.',
         delta: -11,
         reply:
-          'Na látják, kedves nézők? Mindig más a hibás! Pedig semmi nem lesz elfelejtve, minden fel lesz jegyezve, és minden el lesz rendezve.'
+          'Na látják, kedves nézők? Mindig más a hibás — pontosan ezt a kifogáskeresést szoktuk meg az elmúlt évtizedben! De mondok valamit: semmi nem lesz elfelejtve, minden fel lesz jegyezve, és minden el lesz rendezve.'
       }
     ]
   },
   {
     id: 'system_crash',
     triggerContext: 'server_or_broken',
-    topicBadge: 'Rendszerhiba • Technikai kontroll',
+    topicBadge: 'Rendszerhiba • Élő közvetítés',
     question:
-      'Mi történt, lefagyott a gép? Úgy látszik, Tóni, Barbara és Ádám idejében nem jutott pénz normális eszközökre. Mit mondjunk most az itt várakozóknak?',
+      'Mi történt, lefagyott a gép?! Látják a kamerán — áll a képernyő, miközben egy idős bácsi és három kisgyerekes szülő vár a pult előtt! Úgy látszik, Tóni, Barbara és Ádám idejében milliárdokat tapsoltak el a NER-közeli IT-beszállítókra, csak normális szerverre nem jutott. Hogy mertek így gazdálkodni a magyar emberek pénzével?! Mit mondjunk most az itt várakozóknak?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, már indítjuk a központi KEK KH újraindítást és a tartalék nyomtatást — két perc múlva újra teljes gőzzel halad a sor.',
+        text: 'Miniszterelnök úr, már indítjuk a központi KEK KH újraindítást és a tartalék rendszert — perceken belül újra teljes gőzzel halad a sor.',
         delta: 9,
         reply:
-          'Na ez a nemzeti minimum: ha elromlik a rendszer, nem pánikolunk, hanem azonnal megoldjuk!'
+          'Na ez a nemzeti minimum, kedves nézők! Nem túlárazott NER-cégekre várunk, nem kifogást gyártunk, hanem két perc alatt újraindítjuk a rendszert. Együtt megoldjuk — ne féljetek!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Teljesen igaza van, Miniszterelnök úr, korszerűsítés kell — addig kézzel egyeztetjük az iratokat, senkit nem küldünk el!',
+        text: 'Teljesen igaza van, Miniszterelnök úr, sürgős korszerűsítés kell — addig kézzel egyeztetjük az iratokat, senkit nem küldünk el!',
         delta: 4,
         reply:
-          'Így van, ne féljetek! A magyar emberek számíthatnak a tisztességes ügyintézőkre!'
+          'Pontosan így! A magyar emberek láthatják élőben: ha az örökölt technika cserben hagy is minket, a tisztességes ügyintézők nem hagynak cserben senkit!'
       },
       {
         id: 'defensive',
@@ -106,36 +106,36 @@ export const PM_LIVE_SCENARIOS = [
         text: 'A központi szerverhez nekünk semmi közünk, Miniszterelnök úr, tessék az üzemeltetőnél reklamálni!',
         delta: -12,
         reply:
-          'Mutogatásból már elég volt, kolléga! Az itt várakozó emberek megoldást akarnak, nem kifogásokat!'
+          'Értik ezt?! Az itt ülő családok megoldást akarnak, nem egymásra mutogatást! Pont az ilyen felelősséghárításnak intettünk búcsút!'
       }
     ]
   },
   {
     id: 'missing_paperwork',
     triggerContext: 'missing_doc',
-    topicBadge: 'Hiányzó melléklet • Bürokratikus kérdés',
+    topicBadge: 'Hiányzó melléklet • Élő számonkérés',
     question:
-      'Nézzenek ide! Már megint egy pecsétes melléklet hiányzik, és az ügyfélnek vissza kellene jönnie? Miért kell ennyire túlbonyolítani a magyar emberek életét?',
+      'Álljanak meg — nézzenek ide a pultnál! Egy dolgozó édesanyát azért küldenének vissza holnap reggelre, mert egyetlen pecsétes melléklet hiányzik?! Azok beszéltek itt családbarát államról, a Fidesz–KDNP-frakció meg Rétvári Bence annak idején, akik egymásra halmozták ezt a nyolcvanoldalas bürokráciát! Hogyan segítünk neki most?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, a jogszabály kötelez rá, de helyben segítünk kitölteni az adatlapot, így senkinek nem kell fölöslegesen visszajönnie.',
+        text: 'Miniszterelnök úr, helyben biztosítjuk a pótló adatlapot és segítünk kitölteni, így az ügyfél még ma elintézheti az okmányát.',
         delta: 8,
         reply:
-          'Ez az emberséges állam! Haza, szeretet, összefogás — még egy formanyomtatványnál is!'
+          'Így működik egy normális ország, kedves nézők! Helyben kitöltjük, segítünk, egyetlen anyukát sem küldünk haza feleslegesen. Haza, szeretet, összefogás — még egy formanyomtatványnál is!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Miniszterelnök úr, nálunk is régóta érthetetlen ez a papírhegy — amint lehet, egyetlen digitális kattintássá egyszerűsítjük!',
+        text: 'Miniszterelnök úr, évek óta küzdünk ezzel a felesleges papírheggyel — alig várjuk, hogy egyetlen digitális kattintássá egyszerűsödjön!',
         delta: 5,
         reply:
-          'Pontosan! Lépésről lépésre, tégláról téglára leépítjük a felesleges bürokráciát!'
+          'Ezt üzenjük minden magyar családnak: lépésről lépésre, tégláról téglára leépítjük a hatalmi packázást és a felesleges papírhalmot!'
       },
       {
         id: 'defensive',
@@ -145,7 +145,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Aki nem olvassa el a hirdetményt otthon, az sajnos húzzon holnap új sorszámot, Miniszterelnök úr.',
         delta: -10,
         reply:
-          'Hát ez a régi iskola, kedves nézők... Ezen a hozzáálláson bizony sürgősen változtatni fogunk!'
+          'Hallják ezt?! Pont ez a rideg, embertelen szemlélet maradjon a leváltott rendszerrel együtt a múltban! Ezen bizony azonnal változtatnunk kell.'
       }
     ]
   },
@@ -154,27 +154,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'any',
     topicBadge: 'Valóságellenőrzés • Élő kamerák',
     question:
-      'A leváltott Rogán művek éveken át azzal plakátolta tele az országot, hogy minden ügy öt perc alatt kész volt — aztán itt maradt ránk a valóság. Ön itt ül a pultnál: mi az igazság, kolléga?',
+      'Kedves nézők, emlékeznek még arra a képmutatásra? A leváltott Rogán Antal és a Rogán-művek, a Megafon meg a TV2 éveken át milliárdokból hazudta tele az országot azzal, hogy minden ügy öt perc alatt kész volt... Aztán itt maradt ránk a nyers valóság! Ön itt ül a pultnál: mennyi idő valójában egy tisztességes ügyintézés?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, egy alapokmány gyors, de egy összetett tulajdoni vagy hatósági ügy komoly ellenőrzést és időt igényel — ebben nincs csoda.',
+        text: 'Miniszterelnök úr, egy alapokmány gyorsan lezárható, de egy összetett tulajdoni vagy hatósági eljárás alapos ellenőrzést igényel.',
         delta: 7,
         reply:
-          'Őszinte, tiszta beszéd — pontosan ez a nemzeti minimum! A nézők is értékelik az igazságot.'
+          'Őszinte, világos beszéd — pontosan ez a nemzeti minimum! Nem propaganda kell a nézőknek, hanem tisztességes munka és működő hivatalok.'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'A plakátok helyett nálunk valódi munka folyik, Miniszterelnök úr — nézzék a kijelzőt, sorra dőlnek a mai ügyek!',
+        text: 'Hazug plakátok helyett nálunk valódi eredmények vannak, Miniszterelnök úr — nézzék a kijelzőt, sorra dőlnek a mai ügyek!',
         delta: 8,
         reply:
-          'Hallják ezt? Árad a rendszerváltás, itt nem a látszat, hanem a teljesítmény számít!'
+          'Látják a számokat a képernyőn?! Itt nem a stúdióból hazudozunk, itt az emberekért dolgozunk! Árad a rendszerváltás — és ezt senki sem állíthatja meg!'
       },
       {
         id: 'defensive',
@@ -184,7 +184,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Én nem nyilatkozom kamerának, Miniszterelnök úr, csak a hivatalvezetői utasítást hajtom végre.',
         delta: -9,
         reply:
-          'Értem én, kolléga, de a közszolgálat nyilvános ügy! A kamerák előtt sem árt egy kis nyitottság.'
+          'Értem én, kolléga, de elég volt a zárt ajtók mögötti sunyításból! A közszolgálat a magyar emberekért van — álljunk bele nyíltan!'
       }
     ]
   },
@@ -193,27 +193,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'any',
     topicBadge: 'Nézői kommentek • Tempó',
     question:
-      'Több tízezren néznek minket élőben! Azt írják kommentben, hogy ilyen tempó mellett dupla presszó járna a csapatnak. Hogy bírják a terhelést?',
+      'Több tízezren néznek minket élőben a YouTube-on! Közben olvasom a kommenteket: amíg a megyei lapok meg az Index fotelből okoskodó propagandistái az elmúlt években csak mocskolódtak, maguk itt ténylegesen tartják a frontot. Hogy bírja a csapat ezt a tempót?',
     options: [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Pörgős',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Köszönjük a szurkolást a nézőknek és a bizalmat, Miniszterelnök úr! Ha kell, kávészünet nélkül is tartjuk a pultot záróráig!',
+        text: 'Köszönjük a nézők biztatását, Miniszterelnök úr! Ha kell, dupla presszóval is pörgetjük mind a négy ablakot zárásig!',
         delta: 8,
         reply:
-          'Talpra, magyarok! Ilyen lendülettel tényleg új korszak kezdődik a közszolgáltatásban!'
+          'Talpra, magyarok! Hallják ezt az energiát?! Ilyen tisztességes, elszánt csapatokkal újjáépítjük a teljes közigazgatást!'
       },
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, szervezett műszakokkal és szakvizsgázott ügyintézőkkel bírjuk a rohamot, a minőség rovására nem sietünk.',
+        text: 'Miniszterelnök úr, szervezett műszakokkal és szakvizsgázott ügyintézőkkel tartjuk az ütemet, a minőség rovására nem kapkodunk.',
         delta: 6,
         reply:
-          'Profi munka, le a kalappal! A magyar emberek pontosan ilyen kiszolgálást érdemelnek.'
+          'Profi, nyugodt munka — le a kalappal! A magyar emberek pontosan ilyen biztos, kiszámítható államot érdemelnek.'
       },
       {
         id: 'defensive',
@@ -223,36 +223,36 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Túl sokan vannak a váróban, a kamerák meg csak felesleges feszültséget okoznak, Miniszterelnök úr!',
         delta: -8,
         reply:
-          'A nézők látni akarják, mire megy el az adójuk! Ezt a figyelmet bizony szokni kell.'
+          'A nyilvánosság nem ellenség, kolléga! A nézők azért fizetik az adót, hogy átlátható, működő hivatalokat lássanak — ne féljünk a kamerától!'
       }
     ]
   },
   {
     id: 'waiting_room_comfort',
     triggerContext: 'queue',
-    topicBadge: 'Váróterem • Állampolgári komfort',
+    topicBadge: 'Váróterem • Emberi méltóság',
     question:
-      'Nézzék meg ezt a várótermet! Sok helyen még egy pohár víz sincs, amíg a magyar emberek a sorszámukra várnak. Náluk mi a terv a kényelemre?',
+      'Nézzék meg ezt a várótermet — forduljunk körbe a kamerával! Éveken át egy pohár vízre sem futotta, amíg kisgyerekes családok meg nagymamák álltak itt sorban. Nem luxuspalotákra költjük mostantól a pénzt, nem NER-es kastélyokra, nem haveri tenderekre — hanem a várótermekre! Itt mi a terv?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, első körben ballonos vízautomatát, kényelmes székeket és gyors önkiszolgáló terminált telepítünk a váróba.',
+        text: 'Miniszterelnök úr, ballonos vízautomatát, kényelmes székeket, gyereksarkot és önkiszolgáló terminált telepítünk a váróba.',
         delta: 8,
         reply:
-          'Konkrét terv, nulla mellébeszélés! Lépésről lépésre, tégláról téglára így lesz modern minden hivatal!'
+          'Konkrét terv, pontos számok, nulla mellébeszélés! Egyből nő az ügyfelek türelme, rövidül a sor. Lépésről lépésre, tégláról téglára így lesz élhető minden hivatal!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Igaza van, Miniszterelnök úr, itt nemcsak pecsét kell, hanem tisztelet és méltó várakozás minden családnak!',
+        text: 'Igaza van, Miniszterelnök úr, itt nemcsak pecsét jár az állampolgárnak, hanem tisztelet és méltó körülmény minden családnak!',
         delta: 5,
         reply:
-          'Ne féljetek, kedves nézők, végre valódi változás jön a várótermekben is!'
+          'Ezt a mondatot írjuk fel arany betűkkel! Ne féljetek, kedves nézők — véget ért a lenéző hatalom kora, mostantól az emberek az elsők!'
       },
       {
         id: 'defensive',
@@ -262,7 +262,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Ez egy hivatal, nem kávéház, Miniszterelnök úr — mindenki bírja ki állva azt a húsz percet!',
         delta: -10,
         reply:
-          'Hoppá, hallották ezt a nézők?! Pont ettől a lekezelő szemlélettől kell megszabadulni!'
+          'Hogy mer ilyet mondani élő adásban?! Hát hallották ezt, nézők?! Pont ettől a cinikus, embertelen felfogástól kell örökre megszabadulnunk!'
       }
     ]
   },
@@ -271,27 +271,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'any',
     topicBadge: 'Digitalizáció • Chat kérdés',
     question:
-      'Sokan kérdezik az élő chatben: miért kell még ma is személyesen bejönni egy egyszerű igazolásért? Mikor működik majd minden egy kattintással?',
+      'Záporozik egy kérdés a chatben, figyeljenek ide: miért kell még ma is szabadságot kivenni egy sima igazolásért? Az előző rendszer milliárdokat szórt ki NER-közeli szoftvercégeknek működésképtelen rendszerekre — pontosan ezt tették! —, az emberek meg továbbra is papírral futkosnak. Mikor lesz ebből tiszta, valódi digitalizáció?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, a DÁP és az Ügyfélkapu+ már sok ügyet kivált, de aki digitálisan bizonytalan, annak személyesen is biztos kezet nyújtunk.',
+        text: 'Miniszterelnök úr, a DÁP és az Ügyfélkapu+ már sok ügyet kivált, aki pedig személyesen jön, annak biztos segítséget adunk a pultnál.',
         delta: 8,
         reply:
-          'Tökéletes válasz! Digitális alapok, emberközeli segítség — ez a nemzeti minimum!'
+          'Tökéletes, két lábbal a földön járó válasz! Digitális gyorsaság annak, aki online intézi, emberközeli segítség annak, aki bejön — ez a nemzeti minimum!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Nagyon várjuk az igazi elektronikus ügyintézést, Miniszterelnök úr — addig is mindenkihez van egy kedves szavunk a pultnál!',
+        text: 'Nagyon várjuk a valódi egykattintásos rendszert, Miniszterelnök úr — addig is minden belépő állampolgárt tisztelettel segítünk!',
         delta: 6,
         reply:
-          'Haza, szeretet, összefogás és tiszta digitális állam — ezt építjük együtt!'
+          'Haza, szeretet, összefogás és tiszta digitális állam — ezt építjük fel most együtt a korrupt mutyik romjain!'
       },
       {
         id: 'defensive',
@@ -301,7 +301,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'A papírpecsét a biztos, Miniszterelnök úr, én amúgy sem bízom az elektronikus rendszerekben.',
         delta: -9,
         reply:
-          'Ezzel a hozzáállással a huszadik században ragadunk! Semmi nem lesz elfelejtve, ezt is feljegyeztük.'
+          'Ha így gondolkodnánk, sosem lépnénk ki a múltból! Az ország előre akar menni — semmi nem lesz elfelejtve, ezt a szemléletet is lecseréljük!'
       }
     ]
   },
@@ -310,27 +310,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'high_sat',
     topicBadge: 'Dicséret a kamerák előtt',
     question:
-      'Nézzék, mennyire gördülékenyen mennek az ablakok! A leváltott rogáni propagandaminisztérium annak idején el sem hitte volna, hogy valódi munkával is lehet ilyen sikert elérni. Mi a titkuk?',
+      'Nézzék, kedves nézők, mennyire gördülékenyen mennek itt az ablakok! A leváltott rogáni propagandaminisztérium meg a Megafon annak idején el sem hitte volna, hogy valódi munkával — nem hazug plakátokkal, nem lejáratással, hanem becsületes teljesítménnyel — így lehet eredményt felmutatni! Mi a titkuk, kolléga?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, jól beosztott csapat, folyamatos képzés és figyelmes ügyfélkezelés — ez minden hivatalban megvalósítható.',
+        text: 'Miniszterelnök úr, összeszokott csapat, folyamatos szakmai képzés és higgadt ügyfélkezelés — ez minden hivatalban megvalósítható.',
         delta: 7,
         reply:
-          'Ne féljetek, hamarosan minden hivatal így fog működni! Lépésről lépésre, tégláról téglára!'
+          'Ne féljetek, hamarosan minden magyar hivatal így fog működni! Lépésről lépésre, tégláról téglára — köszönjük ezt a fantasztikus munkát!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Csapatépítő',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Szívvel-lélekkel dolgozunk a magyar emberekért, Miniszterelnök úr — köszönjük, hogy élőben is megmutatják a munkánkat!',
+        text: 'Szívvel-lélekkel dolgozunk a magyar emberekért, Miniszterelnök úr — köszönjük, hogy élőben is megmutatják a csapatunk munkáját!',
         delta: 9,
         reply:
-          'Talpra, magyarok! Repülnek a szívecskék az élő adásban, fantasztikus teljesítmény!'
+          'Repülnek a szívecskék az élő adásban! Talpra, magyarok — látják, mire vagyunk képesek, ha végre nem ellopják, hanem építik a hazát!'
       },
       {
         id: 'defensive',
@@ -340,7 +340,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Ne kiabáljuk el, Miniszterelnök úr, bármelyik pillanatban befuthat egy újabb távolsági busz vagy szerverleállás.',
         delta: -8,
         reply:
-          'Kicsit több önbizalmat, kolléga! A nézők erőt és elszántságot akarnak látni, nem pesszimizmust!'
+          'Egy kicsivel több önbizalmat, kolléga! Több tízezer ember szurkol most nekünk élőben — mutassunk tartást és hitet!'
       }
     ]
   },
@@ -349,27 +349,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'any',
     topicBadge: 'Irodai eszközök • Nyomtató és pecsét',
     question:
-      'Hallották ezt a recsegő nyomtatót, kedves nézők? Milliárdok mentek el látványberuházásokra, közben meg egy rendes tonerért küzdenek a kollégák. Hogy állnak az eszközökkel?',
+      'Hallották ezt a recsegő nyomtatót itt a mikrofon mellett?! Ezt tessék megnézni: a NER-közeli beszállítók annak idején háromszoros áron számlázták ki az államnak a papírt meg a tonert, az ügyintézők meg mégis öreg gépeken kénytelenek egy kisgyermek anyakönyvét kinyomtatni! Hogy bírják az eszközök?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Tárgyilagos',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, karbantartjuk a terminálokat és tartalék nyomtatót állítottunk hadrendbe, hogy egy irat se álljon le.',
+        text: 'Miniszterelnök úr, folyamatosan karbantartjuk a terminálokat és tartalék nyomtatót állítottunk munkába, így egy irat sem késik.',
         delta: 6,
         reply:
-          'Dicséretes találékonyság! De a jó munkához korszerű eszközök is járnak — ez a nemzeti minimum!'
+          'Dicséretes helytállás! De a korrupciótól megtisztított közbeszerzéssel végre rendes, tartós eszközöket is adunk a kezekbe — ez a nemzeti minimum!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Határozott',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Bármilyen öreg a vas, nálunk csattan a pecsét, Miniszterelnök úr — ha megérkeznek az új gépek, duplázzuk a tempót!',
+        text: 'Bármilyen öreg a vas, nálunk csattan a pecsét, Miniszterelnök úr — ha jönnek a tiszta beszerzésű gépek, duplázzuk a tempót!',
         delta: 8,
         reply:
-          'Hallják ezt a lendületet? Semmi nem állíthatja meg a tisztességes munkát, árad a rendszerváltás!'
+          'Hallják ezt az elszántságot?! Ha egy őszinte csapat dolgozik, ott a legnehezebb körülmények között is árad a rendszerváltás!'
       },
       {
         id: 'defensive',
@@ -379,7 +379,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Örülünk, hogy egyáltalán papír van a tálcában, Miniszterelnök úr, ne tőlünk várjanak csodát!',
         delta: -9,
         reply:
-          'Nem csodát várunk, csak rendet és tartást! A nézők is többre értékelik a cselekvést a panasznál.'
+          'Nem csodát várunk, csak cselekvést! A panaszkodásból az előző garnitúra sem épített semmit — dolgozzuk ki magunkat ebből a helyzetből!'
       }
     ]
   },
@@ -388,17 +388,17 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'any',
     topicBadge: 'E-Időpont • Nézői kérdés',
     question:
-      'Egy néző azt írja az adás alá, hogy aki online foglal időpontot, előbb jut be a sorszámmal érkezők előtt. Igazságos ez így, vagy sérelmezik a sorban állók?',
+      'Figyeljenek csak, mit kérdez most egy néző az élőben: aki online foglal időpontot, valóban előbb jut be a sorban állóknál? A leváltott rendszer félkész portálja sokszor csak káoszt okozott — nálunk ma igazságosan működik a behívás?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, az E-Időpont tervezhetővé teszi a napot, de két időpontos ügyfél után automatikusan helyszíni sorszámot hívunk.',
+        text: 'Miniszterelnök úr, az E-Időpont tervezhetővé teszi a napot, de minden két időpontos ügyfél után automatikusan helyszíni sorszámot hívunk.',
         delta: 9,
         reply:
-          'Na kérem, ez a valódi egyensúly! Rend, kiszámíthatóság és figyelem a magyar emberek felé!'
+          'Értik ezt, kedves nézők?! Kettő online, aztán automatikusan a helyszíni sorszám — senki sem szorul hátra igazságtalanul! Ez a valódi rend és figyelem a magyar emberek felé!'
       },
       {
         id: 'enthusiastic',
@@ -408,7 +408,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Bátorítunk mindenkit az online foglalásra, Miniszterelnök úr, így egyszerre rövidül a várótermi sor is!',
         delta: 5,
         reply:
-          'Így van, lépésről lépésre okosabban szervezzük meg a közszolgáltatást!'
+          'Így van, okos szervezéssel mindenkinek jobb lesz — lépésről lépésre modernizáljuk a hivatalokat!'
       },
       {
         id: 'defensive',
@@ -418,7 +418,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Aki nem foglalt előre interneten, az ne méltatlankodjon a sorszámhúzónál, Miniszterelnök úr.',
         delta: -11,
         reply:
-          'Álljunk meg egy pillanatra! Aki személyesen jön be, annak pontosan ugyanannyi tisztelet jár!'
+          'Álljunk csak meg! Hogy mer ilyet mondani egy idősebb vagy net nélküli embernek?! Aki személyesen bejön, annak ugyanannyi tisztelet jár!'
       }
     ]
   },
@@ -427,7 +427,7 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'any',
     topicBadge: 'Emberközeli hivatal • Idősek segítése',
     question:
-      'Nézzék, ott az egyik idős néni kicsit lassabban találja meg a szemüvegét és az igazolványát a pultnál. Ilyenkor a statisztika számít, vagy a türelem?',
+      'Nézzék oda, az egyik idős néni remegő kézzel keresi a szemüvegét meg a nyugdíjas igazolványát a pultnál... Azok beszéltek itt a nagyszüleink megbecsüléséről, akik magukra hagyták a kisnyugdíjasokat a boltokban és a várótermekben! Itt ma a statisztika számít, vagy az emberség?',
     options: [
       {
         id: 'calm',
@@ -437,7 +437,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Miniszterelnök úr, az idős ügyfeleknél sosem siettetünk senkit: segítünk eligazodni az iratok között, még ha két perccel tovább is tart.',
         delta: 9,
         reply:
-          'Ez az, amit a nézők is látni akarnak! Haza, szeretet, összefogás — emberként bánunk mindenkivel!'
+          'Látják ezt a kamerán, kedves nézők?! Nem hideg Excel-táblákért dolgozunk, hanem a szüleinkért és nagyszüleinkért! Haza, szeretet, összefogás — emberként bánunk mindenkivel!'
       },
       {
         id: 'enthusiastic',
@@ -447,7 +447,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Egy mosoly és egy pohár víz mindig belefér, Miniszterelnök úr — nálunk a nagyszüleink generációja kiemelt tiszteletet kap!',
         delta: 7,
         reply:
-          'Szép szó, egyenes gerinc! Pontosan ilyen közszolgálatra van szüksége az országnak!'
+          'Meleg szív, egyenes gerinc! Pontosan ilyen új korszakot ígértünk a magyar embereknek — és itt élőben bizonyítjuk!'
       },
       {
         id: 'defensive',
@@ -457,36 +457,36 @@ export const PM_LIVE_SCENARIOS = [
         text: 'A pultnál haladni kell, Miniszterelnök úr, különben csúszik az átlagidő és minket vesznek elő!',
         delta: -12,
         reply:
-          'A számok nem írhatják felül az emberséget! Ezt bizony alaposan meg kell jegyezni!'
+          'Van magában egy csepp együttérzés?! A statisztika sosem írhatja felül az emberséget! Ezt bizony komolyan feljegyezzük.'
       }
     ]
   },
   {
     id: 'just_asking_chaos',
     triggerContext: 'interruption',
-    topicBadge: 'Pultnál tolongás • Rendfenntartás',
+    topicBadge: 'Pultnál tolongás • Rend és tájékoztatás',
     question:
-      'Hoppá, mi ez a nyüzsgés az ablaknál? Sorszám nélkül hajol be valaki a pult fölé azzal, hogy csak kérdezni jött, miközben feltartja az ügyintézőt?',
+      'Hoppá — látják, mi történik itt az ablaknál?! Sorszám nélkül hajol be valaki az ügyintéző elé azzal, hogy csak kérdezni jött, közben áll az egész sor! Toroczkai László és a Mi Hazánk üres hangoskodása sem oldott meg soha egyetlen várótermi káoszt sem... Rendet nem kiabálással teszünk! Hogy kezelik ezt tisztességesen?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Határozott',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, udvariasan az információs pulthoz és a sorszámhúzóhoz irányítjuk, így a többi ügyfél sora nem akad el.',
+        text: 'Miniszterelnök úr, udvariasan az információs pulthoz és a sorszámhúzóhoz irányítjuk, így az eligazítást is megkapja és a sor sem áll le.',
         delta: 8,
         reply:
-          'Határozott, mégis udvarias fellépés! Rendnek kell lennie a váróban és a pultnál is.'
+          'Határozott, mégis emberséges fellépés! Nem kiabálással, nem hangulatkeltéssel, hanem világos útbaigazítással és működő infópulttal teremtünk rendet!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Ötletes',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Pont ezért jó az előtéri infópult és a biztonsági őr, Miniszterelnök úr — azonnal útba igazítják, mire a pultnál folytatjuk a munkát!',
+        text: 'Pont ezért aranyat ér az előtéri infópult és a biztonsági őr, Miniszterelnök úr — másodpercek alatt segítenek és szabaddá válik az ablak!',
         delta: 6,
         reply:
-          'Így működik egy jól szervezett csapat! Lépésről lépésre felszámoljuk a fejetlenséget!'
+          'Így dolgozik egy szervezett állam! Lépésről lépésre, tégláról téglára számoljuk fel a fejetlenséget!'
       },
       {
         id: 'defensive',
@@ -496,7 +496,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Mit lehet tenni, Miniszterelnök úr, ha az emberek képtelenek kivárni a sorukat?!',
         delta: -10,
         reply:
-          'Nem az állampolgár a hibás azért, ha nincs egyértelmű tájékoztatás! Nyugalmat a pultnál!'
+          'Ne az állampolgárt hibáztassa, ha nincs jó tájékoztatás! Nyugalmat, tiszteletet és rendet kérünk a pultnál!'
       }
     ]
   },
@@ -505,27 +505,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'any',
     topicBadge: 'Tisztviselők • Élő chat kérdés',
     question:
-      'Nézik a tisztviselők arcát? Mindenki becsülettel teszi a dolgát, miközben a megbecsülés sokszor elmaradt. Ön szerint mire van ma a legnagyobb szüksége az ügyintézőknek?',
+      'Nézzék a pult mögött ülő ügyintézők arcát, kedves nézők! A Fidesz–KDNP-frakció és Rétvári Bence éveken át megfeledkezett a köztisztviselők béréről és munkakörülményeiről — miközben a haveri magánrepülőkre mindig jutott milliárd! Egy egyedülálló ügyintéző édesanya is itt ül napi nyolc órában. Mire van ma a legnagyobb szükségük?',
     options: [
       {
         id: 'enthusiastic',
         toneLabel: 'Őszinte / Bátor',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Tisztességes bérre, működő rendszerekre és kevesebb felesleges adminisztrációra, Miniszterelnök úr — akkor öröm lesz itt dolgozni!',
+        text: 'Tisztességes bérre, gyors rendszerekre és kevesebb felesleges adminisztrációra, Miniszterelnök úr — akkor öröm lesz a pult mögött ülni!',
         delta: 8,
         reply:
-          'Egyenes beszéd, köszönöm! A magyar emberekért dolgozó közszolgák megérdemlik a megbecsülést — ne féljetek!'
+          'Egyenes beszéd, köszönöm! Aki becsülettel szolgálja a magyar embereket, annak jár a megbecsülés és a biztonság — ne féljetek, megcsináljuk!'
       },
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, stabil informatikai háttérre, kiszámítható műszakra és támogató munkakörnyezetre van szükség a magas színvonalhoz.',
+        text: 'Miniszterelnök úr, stabil informatikai háttérre, kiszámítható műszakra és támogató hivatali vezetésre van szükség a csúcsteljesítményhez.',
         delta: 7,
         reply:
-          'Pontos diagnózis! Ezt írjuk fel legelőre: ez a nemzeti minimum a közszolgálatban.'
+          'Pontos, józan diagnózis! Ezt írjuk fel a legelső sorba: működő rendszerek, tiszta munkakörnyezet, megbecsült tisztviselők — ez a nemzeti minimum!'
       },
       {
         id: 'defensive',
@@ -535,7 +535,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Felesleges bármit kérni, Miniszterelnök úr, úgysem változik itt semmi.',
         delta: -9,
         reply:
-          'Ezzel a beletörődéssel tényleg nem jutunk előre! De a változás már elindult, higgye el!'
+          'Pont erre a csüggedésre játszott rá a régi rendszer! De nézzen szét: már elindult a változás, és együtt visszahozzuk a hitet a közszolgálatba!'
       }
     ]
   },
@@ -544,27 +544,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'low_sat',
     topicBadge: 'Krízishelyzet • Zuhanó reakciók',
     question:
-      'Vigyázzon, kolléga! Záporoznak a mérges fejek a közvetítésben, zuhan a Live elégedettség! Ha nem szedik össze a hivatalt pillanatokon belül, ebből botrány lesz. Mi a mentőterv?',
+      'Vigyázzon, kolléga — álljunk meg egy pillanatra! Záporoznak a mérges fejek az élő közvetítésben! Látja? A TV2 meg a Megafon már dörzsöli a tenyerét, alig várják, hogy egy elégedetlenkedő sort mutogathassanak! Ha nem szedjük össze a hivatalt pillanatokon belül, elúszik minden. Mi a mentőterv most azonnal?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Kríziskezelő',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, azonnal újraindítjuk a hibás ablakokat, kávét főzünk a csapatnak és minden erőt a váró sor felszámolására fordítunk!',
+        text: 'Miniszterelnök úr, azonnal újraindítjuk a hibás ablakokat, kávéval gyorsítjuk a műszakot és minden erőt a sor felszámolására fordítunk!',
         delta: 11,
         reply:
-          'Na végre egy gyors, határozott döntés! Szedjük össze magunkat, kedves nézők, innen még meg lehet fordítani!'
+          'Na végre egy gyors, határozott döntés! Nézzék, kedves nézők: már csökken a sor, javulnak az ablakok — innen megfordítjuk az adást, ne féljetek!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Hajrázó',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Ne írjanak le minket, kedves nézők és Miniszterelnök úr — most kapcsolunk csúcsfokozatba, egy perc alatt javulni fog a tempó!',
+        text: 'Ne írjanak le minket, kedves nézők és Miniszterelnök úr — most kapcsolunk csúcsfokozatba, perceken belül látszani fog az eredmény!',
         delta: 7,
         reply:
-          'Lássuk a tetteket a szavak után! A kamera figyel minden mozdulatot!'
+          'Lássuk a tetteket a szavak után — a nézők és a kamera is figyel minden egyes lezárt ügyet!'
       },
       {
         id: 'defensive',
@@ -574,7 +574,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'A kommentelők otthonról könnyen kritizálnak, jöjjenek be ők ide a pult mögé, Miniszterelnök úr!',
         delta: -14,
         reply:
-          'Óriási hiba, kolléga! A nézőkkel vitatkozni élő adásban biztos bukás!'
+          'Óriási hiba, kolléga! A saját nézőinket támadni élő adásban a biztos bukás útja — így nem lehet hivatalt vezetni!'
       }
     ]
   },
@@ -583,17 +583,17 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'missing_doc',
     topicBadge: 'Adatvédelem • Okmányegyeztetés',
     question:
-      'Operatőr úr, kérem fordítsa el a kamerát az iratoktól, az adatvédelem szent! De mondja, kolléga: miért kell kétszer is ellenőrizni ugyanazokat az adatokat a képernyőn?',
+      'Operatőr úr, kérem fordítsa felém a kamerát, az állampolgár iratai védve maradnak — itt az adatvédelem szent! Rogán Antal leváltott megfigyelőgépezete után a magyar emberek joggal érzékenyek arra, ki mit lát a személyes adataikból. Mondja, kolléga: miért kell duplán ellenőrizni ugyanazokat az adatokat a képernyőn?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, egyetlen elütés is hónapokra megakaszthatja az ügyfél új okmányát, ezért egyeztetjük pontosan minden adatát.',
+        text: 'Miniszterelnök úr, egyetlen elütött szám is hónapokra megakaszthatja egy család ügyét, ezért egyeztetjük pontosan az okmány adatait.',
         delta: 8,
         reply:
-          'Jogos és felelősségteljes válasz! A magyar emberek személyes adatai nem játék.'
+          'Jogos, felelősségteljes válasz! A tisztesség és a pontosság védi meg a magyar emberek adatait — pontosan ezt várjuk el minden pultnál.'
       },
       {
         id: 'enthusiastic',
@@ -603,7 +603,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Köszönjük, hogy figyel az adatvédelemre, Miniszterelnök úr! Nálunk minden ügyfél biztos lehet benne, hogy adatai jó kezekben vannak.',
         delta: 6,
         reply:
-          'Így van, a tisztesség és a pontosság kéz a kézben jár!'
+          'Így van — vége a listázásoknak, vége a megfigyelésnek, mostantól biztonság és tisztelet jár mindenkinek!'
       },
       {
         id: 'defensive',
@@ -613,7 +613,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Hát ha nem tetszik a szabályzat, legközelebb elnézzük a hibás iratokat is, Miniszterelnök úr.',
         delta: -10,
         reply:
-          'Nem a pongyolaság a megoldás, hanem az értelmes, átlátható szabályozás! Ezt feljegyeztük.'
+          'Nem a pongyolaság a megoldás, hanem a tiszta, érthető szabályozás! Semmi nem lesz elfelejtve, ezt a hanyagságot is feljegyeztük.'
       }
     ]
   },
@@ -622,27 +622,27 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'queue',
     topicBadge: 'Csúcsidő • Távolsági busz érkezett',
     question:
-      'Nézzék, egyszerre tíz ember lépett be az ajtón! Ez a vidék valósága: egy távolsági busz mindenkit egyszerre hoz be a hivatalba. Hogyan fogadják ezt a hullámot?',
+      'Nézzék a bejáratot — egyszerre tíz ember lépett be az ajtón! Ez a vidék mindennapos valósága, kedves nézők: a leváltott rendszer szétverte a helyi járatokat és bezárta a kistelepülési pontokat — ezt tették, pontosan ezt tették! —, ezért most az egyetlen távolsági busszal ömlik be minden idős és dolgozó ember egyszerre. Hogyan fogadják ezt a hullámot?',
     options: [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szervezett',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, a gyors ügyeket az önkiszolgálóra tereljük, a négy nyitott ablakunk pedig sorban hívja be a vidékieket.',
+        text: 'Miniszterelnök úr, az egyszerű ügyeket az önkiszolgálóra tereljük, a négy nyitott ablak pedig folyamatosan hívja a vidékieket.',
         delta: 8,
         reply:
-          'Gyors reakció, látszik, hogy kézben tartják a csúcsidőt! A magyar emberek ezért hálásak.'
+          'Gyors, józan szervezés! Négy ablak, önkiszolgáló terminál — minden vidékről érkező látja, hogy számít az ideje. Lépésről lépésre így építjük újjá a vidéki ellátást!'
       },
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Befogadó',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Minden vidékről érkezőt külön figyelemmel fogadunk, Miniszterelnök úr — senki nem mehet haza elintézetlen üggyel a délutáni buszhoz!',
+        text: 'Minden vidékről érkezőt kiemelt figyelemmel fogadunk, Miniszterelnök úr — senki nem mehet haza elintézetlen üggyel a délutáni buszhoz!',
         delta: 7,
         reply:
-          'Szép vállalás élő adásban! Haza, szeretet, összefogás — így vigyázunk egymásra!'
+          'Szép vállalás élő adásban! Haza, szeretet, összefogás — vidéken és fővárosban egyaránt vigyázunk a magyar emberekre!'
       },
       {
         id: 'defensive',
@@ -652,36 +652,36 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Miért nem osztották be jobban, mikor jönnek, Miniszterelnök úr? Egyszerre lehetetlen mindenkit kiszolgálni!',
         delta: -9,
         reply:
-          'A vidéki busz menetrendjéhez kell igazodnia az államnak, nem fordítva!'
+          'A vidéki busz menetrendjéhez kell igazodnia az államnak, nem fordítva! Ezt tanuljuk meg egyszer s mindenkorra!'
       }
     ]
   },
   {
     id: 'closing_sprint',
     triggerContext: 'late_day',
-    topicBadge: 'Zárórához közel • Üzenet a nézőknek',
+    topicBadge: 'Zárórához közel • Üzenet az országnak',
     question:
-      'Mindjárt itt a műszak vége, de még mindig több tízezren követik a közvetítést! Mit üzen a záróhajrában a hivatalukból az országnak?',
+      'Mindjárt itt a műszak vége, kedves nézők, de még mindig több tízezren követik velünk a közvetítést! Orbán Viktor tizenhat éves rendszere leépült hivatalokat és kimerült embereket hagyott hátra — mi viszont megmutattuk ma négy nyitott ablakkal, mit ér a tiszta munka és a becsület! Mit üzen itt a záróhajrában az országnak?',
     options: [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Inspiráló',
         toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
         badgeClass: 'bg-emerald-700 text-white',
-        text: 'Azt, hogy az utolsó sorszámig teljes erővel dolgozunk, Miniszterelnök úr — lépésről lépésre építünk egy tisztességesebb közigazgatást!',
+        text: 'Azt üzenjük, hogy az utolsó sorszámig teljes erővel dolgozunk, Miniszterelnök úr — lépésről lépésre, tégláról téglára építjük a tisztességes Magyarországot!',
         delta: 9,
         reply:
-          'Talpra, magyarok! Hallják ezt az elszántságot? Árad a rendszerváltás minden hivatalból!'
+          'Talpra, magyarok! Hallják ezt az összetartást?! Árad a rendszerváltás minden hivatalból — ne féljetek, együtt megcsináljuk, és haza, szeretet, összefogás visz minket előre!'
       },
       {
         id: 'calm',
         toneLabel: 'Higgadt / Becsületes',
         toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
         badgeClass: 'bg-sky-700 text-white',
-        text: 'Miniszterelnök úr, köszönjük az állampolgárok türelmét — záróráig minden benn lévő ügyfelet tisztességgel kiszolgálunk.',
+        text: 'Miniszterelnök úr, köszönjük a magyar emberek türelmét — záróráig minden benn lévő állampolgár ügyét maradéktalanul lezárjuk.',
         delta: 7,
         reply:
-          'Becsületes, méltó zárás! Semmi nem lesz elfelejtve, minden fel lesz jegyezve, és minden jó munka meg lesz becsülve!'
+          'Becsületes, méltó zárás! Semmi nem lesz elfelejtve, minden fel lesz jegyezve, és minden jó munka meg lesz becsülve. Hajrá, Magyarország!'
       },
       {
         id: 'defensive',
@@ -691,7 +691,7 @@ export const PM_LIVE_SCENARIOS = [
         text: 'Már csak azt üzenem, hogy négykor pontban lejár a munkaidő, Miniszterelnök úr!',
         delta: -10,
         reply:
-          'Kolléga, egy élő közvetítés végén ennél azért több elhivatottságot várna el a közönség!'
+          'Kolléga, több tízezer ember figyel ránk élőben — a nap végén is mutassunk tartást és elhivatottságot a magyar emberekért!'
       }
     ]
   }
