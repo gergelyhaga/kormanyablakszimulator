@@ -117,10 +117,15 @@ export default function SetupView({
                           <i className={`fa-solid ${sc.icon} text-amber-600 shrink-0`}></i>
                           <span className="truncate">{sc.title}</span>
                         </div>
-                        <div className="flex items-center gap-1 shrink-0">
+                        <div className="flex flex-wrap items-center justify-end gap-1 shrink-0">
                           {completed && (
                             <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-1.5 py-0.5 rounded">
                               ✓ Kész
+                            </span>
+                          )}
+                          {sc.exclusiveAchievementId && (
+                            <span className="text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300 px-1.5 py-0.5 rounded">
+                              Exkluzív kitüntetés
                             </span>
                           )}
                           <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${sc.badgeClass}`}>

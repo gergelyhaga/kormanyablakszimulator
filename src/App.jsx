@@ -10,6 +10,7 @@ import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_STAMP_META, C
 import { ACHIEVEMENTS, BGM_URL, COMPLAINT_QUOTES, COSTS, DAILY_EVENTS, IMPATIENT_QUOTES, JUST_ASKING_QUOTES, MAX_DESKS, TRAFFIC_WAVES, WAITING_ROOM_UPGRADES } from './data/gameplay';
 import { CAREER_FINALE_CONFIG, REAL_OFFICES } from './data/offices';
 import { PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
+import { createInitialPmLiveState, pickPmLiveScenario, PM_LIVE_REACTIONS } from './data/pmLive';
 import { TUTORIAL_STEPS } from './data/tutorial';
 import { playCoffeeSteam, playDingDong, playKeyClick, playServerAlarm, playServerOk, playStampThud, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
@@ -80,6 +81,8 @@ function App() {
   const [storyCardModalData, setStoryCardModalData] = useState(null);
   const [kioskInitialView, setKioskInitialView] = useState('home');
   const [dailyEventBannerDismissed, setDailyEventBannerDismissed] = useState(false);
+  const [pmLivePrompt, setPmLivePrompt] = useState(null);
+  const [pmLiveGameOver, setPmLiveGameOver] = useState(null);
   const [achievementToastQueue, setAchievementToastQueue] = useState([]);
   const topAchievementToastKey = achievementToastQueue[0]?.key || null;
   useEffect(() => {
@@ -184,6 +187,7 @@ function App() {
     challengeOutcome: null,
     hitZeroReputationToday: false,
     lastSickLeaveDay: 0,
+    pmLive: null,
     stats: {
       dailyServed: 0,
       dailyIncome: 0,
@@ -258,6 +262,9 @@ function App() {
   const citizenWaitEventRef = useRef(null);
   const usedCitizenWaitEventsRef = useRef([]);
   const citizenEventNextAtRef = useRef(0);
+  const pmLivePromptRef = useRef(pmLivePrompt);
+  const pmLiveGameOverRef = useRef(pmLiveGameOver);
+  const pmLivePrevSpeedRef = useRef(60);
 
   simStateRef.current = simState;
   myActiveTicketRef.current = myActiveTicket;
@@ -278,6 +285,8 @@ function App() {
   audioEnabledRef.current = audioEnabled;
   sfxEnabledRef.current = sfxEnabled;
   a11yModeRef.current = a11yMode;
+  pmLivePromptRef.current = pmLivePrompt;
+  pmLiveGameOverRef.current = pmLiveGameOver;
   escapeStateRef.current = {
     gameState,
     gameMode,
@@ -296,7 +305,9 @@ function App() {
     exitModalOpen,
     ticketModalOpen,
     gameMenuOpen,
-    mobileGreyMenuOpen
+    mobileGreyMenuOpen,
+    pmLivePrompt,
+    pmLiveGameOver
   };
 
   const computeTutorialEodStep = (st) => {
@@ -395,7 +406,8 @@ function App() {
         st.systemAlert || st.englishModalOpen || st.storyCardModalData || st.tutorialBriefingOpen ||
         st.ratingTerminalData || st.privacyModalOpen || st.passportModalOpen || st.careerFinaleModalOpen ||
         st.diplomaModalOpen || st.achievementsModalOpen || st.selectedNewsArticle || st.loginModalOpen ||
-        st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen
+        st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen ||
+        st.pmLivePrompt || st.pmLiveGameOver
       );
 
       if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === '1' || e.key === '2' || e.key === '3')) {
@@ -413,6 +425,7 @@ function App() {
 
       if (e.key !== 'Escape') return;
       if (document.querySelector('[data-clerk-doc-modal="true"]')) return;
+      if (st.pmLivePrompt || st.pmLiveGameOver) return;
       if (st.systemAlert) {
         const cb = st.systemAlert.onConfirm;
         setSystemAlert(null);
@@ -1580,6 +1593,11 @@ function App() {
       challengeOutcome: s.challengeOutcome || null,
       hitZeroReputationToday: !!s.hitZeroReputationToday,
       lastSickLeaveDay: typeof s.lastSickLeaveDay === 'number' ? s.lastSickLeaveDay : 0,
+      pmLive: s.pmLive
+        ? { ...createInitialPmLiveState(cfg.openHour || 8), ...s.pmLive }
+        : (parsed.gameMode === 'challenge' && s.challengeId === 'tv_marathon'
+            ? createInitialPmLiveState(cfg.openHour || 8)
+            : null),
       dailyEvent: s.dailyEvent || null,
       clerkStats: s.clerkStats || null,
       clerkEvaluation: s.clerkEvaluation || null,
@@ -1623,6 +1641,8 @@ function App() {
     setGameMenuOpen(false);
     setMyActiveTicket(null);
     setStoryCardModalData(null);
+    setPmLivePrompt(null);
+    setPmLiveGameOver(null);
     setTutorialBriefingOpen(false);
     tutorialBriefingShownKeyRef.current = null;
     setEodDesksCollapsed(false);
@@ -1942,6 +1962,7 @@ function App() {
         challengeOutcome: null,
         hitZeroReputationToday: false,
         lastSickLeaveDay: 0,
+        pmLive: null,
         stats: {
           dailyServed: 0,
           dailyIncome: 0,
@@ -1971,6 +1992,8 @@ function App() {
         }
       });
       setStoryCardModalData(null);
+      setPmLivePrompt(null);
+      setPmLiveGameOver(null);
       setTutorialBriefingOpen(false);
       tutorialBriefingShownKeyRef.current = null;
       setMyActiveTicket(null);
@@ -2063,6 +2086,7 @@ function App() {
         challengeOutcome: null,
         hitZeroReputationToday: false,
         lastSickLeaveDay: 0,
+        pmLive: null,
         stats: {
           dailyServed: 0,
           dailyIncome: 0,
@@ -2092,6 +2116,8 @@ function App() {
         }
       });
       setStoryCardModalData(null);
+      setPmLivePrompt(null);
+      setPmLiveGameOver(null);
       setTutorialBriefingOpen(false);
       tutorialBriefingShownKeyRef.current = null;
       setMyActiveTicket(null);
@@ -2221,6 +2247,7 @@ function App() {
       challengeOutcome: null,
       hitZeroReputationToday: startRep <= 0,
       lastSickLeaveDay: initialSickDesk ? 1 : 0,
+      pmLive: challengeScenario?.isPmLiveChallenge ? createInitialPmLiveState(effectiveOpen) : null,
       stats: {
         dailyServed: 0,
         dailyIncome: 0,
@@ -2250,6 +2277,8 @@ function App() {
       }
     });
     setStoryCardModalData(null);
+    setPmLivePrompt(null);
+    setPmLiveGameOver(null);
     setTutorialBriefingOpen(false);
     tutorialBriefingShownKeyRef.current = null;
     setEodDesksCollapsed(false);
@@ -2263,6 +2292,12 @@ function App() {
         `Kihívás — ${challengeScenario.title}: ${challengeScenario.goalSummary}`,
         'warning'
       );
+      if (challengeScenario.isPmLiveChallenge) {
+        addNotification(
+          'ÉLŐ ADÁS INDULT: A Miniszterelnök úr saját stábjával megérkezett a pult elé! Tartsa 0% felett a Live elégedettséget!',
+          'info'
+        );
+      }
       if (initialSickDesk?.clerk) {
         addNotification(
           `Betegszabadság: ${initialSickDesk.clerk.name} (${initialSickDesk.id}. ablak) lebetegedett! Hívjon beugrót (${COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft) vagy dolgozzon kevesebb ablakkal!`,
@@ -2302,6 +2337,8 @@ function App() {
     setActiveBooking(null);
     setRatingTerminalData(null);
     setStoryCardModalData(null);
+    setPmLivePrompt(null);
+    setPmLiveGameOver(null);
     setTutorialBriefingOpen(false);
     tutorialBriefingShownKeyRef.current = null;
     setEodDesksCollapsed(false);
@@ -3043,6 +3080,44 @@ function App() {
     setGameState('clerkEnd');
   };
 
+  const applyPmLiveDelta = (pmLive, delta, opts = {}) => {
+    if (!pmLive) return null;
+    const prevSat = typeof pmLive.satisfaction === 'number' ? pmLive.satisfaction : 50;
+    const nextSat = Math.max(0, Math.min(100, Number((prevSat + delta).toFixed(2))));
+    const prevViewers = typeof pmLive.viewers === 'number' ? pmLive.viewers : 14800;
+    const viewerDelta = typeof opts.viewerDelta === 'number'
+      ? opts.viewerDelta
+      : Math.round(delta * (delta >= 0 ? 110 : 160));
+    const nextViewers = Math.max(2500, Math.min(95000, prevViewers + viewerDelta));
+    const prevPulse = pmLive.reactionPulse || { kind: 'positive', seq: 0 };
+    const shouldPulse = Boolean(opts.forcePulse || Math.abs(delta) >= 1);
+    const nextPulse = shouldPulse
+      ? { kind: delta >= 0 ? 'positive' : 'negative', seq: (prevPulse.seq || 0) + 1 }
+      : prevPulse;
+    let highMoodTriggered = Boolean(pmLive.highMoodTriggered);
+    let lastQuote = opts.quote !== undefined ? opts.quote : pmLive.lastQuote;
+    if (nextSat <= 0) {
+      lastQuote = PM_LIVE_REACTIONS.zero;
+    } else if (nextSat >= 80 && !highMoodTriggered) {
+      highMoodTriggered = true;
+      if (opts.quote === undefined) lastQuote = PM_LIVE_REACTIONS.high;
+    } else if (nextSat <= 20 && prevSat > 20 && opts.quote === undefined) {
+      lastQuote = PM_LIVE_REACTIONS.lowWarning;
+    }
+    return {
+      ...pmLive,
+      satisfaction: nextSat,
+      peakSatisfaction: Math.max(pmLive.peakSatisfaction || 50, nextSat),
+      viewers: nextViewers,
+      peakViewers: Math.max(pmLive.peakViewers || 14800, nextViewers),
+      highMoodTriggered,
+      lastQuote,
+      lastDelta: delta,
+      interruptionsAnswered: (pmLive.interruptionsAnswered || 0) + (opts.incrementAnswered ? 1 : 0),
+      reactionPulse: nextPulse
+    };
+  };
+
   const handleManualServerReboot = () => {
     if (simState.serverStatus === 'online') return;
     const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 11;
@@ -3060,6 +3135,7 @@ function App() {
         serverStatus: 'online',
         serverFixTimer: 0,
         queue: nextQueue,
+        pmLive: prev.pmLive ? applyPmLiveDelta(prev.pmLive, 3, { forcePulse: true }) : prev.pmLive,
         stats: {
           ...prev.stats,
           totalServerFixes: (prev.stats.totalServerFixes || 0) + 1
@@ -3102,6 +3178,7 @@ function App() {
         coffeeBoostLeft: 1800,
         desks,
         queue,
+        pmLive: prev.pmLive ? applyPmLiveDelta(prev.pmLive, 1.5, { forcePulse: true }) : prev.pmLive,
         stats: {
           ...prev.stats,
           dailyCoffeesBrewed: (prev.stats.dailyCoffeesBrewed || 0) + 1,
@@ -3154,11 +3231,27 @@ function App() {
         }
       });
 
+      const nextPmLive = prev.pmLive
+        ? applyPmLiveDelta(prev.pmLive, action === 'assist' ? 2.5 : -3.5, { forcePulse: true })
+        : prev.pmLive;
+      if (nextPmLive && nextPmLive.satisfaction <= 0) {
+        tickEventsRef.current.push({
+          type: 'pmLiveGameOver',
+          snapshot: {
+            viewers: nextPmLive.viewers,
+            peakViewers: nextPmLive.peakViewers,
+            served: (prev.stats?.totalServed || 0) + servedDelta,
+            interruptionsAnswered: nextPmLive.interruptionsAnswered || 0
+          }
+        });
+      }
+
       return {
         ...prev,
         money: gameMode === 'sandbox' ? prev.money : prev.money + moneyDelta,
         reputation: Math.max(0, Math.min(100, prev.reputation + repDelta)),
         desks,
+        pmLive: nextPmLive,
         stats: {
           ...prev.stats,
           dailyIncome: prev.stats.dailyIncome + moneyDelta,
@@ -3405,7 +3498,8 @@ function App() {
       setSimState(prev => ({
         ...prev,
         money: gameMode === 'sandbox' ? prev.money : prev.money - repairCost,
-        desks: prev.desks.map(d => d.id === deskId ? { ...d, condition: 100 } : d)
+        desks: prev.desks.map(d => d.id === deskId ? { ...d, condition: 100 } : d),
+        pmLive: prev.pmLive ? applyPmLiveDelta(prev.pmLive, 1.5, { forcePulse: true }) : prev.pmLive
       }));
       addNotification(`${deskId}. sz. ablak restaurálva (${repairCost.toLocaleString()} Ft).`, "success");
       warnIfOverspendingAfterPurchase(remainingMoney);
@@ -3427,7 +3521,8 @@ function App() {
     setSimState(prev => ({
       ...prev,
       money: gameMode === 'sandbox' ? prev.money : prev.money - totalCost,
-      desks: prev.desks.map(d => ({ ...d, condition: 100 }))
+      desks: prev.desks.map(d => ({ ...d, condition: 100 })),
+      pmLive: prev.pmLive ? applyPmLiveDelta(prev.pmLive, 1.5, { forcePulse: true }) : prev.pmLive
     }));
     addNotification(`Összes munkaállomás karbantartva! (${totalCost.toLocaleString()} Ft)`, "success");
     warnIfOverspendingAfterPurchase(remainingMoney);
@@ -3569,10 +3664,72 @@ function App() {
   const dismissDeskInterruption = (deskId) => {
     setSimState(prev => ({
       ...prev,
-      desks: prev.desks.map(d => d.id === deskId ? { ...d, interruption: null } : d)
+      desks: prev.desks.map(d => d.id === deskId ? { ...d, interruption: null } : d),
+      pmLive: prev.pmLive ? applyPmLiveDelta(prev.pmLive, 1.5, { forcePulse: true }) : prev.pmLive
     }));
     playSfx('keyClick');
     addNotification(`${deskId}. ablak: „Csak kérdezni jöttem!” látogató a sorszámhúzóhoz irányítva.`, "info");
+  };
+
+  const handleSelectPmLiveOption = (option) => {
+    if (!option || !pmLivePromptRef.current || pmLivePromptRef.current.selectedOption) return;
+    const currentPm = simStateRef.current.pmLive || createInitialPmLiveState(setupConfigRef.current.openHour || 8);
+    const viewerDelta = option.delta >= 0
+      ? (450 + Math.round(option.delta * 80))
+      : (-350 + Math.round(option.delta * 60));
+    const previewNext = applyPmLiveDelta(currentPm, option.delta, {
+      quote: option.reply,
+      incrementAnswered: true,
+      forcePulse: true,
+      viewerDelta
+    });
+    setSimState(prev => prev.pmLive
+      ? {
+          ...prev,
+          pmLive: applyPmLiveDelta(prev.pmLive, option.delta, {
+            quote: option.reply,
+            incrementAnswered: true,
+            forcePulse: true,
+            viewerDelta
+          })
+        }
+      : prev);
+    playSfx(option.delta >= 0 ? 'stamp' : 'serverAlarm');
+    setPmLivePrompt(prev => prev ? {
+      ...prev,
+      selectedOption: option,
+      resultingSatisfaction: previewNext.satisfaction
+    } : null);
+  };
+
+  const handleContinuePmLivePrompt = () => {
+    const curPm = simStateRef.current.pmLive;
+    setPmLivePrompt(null);
+    if (curPm && curPm.satisfaction <= 0) {
+      playSfx('serverAlarm');
+      setSpeed(0);
+      setPmLiveGameOver({
+        viewers: curPm.viewers,
+        peakViewers: curPm.peakViewers,
+        served: simStateRef.current.stats?.totalServed || 0,
+        interruptionsAnswered: curPm.interruptionsAnswered || 0
+      });
+    } else {
+      setSpeed(pmLivePrevSpeedRef.current > 0 ? pmLivePrevSpeedRef.current : 60);
+    }
+  };
+
+  const handlePmLiveRetry = () => {
+    setPmLiveGameOver(null);
+    setPmLivePrompt(null);
+    startGame();
+  };
+
+  const handlePmLiveBack = () => {
+    setPmLiveGameOver(null);
+    setPmLivePrompt(null);
+    setSpeed(0);
+    setGameState('setup');
   };
 
   const buyWaitingRoomUpgrade = (upgradeId) => {
@@ -3667,8 +3824,19 @@ function App() {
         setGameState('clerkEnd');
       } else if (ev.type === 'setSpeed') {
         setSpeed(ev.value);
+      } else if (ev.type === 'pmLivePrompt') {
+        pmLivePrevSpeedRef.current = speedRef.current > 0 ? speedRef.current : 60;
+        setSpeed(0);
+        playSfx('dingDong');
+        setPmLivePrompt({ scenario: ev.scenario, selectedOption: null });
+      } else if (ev.type === 'pmLiveGameOver') {
+        setSpeed(0);
+        setPmLivePrompt(null);
+        playSfx('serverAlarm');
+        setPmLiveGameOver(ev.snapshot);
       } else if (ev.type === 'dayEnd') {
         setSpeed(0);
+        setPmLivePrompt(null);
         citizenWaitEventRef.current = null;
         setCitizenWaitEvent(null);
         if (ev.isCustomer) {
@@ -3721,7 +3889,7 @@ function App() {
   }, [simState]);
 
   useEffect(() => {
-    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen) return;
+    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || pmLivePrompt || pmLiveGameOver) return;
 
     const tickIntervalMs = gameMode === 'clerk' ? 1000 : 333;
     const gameSecondsPerTick = gameMode === 'clerk'
@@ -4015,6 +4183,7 @@ function App() {
           queue: state.queue.length > 0 ? state.queue.map(c => ({ ...c })) : state.queue,
           desks: state.desks
         };
+        let liveSatDelta = 0;
 
         newState.time += stepSeconds;
         if (tutorialStepBlockingClose && newState.time >= closingTime - 180) {
@@ -4039,9 +4208,12 @@ function App() {
                 msg: "KEK KH Központi Szerver leállt! Kattintson a felső piros gombra!",
                 level: 'error'
               });
-            } else if (gameMode !== 'tutorial' && newState.day >= 2) {
+            } else if (gameMode !== 'tutorial' && (newState.day >= 2 || activeChallengeSpec?.isPmLiveChallenge)) {
               const isNightPatch = newState.dailyEvent?.id === 'NIGHT_PATCH';
-              const outageChance = (isNightPatch ? 0.00036 : 0.00018) * stepSeconds;
+              const baseOutageRate = (newState.day === 1 && activeChallengeSpec?.isPmLiveChallenge)
+                ? 0.00012
+                : (isNightPatch ? 0.00036 : 0.00018);
+              const outageChance = baseOutageRate * stepSeconds;
               if (Math.random() < outageChance) {
                 newState.serverStatus = 'offline';
                 const baseFix = newState.itAdmins > 0 ? Math.max(45, 180 - newState.itAdmins * 50) : 600;
@@ -4056,6 +4228,12 @@ function App() {
                     : "KEK KH Központi Szerver hiba! Kattintson a felső piros gombra az újraindításhoz!",
                   level: 'error'
                 });
+                if (newState.pmLive && !(newState.pmLive.usedScenarioIds || []).includes('system_crash')) {
+                  newState.pmLive = {
+                    ...newState.pmLive,
+                    nextPromptAt: Math.min(newState.pmLive.nextPromptAt || (newState.time + 240), newState.time + 240)
+                  };
+                }
               }
             }
           } else if (newState.serverStatus === 'offline') {
@@ -4365,6 +4543,7 @@ function App() {
             const isComplaintLover = cust.persona === 'complaint_lover';
             const repLoss = isComplaintLover ? baseWalkoutLoss * 2 : baseWalkoutLoss;
             newState.reputation = Math.max(0, newState.reputation - repLoss);
+            liveSatDelta -= isComplaintLover ? 8.5 : 5.5;
             if (isComplaintLover) {
               newState.stats.dailyComplaintPenalties = (newState.stats.dailyComplaintPenalties || 0) + 1;
             }
@@ -4556,6 +4735,7 @@ function App() {
                     newState.stats.dailyServed++;
                     newState.stats.totalServed++;
                     someoneCompletedCleanly = true;
+                    liveSatDelta += 1.0;
                     if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                   } else if (traitId === 'CALM_NATURE' && Math.random() < 0.5) {
                     tickEventsRef.current.push({
@@ -4569,6 +4749,7 @@ function App() {
                     newState.stats.dailyServed++;
                     newState.stats.totalServed++;
                     someoneCompletedCleanly = true;
+                    liveSatDelta += 1.0;
                     if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                   } else {
                     tickEventsRef.current.push({
@@ -4578,6 +4759,7 @@ function App() {
                     });
                     updatedDesk.condition = Math.max(0, updatedDesk.condition - Math.floor(Math.random() * 20 + 18));
                     newState.reputation = Math.max(0, newState.reputation - ((gameMode === 'normal' || gameMode === 'challenge') ? 4 : 3));
+                    liveSatDelta -= 6;
                   }
                 } else {
                   newState.money += reward;
@@ -4588,6 +4770,10 @@ function App() {
                   someoneCompletedCleanly = true;
                   if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                   const waitRatio = (cust.waitTime || 0) / Math.max(1, cust.maxPatience || 900);
+                  if (waitRatio < 0.5) liveSatDelta += 1.4;
+                  else if (waitRatio < 0.85) liveSatDelta += 0.8;
+                  else liveSatDelta -= 0.6;
+                  if (cust.persona === 'senior' && traitId === 'CALM_NATURE') liveSatDelta += 1.5;
                   if (cust.persona === 'senior' && traitId === 'CALM_NATURE') {
                     newState.reputation = Math.min(100, newState.reputation + 3);
                     newState.stats.dailySeniorPraises = (newState.stats.dailySeniorPraises || 0) + 1;
@@ -4769,6 +4955,70 @@ function App() {
           }
         }
 
+        if (gameMode === 'challenge' && newState.challengeId === 'tv_marathon' && newState.pmLive) {
+          if (newState.serverStatus === 'offline') {
+            liveSatDelta -= 0.012 * stepSeconds;
+          }
+          const brokenDesksCount = newState.desks.filter(
+            d => d.clerk && !(d.clerk.sickToday && !d.clerk.substituteActive) && d.condition === 0
+          ).length;
+          if (brokenDesksCount > 0) {
+            liveSatDelta -= 0.008 * brokenDesksCount * stepSeconds;
+          }
+          if (newState.queue.length >= 6) {
+            liveSatDelta -= 0.004 * (newState.queue.length - 5) * stepSeconds;
+          }
+          const interruptionCount = newState.desks.filter(d => d.interruption).length;
+          if (interruptionCount > 0) {
+            liveSatDelta -= 0.005 * interruptionCount * stepSeconds;
+          }
+
+          const prevHighTriggered = Boolean(newState.pmLive.highMoodTriggered);
+          const viewerDrift = Math.round((Math.random() - 0.45) * 160 + liveSatDelta * 90);
+          let nextPmLive = applyPmLiveDelta(newState.pmLive, liveSatDelta, { viewerDelta: viewerDrift });
+
+          if (!prevHighTriggered && nextPmLive.highMoodTriggered) {
+            tickEventsRef.current.push({
+              type: 'notify',
+              msg: `Miniszterelnök úr élőben dicséri a hivatalt: „${PM_LIVE_REACTIONS.high}”`,
+              level: 'success'
+            });
+          }
+
+          if (nextPmLive.satisfaction <= 0) {
+            newState.pmLive = nextPmLive;
+            tickEventsRef.current.push({
+              type: 'pmLiveGameOver',
+              snapshot: {
+                viewers: nextPmLive.viewers,
+                peakViewers: nextPmLive.peakViewers,
+                served: newState.stats.totalServed,
+                interruptionsAnswered: nextPmLive.interruptionsAnswered || 0
+              }
+            });
+            return newState;
+          }
+
+          if (
+            !isAfterClose &&
+            newState.time < closingTime - 1500 &&
+            newState.time >= (nextPmLive.nextPromptAt || 0) &&
+            !pmLivePromptRef.current &&
+            !pmLiveGameOverRef.current
+          ) {
+            const { scenario, resetUsed } = pickPmLiveScenario({ ...newState, pmLive: nextPmLive });
+            const prevUsed = Array.isArray(nextPmLive.usedScenarioIds) ? nextPmLive.usedScenarioIds : [];
+            nextPmLive = {
+              ...nextPmLive,
+              usedScenarioIds: resetUsed ? [scenario.id] : [...prevUsed, scenario.id],
+              nextPromptAt: newState.time + 5400 + Math.floor(Math.random() * 2700)
+            };
+            tickEventsRef.current.push({ type: 'pmLivePrompt', scenario });
+          }
+
+          newState.pmLive = nextPmLive;
+        }
+
         if (someoneCalled) {
           tickEventsRef.current.push({ type: 'chime' });
         }
@@ -4780,7 +5030,7 @@ function App() {
     }, tickIntervalMs);
 
     return () => clearInterval(interval);
-  }, [gameState, speed, gameMode, tutorialBriefingOpen]);
+  }, [gameState, speed, gameMode, tutorialBriefingOpen, pmLivePrompt, pmLiveGameOver]);
 
   const getExpectedDailySalaries = (desks) => {
     return desks.reduce((sum, desk) => {
@@ -4901,10 +5151,16 @@ function App() {
           const nextDone = saveCompletedChallenge(scenario.id);
           setCompletedChallenges(nextDone);
           unlockAchievement('challenge_victor');
+          if (scenario.exclusiveAchievementId) {
+            unlockAchievement(scenario.exclusiveAchievementId);
+          }
           playSfx('stamp');
+          const pmLiveSummarySuffix = scenario.isPmLiveChallenge && simState.pmLive
+            ? ` • Live elégedettség: ${Math.round(simState.pmLive.satisfaction)}% • Exkluzív kitüntetés feloldva: Főműsoridős Hivatal!`
+            : '';
           setSystemAlert({
             title: `Kihívás Teljesítve: ${scenario.title}!`,
-            message: `Bravó! Sikeresen teljesítette a(z) „${scenario.title}” küldetést (${scenario.targetDays} nap • Záróegyenleg: ${newMoney.toLocaleString()} Ft • Elégedettség: ${simState.reputation}%).`,
+            message: `Bravó! Sikeresen teljesítette a(z) „${scenario.title}” küldetést (${scenario.targetDays} nap • Záróegyenleg: ${newMoney.toLocaleString()} Ft • Elégedettség: ${simState.reputation}%${pmLiveSummarySuffix}).`,
             type: 'success',
             confirmLabel: 'Vissza a küldetésekhez',
             onConfirm: () => setGameState('setup')
@@ -4993,7 +5249,7 @@ function App() {
     if (gameMode === 'challenge' && activeScenario?.forcedDailyEventId) {
       nextDailyEvent = DAILY_EVENTS.find(ev => ev.id === activeScenario.forcedDailyEventId) || null;
     } else if ((gameMode === 'normal' || gameMode === 'challenge') && nextDay >= 2 && Math.random() < 0.55) {
-      const evPool = DAILY_EVENTS.filter(ev => ev.id !== simState.dailyEvent?.id);
+      const evPool = DAILY_EVENTS.filter(ev => ev.id !== simState.dailyEvent?.id && !(activeScenario?.isPmLiveChallenge && ev.id === 'LOCAL_TV_CREW'));
       nextDailyEvent = evPool[Math.floor(Math.random() * evPool.length)] || null;
     }
 
@@ -5069,6 +5325,10 @@ function App() {
         currentWave: TRAFFIC_WAVES.CALM,
         waveTimer: 900,
         endOfDaySummary: null,
+        pmLive: prev.pmLive ? {
+          ...prev.pmLive,
+          nextPromptAt: nextOpen * 3600 + 3000 + Math.floor(Math.random() * 1800)
+        } : null,
         desks: sickResult.desks,
         stats: {
           ...prev.stats,
@@ -5812,6 +6072,9 @@ function App() {
   };
 
   const renderSzechenyiBadge = () => {
+    if (gameState === 'playing' && gameMode === 'challenge' && simState.challengeId === 'tv_marathon') {
+      return null;
+    }
     const hideBadgeOnMobile = gameState === 'playing' || gameState === 'endOfDay';
     const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : gameState === 'endOfDay' ? 'bottom-16 md:bottom-2' : 'bottom-9';
     if (szechenyiDismissed) {
@@ -6553,6 +6816,12 @@ function App() {
       tutorialStep={tutorialStep}
       unlockAllWaitingRoomSandbox={unlockAllWaitingRoomSandbox}
       unlockedAchievements={unlockedAchievements}
+      pmLivePrompt={pmLivePrompt}
+      pmLiveGameOver={pmLiveGameOver}
+      onSelectPmLiveOption={handleSelectPmLiveOption}
+      onContinuePmLivePrompt={handleContinuePmLivePrompt}
+      onPmLiveRetry={handlePmLiveRetry}
+      onPmLiveBack={handlePmLiveBack}
     />
     );
   };

@@ -6,6 +6,8 @@ import { ClerkDocumentDesk } from '../components/ClerkDocumentDesk';
 import { ClerkWorkstationScreen } from '../components/ClerkWorkstationScreen';
 import { DeskCard } from '../components/DeskCard';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
+import { PmLiveBroadcastWidget } from '../components/PmLiveBroadcastWidget';
+import { PmLiveInterruptionModal } from '../components/PmLiveInterruptionModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { RatingTerminalModal } from '../components/RatingTerminalModal';
 import { ShareStoryModal } from '../components/ShareStoryModal';
@@ -97,8 +99,14 @@ export default function PlayingView({
   openNextTicketFromRatingCb,
   openPassportFromRatingCb,
   openTutorialBriefingCb,
+  onContinuePmLivePrompt,
+  onPmLiveBack,
+  onPmLiveRetry,
+  onSelectPmLiveOption,
   passportModalOpen,
   playUiClickSoundCb,
+  pmLiveGameOver,
+  pmLivePrompt,
   privacyModalOpen,
   ratingTerminalData,
   redeemEAppointmentCb,
@@ -974,6 +982,10 @@ export default function PlayingView({
           );
         })()}
 
+        {gameMode === 'challenge' && simState.challengeId === 'tv_marathon' && simState.pmLive && (
+          <PmLiveBroadcastWidget pmLive={simState.pmLive} />
+        )}
+
         {/* BETEGSZABADSÁG RIASZTÓSÁV */}
         {gameMode !== 'customer' && gameMode !== 'clerk' && (() => {
           const sickDesks = simState.desks.filter(d => d.clerk?.sickToday && !d.clerk.substituteActive);
@@ -1724,6 +1736,15 @@ export default function PlayingView({
         step={TUTORIAL_STEPS[tutorialStep]}
         day={simState.day}
         onClose={closeTutorialBriefingCb}
+      />
+      <PmLiveInterruptionModal
+        promptData={pmLivePrompt}
+        pmLive={simState.pmLive}
+        gameOverData={pmLiveGameOver}
+        onSelectOption={onSelectPmLiveOption}
+        onContinueAfterReply={onContinuePmLivePrompt}
+        onRetryChallenge={onPmLiveRetry}
+        onBackToChallenges={onPmLiveBack}
       />
       {renderEnglishEasterEggModal()}
     </div>

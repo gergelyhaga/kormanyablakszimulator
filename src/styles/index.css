@@ -315,6 +315,17 @@ html.a11y-mode button.a11y-invert {
     animation-iteration-count: infinite;
     will-change: transform, opacity;
 }
+@keyframes pmLiveReactionFloat {
+    0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+    18% { opacity: 1; }
+    100% { transform: translate3d(var(--rx-drift, 8px), -68px, 0) scale(1.15); opacity: 0; }
+}
+.pm-live-reaction-float {
+    position: absolute;
+    pointer-events: none;
+    animation: pmLiveReactionFloat 1.65s ease-out forwards;
+    will-change: transform, opacity;
+}
 html.a11y-mode .ceremony-beam,
 html.a11y-mode .ceremony-confetti-piece,
 html.a11y-mode .ceremony-ring-burst {
@@ -325,7 +336,8 @@ html.a11y-mode .ceremony-ring-burst {
     .ceremony-beam,
     .ceremony-medal-drop,
     .ceremony-ring-burst,
-    .ceremony-confetti-piece {
+    .ceremony-confetti-piece,
+    .pm-live-reaction-float {
         animation: none !important;
     }
     .ceremony-curtain {

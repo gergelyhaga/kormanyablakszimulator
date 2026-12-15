@@ -288,6 +288,13 @@ export const ACHIEVEMENTS = [
     icon: 'fa-flag-checkered'
   },
   {
+    id: 'pm_live_hero',
+    title: 'Főműsoridős Hivatal',
+    desc: 'Kizárólag az „Élőben a hivatal” kihívásban szerezhető meg: sikeresen teljesítette a 2 napos élő közvetítést a Miniszterelnök úr stábja előtt!',
+    icon: 'fa-tower-broadcast',
+    exclusiveChallengeId: 'tv_marathon'
+  },
+  {
     id: 'privacy_reader',
     title: 'Ügyvédjelölt',
     desc: 'Végigolvasta az Adatkezelési és Cookie-tájékoztatót, és rányomott az „Elolvastam” gombra.',

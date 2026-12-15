@@ -47,11 +47,11 @@ export const CHALLENGE_SCENARIOS = [
   },
   {
     id: 'tv_marathon',
-    title: 'Élő Adásban a Hivatal!',
-    subtitle: 'Forog a városi tévé és egymást érik a rohamok',
-    difficulty: 'Közepes',
+    title: 'Élőben a hivatal',
+    subtitle: 'A Miniszterelnök úr saját stábjával élőben közvetíti az ügyintézést!',
+    difficulty: 'Nehéz',
     badgeClass: 'bg-rose-100 text-rose-900 border-rose-300',
-    icon: 'fa-video',
+    icon: 'fa-tower-broadcast',
     targetDays: 2,
     startMoney: 90000,
     startReputation: 80,
@@ -61,12 +61,15 @@ export const CHALLENGE_SCENARIOS = [
     unlockedCategories: [1, 2, 7],
     openHour: 8,
     closeHour: 16,
-    forcedDailyEventId: 'LOCAL_TV_CREW',
+    forcedDailyEventId: null,
+    isPmLiveChallenge: true,
+    exclusiveAchievementId: 'pm_live_hero',
     trafficMult: 1.25,
-    goalSummary: 'Forog a Helyi TV! Szolgálj ki legalább 65 ügyfelet 2 nap alatt, és zárd a 2. napot 85%+ elégedettséggel!',
+    goalSummary: 'A Miniszterelnök úr élőben közvetít a pult elől! Szolgálj ki min. 65 ügyfelet 2 nap alatt, érj el 85%+ elégedettséget, és tartsd 0% felett a Live elégedettséget!',
     rules: {
       minTotalServed: 65,
-      minFinalReputation: 85
+      minFinalReputation: 85,
+      requireLiveStreamAlive: true
     }
   },
   {
@@ -151,6 +154,22 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
       done: ok,
       failed: (state.day || 1) >= scenario.targetDays && !ok,
       status: `${totalServed}/${rules.minTotalServed} db`
+    });
+  }
+
+  if (rules.requireLiveStreamAlive) {
+    const liveSat = typeof state.pmLive?.satisfaction === 'number' ? Math.round(state.pmLive.satisfaction) : 50;
+    const ok = liveSat > 0;
+    if (!ok) {
+      hardFailed = true;
+      failureReason = 'A Live elégedettség 0%-ra zuhant — a Miniszterelnök úr lezárta az élő adást: „Vége van, kicsi!”';
+    }
+    criteria.push({
+      id: 'live',
+      label: 'Live elégedettség > 0%',
+      done: ok,
+      failed: !ok,
+      status: `${liveSat}%`
     });
   }
 
