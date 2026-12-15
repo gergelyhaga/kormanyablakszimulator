@@ -283,14 +283,14 @@ export const ACHIEVEMENTS = [
   },
   {
     id: 'challenge_victor',
-    title: 'Kihívások Bajnoka',
-    desc: 'Sikeresen teljesített legalább egy előre beállított Kihívás / Küldetés forgatókönyvet.',
+    title: 'Küldetések Bajnoka',
+    desc: 'Sikeresen teljesített legalább egy előre beállított küldetést.',
     icon: 'fa-flag-checkered'
   },
   {
     id: 'pm_live_hero',
     title: 'Abszolút Kormányablak',
-    desc: 'Kizárólag az Élőben a hivatal kihívásban szerezhető meg: sikeresen teljesítette az 1 napos élő közvetítést a Miniszterelnök úr stábja előtt!',
+    desc: 'Sikeresen teljesítette az Élőben a hivatal küldetést a Miniszterelnök úr stábja előtt.',
     icon: 'fa-tower-broadcast',
     exclusiveChallengeId: 'tv_marathon'
   },

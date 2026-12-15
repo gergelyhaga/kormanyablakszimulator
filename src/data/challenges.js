@@ -116,6 +116,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
   const criteria = [
     {
       id: 'days',
+      shortLabel: 'Nap',
       label: `Munkanapok teljesítése (${scenario.targetDays} nap)`,
       done: (state.day || 1) > scenario.targetDays || (isFinalEvaluation && (state.day || 1) >= scenario.targetDays),
       failed: false,
@@ -130,6 +131,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
     const ok = balanceToCheck >= 0;
     criteria.push({
       id: 'balance',
+      shortLabel: 'Egyenleg',
       label: 'Pozitív egyenleg levonások után (≥ 0 Ft)',
       done: ok,
       failed: isFinalEvaluation && (state.day || 1) >= scenario.targetDays && !ok,
@@ -141,6 +143,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
     const ok = rep >= rules.minFinalReputation;
     criteria.push({
       id: 'reputation',
+      shortLabel: 'Elég.',
       label: `Min. ${rules.minFinalReputation}% elégedettség`,
       done: ok,
       failed: isFinalEvaluation && (state.day || 1) >= scenario.targetDays && !ok,
@@ -152,6 +155,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
     const ok = totalServed >= rules.minTotalServed;
     criteria.push({
       id: 'served',
+      shortLabel: 'Ügy',
       label: `Min. ${rules.minTotalServed} lezárt ügyirat összesen`,
       done: ok,
       failed: isFinalEvaluation && (state.day || 1) >= scenario.targetDays && !ok,
@@ -168,6 +172,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
     }
     criteria.push({
       id: 'live',
+      shortLabel: 'Live',
       label: 'Live elégedettség > 0%',
       done: ok,
       failed: !ok,
@@ -183,6 +188,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
     }
     criteria.push({
       id: 'walkouts',
+      shortLabel: 'Távozó',
       label: `Max. ${rules.maxTotalWalkouts} távozó ügyfél`,
       done: ok,
       failed: !ok,

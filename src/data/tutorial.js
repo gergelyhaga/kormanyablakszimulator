@@ -96,7 +96,7 @@ export const TUTORIAL_STEPS = [
     shortTask: "Az egyik ablaknál papír hiányzik — kattintson a „Segítség (+1500 Ft)” vagy az „Elküldés” gombra!",
     task: "Oldja meg az ügyfél hiányzó iratát az egyik munkaállomáson megjelenő sárga dobozban!",
     why: "Előfordul, hogy egy állampolgár otthon hagy egy nyomtatványt — ilyenkor a többi ügyfél várakozása miatt döntenie kell:\n• „Segítség (+1500 Ft)”: segítünk kitölteni → extra +1 500 Ft bevétel és +3% elégedettség (Karrierben +2%), de tovább tart az ügy.\n• „Elküldés”: az ablak azonnal felszabadul a következő ügyfélnek, viszont -4% elégedettségbe kerül.",
-    detail: "Addig nem fog felszabadulni az asztal, amíg az adott ügyfélnél nem választ a két lehetőség közül, igyekezzen tehát minél gyorsabban így cselekedni. Tipp: később Karrier és Kihívás módban az Információs pult várótermi fejlesztéssel a hiányos papírok ~90%-a már sorban állás előtt kiszűrhető (és megállítja a „Csak kérdezni jöttem!” kérdezősködőket is)!",
+    detail: "Addig nem fog felszabadulni az asztal, amíg az adott ügyfélnél nem választ a két lehetőség közül, igyekezzen tehát minél gyorsabban így cselekedni. Tipp: később Karrier és Küldetések módban az Információs pult várótermi fejlesztéssel a hiányos papírok ~90%-a már sorban állás előtt kiszűrhető (és megállítja a „Csak kérdezni jöttem!” kérdezősködőket is)!",
     whereMobile: "Az „Ablakok” fülön, a megfelelő asztalnál, ahol a segítséget kérték.",
     whereDesktop: "Középen a „Munkaállomások” egyik kártyáján villog a sárga doboz.",
     ctaLabel: "Értem, odaugrok az ablakhoz! →",

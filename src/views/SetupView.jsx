@@ -90,7 +90,7 @@ export default function SetupView({
             <div className="bg-amber-50/70 border border-amber-300 rounded-lg p-3 sm:p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
-                  <i className="fa-solid fa-trophy text-amber-600"></i> Válasszon Kihívás Küldetést
+                  <i className="fa-solid fa-trophy text-amber-600"></i> Válasszon Küldetést
                 </div>
                 <span className="text-[11px] font-bold text-amber-900 bg-white border border-amber-300 px-2 py-0.5 rounded shrink-0">
                   {completedChallenges.length}/{CHALLENGE_SCENARIOS.length} teljesítve
@@ -438,7 +438,7 @@ export default function SetupView({
               {gameMode === 'customer'
                 ? 'Belépés a Kormányablakba →'
                 : gameMode === 'challenge'
-                ? 'Kihívás Indítása →'
+                ? 'Küldetés Indítása →'
                 : 'Hivatal Megnyitása →'}
             </button>
           </div>

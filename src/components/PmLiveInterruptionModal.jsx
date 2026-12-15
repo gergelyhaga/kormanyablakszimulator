@@ -56,7 +56,7 @@ export const PmLiveInterruptionModal = memo(({
             </div>
 
             <p className="text-xs text-slate-700 leading-relaxed">
-              A Live elégedettség elérte a <strong>0%-ot</strong>, ezért a közvetítés és a kihívás azonnal véget ért.
+              A Live elégedettség elérte a <strong>0%-ot</strong>, ezért a közvetítés és a küldetés azonnal véget ért.
             </p>
 
             <div className="grid grid-cols-3 gap-2 text-center bg-slate-100 border border-slate-200 rounded-lg p-2.5">
@@ -142,12 +142,12 @@ export const PmLiveInterruptionModal = memo(({
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3">
+        <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 space-y-2.5 sm:space-y-3">
           <div className="relative rounded-lg overflow-hidden border border-slate-300 bg-slate-900">
             <img
               src={PM_LIVE_SCENE_URL}
               alt="Miniszterelnök úr és stábja a kormányablakban"
-              className="w-full h-28 sm:h-36 object-cover object-top"
+              className="w-full h-24 sm:h-36 object-cover object-top"
             />
             <div className="bg-slate-900 px-3 py-2 flex items-center gap-2.5 border-t border-slate-700">
               <img
