@@ -7,6 +7,9 @@ export const PmLiveBroadcastWidget = memo(({ pmLive }) => {
   const [floatingReactions, setFloatingReactions] = useState([]);
   const seqRef = useRef(pmLive?.reactionPulse?.seq || 0);
   const nextIdRef = useRef(1);
+  const satRef = useRef(pmLive?.satisfaction ?? 50);
+  satRef.current = pmLive?.satisfaction ?? 50;
+  const hasPmLive = Boolean(pmLive);
 
   const spawnReactionBurst = (kind, count = 2) => {
     const pool = kind === 'negative' ? PM_LIVE_REACTIONS.negativeEmojis : PM_LIVE_REACTIONS.positiveEmojis;
@@ -30,14 +33,14 @@ export const PmLiveBroadcastWidget = memo(({ pmLive }) => {
   }, [pmLive?.reactionPulse?.seq, pmLive?.reactionPulse?.kind]);
 
   useEffect(() => {
-    if (!pmLive) return;
+    if (!hasPmLive) return;
     const timer = setInterval(() => {
-      const sat = pmLive.satisfaction ?? 50;
-      const isPos = sat >= 50 ? Math.random() < 0.85 : Math.random() < 0.3;
+      const satNow = satRef.current;
+      const isPos = satNow >= 50 ? Math.random() < 0.85 : Math.random() < 0.3;
       spawnReactionBurst(isPos ? 'positive' : 'negative', 1);
     }, 1700);
     return () => clearInterval(timer);
-  }, [pmLive?.satisfaction]);
+  }, [hasPmLive]);
 
   useEffect(() => {
     if (floatingReactions.length === 0) return;
@@ -133,8 +136,8 @@ export const PmLiveBroadcastWidget = memo(({ pmLive }) => {
                 ))}
               </div>
             </div>
-            <div className="px-2.5 py-2 text-[10.5px] text-slate-200 leading-snug italic border-t border-slate-800">
-              „{pmLive.lastQuote}”
+            <div className="px-2.5 py-2 text-[10.5px] text-slate-200 leading-snug border-t border-slate-800">
+              {pmLive.lastQuote}
             </div>
           </div>
         )}
@@ -229,8 +232,8 @@ export const PmLiveBroadcastWidget = memo(({ pmLive }) => {
                   ></div>
                 </div>
               </div>
-              <div className="text-[10.5px] text-slate-200 leading-snug italic line-clamp-2 bg-slate-900/90 border border-slate-800 rounded px-2 py-1.5">
-                „{pmLive.lastQuote}”
+              <div className="text-[10.5px] text-slate-200 leading-snug line-clamp-2 bg-slate-900/90 border border-slate-800 rounded px-2 py-1.5">
+                {pmLive.lastQuote}
               </div>
             </div>
           </div>

@@ -290,7 +290,7 @@ export const ACHIEVEMENTS = [
   {
     id: 'pm_live_hero',
     title: 'Főműsoridős Hivatal',
-    desc: 'Kizárólag az „Élőben a hivatal” kihívásban szerezhető meg: sikeresen teljesítette a 2 napos élő közvetítést a Miniszterelnök úr stábja előtt!',
+    desc: 'Kizárólag az Élőben a hivatal kihívásban szerezhető meg: sikeresen teljesítette az 1 napos élő közvetítést a Miniszterelnök úr stábja előtt!',
     icon: 'fa-tower-broadcast',
     exclusiveChallengeId: 'tv_marathon'
   },

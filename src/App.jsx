@@ -3695,6 +3695,9 @@ function App() {
         }
       : prev);
     playSfx(option.delta >= 0 ? 'stamp' : 'serverAlarm');
+    if (!currentPm.highMoodTriggered && previewNext.highMoodTriggered) {
+      addNotification(`Miniszterelnök úr élőben dicséri a hivatalt: „${PM_LIVE_REACTIONS.high}”`, 'success');
+    }
     setPmLivePrompt(prev => prev ? {
       ...prev,
       selectedOption: option,
@@ -4228,10 +4231,14 @@ function App() {
                     : "KEK KH Központi Szerver hiba! Kattintson a felső piros gombra az újraindításhoz!",
                   level: 'error'
                 });
-                if (newState.pmLive && !(newState.pmLive.usedScenarioIds || []).includes('system_crash')) {
+                if (
+                  newState.pmLive &&
+                  !(newState.pmLive.usedScenarioIds || []).includes('system_crash') &&
+                  (newState.time - (newState.pmLive.lastPromptAt || 0)) >= 900
+                ) {
                   newState.pmLive = {
                     ...newState.pmLive,
-                    nextPromptAt: Math.min(newState.pmLive.nextPromptAt || (newState.time + 240), newState.time + 240)
+                    nextPromptAt: Math.min(newState.pmLive.nextPromptAt || (newState.time + 180), newState.time + 180)
                   };
                 }
               }
@@ -4378,7 +4385,7 @@ function App() {
             if (newState.queue.length >= hardCap) break;
             if (startedBelowSoftCap && newState.queue.length > softCap && Math.random() >= 0.25) continue;
             const newCust = generateCustomer({
-              currentDay: newState.day,
+              currentDay: activeChallengeSpec?.isPmLiveChallenge ? Math.max(2, newState.day) : newState.day,
               unlockedCategories: newState.unlockedCategories,
               unlockedSpecialDevs: newState.unlockedSpecialDevs || [],
               allowSpecial: true,
@@ -4972,6 +4979,10 @@ function App() {
           if (interruptionCount > 0) {
             liveSatDelta -= 0.005 * interruptionCount * stepSeconds;
           }
+          const docPendingCount = newState.desks.filter(d => d.activeCustomer?.docPending).length;
+          if (docPendingCount > 0) {
+            liveSatDelta -= 0.004 * docPendingCount * stepSeconds;
+          }
 
           const prevHighTriggered = Boolean(newState.pmLive.highMoodTriggered);
           const viewerDrift = Math.round((Math.random() - 0.45) * 160 + liveSatDelta * 90);
@@ -5001,7 +5012,7 @@ function App() {
 
           if (
             !isAfterClose &&
-            newState.time < closingTime - 1500 &&
+            newState.time < closingTime - 600 &&
             newState.time >= (nextPmLive.nextPromptAt || 0) &&
             !pmLivePromptRef.current &&
             !pmLiveGameOverRef.current
@@ -5011,7 +5022,8 @@ function App() {
             nextPmLive = {
               ...nextPmLive,
               usedScenarioIds: resetUsed ? [scenario.id] : [...prevUsed, scenario.id],
-              nextPromptAt: newState.time + 5400 + Math.floor(Math.random() * 2700)
+              lastPromptAt: newState.time,
+              nextPromptAt: newState.time + 2100 + Math.floor(Math.random() * 1200)
             };
             tickEventsRef.current.push({ type: 'pmLivePrompt', scenario });
           }

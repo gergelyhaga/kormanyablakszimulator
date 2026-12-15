@@ -52,7 +52,7 @@ export const CHALLENGE_SCENARIOS = [
     difficulty: 'Nehéz',
     badgeClass: 'bg-rose-100 text-rose-900 border-rose-300',
     icon: 'fa-tower-broadcast',
-    targetDays: 2,
+    targetDays: 1,
     startMoney: 90000,
     startReputation: 80,
     startDesks: 4,
@@ -65,9 +65,10 @@ export const CHALLENGE_SCENARIOS = [
     isPmLiveChallenge: true,
     exclusiveAchievementId: 'pm_live_hero',
     trafficMult: 1.25,
-    goalSummary: 'A Miniszterelnök úr élőben közvetít a pult elől! Szolgálj ki min. 65 ügyfelet 2 nap alatt, érj el 85%+ elégedettséget, és tartsd 0% felett a Live elégedettséget!',
+    justAskingMult: 0.75,
+    goalSummary: 'A Miniszterelnök úr élőben közvetít a pult elől! Szolgálj ki min. 35 ügyfelet 1 nap alatt, érj el 85%+ elégedettséget, és tartsd 0% felett a Live elégedettséget!',
     rules: {
-      minTotalServed: 65,
+      minTotalServed: 35,
       minFinalReputation: 85,
       requireLiveStreamAlive: true
     }
@@ -106,6 +107,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
     return { criteria: [], allMet: false, hardFailed: false, failureReason: '' };
   }
   const rules = scenario.rules || {};
+  const isFinalEvaluation = Boolean(state.endOfDaySummary) || typeof projectedAfterWages === 'number';
   const balanceToCheck = typeof projectedAfterWages === 'number' ? projectedAfterWages : (state.money || 0);
   const totalWalkouts = state.stats?.totalWalkouts || 0;
   const totalServed = state.stats?.totalServed || 0;
@@ -115,7 +117,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
     {
       id: 'days',
       label: `Munkanapok teljesítése (${scenario.targetDays} nap)`,
-      done: (state.day || 1) >= scenario.targetDays,
+      done: (state.day || 1) > scenario.targetDays || (isFinalEvaluation && (state.day || 1) >= scenario.targetDays),
       failed: false,
       status: `${Math.min(state.day || 1, scenario.targetDays)}/${scenario.targetDays} nap`
     }
@@ -130,7 +132,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
       id: 'balance',
       label: 'Pozitív egyenleg levonások után (≥ 0 Ft)',
       done: ok,
-      failed: (state.day || 1) >= scenario.targetDays && !ok,
+      failed: isFinalEvaluation && (state.day || 1) >= scenario.targetDays && !ok,
       status: `${balanceToCheck.toLocaleString()} Ft`
     });
   }
@@ -141,7 +143,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
       id: 'reputation',
       label: `Min. ${rules.minFinalReputation}% elégedettség`,
       done: ok,
-      failed: (state.day || 1) >= scenario.targetDays && !ok,
+      failed: isFinalEvaluation && (state.day || 1) >= scenario.targetDays && !ok,
       status: `${rep}%`
     });
   }
@@ -152,7 +154,7 @@ export const evaluateChallengeProgress = (scenario, state, projectedAfterWages =
       id: 'served',
       label: `Min. ${rules.minTotalServed} lezárt ügyirat összesen`,
       done: ok,
-      failed: (state.day || 1) >= scenario.targetDays && !ok,
+      failed: isFinalEvaluation && (state.day || 1) >= scenario.targetDays && !ok,
       status: `${totalServed}/${rules.minTotalServed} db`
     });
   }
