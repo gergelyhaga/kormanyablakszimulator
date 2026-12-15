@@ -1060,20 +1060,20 @@ export default function PlayingView({
         )}
 
         {/* FŐ MUNKATERÜLET */}
-        <main className="flex-1 flex flex-col md:flex-row p-2 md:p-4 overflow-hidden gap-3 md:gap-4 pb-16 md:pb-4">
+        <main className="flex-1 min-w-0 flex flex-col md:flex-row p-2 md:p-4 overflow-hidden gap-3 md:gap-4 pb-16 md:pb-4">
 
           {/* BAL OLDAL: KÖZPONTI ÜGYFÉLHÍVÓ KIJELZŐ (TV) */}
           <TvDisplayPanel desks={simState.desks} queue={simState.queue} activeTab={activeTab} />
 
           {/* KÖZÉPSŐ PANEL: KORMÁNYABLAK MUNKAÁLLOMÁSOK */}
-          <section className={`flex-1 flex-col gap-2.5 md:gap-3 overflow-y-auto pr-0.5 md:pr-1 scrollbar-thin ${activeTab === 'desks' ? 'flex' : 'hidden md:flex'}`}>
+          <section data-desks-section="true" className={`flex-1 min-w-0 flex-col gap-2.5 md:gap-3 overflow-y-auto overflow-x-hidden pr-0.5 md:pr-1 scrollbar-thin ${activeTab === 'desks' ? 'flex' : 'hidden md:flex'}`}>
             {(() => {
               const hasDeskTools = gameMode === 'sandbox' || !!simState.autoCoffeeUnlocked;
               return (
-                <div className="flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-2 bg-white p-2 md:p-3 rounded border border-slate-300 shadow-sm shrink-0">
-                  <div className="flex items-center justify-between gap-2 w-full md:w-auto">
-                    <div>
-                      <h2 className="text-xs md:text-sm font-extrabold text-mo-blue uppercase">
+                <div className="flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-2 bg-white p-2 md:p-3 rounded border border-slate-300 shadow-sm shrink-0 min-w-0">
+                  <div className="flex items-center justify-between gap-2 w-full md:w-auto min-w-0">
+                    <div className="min-w-0 flex-1">
+                      <h2 className="text-xs md:text-sm font-extrabold text-mo-blue uppercase truncate">
                         {gameMode === 'customer'
                           ? 'Ügyfélszolgálati Ablakok'
                           : gameMode === 'clerk'
@@ -1084,7 +1084,7 @@ export default function PlayingView({
                         {setupConfig.selectedOffice?.name} — {setupConfig.selectedOffice?.address}
                       </p>
                       {(simState.waitingRoomUpgrades || []).length > 0 && (
-                        <div className="flex flex-nowrap overflow-x-auto no-scrollbar md:flex-wrap items-center gap-1 mt-1 pb-0.5 md:pb-0">
+                        <div className="flex flex-nowrap max-w-full overflow-x-auto no-scrollbar md:flex-wrap items-center gap-1 mt-1 pb-0.5 md:pb-0">
                           {(simState.waitingRoomUpgrades || []).map((upgId) => {
                             const upg = WAITING_ROOM_UPGRADES.find(u => u.id === upgId);
                             if (!upg) return null;
@@ -1117,7 +1117,7 @@ export default function PlayingView({
                     {gameMode !== 'customer' && gameMode !== 'clerk' && hasDeskTools && (
                       <button
                         onClick={() => setMobileControlsOpen(prev => !prev)}
-                        className={`md:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border-2 shadow-sm transition-colors ${
+                        className={`md:hidden shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border-2 shadow-sm transition-colors ${
                           mobileControlsOpen
                             ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert'
                             : 'bg-white text-mo-blue border-mo-blue/50 hover:bg-blue-50'
