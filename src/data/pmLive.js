@@ -37,7 +37,7 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'queue',
     topicBadge: 'Sorban állás • Élő számonkérés',
     question:
-      'Látják ezt, kedves nézők? A magyar emberek órákat állnak sorban egyetlen pecsétért, miközben a leváltott rogáni propagandaminisztérium szerint minden tökéletesen működik. Mondja, kolléga, mi tart ennyi ideig?',
+      'Látják ezt, kedves nézők? A magyar emberek órákat állnak sorban egyetlen pecsétért, miközben a leváltott rogáni propagandaminisztérium még azt hazudta, hogy minden tökéletesen működött — máig az ő káoszukat takarítjuk. Mondja, kolléga, mi tart ennyi ideig?',
     options: [
       {
         id: 'calm',
@@ -154,7 +154,7 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'any',
     topicBadge: 'Valóságellenőrzés • Élő kamerák',
     question:
-      'A Rogán művek teleplakátolta az országot azzal, hogy minden ügy öt perc alatt kész. Ön itt ül a pultnál: mi az igazság, kolléga?',
+      'A leváltott Rogán művek éveken át azzal plakátolta tele az országot, hogy minden ügy öt perc alatt kész volt — aztán itt maradt ránk a valóság. Ön itt ül a pultnál: mi az igazság, kolléga?',
     options: [
       {
         id: 'calm',
@@ -310,7 +310,7 @@ export const PM_LIVE_SCENARIOS = [
     triggerContext: 'high_sat',
     topicBadge: 'Dicséret a kamerák előtt',
     question:
-      'Nézzék, mennyire gördülékenyen mennek az ablakok! Ha a rogáni propagandaminisztérium látná, hogy valódi munkával is lehet sikert elérni, csak néznének. Mi a titkuk?',
+      'Nézzék, mennyire gördülékenyen mennek az ablakok! A leváltott rogáni propagandaminisztérium annak idején el sem hitte volna, hogy valódi munkával is lehet ilyen sikert elérni. Mi a titkuk?',
     options: [
       {
         id: 'calm',

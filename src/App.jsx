@@ -5168,7 +5168,7 @@ function App() {
           }
           playSfx('stamp');
           const pmLiveSummarySuffix = scenario.isPmLiveChallenge && simState.pmLive
-            ? ` • Live elégedettség: ${Math.round(simState.pmLive.satisfaction)}% • Exkluzív kitüntetés feloldva: Főműsoridős Hivatal!`
+            ? ` • Live elégedettség: ${Math.round(simState.pmLive.satisfaction)}% • Exkluzív kitüntetés feloldva: Abszolút Kormányablak!`
             : '';
           setSystemAlert({
             title: `Kihívás Teljesítve: ${scenario.title}!`,
