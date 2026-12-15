@@ -199,7 +199,7 @@ export default function SetupView({
 
           {gameMode === 'clerk' && (
             <div className="bg-indigo-50 border border-indigo-300 rounded p-3.5 text-xs text-indigo-950">
-              <strong>Ügyintézői Szolgálat (Hivatalnok Mód):</strong> Üljön be a <strong>1. számú ablak</strong> mögé egy <strong>08:00–12:00</strong> órás délelőtti műszakra! Hívja be az állampolgárokat, ellenőrizze az okmányokat, válassza ki a helyes pecsétet, és szerezze meg a Járási Hivatalvezető elismerését!
+              <strong>Ügyintézői Szolgálat (Hivatalnok Mód):</strong> Üljön be a <strong>1. számú ablak</strong> mögé egy <strong>08:00–12:00</strong> órás délelőtti műszakra! Vizsgálja át az ügyfél pultjára tett okmányokat, futtasson lekérdezést a <strong>KEK KH Integrált Ügyintézői Rendszer (IÜR)</strong> képernyőn, döntsön a pontos jogcímről, majd iktassa az ügyet az űrlapkóddal!
             </div>
           )}
 

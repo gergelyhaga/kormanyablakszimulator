@@ -1,5 +1,6 @@
 import { AchievementsModal } from '../components/AchievementsModal';
 import { AltCoatOfArmsIcon } from '../components/BrandIcons';
+import logoVerticalSvg from '../../assets/images/logo_vertical.svg';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
@@ -69,9 +70,12 @@ export default function MenuView({
 
       {/* BAL OLDALI FEHÉR KATEGÓRIAMENÜ */}
       <aside className="hidden lg:flex w-[238px] bg-white border-r border-slate-200 shadow-[1px_0_6px_rgba(0,0,0,0.04)] flex-col shrink-0">
-        <div className="pt-5 pb-3.5 px-5 flex flex-col items-center">
-          <AltCoatOfArmsIcon className="w-6 h-10 inline-block shrink-0" />
-          <div className="text-[10px] font-bold text-slate-600 tracking-tight mt-1">Kormányablak Szimulátor</div>
+        <div className="pt-4 pb-3 px-4 flex flex-col items-center">
+          <img
+            src={logoVerticalSvg}
+            alt="Kormányablak Szimulátor"
+            className="menu-desktop-logo w-[164px] max-w-full h-auto object-contain select-none"
+          />
         </div>
 
         <div className="mx-5 border-b border-slate-300"></div>

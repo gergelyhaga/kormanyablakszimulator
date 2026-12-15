@@ -316,7 +316,7 @@ export const PORTAL_NEWS = [
         text: "A fő módok mellett két kiegészítő játékmód ad extra kikapcsolódást vagy kísérletezési lehetőséget a módválasztó alsó részén:",
         bullets: [
           { icon: "fa-infinity", label: "Rendkívüli Hatáskör (Sandbox):", detail: "Korlátlan keret (∞ Ft), azonnal feloldott ügykörök és K-9xx szakrendszerek, kézzel állítható forgalmi hullám és szorzó (0x–4x), valamint +5 Ügyfél és +1 Különleges tesztgombok." },
-          { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött 3 sebességfokozattal (⏸ Szünet, 30× lassított, 60× fő tempó): minden ügyfél egyedi személyit, jogosítványt vagy útlevelet, csak az azt igénylő ügyeknél lakcímkártyát, valamint az adott ügyre szabott iratokat hoz — érdemes nagyítani is, és figyelni a 2026. 12. 07. referencia-dátumot!" },
+          { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött 3 sebességfokozattal: az ügyek a beépített KEK KH Integrált Ügyintézői Rendszer (IÜR 2026) képernyőjén futnak! Kérdezze le a nyilvántartást, egyeztesse a pult dokumentumait a 2026. 12. 07. referencia-dátummal, elutasításnál adja meg a pontos jogcímet (+500 Ft), iktatáskor pedig párosítsa az ügykört a papír űrlapkódjával (+500 Ft E-Iktató bónusz)!" },
           { icon: "fa-bolt", label: "Energia, fáradtság és Termoszkávé:", detail: "20% energia alatt fáradtság (-25% jutalék), 0%-nál pedig kényszer-kávészünet (+5 perc +50% energia termoszkávéval) lép életbe a pultnál." }
         ]
       },

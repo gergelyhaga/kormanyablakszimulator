@@ -220,6 +220,9 @@ const makeRandomPerson = (excludeFullName = null) => {
   const skinTones = ['#e2e8f0', '#d4d4d8', '#cbd5e1'];
   const shirtTones = ['#334155', '#475569', '#1e293b', '#3f3f46'];
 
+  const centurySexDigit = dobObj.year >= 2000 ? (sex === 'F' ? '4' : '3') : (sex === 'F' ? '2' : '1');
+  const personalId = `${centurySexDigit}-${String(dobObj.year).slice(-2)}${String(dobObj.month).padStart(2, '0')}${String(dobObj.day).padStart(2, '0')}-${randDigits(4)}`;
+
   return {
     sex,
     surname,
@@ -228,6 +231,7 @@ const makeRandomPerson = (excludeFullName = null) => {
     birthName: `${birthSurname} ${givenName}`,
     dobObj,
     birthPlace,
+    personalId,
     address,
     altAddress,
     portraitSeed: {
@@ -277,6 +281,10 @@ export const buildClerkTask = (customer) => {
       casePaper: null,
       requiresAddressCard: false,
       defectReason: '',
+      defectCode: null,
+      formCode: null,
+      formCodeChoices: [],
+      registry: null,
       docExpectedAction: null,
       expectedAction,
       quote: quotes[Math.floor(Math.random() * quotes.length)],
@@ -290,6 +298,24 @@ export const buildClerkTask = (customer) => {
   const caseSpec = CLERK_CASE_SPECS[caseName] || DEFAULT_CLERK_CASE_SPEC;
   const allowedIds = caseSpec.allowedIdTypes || ['id_card', 'driver_license', 'passport'];
   const idType = pickFrom(allowedIds);
+  const formCode = caseSpec.formCode || DEFAULT_CLERK_CASE_SPEC.formCode;
+
+  const allFormCodes = Array.from(new Set([
+    ...Object.values(CLERK_CASE_SPECS).map(s => s?.formCode).filter(Boolean),
+    DEFAULT_CLERK_CASE_SPEC.formCode,
+    'BEL-OKM-02',
+    'KOZ-LAK-01',
+    'KGF-JOG-04'
+  ])).filter(code => code !== formCode);
+  for (let i = allFormCodes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allFormCodes[i], allFormCodes[j]] = [allFormCodes[j], allFormCodes[i]];
+  }
+  const formCodeChoices = [formCode, allFormCodes[0], allFormCodes[1]].filter(Boolean);
+  for (let i = formCodeChoices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [formCodeChoices[i], formCodeChoices[j]] = [formCodeChoices[j], formCodeChoices[i]];
+  }
 
   const roll = Math.random();
   let docExpectedAction = 'approve';
@@ -300,6 +326,7 @@ export const buildClerkTask = (customer) => {
   let addressCard = caseSpec.requiresAddressCard
     ? {
         holderName: person.fullName,
+        personalId: person.personalId,
         address: person.address,
         docNo: `${randDigits(6)}${pickLetters(2)}`,
         issueDate: `${randInt(2019, 2025)}. ${String(randInt(1, 12)).padStart(2, '0')}. ${String(randInt(1, 28)).padStart(2, '0')}.`,
@@ -317,7 +344,7 @@ export const buildClerkTask = (customer) => {
   };
 
   let casePaper = {
-    formCode: caseSpec.formCode,
+    formCode,
     paperTitle: caseSpec.paperTitle,
     issuerLine: caseSpec.issuerLine,
     applicantName: person.fullName,
@@ -326,21 +353,49 @@ export const buildClerkTask = (customer) => {
   };
 
   let defectReason = '';
+  let defectCode = null;
+  let registryDocStatus = 'ÉRVÉNYES / AKTÍV';
+  let registryDocNumber = idDoc.docNumber;
+  let registryExpiryLabel = idDoc.expiryCompareLabel;
 
   if (docExpectedAction === 'reject') {
     const defectRoll = Math.random();
-    if (defectRoll < 0.55) {
+    if (defectRoll < 0.40) {
+      defectCode = 'expired';
       idDoc = buildIdentityObject(idType, person, { expired: true });
+      registryDocNumber = idDoc.docNumber;
+      registryExpiryLabel = idDoc.expiryCompareLabel;
+      registryDocStatus = 'LEJÁRT ÉRVÉNYESSÉG (2026. 12. 07. előtt)';
       defectReason = `A bemutatott ${idDoc.kindLabel.toLowerCase()} lejárt (${idDoc.expiryCompareLabel})!`;
-    } else if (defectRoll < 0.80 || !addressCard) {
-      idDoc = buildIdentityObject(idType, person, { expired: false, overrideName: otherPerson.fullName });
-      defectReason = `Személyazonossági néveltérés: a bemutatott okmány ${otherPerson.fullName} nevére szól, nem ${person.fullName} nevére!`;
-    } else if (Math.random() < 0.5) {
-      addressCard.statusText = 'ÉRVÉNYTELENÍTETT (fiktivált lakcím)';
-      defectReason = 'A bemutatott lakcímkártya érvénytelenített / fiktivált státuszú!';
+    } else if (defectRoll < 0.70) {
+      defectCode = 'mismatch';
+      const mismatchKind = Math.random();
+      if (mismatchKind < 0.45) {
+        idDoc = buildIdentityObject(idType, person, { expired: false, overrideName: otherPerson.fullName });
+        registryDocNumber = idDoc.docNumber;
+        registryExpiryLabel = idDoc.expiryCompareLabel;
+        registryDocStatus = 'ELTÉRŐ OKMÁNYTULAJDONOS';
+        defectReason = `Személyazonossági néveltérés: a bemutatott okmány ${otherPerson.fullName} nevére szól, nem ${person.fullName} nevére!`;
+      } else if (addressCard && mismatchKind < 0.75) {
+        addressCard.holderName = otherPerson.fullName;
+        registryDocStatus = 'LAKCÍMKÁRTYA NÉVELTÉRÉS';
+        defectReason = `A lakcímkártya más személy (${otherPerson.fullName}) nevére van kiállítva!`;
+      } else {
+        const fakeAlt = buildIdentityObject(idType, person, { expired: false });
+        registryDocNumber = fakeAlt.docNumber !== idDoc.docNumber ? fakeAlt.docNumber : `${idDoc.docNumber.slice(0, -2)}XZ`;
+        registryDocStatus = 'OKMÁNYSZÁM-ELTÉRÉS A NYILVÁNTARTÁSBAN';
+        defectReason = `A bemutatott okmányszám (${idDoc.docNumber}) nem egyezik a KEK KH nyilvántartással (${registryDocNumber})!`;
+      }
     } else {
-      addressCard.holderName = otherPerson.fullName;
-      defectReason = `A lakcímkártya más személy (${otherPerson.fullName}) nevére van kiállítva!`;
+      defectCode = 'revoked';
+      if (addressCard && Math.random() < 0.5) {
+        addressCard.statusText = 'ÉRVÉNYTELENÍTETT (fiktivált lakcím)';
+        registryDocStatus = 'ÉRVÉNYES OKMÁNY / FIKTIVÁLT LAKCÍM';
+        defectReason = 'A bemutatott lakcímkártya érvénytelenített / fiktivált státuszú!';
+      } else {
+        registryDocStatus = 'VISSZAVONVA / LETILTVA (KEK KH RIASZTÁS)';
+        defectReason = `A(z) ${idDoc.docNumber} számú ${idDoc.kindLabel.toLowerCase()} a KEK KH nyilvántartásban visszavonva / letiltva szerepel!`;
+      }
     }
   } else if (docExpectedAction === 'assist') {
     const missingSpec = caseSpec.missingDefect || DEFAULT_CLERK_CASE_SPEC.missingDefect;
@@ -351,6 +406,23 @@ export const buildClerkTask = (customer) => {
     defectReason = missingSpec.reason;
   }
 
+  const dobFormatted = `${person.dobObj.year}. ${String(person.dobObj.month).padStart(2, '0')}. ${String(person.dobObj.day).padStart(2, '0')}.`;
+  const registry = {
+    fullName: person.fullName,
+    birthName: person.birthName,
+    dob: dobFormatted,
+    birthPlace: person.birthPlace,
+    personalId: person.personalId,
+    registeredAddress: person.address,
+    expectedDocKind: idDoc.kindLabel,
+    expectedDocNumber: registryDocNumber,
+    expectedExpiry: registryExpiryLabel,
+    docStatus: registryDocStatus,
+    addressStatus: addressCard?.statusText?.includes('ÉRVÉNYTELENÍTETT')
+      ? 'FIKTIVÁLT / ÉRVÉNYTELENÍTETT LAKCÍM'
+      : 'BEJELENTETT ÁLLANDÓ LAKCÍM'
+  };
+
   return {
     citizenName,
     step: 'docCheck',
@@ -359,6 +431,10 @@ export const buildClerkTask = (customer) => {
     casePaper,
     requiresAddressCard: !!caseSpec.requiresAddressCard,
     defectReason,
+    defectCode,
+    formCode,
+    formCodeChoices,
+    registry,
     docExpectedAction,
     expectedAction: null,
     quote: '',

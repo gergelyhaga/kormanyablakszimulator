@@ -3,6 +3,7 @@ import { AchievementsModal } from '../components/AchievementsModal';
 import { AltCoatOfArmsIcon } from '../components/BrandIcons';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ClerkDocumentDesk } from '../components/ClerkDocumentDesk';
+import { ClerkWorkstationScreen } from '../components/ClerkWorkstationScreen';
 import { DeskCard } from '../components/DeskCard';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
@@ -1129,175 +1130,27 @@ export default function PlayingView({
                     </div>
                   </div>
 
-                  {isClerkPaused && (
-                    <div className="bg-slate-100 border border-slate-300 text-slate-800 text-[11px] font-bold px-3 py-2 rounded flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-1.5">
-                        <i className="fa-solid fa-pause text-red-600"></i>
-                        <span>Szünet aktív — megállított idő mellett az ügykezelés és a kávészünet zárolva van.</span>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setSpeed(1)}
-                        className="bg-mo-blue hover:bg-mo-blue-dark text-white px-2.5 py-1 rounded text-[10px] font-extrabold shrink-0"
-                      >
-                        Folytatás ▶
-                      </button>
-                    </div>
+                  {activeCust && pTask && (pTask.step === 'docCheck' || pTask.step === 'stamp') && (
+                    <ClerkDocumentDesk task={pTask} refDateLabel={CLERK_REF_DATE_LABEL} />
                   )}
 
-                  {!isClerkPaused && isEnergyDepleted && (
-                    <div className="bg-red-50 border-2 border-red-400 text-red-900 text-[11px] font-bold px-3 py-2 rounded flex flex-wrap items-center justify-between gap-2">
-                      <span className="flex items-center gap-1.5">
-                        <i className="fa-solid fa-battery-empty text-red-600"></i>
-                        <span>Teljes kimerülés (0% energia)! Kényszer-kávészünet szükséges a folytatáshoz (+5 perc)!</span>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={handleClerkDrinkCoffee}
-                        className="bg-amber-700 hover:bg-amber-800 text-white px-2.5 py-1 rounded text-[10px] font-extrabold shrink-0"
-                      >
-                        <i className="fa-solid fa-mug-hot mr-1"></i>Kávészünet (+50%)
-                      </button>
-                    </div>
-                  )}
-
-                  {!isClerkPaused && isFatigued && (
-                    <div className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center gap-1.5">
-                      <i className="fa-solid fa-battery-quarter text-red-600"></i>
-                      <span>Kimerült (&lt;20% energia): -25% jutalék és lassabb művelet! Igyon termoszkávét!</span>
-                    </div>
-                  )}
-
-                  {!activeCust || !pTask ? (
-                    <div className="py-4 px-3 bg-slate-50 border border-dashed border-slate-300 rounded text-center space-y-2.5">
-                      {nextWaiting ? (
-                        <div className="text-xs text-slate-600">
-                          Következő sorszám a váróban:{' '}
-                          <strong className={`font-mono px-1.5 py-0.5 rounded border ${nextWaiting.hasAppointment ? 'bg-sky-100 text-mo-blue border-mo-cyan' : 'bg-amber-100 text-amber-900 border-amber-300'}`}>
-                            {nextWaiting.ticket}
-                          </strong>{' '}
-                          <span className="font-bold text-slate-800">({nextWaiting.categoryName})</span>
-                        </div>
-                      ) : (
-                        <div className="text-xs text-slate-500 italic">
-                          A váróterem jelenleg üres — hamarosan új állampolgár érkezik!
-                        </div>
-                      )}
-                      <button
-                        onClick={handleClerkCallNext}
-                        disabled={simState.queue.length === 0 || clerkActionsBlocked}
-                        className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-xs sm:text-sm py-2.5 px-6 rounded shadow transition-transform active:scale-95 inline-flex items-center justify-center gap-2"
-                      >
-                        <i className="fa-solid fa-bell"></i>
-                        <span>
-                          {clerkActionLock
-                            ? 'Kimerült — lassított iktatás...'
-                            : `Következő sorszám behívása! (${simState.queue.length} várakozik)`}
-                        </span>
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="space-y-3 animate-fade-in">
-                      <div className="bg-blue-50/70 border border-mo-blue/30 rounded p-3 flex flex-wrap items-center justify-between gap-2">
-                        <div className="min-w-0 space-y-0.5">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className={`px-2 py-0.5 rounded text-xs font-mono font-black border ${activeCust.hasAppointment ? 'bg-sky-100 text-mo-blue border-mo-cyan' : 'bg-amber-100 text-amber-900 border-amber-300'}`}>
-                              {activeCust.ticket}
-                            </span>
-                            <span className="text-xs font-extrabold text-slate-900">{pTask.citizenName}</span>
-                            {activeCust.hasAppointment && (
-                              <span className="text-[10px] font-bold bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded border border-sky-300">E-Időpont (+35%)</span>
-                            )}
-                          </div>
-                          <div className="text-xs font-bold text-mo-blue">{activeCust.type.name}</div>
-                        </div>
-                        <div className="text-[10px] font-extrabold uppercase bg-white border border-slate-300 text-slate-700 px-2 py-1 rounded">
-                          {pTask.step === 'docCheck' ? '1. lépés: Iratellenőrzés' : pTask.step === 'stamp' ? 'Bélyegzés' : 'Ügyfélkezelés'}
-                        </div>
-                      </div>
-
-                      {pTask.step === 'docCheck' && (
-                        <div className="space-y-2.5">
-                          <ClerkDocumentDesk task={pTask} refDateLabel={CLERK_REF_DATE_LABEL} />
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-                            <button
-                              onClick={() => handleClerkAction('approve')}
-                              disabled={clerkActionsBlocked}
-                              className="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
-                            >
-                              <i className="fa-solid fa-check"></i> Iratok rendben → Pecsét
-                            </button>
-                            <button
-                              onClick={() => handleClerkAction('assist')}
-                              disabled={clerkActionsBlocked}
-                              className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
-                            >
-                              <i className="fa-solid fa-pen-to-square"></i> Hiánypótlás (+1 500 Ft)
-                            </button>
-                            <button
-                              onClick={() => handleClerkAction('reject')}
-                              disabled={clerkActionsBlocked}
-                              className="bg-red-600 hover:bg-red-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
-                            >
-                              <i className="fa-solid fa-ban"></i> Elutasítás (érvénytelen)
-                            </button>
-                          </div>
-                        </div>
-                      )}
-
-                      {pTask.step === 'stamp' && (
-                        <div className="space-y-2.5">
-                          <div className="text-xs font-bold text-slate-700">
-                            <i className="fa-solid fa-stamp text-mo-blue mr-1.5"></i>
-                            Iktassa le a kérelmet a helyes hatósági pecséttel:
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            {pTask.stampChoices.map(choice => (
-                              <button
-                                key={choice.id}
-                                disabled={clerkActionsBlocked}
-                                onClick={() => handleClerkAction('stamp', choice.id)}
-                                className="bg-white hover:bg-blue-50 disabled:bg-slate-100 disabled:opacity-60 border-2 border-mo-blue/40 hover:border-mo-blue text-slate-800 hover:text-mo-blue rounded p-2.5 text-left transition-colors shadow-sm flex items-center gap-2"
-                              >
-                                <div className="w-8 h-8 rounded bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
-                                  <i className="fa-solid fa-stamp text-mo-blue"></i>
-                                </div>
-                                <div className="min-w-0">
-                                  <div className="text-[11px] font-extrabold leading-tight truncate">{choice.name}</div>
-                                  <div className="text-[9px] font-mono text-slate-500">Kód: {choice.code}</div>
-                                </div>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {pTask.step === 'conflict' && (
-                        <div className="space-y-2.5">
-                          <div className="p-3 rounded border-l-4 bg-slate-50 border-mo-blue text-slate-900 text-xs font-semibold italic leading-relaxed">
-                            <i className="fa-solid fa-comment-dots text-mo-blue mr-1.5 not-italic"></i>
-                            „{pTask.quote}”
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <button
-                              onClick={() => handleClerkAction('guard')}
-                              disabled={clerkActionsBlocked}
-                              className="bg-red-600 hover:bg-red-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
-                            >
-                              <i className="fa-solid fa-shield-halved"></i> Hivatali Őr hívása!
-                            </button>
-                            <button
-                              onClick={() => handleClerkAction('calm')}
-                              disabled={clerkActionsBlocked}
-                              className="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
-                            >
-                              <i className="fa-solid fa-handshake"></i> Higgadt megnyugtatás (+1 500 Ft)
-                            </button>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
+                  <ClerkWorkstationScreen
+                    simState={simState}
+                    activeCust={activeCust}
+                    pTask={pTask}
+                    cStats={cStats}
+                    nextWaiting={nextWaiting}
+                    isClerkPaused={isClerkPaused}
+                    isEnergyDepleted={isEnergyDepleted}
+                    isFatigued={isFatigued}
+                    clerkActionsBlocked={clerkActionsBlocked}
+                    clerkActionLock={clerkActionLock}
+                    refDateLabel={CLERK_REF_DATE_LABEL}
+                    onCallNext={handleClerkCallNext}
+                    onClerkAction={handleClerkAction}
+                    onDrinkCoffee={handleClerkDrinkCoffee}
+                    onResumeSpeed={() => setSpeed(1)}
+                  />
                 </div>
               );
             })()}

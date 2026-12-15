@@ -217,7 +217,13 @@ function App() {
   const customerSeqRef = useRef(1);
   const tickEventsRef = useRef([]);
   const audioCtxRef = useRef(null);
-  const bgmRef = useRef(null);
+  const bgmBufferRef = useRef(null);
+  const bgmLoadingRef = useRef(false);
+  const bgmSourceRef = useRef(null);
+  const bgmGainRef = useRef(null);
+  const bgmOffsetRef = useRef(0);
+  const bgmStartedAtRef = useRef(0);
+  const bgmShouldPlayRef = useRef(false);
   const ceremonyMusicStopRef = useRef(null);
   const fileInputRef = useRef(null);
   const passportFileInputRef = useRef(null);
@@ -493,6 +499,15 @@ function App() {
     }
   }, [a11yMode]);
 
+  const clearMediaSession = () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.mediaSession) {
+        navigator.mediaSession.metadata = null;
+        navigator.mediaSession.playbackState = 'none';
+      }
+    } catch (err) {}
+  };
+
   const initAudio = () => {
     try {
       if (!audioCtxRef.current) {
@@ -506,27 +521,80 @@ function App() {
     } catch (err) {}
   };
 
-  const getOrCreateBgm = () => {
-    if (!bgmRef.current) {
-      const audio = new Audio(BGM_URL);
-      audio.loop = true;
-      audio.volume = 0.08;
-      audio.preload = 'none';
-      bgmRef.current = audio;
+  const stopOfficeBgm = () => {
+    bgmShouldPlayRef.current = false;
+    if (bgmSourceRef.current) {
+      try {
+        const ctx = audioCtxRef.current;
+        const dur = bgmBufferRef.current?.duration || 0;
+        if (ctx && dur > 0) {
+          bgmOffsetRef.current = Math.max(0, ctx.currentTime - bgmStartedAtRef.current) % dur;
+        }
+        bgmSourceRef.current.stop();
+        bgmSourceRef.current.disconnect();
+      } catch (err) {}
+      bgmSourceRef.current = null;
     }
-    return bgmRef.current;
+    clearMediaSession();
   };
 
-  const stopOfficeBgm = () => {
-    if (bgmRef.current) {
-      try { bgmRef.current.pause(); } catch (err) {}
+  const startBgmSource = () => {
+    const ctx = audioCtxRef.current;
+    const buffer = bgmBufferRef.current;
+    if (!bgmShouldPlayRef.current || !ctx || !buffer || bgmSourceRef.current) return;
+    try {
+      if (!bgmGainRef.current) {
+        const gain = ctx.createGain();
+        gain.gain.value = 0.08;
+        gain.connect(ctx.destination);
+        bgmGainRef.current = gain;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+      src.connect(bgmGainRef.current);
+      const offset = buffer.duration > 0 ? (bgmOffsetRef.current % buffer.duration) : 0;
+      src.start(0, offset);
+      bgmStartedAtRef.current = ctx.currentTime - offset;
+      bgmSourceRef.current = src;
+      clearMediaSession();
+    } catch (err) {
+      bgmSourceRef.current = null;
     }
   };
 
   const ensureOfficeBgm = () => {
-    const audio = getOrCreateBgm();
-    audio.volume = 0.08;
-    audio.play().catch(() => {});
+    bgmShouldPlayRef.current = true;
+    initAudio();
+    clearMediaSession();
+    const ctx = audioCtxRef.current;
+    if (!ctx) return;
+    if (bgmBufferRef.current) {
+      startBgmSource();
+      return;
+    }
+    if (bgmLoadingRef.current) return;
+    bgmLoadingRef.current = true;
+    fetch(BGM_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error('BGM fetch failed');
+        return res.arrayBuffer();
+      })
+      .then((arr) => {
+        const activeCtx = audioCtxRef.current;
+        if (!activeCtx) throw new Error('No AudioContext');
+        return activeCtx.decodeAudioData(arr);
+      })
+      .then((decoded) => {
+        bgmBufferRef.current = decoded;
+        bgmLoadingRef.current = false;
+        if (bgmShouldPlayRef.current) {
+          startBgmSource();
+        }
+      })
+      .catch(() => {
+        bgmLoadingRef.current = false;
+      });
   };
 
   useEffect(() => {
@@ -539,11 +607,126 @@ function App() {
   }, [audioEnabled, gameState, careerFinaleModalOpen]);
 
   useEffect(() => {
-    return () => {
-      if (bgmRef.current) {
-        try { bgmRef.current.pause(); } catch (err) {}
-        bgmRef.current = null;
+    const unlockAudioOnGesture = () => {
+      if (!bgmShouldPlayRef.current) return;
+      initAudio();
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        ctx.resume()
+          .then(() => {
+            if (bgmShouldPlayRef.current && !bgmSourceRef.current) {
+              ensureOfficeBgm();
+            }
+          })
+          .catch(() => {});
+      } else if (!bgmSourceRef.current) {
+        ensureOfficeBgm();
       }
+    };
+    document.addEventListener('pointerdown', unlockAudioOnGesture, { capture: true, passive: true });
+    document.addEventListener('keydown', unlockAudioOnGesture, { capture: true, passive: true });
+    return () => {
+      document.removeEventListener('pointerdown', unlockAudioOnGesture, { capture: true });
+      document.removeEventListener('keydown', unlockAudioOnGesture, { capture: true });
+    };
+  }, []);
+
+  useEffect(() => {
+    let lastTouchY = 0;
+
+    const syncModalScrollLock = () => {
+      const hasOpenModal = document.querySelector('[role="dialog"][aria-modal="true"]') !== null;
+      document.documentElement.classList.toggle('modal-scroll-locked', hasOpenModal);
+    };
+
+    const findScrollableInside = (target, dialogRoot) => {
+      let node = target instanceof Element ? target : target?.parentElement;
+      while (node && dialogRoot.contains(node)) {
+        if (node !== dialogRoot) {
+          const style = window.getComputedStyle(node);
+          const oy = style.overflowY;
+          if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && node.scrollHeight > node.clientHeight + 1) {
+            return node;
+          }
+        }
+        if (node === dialogRoot) break;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    const handleWheel = (e) => {
+      const dialogs = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+      if (dialogs.length === 0) return;
+      const activeDialog = dialogs[dialogs.length - 1];
+      const scroller = findScrollableInside(e.target, activeDialog);
+      if (!scroller) {
+        e.preventDefault();
+        return;
+      }
+      const dy = e.deltaY;
+      const atTop = scroller.scrollTop <= 0;
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      if ((dy < 0 && atTop) || (dy > 0 && atBottom)) {
+        e.preventDefault();
+      }
+    };
+
+    const handleTouchStart = (e) => {
+      if (e.touches && e.touches.length > 0) {
+        lastTouchY = e.touches[0].clientY;
+      }
+    };
+
+    const handleTouchMove = (e) => {
+      const dialogs = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+      if (dialogs.length === 0) return;
+      const activeDialog = dialogs[dialogs.length - 1];
+      const scroller = findScrollableInside(e.target, activeDialog);
+      if (!scroller) {
+        e.preventDefault();
+        return;
+      }
+      const currentY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : lastTouchY;
+      const dy = lastTouchY - currentY;
+      lastTouchY = currentY;
+      const atTop = scroller.scrollTop <= 0;
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      if ((dy < 0 && atTop) || (dy > 0 && atBottom)) {
+        e.preventDefault();
+      }
+    };
+
+    syncModalScrollLock();
+    const observer = new MutationObserver(syncModalScrollLock);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['role', 'aria-modal']
+    });
+    document.addEventListener('wheel', handleWheel, { capture: true, passive: false });
+    document.addEventListener('touchstart', handleTouchStart, { capture: true, passive: true });
+    document.addEventListener('touchmove', handleTouchMove, { capture: true, passive: false });
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('wheel', handleWheel, { capture: true });
+      document.removeEventListener('touchstart', handleTouchStart, { capture: true });
+      document.removeEventListener('touchmove', handleTouchMove, { capture: true });
+      document.documentElement.classList.remove('modal-scroll-locked');
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      stopOfficeBgm();
+      if (bgmGainRef.current) {
+        try { bgmGainRef.current.disconnect(); } catch (err) {}
+        bgmGainRef.current = null;
+      }
+      bgmBufferRef.current = null;
     };
   }, []);
 
@@ -2424,14 +2607,20 @@ function App() {
         const defectSuffix = pTask.defectReason ? ` (${pTask.defectReason})` : '';
         if (action === pTask.docExpectedAction) {
           if (action === 'reject') {
+            const selectedDefect = payload && typeof payload === 'object' ? payload.defectCode : payload;
+            const defectMatched = Boolean(pTask.defectCode && selectedDefect === pTask.defectCode);
+            const defectBonus = defectMatched ? 500 : 0;
             const newStreak = nextClerkStats.streak + 1;
             const streakBonus = newStreak >= 3 ? 1000 : 0;
-            const earned = Math.round((Math.round(activeCust.type.baseReward * 0.75) + streakBonus) * fatigueMult);
+            const earned = Math.round((Math.round(activeCust.type.baseReward * 0.75) + defectBonus + streakBonus) * fatigueMult);
             nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 5);
+            const bonusNote = defectBonus > 0
+              ? ', pontos jogcím +500 Ft'
+              : (selectedDefect && pTask.defectCode ? ', pontosabb jogcímmel +500 Ft járna' : '');
             finishCase(
               true,
               earned,
-              `Jogos elutasítás (${activeCust.ticket}): ${pTask.defectReason || 'lejárt/érvénytelen okmány kiszűrve'}! (+${earned.toLocaleString()} Ft jutalék${fatigueNote})`,
+              `Jogos elutasítás (${activeCust.ticket}): ${pTask.defectReason || 'lejárt/érvénytelen okmány kiszűrve'}! (+${earned.toLocaleString()} Ft jutalék${bonusNote}${fatigueNote})`,
               'success'
             );
           } else {
@@ -2458,19 +2647,9 @@ function App() {
           finishCase(false, 0, errMsg, 'error');
         }
       } else if (pTask.step === 'stamp') {
-        if (payload === pTask.correctCategoryId) {
-          const newStreak = nextClerkStats.streak + 1;
-          const streakBonus = newStreak >= 3 ? 1000 : 0;
-          const assistBonus = pTask.hadAssist ? 1500 : 0;
-          const earned = Math.round((Math.round(activeCust.type.baseReward * (pTask.hadAssist ? 1.0 : 0.85)) + assistBonus + streakBonus) * fatigueMult);
-          nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 6);
-          finishCase(
-            true,
-            earned,
-            `Ügyirat lezárva (${activeCust.ticket})! +${earned.toLocaleString()} Ft jutalék${streakBonus > 0 ? ' (széria-bónusszal)' : ''}${fatigueNote}.`,
-            'success'
-          );
-        } else {
+        const selectedCatId = typeof payload === 'string' ? payload : payload?.categoryId;
+        const selectedFormCode = payload && typeof payload === 'object' ? payload.formCode : null;
+        if (selectedCatId !== pTask.correctCategoryId) {
           nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 8);
           const expectedCat = CATEGORIES.find(c => c.id === pTask.correctCategoryId);
           finishCase(
@@ -2478,6 +2657,27 @@ function App() {
             0,
             `Téves bélyegző (${activeCust.ticket})! A(z) „${expectedCat?.name || 'helyes ügykör'}” pecsétre lett volna szükség.`,
             'error'
+          );
+        } else if (pTask.formCode && selectedFormCode && selectedFormCode !== pTask.formCode) {
+          nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 8);
+          finishCase(
+            false,
+            0,
+            `Téves E-Iktató űrlapkód (${activeCust.ticket})! A kéremlapon szereplő „${pTask.formCode}” kódot kellett volna megadni.`,
+            'error'
+          );
+        } else {
+          const newStreak = nextClerkStats.streak + 1;
+          const streakBonus = newStreak >= 3 ? 1000 : 0;
+          const assistBonus = pTask.hadAssist ? 1500 : 0;
+          const iktatoBonus = pTask.formCode && selectedFormCode === pTask.formCode ? 500 : 0;
+          const earned = Math.round((Math.round(activeCust.type.baseReward * (pTask.hadAssist ? 1.0 : 0.85)) + assistBonus + iktatoBonus + streakBonus) * fatigueMult);
+          nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 6);
+          finishCase(
+            true,
+            earned,
+            `Ügyirat lezárva (${activeCust.ticket})! +${earned.toLocaleString()} Ft jutalék${iktatoBonus > 0 ? ' (E-Iktató +500 Ft)' : ''}${streakBonus > 0 ? ' (széria-bónusszal)' : ''}${fatigueNote}.`,
+            'success'
           );
         }
       } else if (pTask.step === 'conflict') {
