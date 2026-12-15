@@ -55,6 +55,13 @@ export const AchievementsModal = memo(({ isOpen, unlockedAchievements, onClose, 
                         {unlocked ? '✓ Megszerezve' : 'Zárolt'}
                       </span>
                     </div>
+                    {ach.exclusiveChallengeId && !isHiddenSecret && (
+                      <div className="mt-1">
+                        <span className="inline-block text-[9px] font-bold bg-rose-100 text-rose-800 border border-rose-300 px-1.5 py-0.5 rounded">
+                          Exkluzív: Élőben a hivatal
+                        </span>
+                      </div>
+                    )}
                     <p className="text-[11px] text-slate-600 mt-1 leading-snug">{isHiddenSecret ? '????' : ach.desc}</p>
                     {ach.id === 'tutorial_graduate' && unlocked && onOpenDiploma && (
                       <button

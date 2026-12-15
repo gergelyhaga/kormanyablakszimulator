@@ -375,6 +375,22 @@ export default function EndOfDayView({
                   <div className="flex justify-between gap-2"><span>Randalírozó ügyfelek:</span><strong className="text-red-700 shrink-0">{simState.stats.dailyProblems} fő</strong></div>
                 )}
                 <div className="flex justify-between gap-2"><span>Elégedettségi Index:</span><strong className="text-emerald-700 shrink-0">{simState.reputation}%</strong></div>
+                {simState.pmLive && (
+                  <>
+                    <div className="flex justify-between gap-2">
+                      <span>Live elégedettség (Élő közvetítés):</span>
+                      <strong className={`shrink-0 ${Math.round(simState.pmLive.satisfaction) >= 50 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                        {Math.round(simState.pmLive.satisfaction)}%
+                      </strong>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span>Élő adás csúcs nézőszám:</span>
+                      <strong className="text-rose-700 shrink-0">
+                        {Math.round(simState.pmLive.peakViewers || simState.pmLive.viewers || 0).toLocaleString()} fő
+                      </strong>
+                    </div>
+                  </>
+                )}
                 <div className="flex justify-between gap-2"><span>Aktív ügykörök:</span><strong className="shrink-0">{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></div>
                 <div className="flex justify-between gap-2"><span>Őrség / IT Rendszergazda:</span><strong className="shrink-0">{simState.guards} fő / {simState.itAdmins} fő</strong></div>
                 <div className="flex justify-between gap-2"><span>Nyitvatartás:</span><strong className="font-mono shrink-0">{setupConfig.openHour}:00–{setupConfig.closeHour}:00</strong></div>

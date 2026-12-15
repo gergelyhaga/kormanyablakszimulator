@@ -91,7 +91,7 @@ export const ICON_GUIDE_ITEMS = [
   { icon: "fa-couch", color: "text-emerald-700", title: "Várótermi Fejlesztések", desc: "A nap végén Vízautomata (Hőhullám-védelem!), Székek, Gyereksarok, Önkiszolgáló terminál és hiánypótlás-előszűrő Infópult is vásárolható." },
   { icon: "fa-person-cane", color: "text-teal-700", title: "Ügyféltípusok & Kérdezősködők", desc: "Kedves idős ügyfél (Nyugodt ügyintézőnél +3% dicséret), Panaszkönyv-kedvelő (2× hírnévvesztés!), illetve sorszám nélkül beugró „Csak kérdezni jöttem!” kérdező." },
   { icon: "fa-bed-pulse", color: "text-rose-600", title: "Reggeli Betegszabadság & Beugró", desc: "Ritkán lebetegedhet egy ügyintéző (0 Ft bérköltség); az ablak zárva marad, vagy napi 36 000 Ft-ért azonnal hívható hozzá beugró." },
-  { icon: "fa-trophy", color: "text-amber-600", title: "Kihívás Mód (Küldetések)", desc: "4 előre beállított célfeladat (Csőd szélén, Hőhullám, Élő Adás, Influenzaszezon) önálló teljesítési jelvényekkel." }
+  { icon: "fa-trophy", color: "text-amber-600", title: "Kihívás Mód (Küldetések)", desc: "4 előre beállított célfeladat (Csőd szélén, Hőhullám, Élőben a hivatal, Influenzaszezon) önálló teljesítési jelvényekkel és exkluzív kitüntetéssel." }
 ];
 
 export const PORTAL_NEWS = [
@@ -324,19 +324,19 @@ export const PORTAL_NEWS = [
         badge: "Kiegészítő",
         text: "A fő módok mellett három további játékmód ad extra próbatételt, kikapcsolódást vagy kísérletezési lehetőséget a módválasztó alsó részén:",
         bullets: [
-          { icon: "fa-trophy", label: "Kihívás Mód (4 előre beállított küldetés):", detail: "Csőd szélén (3 nap pozitív záróegyenleggel), Hőhullám a Kormányablakban (2 nap max. 3 távozóval), Élő Adásban a Hivatal! (Helyi TV + 65 ügy + 85%+) és Influenzaszezon (napi betegszabadság + kérdezősködők)!" },
+          { icon: "fa-trophy", label: "Kihívás Mód (4 előre beállított küldetés):", detail: "Csőd szélén (3 nap pozitív záróegyenleggel), Hőhullám a Kormányablakban (2 nap max. 3 távozóval), Élőben a hivatal (a Miniszterelnök úr élő közvetítése stábbal + exkluzív kitüntetés) és Influenzaszezon (napi betegszabadság + kérdezősködők)!" },
           { icon: "fa-infinity", label: "Rendkívüli Hatáskör (Sandbox):", detail: "Korlátlan keret (∞ Ft), azonnal feloldott ügykörök, K-9xx rendszerek és várótermi fejlesztések, kézzel állítható forgalmi hullám és szorzó (0x–4x), valamint +5 Ügyfél és +1 Különleges tesztgombok." },
           { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött 3 sebességfokozattal: az ügyek a beépített KEK KH Integrált Ügyintézői Rendszer (IÜR 2026) képernyőjén futnak! Kérdezze le a nyilvántartást, egyeztesse a pult dokumentumait a 2026. 12. 07. referencia-dátummal, elutasításnál adja meg a pontos jogcímet (+500 Ft), iktatáskor pedig párosítsa az ügykört a papír űrlapkódjával (+500 Ft E-Iktató bónusz)!" },
           { icon: "fa-bolt", label: "Energia, fáradtság és Termoszkávé:", detail: "20% energia alatt fáradtság (-25% jutalék), 0%-nál pedig kényszer-kávészünet (+5 perc +50% energia termoszkávéval) lép életbe a pultnál." }
         ]
       },
       {
-        heading: "11. Hivatali Kitüntetések (16 db), Titkos Easter Eggek és Élő Értesítő",
+        heading: "11. Hivatali Kitüntetések (17 db), Titkos Easter Eggek és Élő Értesítő",
         icon: "fa-trophy",
         iconColor: "text-amber-600",
         borderClass: "border-l-amber-500",
         badge: "Kitüntetések",
-        text: "A Kitüntetések táblán (elérhető a bal szürke ikonsávból, mobil sávról, a Hivatali Menüből, illetve feloldáskor közvetlenül a felugró kitüntetés-értesítő diszkrét gombjával is) hosszú távú szakmai mérföldköveket és rejtett humort (12 nyilvános + 4 titkos „????” kitüntetés) gyűjthet össze:",
+        text: "A Kitüntetések táblán (elérhető a bal szürke ikonsávból, mobil sávról, a Hivatali Menüből, illetve feloldáskor közvetlenül a felugró kitüntetés-értesítő diszkrét gombjával is) hosszú távú szakmai mérföldköveket, exkluzív kihívás-kitüntetést és rejtett humort (13 nyilvános + 4 titkos „????” kitüntetés) gyűjthet össze:",
         bullets: [
           { icon: "fa-graduation-cap", label: "Okleveles Hivatalvezető:", detail: "Az Oktatási Központ Hivatalvezetői Betanulás (Tutorial) teljesítése és a névre szóló, letölthető Hivatalvezetői Oklevél megszerzése." },
           { icon: "fa-sun", label: "Első Túlélőnap & Veterán Hivatalvezető:", detail: "Az 1. munkanap lezárása, illetve eljutás legalább a 7. munkanap végéig Karrier módban." },
@@ -396,7 +396,7 @@ export const PORTAL_NEWS = [
         text: "A folyosókon már kedves idős ügyfelek, panaszkönyv-kedvelők és sorszám nélkül odatelepedő „Csak kérdezni jöttem!” vendégek is feltűnnek, reggelente pedig ritkán betegszabadságra szorulhat egy tisztviselő (beugró hívható hozzá).",
         bullets: [
           { icon: "fa-video", label: "Helyi tévé forgat a váróban & Próbavásárlói Tesztnap:", detail: "A 9 váratlan esemény között már élő stáb és minikihívás is szerepel zárás utáni értékeléssel." },
-          { icon: "fa-life-ring", label: "4 Kihívás küldetés & 3 új titkos Easter Egg:", detail: "Próbáld ki a Kihívás Módot (Csőd szélén, Hőhullám, Élő Adás, Influenzaszezon), és kutasd fel az új titkos ???? kitüntetéseket!" }
+          { icon: "fa-life-ring", label: "4 Kihívás küldetés & 3 új titkos Easter Egg:", detail: "Próbáld ki a Kihívás Módot (Csőd szélén, Hőhullám, Élőben a hivatal a Miniszterelnök úr stábjával + exkluzív kitüntetéssel, Influenzaszezon), és kutasd fel az új titkos ???? kitüntetéseket!" }
         ]
       }
     ]
