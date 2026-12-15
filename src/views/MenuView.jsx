@@ -162,17 +162,19 @@ export default function MenuView({
       {/* FŐ TARTALOM */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* FELSŐ KERESŐ ÉS NYELVVÁLASZTÓ SÁV */}
-        <header className="bg-white border-b border-mo-border lg:border-b-0 px-4 md:px-8 lg:px-10 pt-3 lg:pt-6 pb-2.5 lg:pb-3 flex flex-col gap-2.5">
-          <div className="flex items-center gap-2 lg:hidden w-full justify-between pb-1.5 border-b border-slate-100">
-            <div className="flex items-center gap-2 min-w-0">
-              <AltCoatOfArmsIcon className="w-4 h-7 inline-block shrink-0" />
-              <span className="font-extrabold text-mo-blue text-sm truncate">Kormányablak Szimulátor</span>
+        <header className="bg-white border-b border-mo-border lg:border-b-0 px-3 sm:px-4 md:px-8 lg:px-10 pt-3 lg:pt-6 pb-2.5 lg:pb-3 flex flex-col gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden w-full justify-between pb-1.5 border-b border-slate-100">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <AltCoatOfArmsIcon className="w-3.5 h-6 sm:w-4 sm:h-7 inline-block shrink-0" />
+              <span data-mobile-brand-title="true" className="font-extrabold text-mo-blue text-[12px] min-[390px]:text-[13px] sm:text-sm leading-tight">
+                Kormányablak Szimulátor
+              </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={openKauLogin}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-1.5 px-3.5 rounded-[3px] shadow-sm shrink-0"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3.5 rounded-[3px] shadow-sm shrink-0"
               >
                 {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
               </button>
