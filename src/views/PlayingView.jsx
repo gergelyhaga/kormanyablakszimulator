@@ -6,7 +6,7 @@ import { ClerkDocumentDesk } from '../components/ClerkDocumentDesk';
 import { ClerkWorkstationScreen } from '../components/ClerkWorkstationScreen';
 import { DeskCard } from '../components/DeskCard';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
-import { PmLiveBroadcastWidget, PmLiveMobileBottomSlot } from '../components/PmLiveBroadcastWidget';
+import { PmLiveBroadcastWidget, PmLiveMobileBottomSlot, PmLiveMobilePopover } from '../components/PmLiveBroadcastWidget';
 import { PmLiveInterruptionModal } from '../components/PmLiveInterruptionModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { RatingTerminalModal } from '../components/RatingTerminalModal';
@@ -168,8 +168,15 @@ export default function PlayingView({
 }) {
   const [mobileToastDismissedId, setMobileToastDismissedId] = useState(null);
   const [mobileChallengeGoalOpen, setMobileChallengeGoalOpen] = useState(false);
+  const [mobileLiveOpen, setMobileLiveOpen] = useState(false);
   const latestNoticeId = notifications[0]?.id || null;
   const latestNoticeType = notifications[0]?.type || 'info';
+
+  useEffect(() => {
+    if (pmLivePrompt || pmLiveGameOver || gameMode !== 'challenge' || simState.challengeId !== 'tv_marathon') {
+      setMobileLiveOpen(false);
+    }
+  }, [pmLivePrompt, pmLiveGameOver, gameMode, simState.challengeId]);
 
   useEffect(() => {
     if (!latestNoticeId) return;
@@ -974,7 +981,7 @@ export default function PlayingView({
                         : 'bg-white text-amber-950 border-amber-300'
                     }`}
                   >
-                    {c.label.split(' ')[0]}: {c.status}
+                    {c.shortLabel || c.label.split(' ')[0]}: {c.status}
                   </span>
                 ))}
               </div>
@@ -1549,7 +1556,7 @@ export default function PlayingView({
         </main>
 
         {/* MOBIL ÉLŐ ÉRTESÍTÉS (TOAST) */}
-        {notifications[0] && mobileToastDismissedId !== notifications[0].id && (
+        {notifications[0] && mobileToastDismissedId !== notifications[0].id && !mobileLiveOpen && (
           <div className="md:hidden fixed bottom-[calc(3.4rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-[45] pointer-events-none flex justify-center">
             <div
               role="status"
@@ -1589,6 +1596,14 @@ export default function PlayingView({
               </button>
             </div>
           </div>
+        )}
+
+        {gameMode === 'challenge' && simState.challengeId === 'tv_marathon' && simState.pmLive && (
+          <PmLiveMobilePopover
+            pmLive={simState.pmLive}
+            isOpen={mobileLiveOpen}
+            onClose={() => setMobileLiveOpen(false)}
+          />
         )}
 
         {/* MOBIL ALSÓ NAVIGÁCIÓS SÁV */}
@@ -1636,7 +1651,8 @@ export default function PlayingView({
               {gameMode === 'challenge' && simState.challengeId === 'tv_marathon' && simState.pmLive && (
                 <PmLiveMobileBottomSlot
                   pmLive={simState.pmLive}
-                  forceClose={Boolean(pmLivePrompt || pmLiveGameOver)}
+                  isOpen={mobileLiveOpen}
+                  onToggle={() => setMobileLiveOpen((prev) => !prev)}
                 />
               )}
             </div>
