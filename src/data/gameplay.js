@@ -50,7 +50,115 @@ export const DAILY_EVENTS = [
     desc: 'Összekeveredtek a formanyomtatványok: gyakoribb a hiányzó melléklet (+10%), de a helyszíni segítség ma +2 500 Ft-ot fizet (+1 000 Ft bónusz)!',
     icon: 'fa-print',
     badge: 'bg-teal-50 text-teal-950 border-teal-400'
+  },
+  {
+    id: 'LOCAL_TV_CREW',
+    title: 'Helyi tévé forgat a váróban!',
+    desc: 'A városi televízió híradója élőben forgat a váróteremben! Tiszta, gyors napnál (≤1 távozó, 0 leállt ablak, 80%+ elégedettség): +10% hírnév és +20 000 Ft prémium; káosznál (≥4 távozó vagy <60%): botrány (-10% hírnév)!',
+    icon: 'fa-video',
+    badge: 'bg-rose-50 text-rose-950 border-rose-400'
+  },
+  {
+    id: 'SENIOR_DISCOUNT_DAY',
+    title: 'Nyugdíjas Ügyintézési Nap',
+    desc: 'Ma lényegesen több kedves idős ügyfél érkezik: kicsit lassabb a pult-tempó, de a Nyugodt természetű ügyintézők sorra gyűjtik a +3% elégedettségi dicséreteket!',
+    icon: 'fa-person-cane',
+    badge: 'bg-teal-50 text-teal-950 border-teal-400'
+  },
+  {
+    id: 'INSPECTION_MYSTERY_SHOPPER',
+    title: 'Minikihívás: Próbavásárlói Tesztnap',
+    desc: 'Napi minikihívás! Szolgáljon ki legalább 18 ügyfelet legfeljebb 1 távozóval a műszakban: jutalom +18 000 Ft gyorsasági prémium és +4% hírnév!',
+    icon: 'fa-user-secret',
+    badge: 'bg-indigo-50 text-indigo-950 border-indigo-400'
   }
+];
+
+export const WAITING_ROOM_UPGRADES = [
+  {
+    id: 'water_dispenser',
+    name: 'Ballonos vízautomata',
+    shortLabel: 'Vízautomata',
+    cost: 28000,
+    unlockDay: 1,
+    icon: 'fa-glass-water',
+    badgeClass: 'bg-sky-50 text-sky-900 border-sky-300',
+    desc: '+12% ügyféltürelem, és Hőhullám napján teljesen kivédi a forróság miatti extra türelemvesztést!'
+  },
+  {
+    id: 'comfy_chairs',
+    name: 'Párnázott várótermi széksor',
+    shortLabel: 'Széksor',
+    cost: 38000,
+    unlockDay: 1,
+    icon: 'fa-chair',
+    badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+    desc: 'Ergonomikus várótermi székek: +15% türelem minden várakozó állampolgárnak.'
+  },
+  {
+    id: 'kids_corner',
+    name: 'Gyereksarok & Színezőasztal',
+    shortLabel: 'Gyereksarok',
+    cost: 45000,
+    unlockDay: 2,
+    icon: 'fa-shapes',
+    badgeClass: 'bg-amber-50 text-amber-950 border-amber-300',
+    desc: 'Foglalkoztató sarok a legkisebbeknek: +18% extra türelem a váróteremben (összeadódik a többi kényelemmel).'
+  },
+  {
+    id: 'self_service_kiosk',
+    name: 'Önkiszolgáló E-Terminál',
+    shortLabel: 'Önkiszolgáló',
+    cost: 78000,
+    unlockDay: 2,
+    icon: 'fa-tablet-screen-button',
+    badgeClass: 'bg-indigo-50 text-indigo-950 border-indigo-300',
+    desc: 'A rövid alapügyek ~35%-át az ügyfelek sorban állás nélkül maguk elintézik (70% illeték, 0 ablak-terhelés)!'
+  },
+  {
+    id: 'info_desk',
+    name: 'Információs Pult (Előtéri Segítő)',
+    shortLabel: 'Infópult',
+    cost: 92000,
+    unlockDay: 3,
+    icon: 'fa-circle-info',
+    badgeClass: 'bg-teal-50 text-teal-950 border-teal-300',
+    desc: 'Még sorba állás előtt kiszűri a hiányos papírral érkezők ~90%-át, és megállítja a „Csak kérdezni jöttem!” látogatókat is!'
+  }
+];
+
+export const CUSTOMER_ARCHETYPES = {
+  senior: {
+    id: 'senior',
+    label: 'Idős ügyfél',
+    shortLabel: 'Idős',
+    icon: 'fa-person-cane',
+    badge: 'bg-teal-100 text-teal-900 border-teal-300',
+    desc: 'Lassabb ügyintézés (+35% idő), de Nyugodt természetű ügyintézőnél +3% extra hírnevet és dicséretet hagy maga után!'
+  },
+  complaint_lover: {
+    id: 'complaint_lover',
+    label: 'Panaszkönyv-imádó',
+    shortLabel: 'Panaszkönyv',
+    icon: 'fa-book-open',
+    badge: 'bg-rose-100 text-rose-900 border-rose-300',
+    desc: 'Türelmetlenebb, és ha túl sokat vár vagy távozik, dupla hírnévvesztést okoz!'
+  }
+};
+
+export const JUST_ASKING_QUOTES = [
+  'Csak egyetlen másodpercre zavarnám, hol kell aláírni a lakcímhez?!',
+  'Nem húztam sorszámot, mert tényleg csak egy gyors kérdésem van!',
+  'A szomszéd mondta, hogy nyugodtan szóljak be az ablakon soron kívül...',
+  'Csak annyit mondjon meg, ez jó ablak-e a jövő heti műszakihoz!',
+  'Ugye nem kell ezért külön sorszámot tépni a géptől?'
+];
+
+export const COMPLAINT_QUOTES = [
+  'Kérem a Vasfüggöny óta vezetett Panaszkönyvet ÉS egy golyóstollat!',
+  'Már fogalmazom a háromoldalas beadványt a Járási Hivatalvezetőnek!',
+  'Önök szerint ez ügyfélbarát tempó? Felírom az óraállást is!',
+  'Ha 3 percen belül nem hívnak, regisztrált levélben panaszolom be a fikuszt is!'
 ];
 
 export const CLERK_TRAITS = {
@@ -71,7 +179,7 @@ export const CLERK_TRAITS = {
   CALM_NATURE: {
     id: 'CALM_NATURE',
     name: 'Nyugodt természet',
-    shortDesc: 'Lassítja a várótermi türelemvesztést, és gyakran lecsendesíti a hőbörgőket.',
+    shortDesc: 'Lassítja a várótermi türelemvesztést, lecsendesíti a hőbörgőket és extra dicséretet kap az idős ügyfelektől.',
     icon: 'fa-dove',
     badge: 'bg-emerald-100 text-emerald-900 border-emerald-300'
   },
@@ -174,10 +282,37 @@ export const ACHIEVEMENTS = [
     icon: 'fa-crown'
   },
   {
+    id: 'challenge_victor',
+    title: 'Kihívások Bajnoka',
+    desc: 'Sikeresen teljesített legalább egy előre beállított Kihívás / Küldetés forgatókönyvet.',
+    icon: 'fa-flag-checkered'
+  },
+  {
     id: 'privacy_reader',
     title: 'Ügyvédjelölt',
     desc: 'Végigolvasta az Adatkezelési és Cookie-tájékoztatót, és rányomott az „Elolvastam” gombra.',
     icon: 'fa-scale-balanced',
+    secret: true
+  },
+  {
+    id: 'caffeine_overdose',
+    title: 'Koffeinmérgezés',
+    desc: 'Egyetlen munkanap alatt legalább 10 alkalommal főzött kávét a hivatalban!',
+    icon: 'fa-mug-hot',
+    secret: true
+  },
+  {
+    id: 'empty_office',
+    title: 'Üres hivatal',
+    desc: 'Nyitvatartási időben egyetlen ablak sem volt nyitva — minden ügyintéző hazament vagy zárt pultok mögött kongott a váró!',
+    icon: 'fa-door-closed',
+    secret: true
+  },
+  {
+    id: 'everyone_unhappy',
+    title: 'Mindenki elégedetlen',
+    desc: '0%-os Elégedettségi Indexet is túlélt egy munkanapon — innen már csak felfelé vezet az út!',
+    icon: 'fa-face-dizzy',
     secret: true
   }
 ];
@@ -192,7 +327,8 @@ export const COSTS = {
   COFFEE_BREW: 12000,
   INTERN_COFFEE_BREW: 4500,
   AUTO_COFFEE_UPGRADE: 85000,
-  DESK_UPGRADE: 45000
+  DESK_UPGRADE: 45000,
+  SUBSTITUTE_CLERK_DAILY: 36000
 };
 
 export const BGM_URL = bgmAudioUrl;

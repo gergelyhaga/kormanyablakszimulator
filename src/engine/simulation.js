@@ -26,10 +26,10 @@ export const getOfficeCareerProfile = (office) => {
 };
 
 export const getDailyOverheadCost = (state, cfg, mode = 'normal') => {
-  if (mode !== 'normal' || !state) return 0;
+  if ((mode !== 'normal' && mode !== 'challenge') || !state) return 0;
   const prof = getOfficeCareerProfile(cfg && cfg.selectedOffice);
   const desksList = Array.isArray(state.desks) ? state.desks : [];
-  const activeDeskCount = desksList.filter(d => !!d.clerk).length;
+  const activeDeskCount = desksList.filter(d => !!d.clerk && !(d.clerk.sickToday && !d.clerk.substituteActive)).length;
   const extraCats = Math.max(0, ((state.unlockedCategories || [1]).length) - 1);
   const unlockedSpecials = (state.unlockedSpecialDevs || []).length;
   return prof.baseRent + (activeDeskCount * prof.deskOverhead) + (extraCats * prof.catLicenceFee) + (unlockedSpecials * 2500);

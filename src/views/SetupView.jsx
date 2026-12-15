@@ -5,6 +5,7 @@ import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { OfficeSelectorList } from '../components/OfficeSelectorList';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { CATEGORIES } from '../data/categories';
+import { CHALLENGE_SCENARIOS } from '../data/challenges';
 import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from '../data/citizenMode';
 import { ALL_REGIONS, REAL_OFFICES } from '../data/offices';
 import { generateBookingPin, getOfficeCareerProfile } from '../engine/simulation';
@@ -21,6 +22,7 @@ export default function SetupView({
   closeDiplomaModalCb,
   closePassportModalCb,
   closePrivacyModalCb,
+  completedChallenges = [],
   diplomaModalOpen,
   downloadDiplomaPdfCb,
   downloadDiplomaPngCb,
@@ -48,11 +50,13 @@ export default function SetupView({
   renderSystemAlertModal,
   renderSzechenyiBadge,
   selectOfficeCb,
+  selectedChallengeId,
   setCitizenSetupConfig,
   setGameState,
   setOfficeRegionFilter,
   setOfficeSearch,
   setPassportModalOpen,
+  setSelectedChallengeId,
   setupConfig,
   startGame,
   triggerPassportImportCb,
@@ -137,6 +141,59 @@ export default function SetupView({
                     <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
                   </div>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {gameMode === 'challenge' && (
+            <div className="bg-amber-50/70 border border-amber-300 rounded-lg p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
+                  <i className="fa-solid fa-trophy text-amber-600"></i> Válasszon Kihívás Küldetést
+                </div>
+                <span className="text-[11px] font-bold text-amber-900 bg-white border border-amber-300 px-2 py-0.5 rounded">
+                  {completedChallenges.length}/{CHALLENGE_SCENARIOS.length} teljesítve
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {CHALLENGE_SCENARIOS.map((sc) => {
+                  const selected = selectedChallengeId === sc.id;
+                  const completed = completedChallenges.includes(sc.id);
+                  return (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      data-challenge-id={sc.id}
+                      onClick={() => setSelectedChallengeId(sc.id)}
+                      className={`text-left rounded-lg border-2 p-3 transition-colors ${
+                        selected
+                          ? 'bg-white border-amber-600 shadow-sm'
+                          : 'bg-white/80 border-amber-200 hover:border-amber-400'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                          <i className={`fa-solid ${sc.icon} text-amber-600`}></i>
+                          <span>{sc.title}</span>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          {completed && (
+                            <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-1.5 py-0.5 rounded">
+                              ✓ Kész
+                            </span>
+                          )}
+                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${sc.badgeClass}`}>
+                            {sc.difficulty}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="text-[11px] text-slate-600 mt-1">{sc.subtitle}</div>
+                      <div className="text-[10.5px] font-bold text-amber-950 bg-amber-100/70 border border-amber-200 rounded px-2 py-1 mt-2">
+                        {sc.goalSummary}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -367,7 +424,11 @@ export default function SetupView({
               onClick={startGame}
               className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95"
             >
-              {gameMode === 'customer' ? 'Belépés a Kormányablakba →' : 'Hivatal Megnyitása →'}
+              {gameMode === 'customer'
+                ? 'Belépés a Kormányablakba →'
+                : gameMode === 'challenge'
+                ? 'Kihívás Indítása →'
+                : 'Hivatal Megnyitása →'}
             </button>
           </div>
         </div>

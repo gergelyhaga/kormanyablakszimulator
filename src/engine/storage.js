@@ -156,3 +156,36 @@ export const saveKauSession = (method = 'dap') => {
 export const clearKauSession = () => {
   try { sessionStorage.removeItem(KAU_SESSION_KEY); } catch (err) {}
 };
+
+export const COMPLETED_CHALLENGES_KEY = 'kormanyablak_completed_challenges_v1';
+
+export const loadCompletedChallenges = () => {
+  try {
+    const raw = localStorage.getItem(COMPLETED_CHALLENGES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? [...new Set(parsed.filter(id => typeof id === 'string'))] : [];
+  } catch (err) {
+    return [];
+  }
+};
+
+export const saveCompletedChallenge = (challengeId) => {
+  if (!challengeId || typeof challengeId !== 'string') return loadCompletedChallenges();
+  const current = loadCompletedChallenges();
+  if (current.includes(challengeId)) return current;
+  const next = [...current, challengeId];
+  try {
+    localStorage.setItem(COMPLETED_CHALLENGES_KEY, JSON.stringify(next));
+  } catch (err) {}
+  return next;
+};
+
+export const mergeCompletedChallenges = (incoming) => {
+  if (!Array.isArray(incoming)) return loadCompletedChallenges();
+  const merged = [...new Set([...loadCompletedChallenges(), ...incoming.filter(id => typeof id === 'string')])];
+  try {
+    localStorage.setItem(COMPLETED_CHALLENGES_KEY, JSON.stringify(merged));
+  } catch (err) {}
+  return merged;
+};

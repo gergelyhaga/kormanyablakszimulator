@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { SPECIAL_CASES } from '../data/categories';
-import { CLERK_TRAITS } from '../data/gameplay';
+import { CLERK_TRAITS, COSTS } from '../data/gameplay';
 import { formatTime } from '../engine/simulation';
 
 export const DeskCard = memo(({
@@ -12,6 +12,9 @@ export const DeskCard = memo(({
   onResolveMissingDoc,
   onHireClerk,
   onFireClerk,
+  onHireSubstitute,
+  onDismissInterruption,
+  canAffordSubstitute = true,
   onRepairDesk,
   onTrainClerkSpecial,
   highlightMissingDoc = false,
@@ -30,6 +33,10 @@ export const DeskCard = memo(({
 
   const cardBorder = desk.condition === 0
     ? 'border-t-red-600 bg-red-50/60'
+    : desk.clerk?.sickToday && !desk.clerk.substituteActive
+    ? 'border-t-rose-500 bg-rose-50/40'
+    : desk.interruption
+    ? 'border-t-orange-500 bg-orange-50/40 ring-1 ring-orange-300'
     : (!isHired || (!isClerkOnShift && !desk.activeCustomer))
     ? 'border-t-slate-400 bg-slate-100/70 opacity-85'
     : desk.activeCustomer?.docPending
@@ -95,7 +102,16 @@ export const DeskCard = memo(({
       </div>
       {isHired && desk.clerk.name && (
         <div className="flex items-center justify-between gap-1 text-[10px] mb-1 shrink-0 min-w-0">
-          <span className="font-bold text-slate-600 truncate">{desk.clerk.name}</span>
+          <div className="flex items-center gap-1 min-w-0">
+            <span className="font-bold text-slate-600 truncate">
+              {desk.clerk.substituteActive ? (desk.clerk.substituteName || desk.clerk.name) : desk.clerk.name}
+            </span>
+            {desk.clerk.substituteActive && (
+              <span className="text-[8.5px] font-extrabold px-1 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 shrink-0">
+                Beugró
+              </span>
+            )}
+          </div>
           {clerkTrait && (
             <span
               className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded border shrink-0 select-none underline decoration-dotted decoration-current/40 underline-offset-2 md:no-underline ${clerkTrait.badge}`}
@@ -121,9 +137,58 @@ export const DeskCard = memo(({
             <i className="fa-solid fa-user-slash text-lg mb-1 opacity-50"></i>
             <span className="text-[11px] font-semibold">Betöltetlen álláshely</span>
           </div>
+        ) : desk.clerk?.sickToday && !desk.clerk.substituteActive ? (
+          <div className="w-full bg-rose-50 border border-rose-300 rounded-lg p-2 flex flex-col justify-between gap-2 text-left">
+            <div className="space-y-1">
+              <div className="text-[11px] font-extrabold text-rose-900 flex items-center gap-1.5">
+                <i className="fa-solid fa-bed-pulse text-rose-600"></i>
+                <span>Betegszabadság</span>
+              </div>
+              <p className="text-[10.5px] text-rose-800 leading-snug">
+                <strong>{desk.clerk.name}</strong> ma nem dolgozik (nincs bérköltség).
+              </p>
+            </div>
+            {gameMode !== 'customer' && (
+              <button
+                type="button"
+                data-hire-substitute={desk.id}
+                onClick={() => onHireSubstitute?.(desk.id)}
+                disabled={!canAffordSubstitute}
+                className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-[10.5px] font-extrabold py-1.5 px-2 rounded shadow-xs flex items-center justify-center gap-1"
+              >
+                <i className="fa-solid fa-user-plus"></i>
+                <span>Beugró hívása ({COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft)</span>
+              </button>
+            )}
+          </div>
+        ) : desk.interruption ? (
+          <div className="w-full bg-orange-50 border-2 border-orange-300 rounded-lg p-2 flex flex-col justify-between gap-1.5 text-left">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[10.5px] font-extrabold text-orange-950 flex items-center gap-1">
+                <i className="fa-solid fa-circle-question text-orange-600"></i>
+                <span>„Csak kérdezni jöttem!”</span>
+              </span>
+              <span className="text-[9.5px] font-mono font-bold bg-white border border-orange-300 text-orange-800 px-1.5 py-0.5 rounded shrink-0">
+                {Math.floor((desk.interruption.remainingSec || 0) / 60)}:{String(Math.floor((desk.interruption.remainingSec || 0) % 60)).padStart(2, '0')}
+              </span>
+            </div>
+            <p className="text-[10px] text-orange-900 italic leading-snug line-clamp-2">
+              „{desk.interruption.quote}”
+            </p>
+            {gameMode !== 'customer' && (
+              <button
+                type="button"
+                data-dismiss-interruption={desk.id}
+                onClick={() => onDismissInterruption?.(desk.id)}
+                className="w-full bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-extrabold py-1 px-2 rounded shadow-2xs"
+              >
+                Elküldés a sorszámhúzóhoz
+              </button>
+            )}
+          </div>
         ) : desk.activeCustomer ? (
           <div className="w-full flex flex-col items-center">
-            <div className="flex items-center gap-1.5 mb-1">
+            <div className="flex items-center gap-1.5 mb-1 flex-wrap justify-center">
               <span className={`px-2.5 py-0.5 rounded text-sm font-mono font-black border ${
                 desk.activeCustomer.isPlayerTicket
                   ? 'bg-mo-blue text-white border-mo-blue'
@@ -143,6 +208,16 @@ export const DeskCard = memo(({
               {desk.activeCustomer.isProblematic && (
                 <span className="bg-red-100 text-red-700 text-[9px] font-bold px-1.5 py-0.5 rounded border border-red-300" title="Agresszív ügyfél!">
                   <i className="fa-solid fa-bolt"></i>
+                </span>
+              )}
+              {desk.activeCustomer.persona === 'senior' && (
+                <span className="bg-teal-100 text-teal-800 text-[9px] font-bold px-1.5 py-0.5 rounded border border-teal-300" title="Kedves idős ügyfél (türelmesebb, hosszabb ügyintézés)">
+                  <i className="fa-solid fa-person-cane"></i>
+                </span>
+              )}
+              {desk.activeCustomer.persona === 'complaint_lover' && (
+                <span className="bg-rose-100 text-rose-800 text-[9px] font-bold px-1.5 py-0.5 rounded border border-rose-300" title="Panaszkönyv-kedvelő ügyfél (2× hírnévvesztés!)">
+                  <i className="fa-solid fa-book-open"></i>
                 </span>
               )}
             </div>

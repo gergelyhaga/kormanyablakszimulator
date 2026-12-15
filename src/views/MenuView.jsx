@@ -18,6 +18,7 @@ export default function MenuView({
   closeDiplomaModalCb,
   closePassportModalCb,
   closePrivacyModalCb,
+  completedChallengesCount = 0,
   diplomaModalOpen,
   downloadDiplomaPdfCb,
   downloadDiplomaPngCb,
@@ -516,6 +517,24 @@ export default function MenuView({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    onClick={() => handleModeSelect('challenge')}
+                    className="sm:col-span-2 bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 text-xs font-extrabold text-amber-950 mb-0.5">
+                        <i className="fa-solid fa-trophy text-amber-600"></i>
+                        <span>Kihívás Mód (Küldetések)</span>
+                      </div>
+                      <p className="text-[11px] text-amber-900/80 leading-snug">
+                        Előre beállított válsághelyzetek és minikihívások: Csőd szélén, Hőhullám, Élő TV-adás és Influenzaszezon.
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-400 bg-white text-amber-900 shrink-0">
+                      {completedChallengesCount}/4
+                    </span>
+                  </button>
+
                   <button
                     onClick={() => handleModeSelect('sandbox')}
                     className="bg-slate-50 hover:bg-white border border-slate-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors"

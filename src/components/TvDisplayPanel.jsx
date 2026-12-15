@@ -169,6 +169,12 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab }) => {
                     title={`${customer.categoryName}: ${customer.type.name} (Várakozás: ${Math.floor(customer.waitTime / 60)}p)`}
                   >
                     <span>{customer.ticket}</span>
+                    {customer.persona === 'senior' && (
+                      <i className="fa-solid fa-person-cane text-[9px] text-teal-300" title="Idős ügyfél" />
+                    )}
+                    {customer.persona === 'complaint_lover' && (
+                      <i className="fa-solid fa-book-open text-[9px] text-rose-300" title="Panaszkönyv-kedvelő ügyfél" />
+                    )}
                     {customer.isPlayerTicket && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
                   </div>
                 );

@@ -143,3 +143,117 @@ export const startCeremonyAnthem = (ctx) => {
     }, 220);
   };
 };
+
+const safeNow = (ctx) => (typeof ctx?.currentTime === 'number' ? ctx.currentTime : 0);
+
+const playTone = (ctx, { freq, endFreq = null, type = 'sine', startOffset = 0, dur = 0.2, peakGain = 0.14, filterHz = null, filterType = 'lowpass' }) => {
+  if (!ctx || typeof ctx.createGain !== 'function' || typeof ctx.createOscillator !== 'function') return;
+  try {
+    const t0 = safeNow(ctx) + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (typeof endFreq === 'number' && typeof osc.frequency.exponentialRampToValueAtTime === 'function') {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t0 + dur);
+    }
+
+    if (filterHz && typeof ctx.createBiquadFilter === 'function') {
+      const filter = ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(filterHz, t0);
+      osc.connect(filter);
+      filter.connect(gain);
+    } else {
+      osc.connect(gain);
+    }
+    gain.connect(ctx.destination);
+
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.001, peakGain), t0 + Math.min(0.02, dur * 0.25));
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+    osc.onended = () => {
+      try { osc.disconnect(); gain.disconnect(); } catch (err) {}
+    };
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.02);
+  } catch (err) {}
+};
+
+const playNoiseBurst = (ctx, { startOffset = 0, dur = 0.12, peakGain = 0.08, filterType = 'bandpass', filterHz = 1800, q = 1.4, attack = 0.015 }) => {
+  if (!ctx || typeof ctx.createBuffer !== 'function' || typeof ctx.createBufferSource !== 'function' || typeof ctx.createGain !== 'function') return;
+  try {
+    const sr = ctx.sampleRate || 44100;
+    const length = Math.max(256, Math.floor(sr * dur));
+    const buffer = ctx.createBuffer(1, length, sr);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+
+    const t0 = safeNow(ctx) + startOffset;
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const gain = ctx.createGain();
+
+    if (typeof ctx.createBiquadFilter === 'function') {
+      const filter = ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(filterHz, t0);
+      if (filter.Q) filter.Q.setValueAtTime(q, t0);
+      src.connect(filter);
+      filter.connect(gain);
+    } else {
+      src.connect(gain);
+    }
+    gain.connect(ctx.destination);
+
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.001, peakGain), t0 + Math.min(attack, dur * 0.45));
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+    src.onended = () => {
+      try { src.disconnect(); gain.disconnect(); } catch (err) {}
+    };
+    src.start(t0);
+    src.stop(t0 + dur + 0.02);
+  } catch (err) {}
+};
+
+// Klasszikus kormányablakos kéttonusú „ding-dong” sorszámhívó hang
+export const playDingDong = (ctx) => {
+  playTone(ctx, { freq: 659.25, type: 'sine', startOffset: 0, dur: 0.28, peakGain: 0.16 });
+  playTone(ctx, { freq: 1318.5, type: 'sine', startOffset: 0, dur: 0.18, peakGain: 0.045 });
+  playTone(ctx, { freq: 523.25, type: 'sine', startOffset: 0.21, dur: 0.44, peakGain: 0.16 });
+  playTone(ctx, { freq: 1046.5, type: 'sine', startOffset: 0.21, dur: 0.26, peakGain: 0.04 });
+};
+
+// Pecsétcsattanás (gumibélyegző + papírlap puffanás) sikeres ügylezáráskor
+export const playStampThud = (ctx) => {
+  playTone(ctx, { freq: 165, endFreq: 48, type: 'sine', startOffset: 0, dur: 0.095, peakGain: 0.22 });
+  playNoiseBurst(ctx, { startOffset: 0, dur: 0.055, peakGain: 0.12, filterType: 'bandpass', filterHz: 1100, q: 1.2, attack: 0.005 });
+};
+
+// Kávégép gőzsziszegés + mély főzőmorgás
+export const playCoffeeSteam = (ctx) => {
+  playTone(ctx, { freq: 110, type: 'triangle', startOffset: 0, dur: 0.45, peakGain: 0.05, filterHz: 260 });
+  playNoiseBurst(ctx, { startOffset: 0.03, dur: 0.54, peakGain: 0.11, filterType: 'bandpass', filterHz: 2200, q: 1.6, attack: 0.14 });
+};
+
+// KEK KH szerverhiba figyelmeztető kétcsippanás
+export const playServerAlarm = (ctx) => {
+  playTone(ctx, { freq: 880, endFreq: 660, type: 'sawtooth', startOffset: 0, dur: 0.13, peakGain: 0.10, filterHz: 1800 });
+  playTone(ctx, { freq: 740, endFreq: 520, type: 'sawtooth', startOffset: 0.16, dur: 0.16, peakGain: 0.10, filterHz: 1800 });
+};
+
+// Szerver helyreállt megerősítő hang
+export const playServerOk = (ctx) => {
+  playTone(ctx, { freq: 523.25, type: 'triangle', startOffset: 0, dur: 0.11, peakGain: 0.12 });
+  playTone(ctx, { freq: 783.99, type: 'triangle', startOffset: 0.11, dur: 0.22, peakGain: 0.13 });
+};
+
+// Rövid, visszafogott billentyűzet-/monitor-kattanás
+export const playKeyClick = (ctx) => {
+  playNoiseBurst(ctx, { startOffset: 0, dur: 0.024, peakGain: 0.055, filterType: 'highpass', filterHz: 2400, q: 0.8, attack: 0.003 });
+};

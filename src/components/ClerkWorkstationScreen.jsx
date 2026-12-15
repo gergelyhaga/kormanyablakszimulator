@@ -43,7 +43,8 @@ export const ClerkWorkstationScreen = memo(({
   onCallNext,
   onClerkAction,
   onDrinkCoffee,
-  onResumeSpeed
+  onResumeSpeed,
+  onUiClickSound
 }) => {
   const [activeTab, setActiveTab] = useState('queue');
   const [registryQueried, setRegistryQueried] = useState(false);
@@ -131,7 +132,10 @@ export const ClerkWorkstationScreen = memo(({
               key={tab.id}
               type="button"
               data-monitor-tab={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => {
+                onUiClickSound?.();
+                setActiveTab(tab.id);
+              }}
               className={`px-2.5 py-1.5 rounded-t text-[11px] font-extrabold flex items-center gap-1.5 shrink-0 border-t border-x transition-colors ${
                 isActive
                   ? 'bg-[#f4f7fb] text-mo-blue border-slate-600'
@@ -346,7 +350,10 @@ export const ClerkWorkstationScreen = memo(({
                     <button
                       type="button"
                       data-kekkh-query="true"
-                      onClick={() => setRegistryQueried(true)}
+                      onClick={() => {
+                        onUiClickSound?.();
+                        setRegistryQueried(true);
+                      }}
                       disabled={clerkActionsBlocked}
                       className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold px-4 py-2 rounded shadow-sm inline-flex items-center gap-2"
                     >
@@ -396,7 +403,10 @@ export const ClerkWorkstationScreen = memo(({
                       <input
                         type="checkbox"
                         checked={checks.photoName}
-                        onChange={(e) => setChecks(prev => ({ ...prev, photoName: e.target.checked }))}
+                        onChange={(e) => {
+                          onUiClickSound?.();
+                          setChecks(prev => ({ ...prev, photoName: e.target.checked }));
+                        }}
                         className="rounded border-slate-300 text-mo-blue"
                       />
                       <span className="font-semibold text-slate-700">Név &amp; okmányszám egyezik</span>
@@ -405,7 +415,10 @@ export const ClerkWorkstationScreen = memo(({
                       <input
                         type="checkbox"
                         checked={checks.validity}
-                        onChange={(e) => setChecks(prev => ({ ...prev, validity: e.target.checked }))}
+                        onChange={(e) => {
+                          onUiClickSound?.();
+                          setChecks(prev => ({ ...prev, validity: e.target.checked }));
+                        }}
                         className="rounded border-slate-300 text-mo-blue"
                       />
                       <span className="font-semibold text-slate-700">Érvényesség ({refDateLabel}) rendben</span>
@@ -414,7 +427,10 @@ export const ClerkWorkstationScreen = memo(({
                       <input
                         type="checkbox"
                         checked={checks.annex}
-                        onChange={(e) => setChecks(prev => ({ ...prev, annex: e.target.checked }))}
+                        onChange={(e) => {
+                          onUiClickSound?.();
+                          setChecks(prev => ({ ...prev, annex: e.target.checked }));
+                        }}
                         className="rounded border-slate-300 text-mo-blue"
                       />
                       <span className="font-semibold text-slate-700">Kéremlap &amp; aláírás átnézve</span>
@@ -446,7 +462,10 @@ export const ClerkWorkstationScreen = memo(({
                     <button
                       type="button"
                       data-clerk-decision="reject"
-                      onClick={() => setRejectPanelOpen(prev => !prev)}
+                      onClick={() => {
+                        onUiClickSound?.();
+                        setRejectPanelOpen(prev => !prev);
+                      }}
                       disabled={!registryQueried || clerkActionsBlocked}
                       className="bg-red-600 hover:bg-red-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
                     >
@@ -567,7 +586,10 @@ export const ClerkWorkstationScreen = memo(({
                         type="button"
                         data-clerk-stamp-cat={choice.id}
                         disabled={clerkActionsBlocked}
-                        onClick={() => setSelectedCatId(choice.id)}
+                        onClick={() => {
+                          onUiClickSound?.();
+                          setSelectedCatId(choice.id);
+                        }}
                         className={`border-2 rounded p-2.5 text-left transition-colors shadow-2xs flex items-center gap-2 ${
                           selected
                             ? 'bg-blue-50 border-mo-blue text-mo-blue'
@@ -601,7 +623,10 @@ export const ClerkWorkstationScreen = memo(({
                         type="button"
                         data-clerk-form-code={code}
                         disabled={clerkActionsBlocked}
-                        onClick={() => setSelectedFormCode(code)}
+                        onClick={() => {
+                          onUiClickSound?.();
+                          setSelectedFormCode(code);
+                        }}
                         className={`border-2 rounded px-3 py-2 font-mono text-xs font-extrabold text-center transition-colors ${
                           selected
                             ? 'bg-emerald-50 border-emerald-600 text-emerald-900'
