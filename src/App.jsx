@@ -534,13 +534,14 @@ function App() {
     try {
       if (!audioCtxRef.current) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
+        if (!AudioContext) return null;
         audioCtxRef.current = new AudioContext();
       }
       if (audioCtxRef.current && audioCtxRef.current.state === 'suspended') {
         audioCtxRef.current.resume().catch(() => {});
       }
     } catch (err) {}
+    return audioCtxRef.current;
   };
 
   const stopOfficeBgm = () => {
@@ -630,7 +631,7 @@ function App() {
 
   useEffect(() => {
     const unlockAudioOnGesture = () => {
-      if (!bgmShouldPlayRef.current) return;
+      if (!bgmShouldPlayRef.current && !sfxEnabledRef.current) return;
       initAudio();
       const ctx = audioCtxRef.current;
       if (!ctx) return;
@@ -642,7 +643,7 @@ function App() {
             }
           })
           .catch(() => {});
-      } else if (!bgmSourceRef.current) {
+      } else if (bgmShouldPlayRef.current && !bgmSourceRef.current) {
         ensureOfficeBgm();
       }
     };
@@ -801,18 +802,37 @@ function App() {
     if (sfxThrottleRef.current[kind] && now - sfxThrottleRef.current[kind] < minGap) return;
     sfxThrottleRef.current[kind] = now;
     try {
-      const ctx = initAudio();
+      const ctx = initAudio() || audioCtxRef.current;
       if (!ctx) return;
-      if (kind === 'dingDong') playDingDong(ctx);
-      else if (kind === 'stamp') playStampThud(ctx);
-      else if (kind === 'coffee') playCoffeeSteam(ctx);
-      else if (kind === 'serverAlarm') playServerAlarm(ctx);
-      else if (kind === 'serverOk') playServerOk(ctx);
-      else if (kind === 'keyClick') playKeyClick(ctx);
+      const runSfx = (activeCtx) => {
+        if (kind === 'dingDong') playDingDong(activeCtx);
+        else if (kind === 'stamp') playStampThud(activeCtx);
+        else if (kind === 'coffee') playCoffeeSteam(activeCtx);
+        else if (kind === 'serverAlarm') playServerAlarm(activeCtx);
+        else if (kind === 'serverOk') playServerOk(activeCtx);
+        else if (kind === 'keyClick') playKeyClick(activeCtx);
+      };
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        ctx.resume()
+          .then(() => {
+            if (sfxEnabledRef.current && ctx.state === 'running') runSfx(ctx);
+          })
+          .catch(() => {});
+      } else {
+        runSfx(ctx);
+      }
     } catch (e) {}
   };
 
   const playChime = () => playSfx('dingDong');
+
+  const toggleSfxEnabled = () => {
+    const next = !sfxEnabledRef.current;
+    sfxEnabledRef.current = next;
+    setSfxEnabled(next);
+    initAudio();
+    if (next) playSfx('dingDong');
+  };
 
   const addNotification = (msg, type = 'info') => {
     const id = Date.now() + Math.random();
@@ -5508,7 +5528,7 @@ function App() {
           </button>
           <button
             type="button"
-            onClick={() => { const next = !sfxEnabled; setSfxEnabled(next); initAudio(); if (next) setTimeout(() => playSfx('keyClick'), 20); }}
+            onClick={toggleSfxEnabled}
             title={sfxEnabled ? "Hangeffektek némítása (ding-dong, pecsét, kávé)" : "Hangeffektek bekapcsolása"}
             aria-label={sfxEnabled ? "Hangeffektek némítása" : "Hangeffektek bekapcsolása"}
             className="w-8 h-8 rounded flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent transition-colors"
@@ -5725,7 +5745,7 @@ function App() {
 
               <button
                 type="button"
-                onClick={() => { const next = !sfxEnabled; setSfxEnabled(next); initAudio(); if (next) setTimeout(() => playSfx('keyClick'), 20); }}
+                onClick={toggleSfxEnabled}
                 className="w-full flex items-center justify-between px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold transition-colors"
               >
                 <span className="flex items-center gap-2 text-slate-800">
@@ -6511,6 +6531,7 @@ function App() {
       setTutorialCollapsed={setTutorialCollapsed}
       setupConfig={setupConfig}
       sfxEnabled={sfxEnabled}
+      toggleSfxEnabled={toggleSfxEnabled}
       simState={simState}
       speed={speed}
       startChainCb={startChainCb}

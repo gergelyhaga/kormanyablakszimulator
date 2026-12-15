@@ -136,6 +136,7 @@ export default function PlayingView({
   setTutorialCollapsed,
   setupConfig,
   sfxEnabled,
+  toggleSfxEnabled,
   simState,
   speed,
   startChainCb,
@@ -283,7 +284,7 @@ export default function PlayingView({
                   </button>
 
                   <button
-                    onClick={() => { setSfxEnabled(prev => !prev); initAudio(); }}
+                    onClick={toggleSfxEnabled}
                     className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
                   >
                     <span className="flex items-center gap-2">
