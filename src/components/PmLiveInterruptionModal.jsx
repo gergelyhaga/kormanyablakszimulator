@@ -49,7 +49,7 @@ export const PmLiveInterruptionModal = memo(({
                     Miniszterelnök úr
                   </div>
                   <p className="text-base sm:text-lg font-black text-rose-700 mt-0.5 leading-snug">
-                    „{PM_LIVE_REACTIONS.zero}”
+                    {PM_LIVE_REACTIONS.zero}
                   </p>
                 </div>
               </div>
@@ -238,7 +238,7 @@ export const PmLiveInterruptionModal = memo(({
               onClick={onContinueAfterReply}
               className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-5 rounded shadow-sm a11y-invert"
             >
-              Munka folytatása →
+              {sat <= 0 ? 'Élő adás vége →' : 'Munka folytatása →'}
             </button>
           </div>
         )}
