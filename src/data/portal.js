@@ -91,7 +91,7 @@ export const ICON_GUIDE_ITEMS = [
   { icon: "fa-couch", color: "text-emerald-700", title: "Várótermi Fejlesztések", desc: "A nap végén Vízautomata (Hőhullám-védelem!), Székek, Gyereksarok, Önkiszolgáló terminál és hiánypótlás-előszűrő Infópult is vásárolható." },
   { icon: "fa-person-cane", color: "text-teal-700", title: "Ügyféltípusok & Kérdezősködők", desc: "Kedves idős ügyfél (Nyugodt ügyintézőnél +3% dicséret), Panaszkönyv-kedvelő (2× hírnévvesztés!), illetve sorszám nélkül beugró „Csak kérdezni jöttem!” kérdező." },
   { icon: "fa-bed-pulse", color: "text-rose-600", title: "Reggeli Betegszabadság & Beugró", desc: "Ritkán lebetegedhet egy ügyintéző (0 Ft bérköltség); az ablak zárva marad, vagy napi 36 000 Ft-ért azonnal hívható hozzá beugró." },
-  { icon: "fa-trophy", color: "text-amber-600", title: "Kihívás Mód (Küldetések)", desc: "4 előre beállított célfeladat (Csőd szélén, Hőhullám, Élőben a hivatal, Influenzaszezon) önálló teljesítési jelvényekkel és exkluzív kitüntetéssel." }
+  { icon: "fa-trophy", color: "text-amber-600", title: "Küldetések", desc: "4 előre beállított célfeladat (Csőd szélén, Hőhullám, Élőben a hivatal, Influenzaszezon) önálló teljesítési jelvényekkel és exkluzív kitüntetéssel." }
 ];
 
 export const PORTAL_NEWS = [
@@ -115,7 +115,7 @@ export const PORTAL_NEWS = [
         text: "A portál mögött egy teljes körű közigazgatási menedzsment- és életkép-szimuláció fut, tele ismerős helyzetekkel és valós rendszerelemekkel:",
         bullets: [
           { icon: "fa-briefcase", label: "Vezess valódi hivatalt:", detail: "Nyiss meg ablakokat, oszd be a különböző tulajdonságú (pl. Gyorsgépelő, Kávéfüggő) tisztviselők műszakját, bővítsd a várótermet (vízautomata, önkiszolgáló, infópult), indíts kávészünetet, és indítsd újra a túlterhelt KEK KH szervert (PC-n az 1 / 2 / 3 gombokkal a tempót, az Esc-el a Menüt is vezérelheted)." },
-          { icon: "fa-people-group", label: "Kezeld a váratlan rohamokat:", detail: "Élj túl torlódási hullámokat, távolsági buszokat, E-xxx időpontos ügyfeleket, kérdezősködőket, 9 féle váratlan eseményt (köztük Helyi TV-stábot) és 4 kemény Kihívás küldetést." },
+          { icon: "fa-people-group", label: "Kezeld a váratlan rohamokat:", detail: "Élj túl torlódási hullámokat, távolsági buszokat, E-xxx időpontos ügyfeleket, kérdezősködőket, 9 féle váratlan eseményt (köztük Helyi TV-stábot) és 4 kemény küldetést." },
           { icon: "fa-trophy", label: "Gyűjts mérföldköveket:", detail: "Zsebelj be hivatali kitüntetéseket (minden újdonság felugró sávval is megünnepelhető), névre szóló PNG/PDF Oklevelet, valamint Állampolgári Útlevél-pecséteket és trófeákat." }
         ]
       },
@@ -317,14 +317,14 @@ export const PORTAL_NEWS = [
         ]
       },
       {
-        heading: "10. Kiegészítő módok: Kihívás Mód, Sandbox és Ügyintézői Szolgálat",
+        heading: "10. Kiegészítő módok: Küldetések, Sandbox és Ügyintézői Szolgálat",
         icon: "fa-sliders",
         iconColor: "text-slate-700",
         borderClass: "border-l-slate-500",
         badge: "Kiegészítő",
         text: "A fő módok mellett három további játékmód ad extra próbatételt, kikapcsolódást vagy kísérletezési lehetőséget a módválasztó alsó részén:",
         bullets: [
-          { icon: "fa-trophy", label: "Kihívás Mód (4 előre beállított küldetés):", detail: "Csőd szélén (3 nap pozitív záróegyenleggel), Hőhullám a Kormányablakban (2 nap max. 3 távozóval), Élőben a hivatal (1 napos élő közvetítés a Miniszterelnök úr stábjával + exkluzív kitüntetés) és Influenzaszezon (napi betegszabadság + kérdezősködők)!" },
+          { icon: "fa-trophy", label: "Küldetések (4 előre beállított feladat):", detail: "Csőd szélén (3 nap pozitív záróegyenleggel), Hőhullám a Kormányablakban (2 nap max. 3 távozóval), Élőben a hivatal (1 napos élő közvetítés a Miniszterelnök úr stábjával + exkluzív kitüntetés) és Influenzaszezon (napi betegszabadság + kérdezősködők)!" },
           { icon: "fa-infinity", label: "Rendkívüli Hatáskör (Sandbox):", detail: "Korlátlan keret (∞ Ft), azonnal feloldott ügykörök, K-9xx rendszerek és várótermi fejlesztések, kézzel állítható forgalmi hullám és szorzó (0x–4x), valamint +5 Ügyfél és +1 Különleges tesztgombok." },
           { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött 3 sebességfokozattal: az ügyek a beépített KEK KH Integrált Ügyintézői Rendszer (IÜR 2026) képernyőjén futnak! Kérdezze le a nyilvántartást, egyeztesse a pult dokumentumait a 2026. 12. 07. referencia-dátummal, elutasításnál adja meg a pontos jogcímet (+500 Ft), iktatáskor pedig párosítsa az ügykört a papír űrlapkódjával (+500 Ft E-Iktató bónusz)!" },
           { icon: "fa-bolt", label: "Energia, fáradtság és Termoszkávé:", detail: "20% energia alatt fáradtság (-25% jutalék), 0%-nál pedig kényszer-kávészünet (+5 perc +50% energia termoszkávéval) lép életbe a pultnál." }
@@ -336,11 +336,11 @@ export const PORTAL_NEWS = [
         iconColor: "text-amber-600",
         borderClass: "border-l-amber-500",
         badge: "Kitüntetések",
-        text: "A Kitüntetések táblán (elérhető a bal szürke ikonsávból, mobil sávról, a Hivatali Menüből, illetve feloldáskor közvetlenül a felugró kitüntetés-értesítő diszkrét gombjával is) hosszú távú szakmai mérföldköveket, exkluzív kihívás-kitüntetést és rejtett humort (13 nyilvános + 4 titkos „????” kitüntetés) gyűjthet össze:",
+        text: "A Kitüntetések táblán (elérhető a bal szürke ikonsávból, mobil sávról, a Hivatali Menüből, illetve feloldáskor közvetlenül a felugró kitüntetés-értesítő diszkrét gombjával is) hosszú távú szakmai mérföldköveket, exkluzív küldetés-kitüntetést és rejtett humort (13 nyilvános + 4 titkos „????” kitüntetés) gyűjthet össze:",
         bullets: [
           { icon: "fa-graduation-cap", label: "Okleveles Hivatalvezető:", detail: "Az Oktatási Központ Hivatalvezetői Betanulás (Tutorial) teljesítése és a névre szóló, letölthető Hivatalvezetői Oklevél megszerzése." },
           { icon: "fa-sun", label: "Első Túlélőnap & Veterán Hivatalvezető:", detail: "Az 1. munkanap lezárása, illetve eljutás legalább a 7. munkanap végéig Karrier módban." },
-          { icon: "fa-crown", label: "Országos Mintahivatal & Kihívások Bajnoka:", detail: "Mind a 4 miniszteri Karrier-kritérium teljesítése, valamint bármelyik Kihívás küldetés sikeres végrehajtása." },
+          { icon: "fa-crown", label: "Országos Mintahivatal & Küldetések Bajnoka:", detail: "Mind a 4 miniszteri Karrier-kritérium teljesítése, valamint bármelyik küldetés sikeres végrehajtása." },
           { icon: "fa-coins", label: "Első Millió & Pecsétkirály:", detail: "1 000 000 Ft tőkeállomány elérése, illetve 100+ lezárt ügyirat 0 távozó ügyféllel egy nap alatt." },
           { icon: "fa-life-ring", label: "Túléltük a Csődöt & Feddhetetlen Hivatal:", detail: "Visszatérés 2/2-es kincstári csődvészből pozitívba, valamint 85%+ elégedettség Központi Ellenőrzés napján." },
           { icon: "fa-star", label: "Teljes Hatáskör & Mindenre Van Emberünk:", detail: "Mind a 7 ügykör + az összes különleges szakrendszer és képzés megszerzése." },
@@ -359,7 +359,7 @@ export const PORTAL_NEWS = [
           { icon: "fa-mobile", label: "Telefonos felépítés:", detail: "Mobilon alul fülek váltanak a Kijelző (TV + várakozók), az Ablakok (Pultom) és aktív ügy esetén a Sorszám között; a Széchenyi 3000 sarokbanner játék közben el van rejtve mobilon a zsúfoltság elkerüléséért." },
           { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (⏸ Szünet / 15× / 60×, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Menü) látszanak; a friss üzenetek mobilon röviden az alsó sáv felett, PC-n az alsó állapotsorban jelennek meg." },
           { icon: "fa-hand-pointer", label: "Hosszú nyomás (Mobilon):", detail: "Érintőképernyőn tartsa kb. fél másodpercig az ujját bármely tulajdonságon (pl. Gyorsgépelő), ablak-szintjelzőn vagy kék sávbeli mutatón, és sötét információs buborékban jelenik meg a magyarázat." },
-          { icon: "fa-floppy-disk", label: "Automatikus mentés és v4 .json csomag:", detail: "Karrier módban automatikus mentés (autosave) védi az állást, a teljes v4 .json export pedig az oklevelet, a kitüntetéseket, a Kihívás-haladást és az Útlevelet is menti; a játék sütimentes és akadálymentesített." }
+          { icon: "fa-floppy-disk", label: "Automatikus mentés és v4 .json csomag:", detail: "Karrier módban automatikus mentés (autosave) védi az állást, a teljes v4 .json export pedig az oklevelet, a kitüntetéseket, a Küldetések-haladást és az Útlevelet is menti; a játék sütimentes és akadálymentesített." }
         ],
         tip: "Asztali gépen ugyanazok a részletes magyarázatok egyszerűen az egérmutató ráhúzásával (hover) is azonnal olvashatók."
       }
@@ -368,10 +368,10 @@ export const PORTAL_NEWS = [
   {
     featuredBadge: "ÚJDONSÁG • NAGY FRISSÍTÉS",
     ctaAction: "login",
-    title: "Nagy Ügyfélszolgálati Frissítés: Hanghatások, Várótermi Bővítések, TV-Stáb és Kihívás Mód!",
+    title: "Nagy Ügyfélszolgálati Frissítés: Hanghatások, Várótermi Bővítések, Élő Közvetítés és Küldetések!",
     category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
-    desc: "Külön némítható hangeffektek, 5 várótermi fejlesztés (vízautomata, infópult, önkiszolgáló), új ügyféltípusok, reggeli betegszabadság és 4 kemény Kihívás küldetés.",
-    body: "A legújabb frissítéssel a váróterem és a háttérfolyamatok is életre keltek: külön kapcsolhatod a sorszámhívó ding-dongot és pecsétcsattanást, bővítheted magát a várótermet, új karakterekkel találkozhatsz, és célzott Kihívás küldetésekben is bizonyíthatsz!",
+    desc: "Külön némítható hangeffektek, 5 várótermi fejlesztés, új ügyféltípusok, IÜR 2026 ügyintézői képernyő, mobil optimalizálás és 4 küldetés köztük az Élőben a hivatal.",
+    body: "A legújabb frissítéssel a váróterem, az ügyintézői pult és a küldetések is teljesen új szintre léptek: külön kapcsolhatod a hangeffekteket, bővítheted a várótermet, próbára teheted magad az IÜR 2026 pultrendszerben, valamint az Élőben a hivatal küldetésben a Miniszterelnök úr élő közvetítése előtt is bizonyíthatsz!",
     icon: "fa-star",
     color: "from-amber-600 via-mo-blue to-indigo-800",
     sections: [
@@ -388,15 +388,28 @@ export const PORTAL_NEWS = [
         ]
       },
       {
-        heading: "2. Életszerű ügyfelek, Betegszabadság, Helyi TV és 4 Kihívás",
+        heading: "2. Életszerű ügyfelek, Betegszabadság, Helyi TV és 4 Küldetés",
         icon: "fa-trophy",
         iconColor: "text-amber-600",
         borderClass: "border-l-amber-500",
-        badge: "Új Kihívások",
+        badge: "Új Küldetések",
         text: "A folyosókon már kedves idős ügyfelek, panaszkönyv-kedvelők és sorszám nélkül odatelepedő „Csak kérdezni jöttem!” vendégek is feltűnnek, reggelente pedig ritkán betegszabadságra szorulhat egy tisztviselő (beugró hívható hozzá).",
         bullets: [
           { icon: "fa-video", label: "Helyi tévé forgat a váróban & Próbavásárlói Tesztnap:", detail: "A 9 váratlan esemény között már élő stáb és minikihívás is szerepel zárás utáni értékeléssel." },
-          { icon: "fa-life-ring", label: "4 Kihívás küldetés & 3 új titkos Easter Egg:", detail: "Próbáld ki a Kihívás Módot (Csőd szélén, Hőhullám, Élőben a hivatal a Miniszterelnök úr stábjával + exkluzív kitüntetéssel, Influenzaszezon), és kutasd fel az új titkos ???? kitüntetéseket!" }
+          { icon: "fa-tower-broadcast", label: "Élőben a hivatal (Miniszterelnök úr stábjával):", detail: "Az 1 napos küldetésben élő nézőszám és Live elégedettség mérő mellett dolgozol — a Miniszterelnök úr időnként élő kérdésekkel szakít félbe, válaszaid pedig azonnal formálják a közvetítés hangulatát és feloldják az Abszolút Kormányablak kitüntetést!" },
+          { icon: "fa-life-ring", label: "Összesen 4 Küldetés & 4 titkos Easter Egg:", detail: "Próbáld ki a Küldetések módot (Csőd szélén, Hőhullám, Élőben a hivatal, Influenzaszezon), és kutasd fel a rejtett ???? kitüntetéseket!" }
+        ]
+      },
+      {
+        heading: "3. IÜR 2026 Pult-képernyő és Teljes Mobil Optimalizálás",
+        icon: "fa-mobile-screen-button",
+        iconColor: "text-emerald-700",
+        borderClass: "border-l-emerald-600",
+        badge: "Pult & Mobil",
+        text: "Az Ügyintézői Szolgálat és a telefonos felület is alapos ráncfelvarrást kapott a kényelmesebb játékmenet érdekében:",
+        bullets: [
+          { icon: "fa-desktop", label: "Beépített IÜR 2026 Ügyintézői Rendszer:", detail: "A pult mögött interaktív képernyőn kérdezheted le a nyilvántartást, egyeztetheted az okmányokat, választhatsz jogcímet elutasításnál és iktathatsz papír űrlapkóddal." },
+          { icon: "fa-mobile", label: "Letisztult telefonos felület és alsó sávos Élő adás:", detail: "Mobilon a Miniszterelnök úr élő közvetítése diszkréten az alsó sáv jobb oldalára költözött felugró előnézettel, a felesleges túlcsordulások eltűntek, a háttérzene pedig Androidon sem jelenik meg zavaró médiaértesítésként." }
         ]
       }
     ]

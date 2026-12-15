@@ -56,7 +56,7 @@ export const PmLiveInterruptionModal = memo(({
             </div>
 
             <p className="text-xs text-slate-700 leading-relaxed">
-              A Live elégedettség elérte a <strong>0%-ot</strong>, ezért a közvetítés és a kihívás azonnal véget ért.
+              A Live elégedettség elérte a <strong>0%-ot</strong>, ezért a közvetítés és a küldetés azonnal véget ért.
             </p>
 
             <div className="grid grid-cols-3 gap-2 text-center bg-slate-100 border border-slate-200 rounded-lg p-2.5">

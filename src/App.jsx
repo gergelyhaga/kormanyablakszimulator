@@ -2289,7 +2289,7 @@ function App() {
     setGameMenuOpen(false);
     if (challengeScenario) {
       addNotification(
-        `Kihívás — ${challengeScenario.title}: ${challengeScenario.goalSummary}`,
+        `Küldetés — ${challengeScenario.title}: ${challengeScenario.goalSummary}`,
         'warning'
       );
       if (challengeScenario.isPmLiveChallenge) {
@@ -5136,7 +5136,7 @@ function App() {
       if (nextInsolvencyDays >= 3) {
         setSpeed(0);
         setSystemAlert({
-          title: `Kihívás Sikertelen: ${scenario.title}`,
+          title: `Küldetés Sikertelen: ${scenario.title}`,
           message: `A hivatal 3 egymást követő munkanapon zárt hiánnyal (${newMoney.toLocaleString()} Ft), a Kincstár felfüggesztette a működést!`,
           type: 'error',
           confirmLabel: 'Újrapróbálás',
@@ -5148,7 +5148,7 @@ function App() {
       if (evalRes.hardFailed) {
         setSpeed(0);
         setSystemAlert({
-          title: `Kihívás Sikertelen: ${scenario.title}`,
+          title: `Küldetés Sikertelen: ${scenario.title}`,
           message: evalRes.failureReason || 'Sérült a küldetés feltétele!',
           type: 'error',
           confirmLabel: 'Újrapróbálás',
@@ -5171,7 +5171,7 @@ function App() {
             ? ` • Live elégedettség: ${Math.round(simState.pmLive.satisfaction)}% • Exkluzív kitüntetés feloldva: Abszolút Kormányablak!`
             : '';
           setSystemAlert({
-            title: `Kihívás Teljesítve: ${scenario.title}!`,
+            title: `Küldetés Teljesítve: ${scenario.title}!`,
             message: `Bravó! Sikeresen teljesítette a(z) „${scenario.title}” küldetést (${scenario.targetDays} nap • Záróegyenleg: ${newMoney.toLocaleString()} Ft • Elégedettség: ${simState.reputation}%${pmLiveSummarySuffix}).`,
             type: 'success',
             confirmLabel: 'Vissza a küldetésekhez',
@@ -5179,7 +5179,7 @@ function App() {
           });
         } else {
           setSystemAlert({
-            title: `Kihívás Sikertelen: ${scenario.title}`,
+            title: `Küldetés Sikertelen: ${scenario.title}`,
             message: evalRes.failureReason || 'Sajnos nem teljesült minden célkitűzés az utolsó nap végére.',
             type: 'error',
             confirmLabel: 'Újrapróbálás',
@@ -5191,7 +5191,7 @@ function App() {
 
       if (newMoney < 0 && nextInsolvencyDays === 1) {
         insolvencyAlert = {
-          title: "Kihívás — Kincstári Figyelmeztetés!",
+          title: "Küldetés — Kincstári Figyelmeztetés!",
           message: `A napi levonások után az egyenleg ${newMoney.toLocaleString()} Ft-ra csökkent (1/2 haladék). A küldetés végéig rendezze a mérleget!`,
           type: "warning",
           confirmLabel: "Folytatás",
@@ -5199,7 +5199,7 @@ function App() {
         };
       } else if (newMoney < 0 && nextInsolvencyDays >= 2) {
         insolvencyAlert = {
-          title: "Kihívás — Utolsó Haladék (2/2)!",
+          title: "Küldetés — Utolsó Haladék (2/2)!",
           message: `Második egymást követő hiányos zárás (${newMoney.toLocaleString()} Ft)! Ha holnap is mínuszban marad, csőddel ér véget a küldetés!`,
           type: "error",
           confirmLabel: "Folytatás",

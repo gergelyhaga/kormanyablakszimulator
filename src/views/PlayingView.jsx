@@ -937,7 +937,7 @@ export default function PlayingView({
           </>
         )}
 
-        {/* KIHÍVÁS MÓD CÉLKITŰZÉS SÁV */}
+        {/* KÜLDETÉSEK CÉLKITŰZÉS SÁV */}
         {gameMode === 'challenge' && (() => {
           const sc = getChallengeById(simState.challengeId);
           const progress = evaluateChallengeProgress(sc, simState);
@@ -950,7 +950,7 @@ export default function PlayingView({
               <div className="flex items-center justify-between md:justify-start gap-2 min-w-0 w-full md:w-auto">
                 <span className="font-extrabold text-amber-950 uppercase flex items-center gap-1.5 min-w-0 truncate">
                   <i className={`fa-solid ${sc.icon} text-amber-600 shrink-0`}></i>
-                  <span className="truncate">Kihívás: {sc.title} ({simState.day}/{sc.targetDays}. nap)</span>
+                  <span className="truncate">Küldetés: {sc.title} ({simState.day}/{sc.targetDays}. nap)</span>
                 </span>
                 <button
                   type="button"

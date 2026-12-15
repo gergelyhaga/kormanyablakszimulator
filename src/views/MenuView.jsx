@@ -526,10 +526,10 @@ export default function MenuView({
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 text-xs font-extrabold text-amber-950 mb-0.5">
                         <i className="fa-solid fa-trophy text-amber-600"></i>
-                        <span>Kihívás Mód (Küldetések)</span>
+                        <span>Küldetések</span>
                       </div>
                       <p className="text-[11px] text-amber-900/80 leading-snug">
-                        Előre beállított válsághelyzetek és minikihívások: Csőd szélén, Hőhullám, Élő TV-adás és Influenzaszezon.
+                        Előre beállított válsághelyzetek és küldetések: Csőd szélén, Hőhullám, Élőben a hivatal és Influenzaszezon.
                       </p>
                     </div>
                     <span className="text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-400 bg-white text-amber-900 shrink-0">

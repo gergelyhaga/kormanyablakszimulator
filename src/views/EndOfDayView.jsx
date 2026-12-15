@@ -536,7 +536,7 @@ export default function EndOfDayView({
                   <div className="flex items-center justify-between gap-2">
                     <div className="font-extrabold text-amber-950 uppercase flex items-center gap-1.5">
                       <i className={`fa-solid ${currentChallengeScenario.icon} text-amber-600`}></i>
-                      <span>Kihívás Állapota</span>
+                      <span>Küldetés Állapota</span>
                     </div>
                     <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${currentChallengeScenario.badgeClass}`}>
                       {currentChallengeScenario.difficulty}
@@ -575,7 +575,7 @@ export default function EndOfDayView({
                     className="w-full bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-[11px] py-1.5 px-3 rounded shadow-2xs flex items-center justify-center gap-1.5"
                   >
                     <i className="fa-solid fa-rotate-right"></i>
-                    <span>Kihívás újraindítása</span>
+                    <span>Küldetés újraindítása</span>
                   </button>
                 </div>
               );
@@ -702,7 +702,7 @@ export default function EndOfDayView({
                   : gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
                   ? `Következő Munkanap Indítása (Még ${eodPendingCount} fejlesztés hátravan)`
                   : gameMode === 'challenge' && currentChallengeScenario && simState.day >= currentChallengeScenario.targetDays
-                  ? 'Kihívás Kiértékelése ✓'
+                  ? 'Küldetés Kiértékelése ✓'
                   : 'Következő Munkanap Indítása →'}
               </button>
               <div className="grid grid-cols-2 gap-2">
@@ -1320,7 +1320,7 @@ export default function EndOfDayView({
             : gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
             ? `Még ${eodPendingCount} feladat`
             : gameMode === 'challenge' && currentChallengeScenario && simState.day >= currentChallengeScenario.targetDays
-            ? 'Kihívás kiértékelése ✓'
+            ? 'Küldetés kiértékelése ✓'
             : 'Következő nap →'}
         </button>
       </div>
