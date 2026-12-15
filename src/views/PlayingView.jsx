@@ -6,7 +6,7 @@ import { ClerkDocumentDesk } from '../components/ClerkDocumentDesk';
 import { ClerkWorkstationScreen } from '../components/ClerkWorkstationScreen';
 import { DeskCard } from '../components/DeskCard';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
-import { PmLiveBroadcastWidget } from '../components/PmLiveBroadcastWidget';
+import { PmLiveBroadcastWidget, PmLiveMobileBottomSlot } from '../components/PmLiveBroadcastWidget';
 import { PmLiveInterruptionModal } from '../components/PmLiveInterruptionModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { RatingTerminalModal } from '../components/RatingTerminalModal';
@@ -1598,8 +1598,8 @@ export default function PlayingView({
           );
           return (
             <div className="md:hidden fixed bottom-0 left-0 right-0 min-h-[3.25rem] pb-[env(safe-area-inset-bottom)] bg-white border-t border-slate-300 shadow-[0_-2px_10px_rgba(0,0,0,0.08)] flex z-40">
-              <button onClick={() => setActiveTab('display')} className={`flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'display' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
-                <i className="fa-solid fa-tv"></i>
+              <button onClick={() => setActiveTab('display')} className={`flex-1 min-w-0 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'display' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
+                <i className="fa-solid fa-tv shrink-0"></i>
                 <span className="truncate">Kijelző ({simState.queue.length})</span>
               </button>
               {(gameMode === 'customer' || gameMode === 'sandbox') && (!myActiveTicket || myActiveTicket.status === 'finished') && (
@@ -1610,13 +1610,13 @@ export default function PlayingView({
               )}
               <button
                 onClick={() => setActiveTab('desks')}
-                className={`relative flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${
+                className={`relative flex-1 min-w-0 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${
                   activeTab === 'desks'
                     ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert'
                     : (gameMode === 'tutorial' && tutorialStep === 4 ? 'tutorial-spotlight bg-amber-50 text-amber-900' : 'text-slate-500')
                 }`}
               >
-                <i className={`fa-solid ${gameMode === 'clerk' ? 'fa-stamp' : 'fa-desktop'}`}></i>
+                <i className={`fa-solid ${gameMode === 'clerk' ? 'fa-stamp' : 'fa-desktop'} shrink-0`}></i>
                 <span className="truncate">{gameMode === 'clerk' ? 'Pultom' : 'Ablakok'}</span>
                 {gameMode === 'tutorial' && tutorialStep === 4 && activeTab !== 'desks' ? (
                   <span className="w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-black flex items-center justify-center animate-pulse shrink-0">!</span>
@@ -1625,13 +1625,19 @@ export default function PlayingView({
                 ) : null}
               </button>
               {(myActiveTicket || activeCitizenChain) && (
-                <button onClick={() => setActiveTab('ticket')} className={`relative flex-1 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'ticket' ? 'text-emerald-700 border-t-2 border-emerald-600 bg-emerald-50/70 a11y-invert' : 'text-emerald-600'}`}>
-                  <i className="fa-solid fa-receipt"></i>
+                <button onClick={() => setActiveTab('ticket')} className={`relative flex-1 min-w-0 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'ticket' ? 'text-emerald-700 border-t-2 border-emerald-600 bg-emerald-50/70 a11y-invert' : 'text-emerald-600'}`}>
+                  <i className="fa-solid fa-receipt shrink-0"></i>
                   <span className="truncate">{myActiveTicket?.ticket || 'Lánc'}</span>
                   {gameMode === 'customer' && citizenWaitEvent && (
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
                   )}
                 </button>
+              )}
+              {gameMode === 'challenge' && simState.challengeId === 'tv_marathon' && simState.pmLive && (
+                <PmLiveMobileBottomSlot
+                  pmLive={simState.pmLive}
+                  forceClose={Boolean(pmLivePrompt || pmLiveGameOver)}
+                />
               )}
             </div>
           );
