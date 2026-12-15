@@ -1,5 +1,6 @@
 import { AchievementsModal } from '../components/AchievementsModal';
 import { AltCoatOfArmsIcon } from '../components/BrandIcons';
+import logoVerticalSvg from '../../assets/images/logo_vertical.svg';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
@@ -17,6 +18,7 @@ export default function MenuView({
   closeDiplomaModalCb,
   closePassportModalCb,
   closePrivacyModalCb,
+  completedChallengesCount = 0,
   diplomaModalOpen,
   downloadDiplomaPdfCb,
   downloadDiplomaPngCb,
@@ -69,9 +71,12 @@ export default function MenuView({
 
       {/* BAL OLDALI FEHÉR KATEGÓRIAMENÜ */}
       <aside className="hidden lg:flex w-[238px] bg-white border-r border-slate-200 shadow-[1px_0_6px_rgba(0,0,0,0.04)] flex-col shrink-0">
-        <div className="pt-5 pb-3.5 px-5 flex flex-col items-center">
-          <AltCoatOfArmsIcon className="w-6 h-10 inline-block shrink-0" />
-          <div className="text-[10px] font-bold text-slate-600 tracking-tight mt-1">Kormányablak Szimulátor</div>
+        <div className="pt-4 pb-3 px-4 flex flex-col items-center">
+          <img
+            src={logoVerticalSvg}
+            alt="Kormányablak Szimulátor"
+            className="menu-desktop-logo w-[164px] max-w-full h-auto object-contain select-none"
+          />
         </div>
 
         <div className="mx-5 border-b border-slate-300"></div>
@@ -159,9 +164,9 @@ export default function MenuView({
         {/* FELSŐ KERESŐ ÉS NYELVVÁLASZTÓ SÁV */}
         <header className="bg-white border-b border-mo-border lg:border-b-0 px-4 md:px-8 lg:px-10 pt-3 lg:pt-6 pb-2.5 lg:pb-3 flex flex-col gap-2.5">
           <div className="flex items-center gap-2 lg:hidden w-full justify-between pb-1.5 border-b border-slate-100">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <AltCoatOfArmsIcon className="w-4 h-7 inline-block shrink-0" />
-              <span className="font-extrabold text-mo-blue text-sm">Kormányablak Szimulátor</span>
+              <span className="font-extrabold text-mo-blue text-sm truncate">Kormányablak Szimulátor</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <button
@@ -442,19 +447,19 @@ export default function MenuView({
 
                 <button
                   onClick={() => handleModeSelect('tutorial')}
-                  className="w-full bg-white hover:bg-emerald-50 border-2 border-emerald-500 rounded-lg p-3.5 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-3 group"
+                  className="w-full bg-white hover:bg-emerald-50 border-2 border-emerald-500 rounded-lg p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center shrink-0 text-lg mt-0.5">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
                     <i className="fa-solid fa-graduation-cap"></i>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <span className="text-emerald-800 font-extrabold text-sm">Oktatási Központ gyakorlati képzése (Tutorial)</span>
-                      <span className="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+                      <span className="text-emerald-800 font-extrabold text-[13px] sm:text-sm">Oktatási Központ gyakorlati képzése (Tutorial)</span>
+                      <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full">
                         Ajánlott kezdőknek
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
                       Pörgős képzés során sajátítsd el a hivatalvezetés minden csínját-bínját. A képzés végén zsebeld be az oklevelet!
                     </p>
                   </div>
@@ -462,19 +467,19 @@ export default function MenuView({
 
                 <button
                   onClick={() => handleModeSelect('normal')}
-                  className="w-full bg-white hover:bg-blue-50 border-2 border-mo-blue rounded-lg p-3.5 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-3 group"
+                  className="w-full bg-white hover:bg-blue-50 border-2 border-mo-blue rounded-lg p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-blue-100 text-mo-blue border border-blue-300 flex items-center justify-center shrink-0 text-lg mt-0.5">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-100 text-mo-blue border border-blue-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
                     <i className="fa-solid fa-briefcase"></i>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <span className="text-mo-blue font-extrabold text-sm">Hivatalvezetői Karrier</span>
-                      <span className="text-[10px] font-extrabold uppercase bg-mo-blue text-white px-2 py-0.5 rounded-full a11y-invert">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+                      <span className="text-mo-blue font-extrabold text-[13px] sm:text-sm">Hivatalvezetői Karrier</span>
+                      <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase bg-mo-blue text-white px-2 py-0.5 rounded-full a11y-invert">
                         Fő játékmód
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
                       Teljes értékű költségvetési és személyzeti gazdálkodás: fokozatosan feloldható ügykörök, különleges K-9xx eljárások, váratlan események, tisztviselői tulajdonságok és kitüntetések.
                     </p>
                   </div>
@@ -482,19 +487,19 @@ export default function MenuView({
 
                 <button
                   onClick={() => handleModeSelect('customer')}
-                  className="w-full bg-white hover:bg-sky-50 border-2 border-mo-cyan rounded-lg p-3.5 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-3 group"
+                  className="w-full bg-white hover:bg-sky-50 border-2 border-mo-cyan rounded-lg p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 border border-sky-300 flex items-center justify-center shrink-0 text-lg mt-0.5">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-sky-100 text-sky-700 border border-sky-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
                     <i className="fa-solid fa-ticket"></i>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <span className="text-sky-800 font-extrabold text-sm">Állampolgári Vizit</span>
-                      <span className="text-[10px] font-extrabold uppercase bg-sky-100 text-sky-800 border border-sky-300 px-2 py-0.5 rounded-full">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+                      <span className="text-sky-800 font-extrabold text-[13px] sm:text-sm">Állampolgári Vizit</span>
+                      <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase bg-sky-100 text-sky-800 border border-sky-300 px-2 py-0.5 rounded-full">
                         Látogatói élmény
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
                       Lépjen be ügyfélként bármelyik hazai Kormányablakba: foglaljon E-Időpontot, használja a sorszámhúzó Kioszkot, vigyen végig 3 ablakos ügyintézési láncokat, gyűjtsön Útlevél-pecséteket és értékeljen kilépéskor!
                     </p>
                   </div>
@@ -512,6 +517,24 @@ export default function MenuView({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    onClick={() => handleModeSelect('challenge')}
+                    className="sm:col-span-2 bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors flex items-center justify-between gap-2.5 sm:gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 text-xs font-extrabold text-amber-950 mb-0.5">
+                        <i className="fa-solid fa-trophy text-amber-600"></i>
+                        <span>Kihívás Mód (Küldetések)</span>
+                      </div>
+                      <p className="text-[11px] text-amber-900/80 leading-snug">
+                        Előre beállított válsághelyzetek és minikihívások: Csőd szélén, Hőhullám, Élő TV-adás és Influenzaszezon.
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-400 bg-white text-amber-900 shrink-0">
+                      {completedChallengesCount}/4
+                    </span>
+                  </button>
+
                   <button
                     onClick={() => handleModeSelect('sandbox')}
                     className="bg-slate-50 hover:bg-white border border-slate-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors"
@@ -540,11 +563,11 @@ export default function MenuView({
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div className="pt-2 border-t border-slate-200 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={handleKauLogout}
-                  className="bg-white hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-300 hover:border-red-300 font-bold text-xs py-1.5 px-3 rounded flex items-center gap-1.5 transition-colors"
+                  className="bg-white hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-300 hover:border-red-300 font-bold text-xs py-2 sm:py-1.5 px-2.5 sm:px-3 rounded flex items-center justify-center gap-1.5 transition-colors"
                   title="KAÜ munkamenet lezárása — következő belépésnél újra választhat DÁP vagy Ügyfélkapu+ között"
                 >
                   <i className="fa-solid fa-right-from-bracket"></i> Kijelentkezés
@@ -552,9 +575,9 @@ export default function MenuView({
                 <button
                   type="button"
                   onClick={triggerFileLoadDialog}
-                  className="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-1.5 px-3 rounded flex items-center gap-1.5"
+                  className="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-2 sm:py-1.5 px-2.5 sm:px-3 rounded flex items-center justify-center gap-1.5"
                 >
-                  <i className="fa-solid fa-folder-open"></i> Mentés betöltése (.json)
+                  <i className="fa-solid fa-folder-open"></i> Mentés (.json)
                 </button>
               </div>
             </div>

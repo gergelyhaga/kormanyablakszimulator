@@ -5,6 +5,7 @@ import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { OfficeSelectorList } from '../components/OfficeSelectorList';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { CATEGORIES } from '../data/categories';
+import { CHALLENGE_SCENARIOS } from '../data/challenges';
 import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from '../data/citizenMode';
 import { ALL_REGIONS, REAL_OFFICES } from '../data/offices';
 import { generateBookingPin, getOfficeCareerProfile } from '../engine/simulation';
@@ -21,6 +22,7 @@ export default function SetupView({
   closeDiplomaModalCb,
   closePassportModalCb,
   closePrivacyModalCb,
+  completedChallenges = [],
   diplomaModalOpen,
   downloadDiplomaPdfCb,
   downloadDiplomaPngCb,
@@ -48,11 +50,13 @@ export default function SetupView({
   renderSystemAlertModal,
   renderSzechenyiBadge,
   selectOfficeCb,
+  selectedChallengeId,
   setCitizenSetupConfig,
   setGameState,
   setOfficeRegionFilter,
   setOfficeSearch,
   setPassportModalOpen,
+  setSelectedChallengeId,
   setupConfig,
   startGame,
   triggerPassportImportCb,
@@ -62,11 +66,11 @@ export default function SetupView({
     <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
-      <div className="flex-1 p-2.5 sm:p-4 md:p-8 overflow-y-auto pb-36">
-        <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3.5 sm:p-5 md:p-7 space-y-6 animate-fade-in">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-            <div>
-              <h2 className="text-xl font-extrabold text-mo-blue">Hivatali Helyszín és Működési Rend</h2>
+      <div className="flex-1 p-2 sm:p-4 md:p-8 overflow-y-auto pb-28 sm:pb-36">
+        <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6 animate-fade-in">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
+            <div className="min-w-0">
+              <h2 className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight">Hivatali Helyszín és Működési Rend</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
               </p>
@@ -74,13 +78,72 @@ export default function SetupView({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => setGameState('menu')}
-                className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-1.5 rounded"
+                className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-2 sm:py-1.5 rounded"
               >
                 ← Vissza a portálra
               </button>
               {renderMobileMenuButton()}
             </div>
           </div>
+
+          {gameMode === 'challenge' && (
+            <div className="bg-amber-50/70 border border-amber-300 rounded-lg p-3 sm:p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
+                  <i className="fa-solid fa-trophy text-amber-600"></i> Válasszon Kihívás Küldetést
+                </div>
+                <span className="text-[11px] font-bold text-amber-900 bg-white border border-amber-300 px-2 py-0.5 rounded shrink-0">
+                  {completedChallenges.length}/{CHALLENGE_SCENARIOS.length} teljesítve
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {CHALLENGE_SCENARIOS.map((sc) => {
+                  const selected = selectedChallengeId === sc.id;
+                  const completed = completedChallenges.includes(sc.id);
+                  return (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      data-challenge-id={sc.id}
+                      onClick={() => setSelectedChallengeId(sc.id)}
+                      className={`text-left rounded-lg border-2 p-2.5 sm:p-3 transition-colors ${
+                        selected
+                          ? 'bg-white border-amber-600 shadow-sm'
+                          : 'bg-white/80 border-amber-200 hover:border-amber-400'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="font-extrabold text-xs text-slate-900 flex items-center gap-1.5 min-w-0">
+                          <i className={`fa-solid ${sc.icon} text-amber-600 shrink-0`}></i>
+                          <span className="truncate">{sc.title}</span>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          {completed && (
+                            <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-1.5 py-0.5 rounded">
+                              ✓ Kész
+                            </span>
+                          )}
+                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${sc.badgeClass}`}>
+                            {sc.difficulty}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="text-[11px] text-slate-600 mt-1">{sc.subtitle}</div>
+                      <div className="text-[10.5px] font-bold text-amber-950 bg-amber-100/70 border border-amber-200 rounded px-2 py-1 mt-2 leading-snug">
+                        {sc.goalSummary}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {gameMode === 'challenge' && (
+            <div className="text-xs font-extrabold text-slate-700 uppercase tracking-wide pt-1 border-t border-slate-200">
+              Helyszín (opcionális — alapértelmezett: {setupConfig.selectedOffice?.name || REAL_OFFICES[0].name})
+            </div>
+          )}
 
           {/* VÁRMEGYE ÉS KERESŐ */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -118,23 +181,23 @@ export default function SetupView({
 
           {/* NYITVATARTÁS (Karrier és Sandbox módban) */}
           {(gameMode === 'normal' || gameMode === 'sandbox') && (
-            <div className="bg-slate-50 border border-slate-200 rounded p-4">
-              <div className="text-xs font-extrabold text-slate-700 uppercase mb-3">Napi Hivatali Nyitvatartás</div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-3">
+            <div className="bg-slate-50 border border-slate-200 rounded p-3 sm:p-4">
+              <div className="text-xs font-extrabold text-slate-700 uppercase mb-2.5 sm:mb-3">Napi Hivatali Nyitvatartás</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-2.5 sm:p-3">
                   <span className="text-xs font-bold text-slate-600">Nyitás:</span>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => handleOpenHourChange(Math.max(6, setupConfig.openHour - 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                    <button onClick={() => handleOpenHourChange(Math.max(6, setupConfig.openHour - 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
                     <span className="font-mono font-extrabold text-lg text-mo-blue">{setupConfig.openHour.toString().padStart(2, '0')}:00</span>
-                    <button onClick={() => handleOpenHourChange(Math.min(12, setupConfig.openHour + 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
+                    <button onClick={() => handleOpenHourChange(Math.min(12, setupConfig.openHour + 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
                   </div>
                 </div>
-                <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-3">
+                <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-2.5 sm:p-3">
                   <span className="text-xs font-bold text-slate-600">Zárás:</span>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => handleCloseHourChange(Math.max(setupConfig.openHour + 2, setupConfig.closeHour - 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                    <button onClick={() => handleCloseHourChange(Math.max(setupConfig.openHour + 2, setupConfig.closeHour - 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
                     <span className="font-mono font-extrabold text-lg text-mo-blue">{setupConfig.closeHour.toString().padStart(2, '0')}:00</span>
-                    <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
+                    <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
                   </div>
                 </div>
               </div>
@@ -199,7 +262,7 @@ export default function SetupView({
 
           {gameMode === 'clerk' && (
             <div className="bg-indigo-50 border border-indigo-300 rounded p-3.5 text-xs text-indigo-950">
-              <strong>Ügyintézői Szolgálat (Hivatalnok Mód):</strong> Üljön be a <strong>1. számú ablak</strong> mögé egy <strong>08:00–12:00</strong> órás délelőtti műszakra! Hívja be az állampolgárokat, ellenőrizze az okmányokat, válassza ki a helyes pecsétet, és szerezze meg a Járási Hivatalvezető elismerését!
+              <strong>Ügyintézői Szolgálat (Hivatalnok Mód):</strong> Üljön be a <strong>1. számú ablak</strong> mögé egy <strong>08:00–12:00</strong> órás délelőtti műszakra! Vizsgálja át az ügyfél pultjára tett okmányokat, futtasson lekérdezést a <strong>KEK KH Integrált Ügyintézői Rendszer (IÜR)</strong> képernyőn, döntsön a pontos jogcímről, majd iktassa az ügyet az űrlapkóddal!
             </div>
           )}
 
@@ -367,7 +430,11 @@ export default function SetupView({
               onClick={startGame}
               className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95"
             >
-              {gameMode === 'customer' ? 'Belépés a Kormányablakba →' : 'Hivatal Megnyitása →'}
+              {gameMode === 'customer'
+                ? 'Belépés a Kormányablakba →'
+                : gameMode === 'challenge'
+                ? 'Kihívás Indítása →'
+                : 'Hivatal Megnyitása →'}
             </button>
           </div>
         </div>

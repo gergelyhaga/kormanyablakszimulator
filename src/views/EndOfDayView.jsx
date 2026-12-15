@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AchievementsModal } from '../components/AchievementsModal';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
@@ -5,7 +6,8 @@ import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { ShareStoryModal } from '../components/ShareStoryModal';
 import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { CATEGORIES, SPECIAL_CASES } from '../data/categories';
-import { CLERK_TRAITS, COSTS, MAX_DESKS } from '../data/gameplay';
+import { evaluateChallengeProgress, getChallengeById } from '../data/challenges';
+import { CLERK_TRAITS, COSTS, MAX_DESKS, WAITING_ROOM_UPGRADES } from '../data/gameplay';
 import { CAREER_FINALE_CONFIG } from '../data/offices';
 import { TUTORIAL_STEPS } from '../data/tutorial';
 import { getOfficeCareerProfile } from '../engine/simulation';
@@ -17,6 +19,7 @@ export default function EndOfDayView({
   addNotificationCb,
   buyAutoCoffeeMachine,
   buyNewDesk,
+  buyWaitingRoomUpgrade,
   changeDiplomaHolderNameCb,
   changePassportHolderNameCb,
   citizenPassport,
@@ -26,6 +29,7 @@ export default function EndOfDayView({
   closePrivacyModalCb,
   closeStoryCardModalCb,
   closeTutorialBriefingCb,
+  completedChallenges = [],
   confirmExitToMenu,
   developSpecialModule,
   diplomaModalOpen,
@@ -74,6 +78,7 @@ export default function EndOfDayView({
   renderSzechenyiBadge,
   repairAllDesks,
   repairDesk,
+  restartChallengeCb,
   scrollToTutorialAnchor,
   setAchievementsModalOpen,
   setEodDesksCollapseTipDismissed,
@@ -98,6 +103,7 @@ export default function EndOfDayView({
   updateShift,
   upgradeDeskLevel,
 }) {
+  const [waitingRoomCollapsed, setWaitingRoomCollapsed] = useState(false);
   const summary = simState.endOfDaySummary;
   const { salaries: projectedSalaries, guardCosts, itCosts, overtimePay, overheadCost, totalCosts: totalDailyCosts } = getPendingEndOfDayCosts(simState, setupConfig);
   const projectedAfterWages = simState.money - totalDailyCosts;
@@ -133,6 +139,10 @@ export default function EndOfDayView({
     }
   ];
   const allFinaleCriteriaMet = gameMode === 'normal' && finaleCriteria.every(c => c.done);
+  const currentChallengeScenario = gameMode === 'challenge' ? getChallengeById(simState.challengeId) : null;
+  const challengeProgress = currentChallengeScenario
+    ? evaluateChallengeProgress(currentChallengeScenario, simState, projectedAfterWages)
+    : null;
   const eodTutorialChecklist = gameMode === 'tutorial' && simState.day === 1 ? [
     { id: 'cat', label: 'Ügykör-engedély (TULAJDON, LAKCÍM)', done: (simState.unlockedCategories || [1]).length >= 2, active: tutorialStep === 7, scrollTarget: 'tutorial-eod-categories' },
     { id: 'desk', label: 'Ablak Szakvizsga (+20% sebesség)', done: simState.desks.some(d => (d.level || 1) >= 2), active: tutorialStep === 8, scrollTarget: 'tutorial-eod-desks' },
@@ -178,9 +188,10 @@ export default function EndOfDayView({
         {gameMode !== 'tutorial' && (() => {
           const hasDecree = (summary?.newDecreeItems?.length || 0) > 0;
           const hasAudit = Boolean(summary?.auditMessage);
+          const hasEventOutcome = Boolean(summary?.eventOutcome?.message);
           const hasEmp = Boolean(summary?.employeeOfTheDay);
           const hasMilestone = (gameMode === 'normal' || gameMode === 'sandbox') && isStoryMilestoneDay(simState.day);
-          const eodNoticeCount = (hasDecree ? 1 : 0) + (hasAudit ? 1 : 0) + (hasEmp ? 1 : 0) + (hasMilestone ? 1 : 0);
+          const eodNoticeCount = (hasDecree ? 1 : 0) + (hasAudit ? 1 : 0) + (hasEventOutcome ? 1 : 0) + (hasEmp ? 1 : 0) + (hasMilestone ? 1 : 0);
           if (eodNoticeCount === 0) return null;
           const emp = summary?.employeeOfTheDay;
           const empTrait = emp?.traitId ? CLERK_TRAITS[emp.traitId] : null;
@@ -201,6 +212,7 @@ export default function EndOfDayView({
                     <div className="flex flex-wrap items-center gap-1 text-[10px]">
                       {hasDecree && <span className="bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded font-bold">Új rendelet</span>}
                       {hasAudit && <span className="bg-purple-100 text-purple-900 border border-purple-300 px-1.5 py-0.5 rounded font-bold">Ellenőrzés</span>}
+                      {hasEventOutcome && <span className="bg-sky-100 text-sky-900 border border-sky-300 px-1.5 py-0.5 rounded font-bold">Napi esemény</span>}
                       {hasEmp && <span className="bg-yellow-100 text-amber-950 border border-amber-300 px-1.5 py-0.5 rounded font-bold">{emp.name}</span>}
                       {hasMilestone && <span className="bg-mo-blue text-white px-1.5 py-0.5 rounded font-bold">{simState.day}. nap • 9:16 PNG</span>}
                     </div>
@@ -259,6 +271,32 @@ export default function EndOfDayView({
                       </div>
                     </div>
                   )}
+                  {hasEventOutcome && (() => {
+                    const outType = summary.eventOutcome.type;
+                    const boxCls = outType === 'success'
+                      ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                      : outType === 'error'
+                      ? 'bg-red-50 border-red-400 text-red-950'
+                      : 'bg-amber-50 border-amber-300 text-amber-950';
+                    const iconCls = outType === 'success'
+                      ? 'bg-emerald-600 text-white'
+                      : outType === 'error'
+                      ? 'bg-red-600 text-white'
+                      : 'bg-amber-500 text-slate-950';
+                    return (
+                      <div className={`rounded border p-2.5 flex items-center gap-2.5 text-xs min-w-0 ${boxCls}`}>
+                        <div className={`w-7 h-7 rounded flex items-center justify-center font-extrabold shrink-0 text-[11px] ${iconCls}`}>
+                          <i className="fa-solid fa-tv"></i>
+                        </div>
+                        <div className="min-w-0 leading-snug">
+                          <span className="font-extrabold uppercase text-[10px] tracking-wide mr-1.5">
+                            {summary.eventOutcome.title || 'Napi Esemény'}:
+                          </span>
+                          <span>{summary.eventOutcome.message}</span>
+                        </div>
+                      </div>
+                    );
+                  })()}
                   {hasEmp && (
                     <div className="rounded border border-amber-300 bg-gradient-to-r from-amber-50 to-yellow-50 p-2.5 flex items-center gap-2.5 text-xs min-w-0">
                       <div className="w-7 h-7 rounded bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold shrink-0 text-[11px]">
@@ -323,6 +361,15 @@ export default function EndOfDayView({
                 {(simState.stats.dailySpecialCompleted || 0) > 0 && (
                   <div className="flex justify-between gap-2"><span>Különleges eljárások:</span><strong className="text-purple-700 shrink-0">{simState.stats.dailySpecialCompleted} db</strong></div>
                 )}
+                {(simState.stats.dailySelfServed || 0) > 0 && (
+                  <div className="flex justify-between gap-2"><span>Önkiszolgáló terminálon:</span><strong className="text-sky-700 shrink-0">{simState.stats.dailySelfServed} db</strong></div>
+                )}
+                {(simState.stats.dailyInfoDeskSaved || 0) > 0 && (
+                  <div className="flex justify-between gap-2"><span>Infópult előszűrés:</span><strong className="text-teal-700 shrink-0">{simState.stats.dailyInfoDeskSaved} db</strong></div>
+                )}
+                {(simState.stats.dailySeniorPraises || 0) > 0 && (
+                  <div className="flex justify-between gap-2"><span>Idős ügyfél dicséret:</span><strong className="text-emerald-700 shrink-0">{simState.stats.dailySeniorPraises} db</strong></div>
+                )}
                 <div className="flex justify-between gap-2"><span>Távozott ügyfelek:</span><strong className="text-amber-700 shrink-0">{simState.stats.dailyWalkouts} fő</strong></div>
                 {simState.stats.dailyProblems > 0 && (
                   <div className="flex justify-between gap-2"><span>Randalírozó ügyfelek:</span><strong className="text-red-700 shrink-0">{simState.stats.dailyProblems} fő</strong></div>
@@ -351,7 +398,7 @@ export default function EndOfDayView({
                   </div>
                 )}
               </div>
-              <div className={`mt-4 border rounded p-3 text-center ${gameMode === 'normal' && projectedAfterWages < 0 ? 'bg-red-50 border-red-300' : 'bg-slate-100 border-slate-300'}`}>
+              <div className={`mt-4 border rounded p-3 text-center ${(gameMode === 'normal' || gameMode === 'challenge') && projectedAfterWages < 0 ? 'bg-red-50 border-red-300' : 'bg-slate-100 border-slate-300'}`}>
                 <div className="text-[10px] uppercase font-bold text-slate-500">
                   {gameMode !== 'sandbox' && gameMode !== 'customer'
                     ? 'Levonások utáni várható egyenleg'
@@ -456,6 +503,68 @@ export default function EndOfDayView({
               </div>
             )}
 
+            {gameMode === 'challenge' && currentChallengeScenario && (() => {
+              const allDone = !!(challengeProgress && challengeProgress.allMet && simState.day >= currentChallengeScenario.targetDays);
+              const anyFailed = !!(challengeProgress && (challengeProgress.hardFailed || (simState.day >= currentChallengeScenario.targetDays && !challengeProgress.allMet)));
+              return (
+                <div
+                  data-eod-challenge-card="true"
+                  className={`rounded shadow p-3.5 border text-xs space-y-2 ${
+                    anyFailed
+                      ? 'bg-red-50 border-red-400'
+                      : allDone
+                      ? 'bg-emerald-50 border-emerald-400'
+                      : 'bg-amber-50/70 border-amber-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="font-extrabold text-amber-950 uppercase flex items-center gap-1.5">
+                      <i className={`fa-solid ${currentChallengeScenario.icon} text-amber-600`}></i>
+                      <span>Kihívás Állapota</span>
+                    </div>
+                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${currentChallengeScenario.badgeClass}`}>
+                      {currentChallengeScenario.difficulty}
+                    </span>
+                  </div>
+                  <div className="font-bold text-slate-900">{currentChallengeScenario.title}</div>
+                  <p className="text-[11px] text-slate-700 leading-snug">{currentChallengeScenario.goalSummary}</p>
+                  {challengeProgress && (
+                    <div className="space-y-1 text-[11px] pt-1 border-t border-amber-200/80">
+                      {challengeProgress.criteria.map(crit => (
+                        <div key={crit.id} className="flex items-center justify-between gap-2">
+                          <span className={`flex items-center gap-1.5 ${
+                            crit.failed
+                              ? 'text-red-800 font-bold'
+                              : crit.done
+                              ? 'text-emerald-800 font-bold'
+                              : 'text-slate-700'
+                          }`}>
+                            <i className={`fa-solid ${
+                              crit.failed
+                                ? 'fa-circle-xmark text-red-600'
+                                : crit.done
+                                ? 'fa-circle-check text-emerald-600'
+                                : 'fa-circle text-slate-300 text-[9px]'
+                            }`}></i>
+                            <span>{crit.label}</span>
+                          </span>
+                          <span className="font-mono text-[10px] text-slate-600 shrink-0">{crit.status}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={restartChallengeCb}
+                    className="w-full bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-[11px] py-1.5 px-3 rounded shadow-2xs flex items-center justify-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-rotate-right"></i>
+                    <span>Kihívás újraindítása</span>
+                  </button>
+                </div>
+              );
+            })()}
+
             {/* ŐRSÉG, IT ÉS HIVATALI GYAKORNOK */}
             <div id="tutorial-eod-support" className={`bg-white border rounded shadow p-4 space-y-3 text-xs ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
               {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 && (
@@ -558,7 +667,7 @@ export default function EndOfDayView({
 
             {/* TOVÁBBLÉPÉS ÉS MENTÉS */}
             <div className="space-y-2">
-              {gameMode === 'normal' && projectedAfterWages < 0 && (
+              {(gameMode === 'normal' || gameMode === 'challenge') && projectedAfterWages < 0 && (
                 <div className="bg-red-50 border border-red-300 text-red-800 text-[10px] font-bold px-2.5 py-1.5 rounded text-center">
                   Figyelem: A napi levonások után {projectedAfterWages.toLocaleString()} Ft egyenleggel indul a holnapi nap!
                 </div>
@@ -576,6 +685,8 @@ export default function EndOfDayView({
                   ? 'Betanulás Befejezése ✓'
                   : gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
                   ? `Következő Munkanap Indítása (Még ${eodPendingCount} fejlesztés hátravan)`
+                  : gameMode === 'challenge' && currentChallengeScenario && simState.day >= currentChallengeScenario.targetDays
+                  ? 'Kihívás Kiértékelése ✓'
                   : 'Következő Munkanap Indítása →'}
               </button>
               <div className="grid grid-cols-2 gap-2">
@@ -861,6 +972,82 @@ export default function EndOfDayView({
               )}
             </div>
 
+            {gameMode !== 'tutorial' && (
+              <div className="bg-white border border-slate-300 rounded shadow p-3 sm:p-4 space-y-2.5">
+                <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
+                      <i className="fa-solid fa-couch text-mo-cyan shrink-0"></i>
+                      <span>Várótermi Fejlesztések &amp; Ügyfélkomfort</span>
+                    </h3>
+                    <p className="text-[11px] text-slate-500">
+                      Várótermi komfortnövelés, önkiszolgáló terminál és előszűrő infópult ({(simState.waitingRoomUpgrades || []).length}/{WAITING_ROOM_UPGRADES.length} aktív).
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-toggle-waiting-room="true"
+                    onClick={() => setWaitingRoomCollapsed((prev) => !prev)}
+                    className="shrink-0 text-[11px] font-bold text-mo-blue bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded flex items-center gap-1"
+                  >
+                    <span>{waitingRoomCollapsed ? 'Mutat' : 'Elrejt'}</span>
+                    <i className={`fa-solid ${waitingRoomCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-[10px]`}></i>
+                  </button>
+                </div>
+                {!waitingRoomCollapsed && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {WAITING_ROOM_UPGRADES.map((upg) => {
+                      const owned = (simState.waitingRoomUpgrades || []).includes(upg.id);
+                      const dayLocked = gameMode === 'normal' && simState.day < (upg.unlockDay || 1);
+                      const canAfford = gameMode === 'sandbox' || simState.money >= upg.cost;
+                      return (
+                        <div
+                          key={upg.id}
+                          className={`p-2.5 sm:p-3 rounded border flex flex-col justify-between gap-2 ${
+                            owned ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 min-w-0">
+                                <i className={`fa-solid ${upg.icon} ${owned ? 'text-emerald-600' : 'text-mo-blue'} shrink-0`}></i>
+                                <span className="truncate">{upg.name}</span>
+                              </span>
+                              {owned ? (
+                                <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
+                                  ✓ Aktív
+                                </span>
+                              ) : dayLocked ? (
+                                <span className="text-[10px] font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded shrink-0">
+                                  {upg.unlockDay}. naptól
+                                </span>
+                              ) : (
+                                <span className="text-[10px] font-bold text-slate-500 shrink-0">Elérhető</span>
+                              )}
+                            </div>
+                            <div className="text-[10.5px] text-slate-600 mt-1 leading-snug">{upg.desc}</div>
+                          </div>
+                          {!owned && (
+                            <button
+                              type="button"
+                              data-buy-waiting-room={upg.id}
+                              onClick={() => buyWaitingRoomUpgrade?.(upg.id)}
+                              disabled={!canAfford || dayLocked}
+                              className="w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-2 md:py-1.5 px-3 rounded transition-colors"
+                            >
+                              {dayLocked
+                                ? `Elérhető a ${upg.unlockDay}. nap végétől`
+                                : `Beszerzés (${gameMode === 'sandbox' ? '0' : upg.cost.toLocaleString()} Ft)`}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* ÁLLAMI ÜGYKÖR-ENGEDÉLYEK (HATÁSKÖR-BŐVÍTÉS) */}
             {(() => {
               const visibleCats = CATEGORIES.filter(cat =>
@@ -1085,6 +1272,42 @@ export default function EndOfDayView({
         onClose={closeTutorialBriefingCb}
       />
       {renderEnglishEasterEggModal()}
+
+      {/* MOBIL ALSÓ LEBEGŐ NAPINDÍTÓ ÉS EGYENLEG SÁV */}
+      <div
+        data-eod-mobile-bar="true"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t-2 border-mo-blue px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_14px_rgba(0,0,0,0.12)] flex items-center justify-between gap-2.5"
+      >
+        <div className="min-w-0">
+          <div className="text-[9.5px] uppercase font-bold text-slate-500 leading-tight truncate">
+            {gameMode === 'sandbox' ? 'Tőke (Sandbox)' : 'Várható egyenleg'}
+          </div>
+          <div className={`font-mono font-extrabold text-sm tabular-nums truncate ${
+            (gameMode === 'normal' || gameMode === 'challenge') && projectedAfterWages < 0
+              ? 'text-red-700'
+              : 'text-mo-blue'
+          }`}>
+            {gameMode === 'sandbox' ? '∞ Ft' : `${projectedAfterWages.toLocaleString()} Ft`}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={handleNextDay}
+          className={`shrink-0 font-extrabold text-xs py-2.5 px-4 rounded shadow-sm transition-colors ${
+            gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
+              ? 'bg-slate-300 hover:bg-slate-400 text-slate-700'
+              : 'bg-emerald-600 hover:bg-emerald-700 text-white a11y-invert'
+          }`}
+        >
+          {gameMode === 'tutorial' && simState.day >= 2
+            ? 'Betanulás vége ✓'
+            : gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
+            ? `Még ${eodPendingCount} feladat`
+            : gameMode === 'challenge' && currentChallengeScenario && simState.day >= currentChallengeScenario.targetDays
+            ? 'Kihívás kiértékelése ✓'
+            : 'Következő nap →'}
+        </button>
+      </div>
     </div>
   );
 }

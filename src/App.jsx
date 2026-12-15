@@ -5,15 +5,16 @@ import { AltCoatOfArmsIcon } from './components/BrandIcons';
 import { CareerFinaleModal } from './components/CareerFinaleModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
 import { ALL_CATEGORY_IDS, CATEGORIES, SPECIAL_CASES } from './data/categories';
+import { CHALLENGE_SCENARIOS, evaluateChallengeProgress, getChallengeById } from './data/challenges';
 import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_STAMP_META, CITIZEN_TROPHIES, CITIZEN_WAIT_EVENTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from './data/citizenMode';
-import { ACHIEVEMENTS, BGM_URL, COSTS, DAILY_EVENTS, IMPATIENT_QUOTES, MAX_DESKS, TRAFFIC_WAVES } from './data/gameplay';
+import { ACHIEVEMENTS, BGM_URL, COMPLAINT_QUOTES, COSTS, DAILY_EVENTS, IMPATIENT_QUOTES, JUST_ASKING_QUOTES, MAX_DESKS, TRAFFIC_WAVES, WAITING_ROOM_UPGRADES } from './data/gameplay';
 import { CAREER_FINALE_CONFIG, REAL_OFFICES } from './data/offices';
 import { PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
 import { TUTORIAL_STEPS } from './data/tutorial';
-import { startCeremonyAnthem } from './engine/audio';
+import { playCoffeeSteam, playDingDong, playKeyClick, playServerAlarm, playServerOk, playStampThud, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
 import { buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, samplePoisson } from './engine/simulation';
-import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, loadCareerAutosave, loadCareerDiploma, loadKauSession, mergeOfficeRatings, saveCareerAutosave, saveCareerDiploma, saveKauSession, saveOfficeReputation } from './engine/storage';
+import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, loadCareerAutosave, loadCareerDiploma, loadCompletedChallenges, loadKauSession, mergeCompletedChallenges, mergeOfficeRatings, saveCareerAutosave, saveCareerDiploma, saveCompletedChallenge, saveKauSession, saveOfficeReputation } from './engine/storage';
 import { buildStoryCardSvgString, isStoryMilestoneDay, renderStoryCardToCanvas } from './engine/storyCard';
 import { KauDapLoginView } from './views/KauDapLoginView';
 import MenuView from './views/MenuView';
@@ -27,6 +28,9 @@ function App() {
   const [gameMode, setGameMode] = useState('normal'); 
   const [speed, setSpeed] = useState(0); 
   const [audioEnabled, setAudioEnabled] = useState(true);
+  const [sfxEnabled, setSfxEnabled] = useState(true);
+  const [selectedChallengeId, setSelectedChallengeId] = useState(CHALLENGE_SCENARIOS[0].id);
+  const [completedChallenges, setCompletedChallenges] = useState(() => loadCompletedChallenges());
   const [a11yMode, setA11yMode] = useState(false);
   const [activeTab, setActiveTab] = useState('desks'); 
 
@@ -156,6 +160,7 @@ function App() {
     queue: [],
     guards: 0,
     itAdmins: 0,
+    waitingRoomUpgrades: [],
     serverStatus: 'online',
     serverFixTimer: 0,
     coffeeBoostLeft: 0,
@@ -175,6 +180,10 @@ function App() {
     purchasedDevelopmentsCount: 0,
     consecutiveAppointmentCalls: 0,
     insolvencyDays: 0,
+    challengeId: null,
+    challengeOutcome: null,
+    hitZeroReputationToday: false,
+    lastSickLeaveDay: 0,
     stats: {
       dailyServed: 0,
       dailyIncome: 0,
@@ -182,6 +191,12 @@ function App() {
       dailyWalkouts: 0,
       dailyAppointments: 0,
       dailySpecialCompleted: 0,
+      dailyCoffeesBrewed: 0,
+      dailySelfServed: 0,
+      dailyInfoDeskSaved: 0,
+      dailyJustAskingBlocked: 0,
+      dailySeniorPraises: 0,
+      dailyComplaintPenalties: 0,
       totalServed: 0,
       totalIncome: 0,
       totalWalkouts: 0,
@@ -190,6 +205,7 @@ function App() {
       totalSpecialCompleted: 0,
       totalCoffeesBrewed: 0,
       totalServerFixes: 0,
+      totalSelfServed: 0,
       bestDayServed: 0,
       peakReputation: 0,
       reputationSum: 0,
@@ -217,7 +233,13 @@ function App() {
   const customerSeqRef = useRef(1);
   const tickEventsRef = useRef([]);
   const audioCtxRef = useRef(null);
-  const bgmRef = useRef(null);
+  const bgmBufferRef = useRef(null);
+  const bgmLoadingRef = useRef(false);
+  const bgmSourceRef = useRef(null);
+  const bgmGainRef = useRef(null);
+  const bgmOffsetRef = useRef(0);
+  const bgmStartedAtRef = useRef(0);
+  const bgmShouldPlayRef = useRef(false);
   const ceremonyMusicStopRef = useRef(null);
   const fileInputRef = useRef(null);
   const passportFileInputRef = useRef(null);
@@ -228,6 +250,8 @@ function App() {
   const gameModeRef = useRef(gameMode);
   const gameStateRef = useRef(gameState);
   const audioEnabledRef = useRef(audioEnabled);
+  const sfxEnabledRef = useRef(sfxEnabled);
+  const sfxThrottleRef = useRef({});
   const a11yModeRef = useRef(a11yMode);
   const clerkActionLockRef = useRef(false);
   const clerkLockTimerRef = useRef(null);
@@ -252,6 +276,7 @@ function App() {
   gameModeRef.current = gameMode;
   gameStateRef.current = gameState;
   audioEnabledRef.current = audioEnabled;
+  sfxEnabledRef.current = sfxEnabled;
   a11yModeRef.current = a11yMode;
   escapeStateRef.current = {
     gameState,
@@ -476,6 +501,9 @@ function App() {
   const fireClerkCb = useCallback((deskId) => actionsRef.current.fireClerk?.(deskId), []);
   const repairDeskCb = useCallback((deskId) => actionsRef.current.repairDesk?.(deskId), []);
   const trainClerkSpecialCb = useCallback((deskId, specId) => actionsRef.current.trainClerkSpecial?.(deskId, specId), []);
+  const hireSubstituteCb = useCallback((deskId) => actionsRef.current.hireSubstituteClerk?.(deskId), []);
+  const dismissInterruptionCb = useCallback((deskId) => actionsRef.current.dismissDeskInterruption?.(deskId), []);
+  const playUiClickSoundCb = useCallback(() => actionsRef.current.playUiClickSound?.(), []);
   const cancelKauLoginCb = useCallback(() => actionsRef.current.cancelKauLogin?.(), []);
   const completeKauLoginCb = useCallback((method) => actionsRef.current.completeKauLogin?.(method), []);
   const showKauInfoCb = useCallback((title, msg) => actionsRef.current.showKauInfo?.(title, msg), []);
@@ -493,40 +521,103 @@ function App() {
     }
   }, [a11yMode]);
 
+  const clearMediaSession = () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.mediaSession) {
+        navigator.mediaSession.metadata = null;
+        navigator.mediaSession.playbackState = 'none';
+      }
+    } catch (err) {}
+  };
+
   const initAudio = () => {
     try {
       if (!audioCtxRef.current) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
+        if (!AudioContext) return null;
         audioCtxRef.current = new AudioContext();
       }
       if (audioCtxRef.current && audioCtxRef.current.state === 'suspended') {
         audioCtxRef.current.resume().catch(() => {});
       }
     } catch (err) {}
-  };
-
-  const getOrCreateBgm = () => {
-    if (!bgmRef.current) {
-      const audio = new Audio(BGM_URL);
-      audio.loop = true;
-      audio.volume = 0.08;
-      audio.preload = 'none';
-      bgmRef.current = audio;
-    }
-    return bgmRef.current;
+    return audioCtxRef.current;
   };
 
   const stopOfficeBgm = () => {
-    if (bgmRef.current) {
-      try { bgmRef.current.pause(); } catch (err) {}
+    bgmShouldPlayRef.current = false;
+    if (bgmSourceRef.current) {
+      try {
+        const ctx = audioCtxRef.current;
+        const dur = bgmBufferRef.current?.duration || 0;
+        if (ctx && dur > 0) {
+          bgmOffsetRef.current = Math.max(0, ctx.currentTime - bgmStartedAtRef.current) % dur;
+        }
+        bgmSourceRef.current.stop();
+        bgmSourceRef.current.disconnect();
+      } catch (err) {}
+      bgmSourceRef.current = null;
+    }
+    clearMediaSession();
+  };
+
+  const startBgmSource = () => {
+    const ctx = audioCtxRef.current;
+    const buffer = bgmBufferRef.current;
+    if (!bgmShouldPlayRef.current || !ctx || !buffer || bgmSourceRef.current) return;
+    try {
+      if (!bgmGainRef.current) {
+        const gain = ctx.createGain();
+        gain.gain.value = 0.08;
+        gain.connect(ctx.destination);
+        bgmGainRef.current = gain;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+      src.connect(bgmGainRef.current);
+      const offset = buffer.duration > 0 ? (bgmOffsetRef.current % buffer.duration) : 0;
+      src.start(0, offset);
+      bgmStartedAtRef.current = ctx.currentTime - offset;
+      bgmSourceRef.current = src;
+      clearMediaSession();
+    } catch (err) {
+      bgmSourceRef.current = null;
     }
   };
 
   const ensureOfficeBgm = () => {
-    const audio = getOrCreateBgm();
-    audio.volume = 0.08;
-    audio.play().catch(() => {});
+    bgmShouldPlayRef.current = true;
+    initAudio();
+    clearMediaSession();
+    const ctx = audioCtxRef.current;
+    if (!ctx) return;
+    if (bgmBufferRef.current) {
+      startBgmSource();
+      return;
+    }
+    if (bgmLoadingRef.current) return;
+    bgmLoadingRef.current = true;
+    fetch(BGM_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error('BGM fetch failed');
+        return res.arrayBuffer();
+      })
+      .then((arr) => {
+        const activeCtx = audioCtxRef.current;
+        if (!activeCtx) throw new Error('No AudioContext');
+        return activeCtx.decodeAudioData(arr);
+      })
+      .then((decoded) => {
+        bgmBufferRef.current = decoded;
+        bgmLoadingRef.current = false;
+        if (bgmShouldPlayRef.current) {
+          startBgmSource();
+        }
+      })
+      .catch(() => {
+        bgmLoadingRef.current = false;
+      });
   };
 
   useEffect(() => {
@@ -539,11 +630,126 @@ function App() {
   }, [audioEnabled, gameState, careerFinaleModalOpen]);
 
   useEffect(() => {
-    return () => {
-      if (bgmRef.current) {
-        try { bgmRef.current.pause(); } catch (err) {}
-        bgmRef.current = null;
+    const unlockAudioOnGesture = () => {
+      if (!bgmShouldPlayRef.current && !sfxEnabledRef.current) return;
+      initAudio();
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        ctx.resume()
+          .then(() => {
+            if (bgmShouldPlayRef.current && !bgmSourceRef.current) {
+              ensureOfficeBgm();
+            }
+          })
+          .catch(() => {});
+      } else if (bgmShouldPlayRef.current && !bgmSourceRef.current) {
+        ensureOfficeBgm();
       }
+    };
+    document.addEventListener('pointerdown', unlockAudioOnGesture, { capture: true, passive: true });
+    document.addEventListener('keydown', unlockAudioOnGesture, { capture: true, passive: true });
+    return () => {
+      document.removeEventListener('pointerdown', unlockAudioOnGesture, { capture: true });
+      document.removeEventListener('keydown', unlockAudioOnGesture, { capture: true });
+    };
+  }, []);
+
+  useEffect(() => {
+    let lastTouchY = 0;
+
+    const syncModalScrollLock = () => {
+      const hasOpenModal = document.querySelector('[role="dialog"][aria-modal="true"]') !== null;
+      document.documentElement.classList.toggle('modal-scroll-locked', hasOpenModal);
+    };
+
+    const findScrollableInside = (target, dialogRoot) => {
+      let node = target instanceof Element ? target : target?.parentElement;
+      while (node && dialogRoot.contains(node)) {
+        if (node !== dialogRoot) {
+          const style = window.getComputedStyle(node);
+          const oy = style.overflowY;
+          if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && node.scrollHeight > node.clientHeight + 1) {
+            return node;
+          }
+        }
+        if (node === dialogRoot) break;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    const handleWheel = (e) => {
+      const dialogs = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+      if (dialogs.length === 0) return;
+      const activeDialog = dialogs[dialogs.length - 1];
+      const scroller = findScrollableInside(e.target, activeDialog);
+      if (!scroller) {
+        e.preventDefault();
+        return;
+      }
+      const dy = e.deltaY;
+      const atTop = scroller.scrollTop <= 0;
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      if ((dy < 0 && atTop) || (dy > 0 && atBottom)) {
+        e.preventDefault();
+      }
+    };
+
+    const handleTouchStart = (e) => {
+      if (e.touches && e.touches.length > 0) {
+        lastTouchY = e.touches[0].clientY;
+      }
+    };
+
+    const handleTouchMove = (e) => {
+      const dialogs = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+      if (dialogs.length === 0) return;
+      const activeDialog = dialogs[dialogs.length - 1];
+      const scroller = findScrollableInside(e.target, activeDialog);
+      if (!scroller) {
+        e.preventDefault();
+        return;
+      }
+      const currentY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : lastTouchY;
+      const dy = lastTouchY - currentY;
+      lastTouchY = currentY;
+      const atTop = scroller.scrollTop <= 0;
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      if ((dy < 0 && atTop) || (dy > 0 && atBottom)) {
+        e.preventDefault();
+      }
+    };
+
+    syncModalScrollLock();
+    const observer = new MutationObserver(syncModalScrollLock);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['role', 'aria-modal']
+    });
+    document.addEventListener('wheel', handleWheel, { capture: true, passive: false });
+    document.addEventListener('touchstart', handleTouchStart, { capture: true, passive: true });
+    document.addEventListener('touchmove', handleTouchMove, { capture: true, passive: false });
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('wheel', handleWheel, { capture: true });
+      document.removeEventListener('touchstart', handleTouchStart, { capture: true });
+      document.removeEventListener('touchmove', handleTouchMove, { capture: true });
+      document.documentElement.classList.remove('modal-scroll-locked');
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      stopOfficeBgm();
+      if (bgmGainRef.current) {
+        try { bgmGainRef.current.disconnect(); } catch (err) {}
+        bgmGainRef.current = null;
+      }
+      bgmBufferRef.current = null;
     };
   }, []);
 
@@ -581,25 +787,51 @@ function App() {
     return () => stopCeremonyMusic();
   }, [careerFinaleModalOpen, audioEnabled]);
 
-  const playChime = () => {
-    if (!audioEnabled || !audioCtxRef.current) return;
+  const playSfx = (kind) => {
+    if (!sfxEnabledRef.current) return;
     const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    if (now - lastChimeAtRef.current < 900) return;
-    lastChimeAtRef.current = now;
+    const minGapMap = {
+      dingDong: 850,
+      stamp: 400,
+      coffee: 700,
+      serverAlarm: 1200,
+      serverOk: 600,
+      keyClick: 80
+    };
+    const minGap = minGapMap[kind] || 200;
+    if (sfxThrottleRef.current[kind] && now - sfxThrottleRef.current[kind] < minGap) return;
+    sfxThrottleRef.current[kind] = now;
     try {
-      const ctx = audioCtxRef.current;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(659.25, ctx.currentTime);
-      osc.frequency.setValueAtTime(523.25, ctx.currentTime + 0.22);
-      gain.gain.setValueAtTime(0.18, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.55);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.6);
+      const ctx = initAudio() || audioCtxRef.current;
+      if (!ctx) return;
+      const runSfx = (activeCtx) => {
+        if (kind === 'dingDong') playDingDong(activeCtx);
+        else if (kind === 'stamp') playStampThud(activeCtx);
+        else if (kind === 'coffee') playCoffeeSteam(activeCtx);
+        else if (kind === 'serverAlarm') playServerAlarm(activeCtx);
+        else if (kind === 'serverOk') playServerOk(activeCtx);
+        else if (kind === 'keyClick') playKeyClick(activeCtx);
+      };
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        ctx.resume()
+          .then(() => {
+            if (sfxEnabledRef.current && ctx.state === 'running') runSfx(ctx);
+          })
+          .catch(() => {});
+      } else {
+        runSfx(ctx);
+      }
     } catch (e) {}
+  };
+
+  const playChime = () => playSfx('dingDong');
+
+  const toggleSfxEnabled = () => {
+    const next = !sfxEnabledRef.current;
+    sfxEnabledRef.current = next;
+    setSfxEnabled(next);
+    initAudio();
+    if (next) playSfx('dingDong');
   };
 
   const addNotification = (msg, type = 'info') => {
@@ -944,6 +1176,31 @@ function App() {
     }
   }, [gameMode, gameState, simState.money, simState.unlockedCategories, simState.unlockedSpecialDevs, simState.desks]);
 
+  const rollMorningSickLeave = (desksList, dayNum, prevLastSickDay = 0, guaranteed = false) => {
+    const eligible = (desksList || []).filter(d => d.clerk && !d.isPlayerDesk && !d.clerk.sickToday);
+    if (eligible.length < 2) {
+      return { desks: desksList, sickDesk: null, sickDeskId: null, sickClerkName: null, rolled: false };
+    }
+    const shouldTrigger = guaranteed || (dayNum >= 2 && dayNum - prevLastSickDay >= 2 && Math.random() < 0.16);
+    if (!shouldTrigger) {
+      return { desks: desksList, sickDesk: null, sickDeskId: null, sickClerkName: null, rolled: false };
+    }
+    const picked = eligible[Math.floor(Math.random() * eligible.length)];
+    const updatedDesks = desksList.map(d =>
+      d.id === picked.id
+        ? { ...d, clerk: { ...d.clerk, sickToday: true, substituteActive: false, substituteName: null } }
+        : d
+    );
+    const updatedPicked = updatedDesks.find(d => d.id === picked.id) || picked;
+    return {
+      desks: updatedDesks,
+      sickDesk: updatedPicked,
+      sickDeskId: picked.id,
+      sickClerkName: picked.clerk?.name || null,
+      rolled: true
+    };
+  };
+
   const generateCustomer = (options = {}) => {
     const {
       forceProblematic = false,
@@ -954,7 +1211,10 @@ function App() {
       unlockedCategories = ALL_CATEGORY_IDS,
       unlockedSpecialDevs = [],
       currentDay = 1,
-      dailyEventId = null
+      dailyEventId = null,
+      waitingRoomUpgrades = [],
+      complaintMult = 1.0,
+      seniorMult = 1.0
     } = options;
 
     const isClientMode = gameMode === 'customer';
@@ -994,8 +1254,10 @@ function App() {
         timeNeeded: baseTimeNeeded,
         originalTimeNeeded: baseTimeNeeded,
         isProblematic: false,
+        persona: null,
         hasAppointment: false,
         hasMissingDoc: false,
+        infoDeskFilteredMissingDoc: false,
         docPending: false,
         docTriggered: false,
         waitTime: 0,
@@ -1041,15 +1303,44 @@ function App() {
     const missingDocChance = (isClientMode || isTutorial)
       ? 0.0
       : ((currentDay <= 1 ? 0.05 : 0.14) + (dailyEventId === 'PAPER_SHORTAGE' ? 0.10 : 0));
-    const hasMissingDoc = forceMissingDoc || Math.random() < missingDocChance;
+    let hasMissingDoc = forceMissingDoc || Math.random() < missingDocChance;
+    let infoDeskFilteredMissingDoc = false;
+    if (
+      hasMissingDoc &&
+      !forceMissingDoc &&
+      Array.isArray(waitingRoomUpgrades) &&
+      waitingRoomUpgrades.includes('info_desk') &&
+      Math.random() < 0.90
+    ) {
+      hasMissingDoc = false;
+      infoDeskFilteredMissingDoc = true;
+    }
+
+    let persona = null;
+    if (!isTutorial && !isClientMode && !isProblem) {
+      const complaintChance = Math.min(0.40, 0.10 * complaintMult);
+      const seniorChance = Math.min(0.35, 0.12 * seniorMult);
+      const pRoll = Math.random();
+      if (pRoll < complaintChance) {
+        persona = 'complaint_lover';
+      } else if (pRoll < complaintChance + seniorChance) {
+        persona = 'senior';
+      }
+    }
+
+    const personaTimeMult = persona === 'senior' ? 1.35 : 1.0;
+    const personaPatienceMult = persona === 'senior' ? 1.25 : (persona === 'complaint_lover' ? 0.88 : 1.0);
 
     const eventFeeMult = (dailyEventId === 'EXPIRED_DOCS' && category.id === 1)
       ? 1.15
       : (dailyEventId === 'ONLINE_OUTAGE' ? 1.10 : 1.0);
-    const baseTimeNeeded = Math.floor(Math.random() * (subCase.maxTime - subCase.minTime + 1)) + subCase.minTime;
-    const maxPatience = isClerkMode
+    const baseTimeNeeded = Math.round(
+      (Math.floor(Math.random() * (subCase.maxTime - subCase.minTime + 1)) + subCase.minTime) * personaTimeMult
+    );
+    const rawPatience = isClerkMode
       ? (1800 + Math.floor(Math.random() * 900))
       : (hasAppointment ? 780 : (1020 + Math.floor(Math.random() * 540)));
+    const maxPatience = Math.round(rawPatience * personaPatienceMult);
 
     return {
       id: `${hasAppointment ? 'E-' : ''}${ticketNum}-${Date.now()}-${customerSeqRef.current++}`,
@@ -1067,8 +1358,10 @@ function App() {
       timeNeeded: baseTimeNeeded,
       originalTimeNeeded: baseTimeNeeded,
       isProblematic: isProblem,
+      persona,
       hasAppointment,
       hasMissingDoc,
+      infoDeskFilteredMissingDoc,
       docPending: false,
       docTriggered: false,
       waitTime: 0,
@@ -1095,8 +1388,10 @@ function App() {
       careerDiploma: careerDiplomaRef.current,
       officeRatings: getOfficeRatingsMap(),
       citizenPassport: citizenPassportRef.current || citizenPassport,
+      completedChallenges: loadCompletedChallenges(),
       uiPrefs: {
         audioEnabled: audioEnabledRef.current,
+        sfxEnabled: sfxEnabledRef.current,
         a11yMode: a11yModeRef.current
       }
     };
@@ -1178,6 +1473,7 @@ function App() {
       return {
         ...d,
         clerk,
+        interruption: d.interruption || null,
         specialTrainings: Array.isArray(d.specialTrainings) ? d.specialTrainings : []
       };
     });
@@ -1243,8 +1539,13 @@ function App() {
       try { localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(nextPass)); } catch (err) {}
     }
 
+    if (parsed.completedChallenges) {
+      setCompletedChallenges(mergeCompletedChallenges(parsed.completedChallenges));
+    }
+
     if (parsed.uiPrefs && typeof parsed.uiPrefs === 'object') {
       if (typeof parsed.uiPrefs.audioEnabled === 'boolean') setAudioEnabled(parsed.uiPrefs.audioEnabled);
+      if (typeof parsed.uiPrefs.sfxEnabled === 'boolean') setSfxEnabled(parsed.uiPrefs.sfxEnabled);
       if (typeof parsed.uiPrefs.a11yMode === 'boolean') setA11yMode(parsed.uiPrefs.a11yMode);
     }
 
@@ -1260,6 +1561,7 @@ function App() {
       lastDecreeDay: typeof s.lastDecreeDay === 'number' ? s.lastDecreeDay : 0,
       careerFinaleCompleted: !!s.careerFinaleCompleted,
       careerEndlessMode: !!s.careerEndlessMode,
+      waitingRoomUpgrades: Array.isArray(s.waitingRoomUpgrades) ? s.waitingRoomUpgrades : [],
       unlockedCategories: Array.isArray(s.unlockedCategories) && s.unlockedCategories.length > 0
         ? s.unlockedCategories
         : ALL_CATEGORY_IDS,
@@ -1274,6 +1576,10 @@ function App() {
       purchasedDevelopmentsCount: typeof s.purchasedDevelopmentsCount === 'number' ? s.purchasedDevelopmentsCount : 0,
       consecutiveAppointmentCalls: typeof s.consecutiveAppointmentCalls === 'number' ? s.consecutiveAppointmentCalls : 0,
       insolvencyDays: typeof s.insolvencyDays === 'number' ? s.insolvencyDays : 0,
+      challengeId: s.challengeId || null,
+      challengeOutcome: s.challengeOutcome || null,
+      hitZeroReputationToday: !!s.hitZeroReputationToday,
+      lastSickLeaveDay: typeof s.lastSickLeaveDay === 'number' ? s.lastSickLeaveDay : 0,
       dailyEvent: s.dailyEvent || null,
       clerkStats: s.clerkStats || null,
       clerkEvaluation: s.clerkEvaluation || null,
@@ -1287,6 +1593,12 @@ function App() {
         dailyWalkouts: 0,
         dailyAppointments: 0,
         dailySpecialCompleted: 0,
+        dailyCoffeesBrewed: 0,
+        dailySelfServed: 0,
+        dailyInfoDeskSaved: 0,
+        dailyJustAskingBlocked: 0,
+        dailySeniorPraises: 0,
+        dailyComplaintPenalties: 0,
         totalServed: 0,
         totalIncome: 0,
         totalWalkouts: 0,
@@ -1295,6 +1607,7 @@ function App() {
         totalSpecialCompleted: 0,
         totalCoffeesBrewed: 0,
         totalServerFixes: 0,
+        totalSelfServed: 0,
         bestDayServed: 0,
         peakReputation: 0,
         reputationSum: 0,
@@ -1484,6 +1797,9 @@ function App() {
   };
 
   const handleModeSelect = (mode) => {
+    if (mode === 'challenge') {
+      setSetupConfig(prev => ({ ...prev, openHour: 8, closeHour: 16 }));
+    }
     setGameMode(mode);
     setLoginModalOpen(false);
     if (mode === 'tutorial') {
@@ -1602,6 +1918,7 @@ function App() {
         queue: initQ,
         guards: 1,
         itAdmins: 1,
+        waitingRoomUpgrades: [],
         serverStatus: 'online',
         serverFixTimer: 0,
         coffeeBoostLeft: 0,
@@ -1621,7 +1938,37 @@ function App() {
         purchasedDevelopmentsCount: 0,
         consecutiveAppointmentCalls: 0,
         insolvencyDays: 0,
-        stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
+        challengeId: null,
+        challengeOutcome: null,
+        hitZeroReputationToday: false,
+        lastSickLeaveDay: 0,
+        stats: {
+          dailyServed: 0,
+          dailyIncome: 0,
+          dailyProblems: 0,
+          dailyWalkouts: 0,
+          dailyAppointments: 0,
+          dailySpecialCompleted: 0,
+          dailyCoffeesBrewed: 0,
+          dailySelfServed: 0,
+          dailyInfoDeskSaved: 0,
+          dailyJustAskingBlocked: 0,
+          dailySeniorPraises: 0,
+          dailyComplaintPenalties: 0,
+          totalServed: 0,
+          totalIncome: 0,
+          totalWalkouts: 0,
+          totalProblems: 0,
+          totalAppointments: 0,
+          totalSpecialCompleted: 0,
+          totalCoffeesBrewed: 0,
+          totalServerFixes: 0,
+          totalSelfServed: 0,
+          bestDayServed: 0,
+          peakReputation: 0,
+          reputationSum: 0,
+          reputationDays: 0
+        }
       });
       setStoryCardModalData(null);
       setTutorialBriefingOpen(false);
@@ -1647,6 +1994,7 @@ function App() {
             id: 1,
             isPlayerDesk: true,
             activeCustomer: null,
+            interruption: null,
             condition: 100,
             level: 2,
             specialTrainings: [],
@@ -1659,6 +2007,7 @@ function App() {
           id: i + 1,
           isPlayerDesk: false,
           activeCustomer: null,
+          interruption: null,
           condition: 100,
           level: 1,
           specialTrainings: [],
@@ -1690,6 +2039,7 @@ function App() {
         queue: initClerkQueue,
         guards: 1,
         itAdmins: 1,
+        waitingRoomUpgrades: [],
         serverStatus: 'online',
         serverFixTimer: 0,
         coffeeBoostLeft: 0,
@@ -1709,7 +2059,37 @@ function App() {
         purchasedDevelopmentsCount: 0,
         consecutiveAppointmentCalls: 0,
         insolvencyDays: 0,
-        stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
+        challengeId: null,
+        challengeOutcome: null,
+        hitZeroReputationToday: false,
+        lastSickLeaveDay: 0,
+        stats: {
+          dailyServed: 0,
+          dailyIncome: 0,
+          dailyProblems: 0,
+          dailyWalkouts: 0,
+          dailyAppointments: 0,
+          dailySpecialCompleted: 0,
+          dailyCoffeesBrewed: 0,
+          dailySelfServed: 0,
+          dailyInfoDeskSaved: 0,
+          dailyJustAskingBlocked: 0,
+          dailySeniorPraises: 0,
+          dailyComplaintPenalties: 0,
+          totalServed: 0,
+          totalIncome: 0,
+          totalWalkouts: 0,
+          totalProblems: 0,
+          totalAppointments: 0,
+          totalSpecialCompleted: 0,
+          totalCoffeesBrewed: 0,
+          totalServerFixes: 0,
+          totalSelfServed: 0,
+          bestDayServed: 0,
+          peakReputation: 0,
+          reputationSum: 0,
+          reputationDays: 0
+        }
       });
       setStoryCardModalData(null);
       setTutorialBriefingOpen(false);
@@ -1721,38 +2101,75 @@ function App() {
       return;
     }
 
-    const effectiveOpen = gameMode === 'tutorial' ? 13 : setupConfig.openHour;
-    const effectiveClose = gameMode === 'tutorial' ? 14 : setupConfig.closeHour;
+    const challengeScenario = gameMode === 'challenge' ? getChallengeById(selectedChallengeId) : null;
+    const effectiveOpen = gameMode === 'tutorial'
+      ? 13
+      : (challengeScenario ? (challengeScenario.openHour || 8) : setupConfig.openHour);
+    const effectiveClose = gameMode === 'tutorial'
+      ? 14
+      : (challengeScenario ? (challengeScenario.closeHour || 16) : setupConfig.closeHour);
     if (gameMode === 'tutorial') {
       setSetupConfig(prev => ({ ...prev, openHour: 13, closeHour: 14 }));
       setTutorialStep(0);
       setTutorialCollapsed(false);
+    } else if (challengeScenario) {
+      setSetupConfig(prev => ({ ...prev, openHour: effectiveOpen, closeHour: effectiveClose }));
     }
 
-    const initialUnlockedCategories = gameMode === 'sandbox' ? ALL_CATEGORY_IDS : [1];
-    const initialRevealedCategories = gameMode === 'sandbox' ? ALL_CATEGORY_IDS : [1];
-    const initialSpecialDevs = gameMode === 'sandbox' ? SPECIAL_CASES.map(s => s.id) : [];
-    const initialRevealedSpecials = gameMode === 'sandbox' ? SPECIAL_CASES.map(s => s.id) : [];
+    const initialUnlockedCategories = gameMode === 'sandbox'
+      ? ALL_CATEGORY_IDS
+      : (challengeScenario ? [...challengeScenario.unlockedCategories] : [1]);
+    const initialRevealedCategories = gameMode === 'sandbox'
+      ? ALL_CATEGORY_IDS
+      : (challengeScenario ? [...challengeScenario.unlockedCategories] : [1]);
+    const initialSpecialDevs = gameMode === 'sandbox'
+      ? SPECIAL_CASES.map(s => s.id)
+      : (challengeScenario?.unlockedSpecialDevs ? [...challengeScenario.unlockedSpecialDevs] : []);
+    const initialRevealedSpecials = gameMode === 'sandbox'
+      ? SPECIAL_CASES.map(s => s.id)
+      : (challengeScenario?.unlockedSpecialDevs ? [...challengeScenario.unlockedSpecialDevs] : []);
 
+    const deskCount = challengeScenario ? challengeScenario.startDesks : 2;
+    const hiredCount = challengeScenario ? challengeScenario.startHired : 2;
     const usedManagerNames = [];
-    const initialDesks = Array.from({ length: 2 }, (_, i) => {
-      const prof = generateClerkProfile(usedManagerNames);
-      usedManagerNames.push(prof.name);
+    let initialDesks = Array.from({ length: deskCount }, (_, i) => {
+      let clerk = null;
+      if (i < hiredCount) {
+        const prof = generateClerkProfile(usedManagerNames);
+        usedManagerNames.push(prof.name);
+        clerk = { shiftStart: effectiveOpen, shiftEnd: effectiveClose, ...prof, dailyServed: 0 };
+      }
       return {
         id: i + 1,
         activeCustomer: null,
+        interruption: null,
         condition: 100,
         level: 1,
         specialTrainings: [],
-        clerk: { shiftStart: effectiveOpen, shiftEnd: effectiveClose, ...prof, dailyServed: 0 }
+        clerk
       };
     });
+
+    let initialSickDesk = null;
+    if (challengeScenario?.guaranteedSickLeave) {
+      const sickRoll = rollMorningSickLeave(initialDesks, 1, 0, true);
+      initialDesks = sickRoll.desks;
+      initialSickDesk = sickRoll.sickDesk;
+    }
+
+    const initialDailyEvent = challengeScenario?.forcedDailyEventId
+      ? (DAILY_EVENTS.find(ev => ev.id === challengeScenario.forcedDailyEventId) || null)
+      : null;
 
     const officeProfile = getOfficeCareerProfile(office);
     let startMoney = gameMode === 'normal' ? officeProfile.startMoney : 65000;
     if (gameMode === 'tutorial') startMoney = 180000;
     if (gameMode === 'sandbox') startMoney = 999999999;
-    const startRep = gameMode === 'normal' ? 78 : 82;
+    if (challengeScenario) startMoney = challengeScenario.startMoney;
+    const startRep = challengeScenario
+      ? challengeScenario.startReputation
+      : (gameMode === 'normal' ? 78 : 82);
+    const startInsolvencyDays = challengeScenario ? (challengeScenario.startInsolvencyDays || 0) : 0;
 
     let initialQueue = [];
     if (gameMode === 'tutorial') {
@@ -1780,6 +2197,7 @@ function App() {
       queue: initialQueue,
       guards: 0,
       itAdmins: 0,
+      waitingRoomUpgrades: [],
       serverStatus: 'online',
       serverFixTimer: 0,
       coffeeBoostLeft: 0,
@@ -1788,7 +2206,7 @@ function App() {
       currentWave: TRAFFIC_WAVES.CALM,
       waveTimer: 900,
       endOfDaySummary: null,
-      dailyEvent: null,
+      dailyEvent: initialDailyEvent,
       clerkStats: null,
       clerkEvaluation: null,
       lastGrumbleNotifiedAt: 0,
@@ -1798,8 +2216,38 @@ function App() {
       revealedSpecials: initialRevealedSpecials,
       purchasedDevelopmentsCount: 0,
       consecutiveAppointmentCalls: 0,
-      insolvencyDays: 0,
-      stats: { dailyServed: 0, dailyIncome: 0, dailyProblems: 0, dailyWalkouts: 0, dailyAppointments: 0, dailySpecialCompleted: 0, totalServed: 0, totalIncome: 0, totalWalkouts: 0, totalProblems: 0, totalAppointments: 0, totalSpecialCompleted: 0, totalCoffeesBrewed: 0, totalServerFixes: 0, bestDayServed: 0, peakReputation: 0, reputationSum: 0, reputationDays: 0 }
+      insolvencyDays: startInsolvencyDays,
+      challengeId: challengeScenario ? challengeScenario.id : null,
+      challengeOutcome: null,
+      hitZeroReputationToday: startRep <= 0,
+      lastSickLeaveDay: initialSickDesk ? 1 : 0,
+      stats: {
+        dailyServed: 0,
+        dailyIncome: 0,
+        dailyProblems: 0,
+        dailyWalkouts: 0,
+        dailyAppointments: 0,
+        dailySpecialCompleted: 0,
+        dailyCoffeesBrewed: 0,
+        dailySelfServed: 0,
+        dailyInfoDeskSaved: 0,
+        dailyJustAskingBlocked: 0,
+        dailySeniorPraises: 0,
+        dailyComplaintPenalties: 0,
+        totalServed: 0,
+        totalIncome: 0,
+        totalWalkouts: 0,
+        totalProblems: 0,
+        totalAppointments: 0,
+        totalSpecialCompleted: 0,
+        totalCoffeesBrewed: 0,
+        totalServerFixes: 0,
+        totalSelfServed: 0,
+        bestDayServed: 0,
+        peakReputation: 0,
+        reputationSum: 0,
+        reputationDays: 0
+      }
     });
     setStoryCardModalData(null);
     setTutorialBriefingOpen(false);
@@ -1810,12 +2258,25 @@ function App() {
     setMyActiveTicket(null);
     setNotifications([]);
     setGameMenuOpen(false);
-    addNotification(
-      gameMode === 'sandbox'
-        ? `${office.name}: Rendkívüli Hatáskör aktiválva — minden állami ügykör elérhető (${effectiveOpen}:00–${effectiveClose}:00).`
-        : `${office.name} (${officeProfile.shortLabel}): Megkezdődött az okmányirodai ügyfélfogadás (${effectiveOpen}:00–${effectiveClose}:00). További ügykörök a nap végén válthatók ki.`,
-      "info"
-    );
+    if (challengeScenario) {
+      addNotification(
+        `Kihívás — ${challengeScenario.title}: ${challengeScenario.goalSummary}`,
+        'warning'
+      );
+      if (initialSickDesk?.clerk) {
+        addNotification(
+          `Betegszabadság: ${initialSickDesk.clerk.name} (${initialSickDesk.id}. ablak) lebetegedett! Hívjon beugrót (${COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft) vagy dolgozzon kevesebb ablakkal!`,
+          'error'
+        );
+      }
+    } else {
+      addNotification(
+        gameMode === 'sandbox'
+          ? `${office.name}: Rendkívüli Hatáskör aktiválva — minden állami ügykör elérhető (${effectiveOpen}:00–${effectiveClose}:00).`
+          : `${office.name} (${officeProfile.shortLabel}): Megkezdődött az okmányirodai ügyfélfogadás (${effectiveOpen}:00–${effectiveClose}:00). További ügykörök a nap végén válthatók ki.`,
+        "info"
+      );
+    }
   };
 
   const confirmExitToMenu = () => {
@@ -2411,6 +2872,7 @@ function App() {
           nextClerkStats.commission += earned;
           nextStats.dailyIncome += earned;
           nextRep = Math.min(100, nextRep + 1);
+          tickEventsRef.current.push({ type: 'sfx', kind: 'stamp' });
         } else {
           nextClerkStats.mistakes += 1;
           nextClerkStats.streak = 0;
@@ -2424,14 +2886,20 @@ function App() {
         const defectSuffix = pTask.defectReason ? ` (${pTask.defectReason})` : '';
         if (action === pTask.docExpectedAction) {
           if (action === 'reject') {
+            const selectedDefect = payload && typeof payload === 'object' ? payload.defectCode : payload;
+            const defectMatched = Boolean(pTask.defectCode && selectedDefect === pTask.defectCode);
+            const defectBonus = defectMatched ? 500 : 0;
             const newStreak = nextClerkStats.streak + 1;
             const streakBonus = newStreak >= 3 ? 1000 : 0;
-            const earned = Math.round((Math.round(activeCust.type.baseReward * 0.75) + streakBonus) * fatigueMult);
+            const earned = Math.round((Math.round(activeCust.type.baseReward * 0.75) + defectBonus + streakBonus) * fatigueMult);
             nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 5);
+            const bonusNote = defectBonus > 0
+              ? ', pontos jogcím +500 Ft'
+              : (selectedDefect && pTask.defectCode ? ', pontosabb jogcímmel +500 Ft járna' : '');
             finishCase(
               true,
               earned,
-              `Jogos elutasítás (${activeCust.ticket}): ${pTask.defectReason || 'lejárt/érvénytelen okmány kiszűrve'}! (+${earned.toLocaleString()} Ft jutalék${fatigueNote})`,
+              `Jogos elutasítás (${activeCust.ticket}): ${pTask.defectReason || 'lejárt/érvénytelen okmány kiszűrve'}! (+${earned.toLocaleString()} Ft jutalék${bonusNote}${fatigueNote})`,
               'success'
             );
           } else {
@@ -2458,19 +2926,9 @@ function App() {
           finishCase(false, 0, errMsg, 'error');
         }
       } else if (pTask.step === 'stamp') {
-        if (payload === pTask.correctCategoryId) {
-          const newStreak = nextClerkStats.streak + 1;
-          const streakBonus = newStreak >= 3 ? 1000 : 0;
-          const assistBonus = pTask.hadAssist ? 1500 : 0;
-          const earned = Math.round((Math.round(activeCust.type.baseReward * (pTask.hadAssist ? 1.0 : 0.85)) + assistBonus + streakBonus) * fatigueMult);
-          nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 6);
-          finishCase(
-            true,
-            earned,
-            `Ügyirat lezárva (${activeCust.ticket})! +${earned.toLocaleString()} Ft jutalék${streakBonus > 0 ? ' (széria-bónusszal)' : ''}${fatigueNote}.`,
-            'success'
-          );
-        } else {
+        const selectedCatId = typeof payload === 'string' ? payload : payload?.categoryId;
+        const selectedFormCode = payload && typeof payload === 'object' ? payload.formCode : null;
+        if (selectedCatId !== pTask.correctCategoryId) {
           nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 8);
           const expectedCat = CATEGORIES.find(c => c.id === pTask.correctCategoryId);
           finishCase(
@@ -2478,6 +2936,27 @@ function App() {
             0,
             `Téves bélyegző (${activeCust.ticket})! A(z) „${expectedCat?.name || 'helyes ügykör'}” pecsétre lett volna szükség.`,
             'error'
+          );
+        } else if (pTask.formCode && selectedFormCode && selectedFormCode !== pTask.formCode) {
+          nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 8);
+          finishCase(
+            false,
+            0,
+            `Téves E-Iktató űrlapkód (${activeCust.ticket})! A kéremlapon szereplő „${pTask.formCode}” kódot kellett volna megadni.`,
+            'error'
+          );
+        } else {
+          const newStreak = nextClerkStats.streak + 1;
+          const streakBonus = newStreak >= 3 ? 1000 : 0;
+          const assistBonus = pTask.hadAssist ? 1500 : 0;
+          const iktatoBonus = pTask.formCode && selectedFormCode === pTask.formCode ? 500 : 0;
+          const earned = Math.round((Math.round(activeCust.type.baseReward * (pTask.hadAssist ? 1.0 : 0.85)) + assistBonus + iktatoBonus + streakBonus) * fatigueMult);
+          nextClerkStats.energy = Math.max(0, nextClerkStats.energy - 6);
+          finishCase(
+            true,
+            earned,
+            `Ügyirat lezárva (${activeCust.ticket})! +${earned.toLocaleString()} Ft jutalék${iktatoBonus > 0 ? ' (E-Iktató +500 Ft)' : ''}${streakBonus > 0 ? ' (széria-bónusszal)' : ''}${fatigueNote}.`,
+            'success'
           );
         }
       } else if (pTask.step === 'conflict') {
@@ -2531,6 +3010,7 @@ function App() {
     }
     clerkActionLockRef.current = false;
     setClerkActionLock(false);
+    playSfx('coffee');
     setSimState(prev => {
       const cStats = prev.clerkStats;
       if (!cStats || cStats.energy >= 95) return prev;
@@ -2586,6 +3066,7 @@ function App() {
         }
       };
     });
+    playSfx('serverOk');
     addNotification("KEK KH Központi Szerver sikeresen újraindítva!", "success");
     if (advanceTutorial) {
       setTutorialStep(12);
@@ -2601,6 +3082,7 @@ function App() {
       return;
     }
     const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 3;
+    const nextDailyCoffee = (simState.stats?.dailyCoffeesBrewed || 0) + 1;
     setSimState(prev => {
       let desks = prev.desks;
       let queue = prev.queue;
@@ -2622,10 +3104,15 @@ function App() {
         queue,
         stats: {
           ...prev.stats,
+          dailyCoffeesBrewed: (prev.stats.dailyCoffeesBrewed || 0) + 1,
           totalCoffeesBrewed: (prev.stats.totalCoffeesBrewed || 0) + 1
         }
       };
     });
+    playSfx('coffee');
+    if (nextDailyCoffee >= 10 && gameMode !== 'tutorial' && gameMode !== 'customer' && gameMode !== 'clerk') {
+      unlockAchievement('caffeine_overdose');
+    }
     addNotification(
       simState.autoCoffeeUnlocked
         ? `A Hivatali Gyakornok soron kívül lefőzte a kávét! (-${brewCost.toLocaleString()} Ft, +40% sebesség 30 percre)`
@@ -2682,8 +3169,10 @@ function App() {
     });
 
     if (action === 'assist') {
+      playSfx('stamp');
       addNotification(`Helyszíni hiánypótlás sikeres (+${assistReward.toLocaleString()} Ft illeték, +${assistRepGain}% elégedettség).`, "success");
     } else {
+      playSfx('keyClick');
       addNotification("Ügyfél hiánypótlásra elküldve, ablak felszabadítva (-4% elégedettség).", "info");
     }
 
@@ -3047,6 +3536,83 @@ function App() {
   const hireItAdmin = () => setSimState(prev => ({ ...prev, itAdmins: prev.itAdmins + 1 }));
   const fireItAdmin = () => setSimState(prev => ({ ...prev, itAdmins: Math.max(0, prev.itAdmins - 1) }));
 
+  const hireSubstituteClerk = (deskId) => {
+    const targetDesk = simStateRef.current.desks.find(d => d.id === deskId);
+    if (!targetDesk || !targetDesk.clerk?.sickToday || targetDesk.clerk?.substituteActive) return;
+    const cost = COSTS.SUBSTITUTE_CLERK_DAILY;
+    if (gameMode !== 'sandbox' && simStateRef.current.money < cost) {
+      addNotification(`Nincs elegendő tőke a beugró ügyintéző hívásához (${cost.toLocaleString()} Ft).`, "error");
+      return;
+    }
+    const usedNames = simStateRef.current.desks.map(d => d.clerk?.name).filter(Boolean);
+    const subProfile = generateClerkProfile(usedNames);
+    setSimState(prev => {
+      const deskNow = prev.desks.find(d => d.id === deskId);
+      if (!deskNow || !deskNow.clerk?.sickToday || deskNow.clerk?.substituteActive) return prev;
+      return {
+        ...prev,
+        money: gameMode === 'sandbox' ? prev.money : (prev.money - cost),
+        desks: prev.desks.map(d => d.id === deskId ? {
+          ...d,
+          clerk: {
+            ...d.clerk,
+            substituteActive: true,
+            substituteName: subProfile.name
+          }
+        } : d)
+      };
+    });
+    playSfx('keyClick');
+    addNotification(`Beugró ügyintéző (${subProfile.name}) átvette a(z) ${deskId}. ablakot mára (-${cost.toLocaleString()} Ft).`, "success");
+  };
+
+  const dismissDeskInterruption = (deskId) => {
+    setSimState(prev => ({
+      ...prev,
+      desks: prev.desks.map(d => d.id === deskId ? { ...d, interruption: null } : d)
+    }));
+    playSfx('keyClick');
+    addNotification(`${deskId}. ablak: „Csak kérdezni jöttem!” látogató a sorszámhúzóhoz irányítva.`, "info");
+  };
+
+  const buyWaitingRoomUpgrade = (upgradeId) => {
+    const up = WAITING_ROOM_UPGRADES.find(u => u.id === upgradeId);
+    if (!up) return;
+    if ((simState.waitingRoomUpgrades || []).includes(upgradeId)) return;
+    if (gameMode === 'normal' && simState.day < up.unlockDay) {
+      addNotification(`A(z) ${up.name} a(z) ${up.unlockDay}. munkanap végétől váltható ki!`, "info");
+      return;
+    }
+    if (gameMode !== 'sandbox' && simState.money < up.cost) {
+      addNotification(`Nincs elegendő költségvetési fedezet a(z) „${up.name}” megvásárlásához (${up.cost.toLocaleString()} Ft).`, "error");
+      return;
+    }
+    const remainingMoney = simState.money - up.cost;
+    setSimState(prev => {
+      if ((prev.waitingRoomUpgrades || []).includes(upgradeId)) return prev;
+      const milestone = applySpecialUnlockMilestone(prev);
+      return {
+        ...prev,
+        ...milestone,
+        money: gameMode === 'sandbox' ? prev.money : prev.money - up.cost,
+        waitingRoomUpgrades: [...(prev.waitingRoomUpgrades || []), upgradeId]
+      };
+    });
+    playSfx('stamp');
+    addNotification(`Várótermi fejlesztés telepítve: ${up.name}!`, "success");
+    warnIfOverspendingAfterPurchase(remainingMoney);
+  };
+
+  const unlockAllWaitingRoomSandbox = () => {
+    if (gameMode !== 'sandbox') return;
+    setSimState(prev => ({
+      ...prev,
+      waitingRoomUpgrades: WAITING_ROOM_UPGRADES.map(u => u.id)
+    }));
+    playSfx('stamp');
+    addNotification("Minden várótermi fejlesztés aktiválva (Sandbox)!", "success");
+  };
+
   const buyNewDesk = () => {
     if (simState.desks.length >= MAX_DESKS) {
       addNotification(`Elérte a maximális munkaállomás-kapacitást (${MAX_DESKS} db)!`, "error");
@@ -3063,7 +3629,7 @@ function App() {
       setSimState(prev => ({
         ...prev,
         money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.NEW_DESK,
-        desks: [...prev.desks, { id: newDeskId, activeCustomer: null, condition: 100, level: 1, specialTrainings: [], clerk: null }]
+        desks: [...prev.desks, { id: newDeskId, activeCustomer: null, interruption: null, condition: 100, level: 1, specialTrainings: [], clerk: null }]
       }));
       if (eodDesksCollapsed) setEodDesksCollapsed(false);
       addNotification(`${newDeskId}. sz. új munkaállomás telepítve.`, "success");
@@ -3085,6 +3651,8 @@ function App() {
         addNotification(ev.msg, ev.level);
       } else if (ev.type === 'chime') {
         playChime();
+      } else if (ev.type === 'sfx') {
+        playSfx(ev.kind);
       } else if (ev.type === 'ticket') {
         setMyActiveTicket(ev.ticket);
       } else if (ev.type === 'citizenEvent') {
@@ -3164,7 +3732,8 @@ function App() {
       setSimState(state => {
         const cfg = setupConfigRef.current;
         const closingTime = cfg.closeHour * 3600;
-        const officeProfile = gameMode === 'normal' ? getOfficeCareerProfile(cfg.selectedOffice) : null;
+        const officeProfile = (gameMode === 'normal' || gameMode === 'challenge') ? getOfficeCareerProfile(cfg.selectedOffice) : null;
+        const activeChallengeSpec = gameMode === 'challenge' ? getChallengeById(state.challengeId || selectedChallengeId) : null;
         const isTutorialFastWrap = gameMode === 'tutorial' && speed === 60 && (tutorialStepRef.current === 6 || tutorialStepRef.current === 13);
         const stepSeconds = isTutorialFastWrap ? 60 : gameSecondsPerTick;
         const tutorialStepBlockingClose = gameMode === 'tutorial' && (
@@ -3210,7 +3779,7 @@ function App() {
             const itCosts = state.itAdmins * COSTS.IT_ADMIN_HIRE;
             const overtimeSeconds = Math.max(0, state.time - cfg.closeHour * 3600);
             const overtimeHours = overtimeSeconds / 3600;
-            const eligibleClerks = state.desks.filter(d => d.clerk && d.clerk.shiftEnd === cfg.closeHour).length;
+            const eligibleClerks = state.desks.filter(d => d.clerk && !d.clerk.sickToday && d.clerk.shiftEnd === cfg.closeHour).length;
             const overtimePay = Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
             const overheadCost = getDailyOverheadCost(state, cfg, gameMode);
 
@@ -3231,7 +3800,7 @@ function App() {
 
               if (unpurchasedVisible < 2 && canIssueDecree) {
                 const unrevealedCats = CATEGORIES.filter(c => !nextRevealedCategories.includes(c.id));
-                const eligibleUnrevealedCats = gameMode === 'normal'
+                const eligibleUnrevealedCats = (gameMode === 'normal' || gameMode === 'challenge')
                   ? unrevealedCats.filter(c => (c.unlockDay || 1) <= state.day)
                   : unrevealedCats;
                 const candidates = [];
@@ -3241,7 +3810,6 @@ function App() {
                     const tutCat = unrevealedCats.find(c => c.id === 2);
                     if (tutCat) candidates.push({ kind: 'cat', item: tutCat });
                   } else {
-                    // Az 1. nap végén az olcsóbb induló ügykörök közül sorsolunk egyet
                     eligibleUnrevealedCats
                       .filter(c => c.id === 2 || c.id === 7)
                       .forEach(c => candidates.push({ kind: 'cat', item: c }));
@@ -3293,7 +3861,7 @@ function App() {
             let employeeOfTheDay = null;
             if (gameMode !== 'customer' && gameMode !== 'tutorial') {
               const topDesk = state.desks
-                .filter(d => d.clerk && (d.clerk.dailyServed || 0) >= 1)
+                .filter(d => d.clerk && !d.clerk.sickToday && (d.clerk.dailyServed || 0) >= 1)
                 .sort((a, b) => (b.clerk.dailyServed || 0) - (a.clerk.dailyServed || 0))[0];
               if (topDesk) {
                 employeeOfTheDay = {
@@ -3307,19 +3875,83 @@ function App() {
 
             let auditDelta = 0;
             let auditMessage = null;
-            if (gameMode === 'normal' && state.dailyEvent?.id === 'CENTRAL_AUDIT') {
-              if (state.reputation >= 85) {
-                auditDelta = 25000;
-                auditMessage = `Kiváló vizsgálati jegyzőkönyv! A Kormányhivatali Ellenőrzés (${state.reputation}% elégedettség) 25 000 Ft minőségi jutalommal honorálta a hivatalt!`;
-                tickEventsRef.current.push({ type: 'unlockAchievement', id: 'audit_passed' });
-              } else if (state.reputation < 60) {
-                auditDelta = -18000;
-                auditMessage = `Elnöki dorgálás és bírság! A 60% alatti ügyfélmegítélés (${state.reputation}%) miatt az ÁSZ / Kormányhivatal 18 000 Ft közigazgatási bírságot szabott ki.`;
-              } else {
-                auditDelta = 0;
-                auditMessage = `A Központi Ellenőrzés mindent szabályszerűnek talált (${state.reputation}% elégedettség). Bírság nincs, de dicséret sem járt.`;
+            let eventOutcome = null;
+            let eventRepDelta = 0;
+
+            if ((gameMode === 'normal' || gameMode === 'challenge') && state.dailyEvent?.id) {
+              const evId = state.dailyEvent.id;
+              if (evId === 'CENTRAL_AUDIT') {
+                if (state.reputation >= 85) {
+                  auditDelta = 25000;
+                  auditMessage = `Kiváló vizsgálati jegyzőkönyv! A Kormányhivatali Ellenőrzés (${state.reputation}% elégedettség) 25 000 Ft minőségi jutalommal honorálta a hivatalt!`;
+                  tickEventsRef.current.push({ type: 'unlockAchievement', id: 'audit_passed' });
+                } else if (state.reputation < 60) {
+                  auditDelta = -18000;
+                  auditMessage = `Elnöki dorgálás és bírság! A 60% alatti ügyfélmegítélés (${state.reputation}%) miatt az ÁSZ / Kormányhivatal 18 000 Ft közigazgatási bírságot szabott ki.`;
+                } else {
+                  auditDelta = 0;
+                  auditMessage = `A Központi Ellenőrzés mindent szabályszerűnek talált (${state.reputation}% elégedettség). Bírság nincs, de dicséret sem járt.`;
+                }
+              } else if (evId === 'LOCAL_TV_CREW') {
+                const noBrokenDesks = state.desks.every(d => d.condition > 0);
+                if (state.stats.dailyWalkouts <= 1 && noBrokenDesks && state.reputation >= 80) {
+                  auditDelta = 20000;
+                  eventRepDelta = 10;
+                  eventOutcome = {
+                    kind: 'LOCAL_TV_CREW',
+                    title: 'Helyi TV Forgatás — Példás riport!',
+                    message: 'A városi tévé esti híradójában dicsérettel mutatták be a tiszta és villámgyors Kormányablakot! (+20 000 Ft, +10% hírnév)',
+                    moneyDelta: 20000,
+                    repDelta: 10,
+                    status: 'good'
+                  };
+                } else if (state.stats.dailyWalkouts >= 4 || state.reputation < 60) {
+                  auditDelta = 0;
+                  eventRepDelta = -10;
+                  eventOutcome = {
+                    kind: 'LOCAL_TV_CREW',
+                    title: 'Helyi TV Forgatás — Várótermi botrány!',
+                    message: `A kamerák rögzítették a zsúfolt sorokat (${state.stats.dailyWalkouts} távozó), este kellemetlen riport került adásba! (-10% hírnév)`,
+                    moneyDelta: 0,
+                    repDelta: -10,
+                    status: 'bad'
+                  };
+                } else {
+                  eventOutcome = {
+                    kind: 'LOCAL_TV_CREW',
+                    title: 'Helyi TV Forgatás — Rövid tudósítás',
+                    message: 'Semleges hangvételű híradós anyag készült a napi ügyfélforgalomról.',
+                    moneyDelta: 0,
+                    repDelta: 0,
+                    status: 'neutral'
+                  };
+                }
+              } else if (evId === 'INSPECTION_MYSTERY_SHOPPER') {
+                if (state.stats.dailyServed >= 18 && state.stats.dailyWalkouts <= 1) {
+                  auditDelta = 18000;
+                  eventRepDelta = 4;
+                  eventOutcome = {
+                    kind: 'INSPECTION_MYSTERY_SHOPPER',
+                    title: 'Próbavásárlói Minikihívás Teljesítve!',
+                    message: `${state.stats.dailyServed} kiszolgált ügyfél mindössze ${state.stats.dailyWalkouts} távozóval! (+18 000 Ft gyorsasági prémium, +4% hírnév)`,
+                    moneyDelta: 18000,
+                    repDelta: 4,
+                    status: 'good'
+                  };
+                } else {
+                  eventOutcome = {
+                    kind: 'INSPECTION_MYSTERY_SHOPPER',
+                    title: 'Próbavásárlói Minikihívás — Elmaradt prémium',
+                    message: `A prémiumhoz min. 18 ügyfél és max. 1 távozó kellett volna (ma: ${state.stats.dailyServed} db / ${state.stats.dailyWalkouts} fő).`,
+                    moneyDelta: 0,
+                    repDelta: 0,
+                    status: 'neutral'
+                  };
+                }
               }
             }
+
+            const nextEndRep = Math.max(0, Math.min(100, (state.reputation || 0) + eventRepDelta));
 
             if (gameMode === 'normal') {
               if (state.day >= 1) {
@@ -3333,6 +3965,12 @@ function App() {
               }
             }
 
+            if (gameMode === 'normal' || gameMode === 'challenge' || gameMode === 'sandbox') {
+              if (state.reputation <= 0 || state.hitZeroReputationToday || nextEndRep <= 0) {
+                tickEventsRef.current.push({ type: 'unlockAchievement', id: 'everyone_unhappy' });
+              }
+            }
+
             if (gameMode === 'tutorial' && state.day >= 2) {
               tickEventsRef.current.push({ type: 'unlockAchievement', id: 'tutorial_graduate' });
             }
@@ -3340,7 +3978,8 @@ function App() {
             tickEventsRef.current.push({ type: 'dayEnd', isCustomer: gameMode === 'customer' });
             return {
               ...state,
-              money: state.money + auditDelta,
+              money: gameMode === 'sandbox' ? state.money : (state.money + auditDelta),
+              reputation: nextEndRep,
               revealedCategories: nextRevealedCategories,
               revealedSpecials: nextRevealedSpecials,
               autoCoffeeRevealed: nextAutoCoffeeRevealed,
@@ -3348,8 +3987,8 @@ function App() {
               stats: {
                 ...state.stats,
                 bestDayServed: Math.max(state.stats.bestDayServed || 0, state.stats.dailyServed || 0),
-                peakReputation: Math.max(state.stats.peakReputation || 0, state.reputation || 0),
-                reputationSum: (state.stats.reputationSum || 0) + (state.reputation || 0),
+                peakReputation: Math.max(state.stats.peakReputation || 0, nextEndRep),
+                reputationSum: (state.stats.reputationSum || 0) + nextEndRep,
                 reputationDays: (state.stats.reputationDays || 0) + 1
               },
               endOfDaySummary: {
@@ -3362,6 +4001,7 @@ function App() {
                 newDecreeItems,
                 auditDelta,
                 auditMessage,
+                eventOutcome,
                 employeeOfTheDay
               }
             };
@@ -3393,6 +4033,7 @@ function App() {
               newState.serverStatus = 'offline';
               newState.serverFixTimer = 9999;
               tickEventsRef.current.push({ type: 'setSpeed', value: 15 });
+              tickEventsRef.current.push({ type: 'sfx', kind: 'serverAlarm' });
               tickEventsRef.current.push({
                 type: 'notify',
                 msg: "KEK KH Központi Szerver leállt! Kattintson a felső piros gombra!",
@@ -3407,6 +4048,7 @@ function App() {
                 newState.serverFixTimer = (isNightPatch && newState.itAdmins > 0)
                   ? Math.max(25, Math.round(baseFix * 0.5))
                   : baseFix;
+                tickEventsRef.current.push({ type: 'sfx', kind: 'serverAlarm' });
                 tickEventsRef.current.push({
                   type: 'notify',
                   msg: newState.itAdmins > 0
@@ -3423,6 +4065,7 @@ function App() {
               if (newState.serverFixTimer <= 0) {
                 newState.serverStatus = 'online';
                 newState.stats.totalServerFixes = (newState.stats.totalServerFixes || 0) + 1;
+                tickEventsRef.current.push({ type: 'sfx', kind: 'serverOk' });
                 tickEventsRef.current.push({
                   type: 'notify',
                   msg: "KEK KH Központi Szerver helyreállt!",
@@ -3434,7 +4077,7 @@ function App() {
         }
 
         // Hullám-alapú Ügyfél-AI
-        const activeDesks = newState.desks.filter(d => d.clerk && (newState.time >= d.clerk.shiftStart * 3600) && (newState.time < d.clerk.shiftEnd * 3600));
+        const activeDesks = newState.desks.filter(d => d.clerk && !(d.clerk.sickToday && !d.clerk.substituteActive) && (newState.time >= d.clerk.shiftStart * 3600) && (newState.time < d.clerk.shiftEnd * 3600));
         const activeDesksCount = activeDesks.length;
         const secondsLeft = closingTime - newState.time;
 
@@ -3445,12 +4088,12 @@ function App() {
           if (newState.waveTimer <= 0) {
             let nextWave = TRAFFIC_WAVES.STEADY;
             const roll = Math.random();
-            if (gameMode === 'tutorial' || newState.day <= 2) {
+            if (gameMode === 'tutorial' || (newState.day <= 2 && gameMode !== 'challenge')) {
               if (roll < 0.50) nextWave = TRAFFIC_WAVES.CALM;
               else if (roll < 0.85) nextWave = TRAFFIC_WAVES.STEADY;
               else nextWave = TRAFFIC_WAVES.LULL;
               newState.waveTimer = 900 + Math.floor(Math.random() * 900);
-            } else if (newState.day === 3) {
+            } else if (newState.day === 3 && gameMode !== 'challenge') {
               if (roll < 0.12) nextWave = TRAFFIC_WAVES.LULL;
               else if (roll < 0.45) nextWave = TRAFFIC_WAVES.CALM;
               else if (roll < 0.88) nextWave = TRAFFIC_WAVES.STEADY;
@@ -3475,8 +4118,13 @@ function App() {
                     unlockedCategories: newState.unlockedCategories,
                     unlockedSpecialDevs: newState.unlockedSpecialDevs || [],
                     allowSpecial: true,
-                    dailyEventId: newState.dailyEvent?.id || null
+                    dailyEventId: newState.dailyEvent?.id || null,
+                    waitingRoomUpgrades: newState.waitingRoomUpgrades || [],
+                    complaintMult: activeChallengeSpec?.complaintMult || 1.0
                   });
+                  if (busCust.infoDeskFilteredMissingDoc) {
+                    newState.stats.dailyInfoDeskSaved = (newState.stats.dailyInfoDeskSaved || 0) + 1;
+                  }
                   newState.queue = enqueueCustomer(newState.queue, busCust);
                   if (busCust.isSpecial) {
                     tickEventsRef.current.push({
@@ -3497,14 +4145,14 @@ function App() {
           }
         }
 
-        // Ügyfél spawn logika (napszak-görbe + Poisson többes érkezés + progresszív Karrier-skála)
-        let softCap = gameMode === 'normal'
+        // Ügyfél spawn logika (napszak-görbe + Poisson többes érkezés + önkiszolgáló/infópult szűrés)
+        let softCap = (gameMode === 'normal' || gameMode === 'challenge')
           ? Math.max(8, activeDesksCount * 4)
           : Math.max(10, activeDesksCount * 5);
-        let hardCap = gameMode === 'normal'
+        let hardCap = (gameMode === 'normal' || gameMode === 'challenge')
           ? Math.max(16, activeDesksCount * 7)
           : Math.max(20, activeDesksCount * 10);
-        if (newState.day <= 2 && gameMode !== 'sandbox' && gameMode !== 'customer') {
+        if (newState.day <= 2 && gameMode !== 'sandbox' && gameMode !== 'customer' && gameMode !== 'challenge') {
           softCap = Math.min(softCap, 4 + newState.day * 2);
           hardCap = softCap + 4;
         }
@@ -3518,7 +4166,7 @@ function App() {
             spawnChancePerSec = newState.queue.length < activeDesksCount * 2 ? 0.055 : 0.015;
           } else if (gameMode === 'tutorial') {
             spawnChancePerSec = newState.queue.length < 4 ? 0.032 : 0.008;
-          } else if (gameMode === 'normal') {
+          } else if (gameMode === 'normal' || gameMode === 'challenge') {
             let baseRate;
             if (newState.day === 1) {
               baseRate = 0.0012 + activeDesksCount * 0.0016;
@@ -3531,7 +4179,8 @@ function App() {
               baseRate = (0.0014 + activeDesksCount * 0.00175) * dayScale;
             }
             const onlineOutageMult = newState.dailyEvent?.id === 'ONLINE_OUTAGE' ? 1.25 : 1.0;
-            spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * (officeProfile ? officeProfile.trafficMult : 1.0) * onlineOutageMult;
+            const challengeTrafficMult = activeChallengeSpec?.trafficMult || 1.0;
+            spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * (officeProfile ? officeProfile.trafficMult : 1.0) * onlineOutageMult * challengeTrafficMult;
           } else if (gameMode === 'clerk') {
             const baseRate = 0.004 + activeDesksCount * 0.0022;
             spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult;
@@ -3546,6 +4195,7 @@ function App() {
 
         if (spawnChancePerSec > 0) {
           const spawnCount = samplePoisson(spawnChancePerSec * stepSeconds);
+          const hasSelfService = (newState.waitingRoomUpgrades || []).includes('self_service_kiosk');
           for (let i = 0; i < spawnCount; i++) {
             if (newState.queue.length >= hardCap) break;
             if (startedBelowSoftCap && newState.queue.length > softCap && Math.random() >= 0.25) continue;
@@ -3554,8 +4204,43 @@ function App() {
               unlockedCategories: newState.unlockedCategories,
               unlockedSpecialDevs: newState.unlockedSpecialDevs || [],
               allowSpecial: true,
-              dailyEventId: newState.dailyEvent?.id || null
+              dailyEventId: newState.dailyEvent?.id || null,
+              waitingRoomUpgrades: newState.waitingRoomUpgrades || [],
+              complaintMult: activeChallengeSpec?.complaintMult || 1.0
             });
+            if (newCust.infoDeskFilteredMissingDoc) {
+              newState.stats.dailyInfoDeskSaved = (newState.stats.dailyInfoDeskSaved || 0) + 1;
+            }
+            // Önkiszolgáló E-Terminál: a rövid alapügyek ~35%-át a várakozás előtt saját maga elintézi
+            if (
+              hasSelfService &&
+              gameMode !== 'tutorial' &&
+              gameMode !== 'customer' &&
+              gameMode !== 'clerk' &&
+              !newCust.isSpecial &&
+              !newCust.isProblematic &&
+              !newCust.isPlayerTicket &&
+              (newCust.type?.maxTime || 999) <= 280 &&
+              Math.random() < 0.35
+            ) {
+              const selfFee = Math.round((newCust.type?.baseReward || 1200) * 0.70);
+              if (gameMode !== 'sandbox') newState.money += selfFee;
+              newState.stats.dailyIncome += selfFee;
+              newState.stats.totalIncome = (newState.stats.totalIncome || 0) + selfFee;
+              newState.stats.dailyServed++;
+              newState.stats.totalServed++;
+              newState.stats.dailySelfServed = (newState.stats.dailySelfServed || 0) + 1;
+              newState.stats.totalSelfServed = (newState.stats.totalSelfServed || 0) + 1;
+              tickEventsRef.current.push({ type: 'sfx', kind: 'keyClick' });
+              if ((newState.stats.dailySelfServed || 0) === 1) {
+                tickEventsRef.current.push({
+                  type: 'notify',
+                  msg: `Önkiszolgáló Terminál: ${newCust.ticket} (${newCust.type.name}) sorban állás nélkül elintézve (+${selfFee.toLocaleString()} Ft)!`,
+                  level: 'success'
+                });
+              }
+              continue;
+            }
             newState.queue = enqueueCustomer(newState.queue, newCust);
             if (newCust.isSpecial) {
               tickEventsRef.current.push({
@@ -3585,6 +4270,11 @@ function App() {
             if (gameMode !== 'sandbox') newState.money -= internCoffeeCost;
             newState.coffeeBoostLeft = 1800;
             newState.stats.totalCoffeesBrewed = (newState.stats.totalCoffeesBrewed || 0) + 1;
+            newState.stats.dailyCoffeesBrewed = (newState.stats.dailyCoffeesBrewed || 0) + 1;
+            tickEventsRef.current.push({ type: 'sfx', kind: 'coffee' });
+            if ((newState.stats.dailyCoffeesBrewed || 0) >= 10) {
+              tickEventsRef.current.push({ type: 'unlockAchievement', id: 'caffeine_overdose' });
+            }
             tickEventsRef.current.push({
               type: 'notify',
               msg: `A Hivatali Gyakornok rohamot észlelt és lefőzte a friss presszót (-${internCoffeeCost.toLocaleString()} Ft, +40% sebesség 30 percig).`,
@@ -3629,14 +4319,24 @@ function App() {
         }
 
         // Várakozási idő és türelem / távozás
-        const heatwaveFactor = newState.dailyEvent?.id === 'HEATWAVE' ? 1.15 : 1.0;
+        const wUp = newState.waitingRoomUpgrades || [];
+        const heatwaveFactor = newState.dailyEvent?.id === 'HEATWAVE'
+          ? (wUp.includes('water_dispenser') ? 1.0 : 1.15)
+          : 1.0;
+        const lobbyPatienceFactor = Math.max(
+          0.55,
+          1 -
+            (wUp.includes('comfy_chairs') ? 0.15 : 0) -
+            (wUp.includes('water_dispenser') ? 0.12 : 0) -
+            (wUp.includes('kids_corner') ? 0.18 : 0)
+        );
         const calmClerkCount = newState.desks.filter(d => {
-          if (!d.clerk || d.clerk.traitId !== 'CALM_NATURE') return false;
+          if (!d.clerk || (d.clerk.sickToday && !d.clerk.substituteActive) || d.clerk.traitId !== 'CALM_NATURE') return false;
           return (newState.time >= d.clerk.shiftStart * 3600) &&
             ((newState.time < d.clerk.shiftEnd * 3600) || (isAfterClose && d.clerk.shiftEnd === cfg.closeHour));
         }).length;
         const calmPatienceFactor = Math.max(0.65, 1 - calmClerkCount * 0.12);
-        const waitDrainPerTick = stepSeconds * heatwaveFactor * calmPatienceFactor;
+        const waitDrainPerTick = stepSeconds * heatwaveFactor * Math.max(0.40, calmPatienceFactor * lobbyPatienceFactor);
 
         const remainingQueue = [];
         for (const cust of newState.queue) {
@@ -3644,13 +4344,14 @@ function App() {
           const patienceRatio = cust.waitTime / Math.max(1, cust.maxPatience);
           if (patienceRatio >= 0.65 && !cust.grumbled && !cust.isPlayerTicket) {
             cust.grumbled = true;
-            const quote = IMPATIENT_QUOTES[Math.floor(Math.random() * IMPATIENT_QUOTES.length)];
+            const quotePool = cust.persona === 'complaint_lover' ? COMPLAINT_QUOTES : IMPATIENT_QUOTES;
+            const quote = quotePool[Math.floor(Math.random() * quotePool.length)];
             cust.grumbleText = quote;
             if (!newState.lastGrumbleNotifiedAt || Math.abs(newState.time - newState.lastGrumbleNotifiedAt) >= 600) {
               newState.lastGrumbleNotifiedAt = newState.time;
               tickEventsRef.current.push({
                 type: 'notify',
-                msg: `Ügyfél a váróban (${cust.ticket}): „${quote}”`,
+                msg: `${cust.persona === 'complaint_lover' ? 'Panaszkönyv-imádó' : 'Ügyfél'} a váróban (${cust.ticket}): „${quote}”`,
                 level: 'info'
               });
             }
@@ -3658,10 +4359,20 @@ function App() {
           if (!cust.isPlayerTicket && gameMode !== 'customer' && gameMode !== 'tutorial' && cust.waitTime >= cust.maxPatience) {
             newState.stats.dailyWalkouts++;
             newState.stats.totalWalkouts = (newState.stats.totalWalkouts || 0) + 1;
-            newState.reputation = Math.max(0, newState.reputation - (gameMode === 'normal' ? (cust.hasAppointment ? 4 : 2) : (cust.hasAppointment ? 5 : 2)));
+            const baseWalkoutLoss = (gameMode === 'normal' || gameMode === 'challenge')
+              ? (cust.hasAppointment ? 4 : 2)
+              : (cust.hasAppointment ? 5 : 2);
+            const isComplaintLover = cust.persona === 'complaint_lover';
+            const repLoss = isComplaintLover ? baseWalkoutLoss * 2 : baseWalkoutLoss;
+            newState.reputation = Math.max(0, newState.reputation - repLoss);
+            if (isComplaintLover) {
+              newState.stats.dailyComplaintPenalties = (newState.stats.dailyComplaintPenalties || 0) + 1;
+            }
             tickEventsRef.current.push({
               type: 'notify',
-              msg: `A(z) ${cust.ticket}. sz. ügyfél megunta a várakozást és távozott!`,
+              msg: isComplaintLover
+                ? `Botrány a váróban (${cust.ticket}): A panaszkönyv-imádó bejegyzést írt és távozott! (-${repLoss}% elégedettség)`
+                : `A(z) ${cust.ticket}. sz. ügyfél megunta a várakozást és távozott!`,
               level: 'error'
             });
           } else {
@@ -3677,6 +4388,7 @@ function App() {
 
         // Munkaállomások feldolgozása
         let someoneCalled = false;
+        let someoneCompletedCleanly = false;
         const serverFactor = newState.serverStatus === 'offline' ? 0.3 : 1.0;
         const coffeeFactor = newState.coffeeBoostLeft > 0 ? 1.4 : 1.0;
         const repBonus = newState.reputation >= 85 ? 1.15 : 1.0;
@@ -3688,8 +4400,21 @@ function App() {
             return desk;
           }
 
+          if (desk.interruption) {
+            const nextRem = desk.interruption.remainingSec - stepSeconds;
+            anyDeskChanged = true;
+            if (nextRem <= 0) {
+              return { ...desk, interruption: null };
+            }
+            return {
+              ...desk,
+              interruption: { ...desk.interruption, remainingSec: nextRem }
+            };
+          }
+
           const traitId = desk.clerk?.traitId || null;
           const isClerkOnShift = desk.clerk &&
+            !(desk.clerk.sickToday && !desk.clerk.substituteActive) &&
             (newState.time >= desk.clerk.shiftStart * 3600) &&
             ((newState.time < desk.clerk.shiftEnd * 3600) || (isAfterClose && desk.clerk.shiftEnd === cfg.closeHour));
 
@@ -3736,7 +4461,9 @@ function App() {
                 const isThisPlayer = ticketSource && (ticketSource.customerId ? cust.id === ticketSource.customerId : cust.isPlayerTicket);
 
                 if (isThisPlayer) {
-                  const clerkLabel = updatedDesk.clerk?.name || `${updatedDesk.id}. sz. Ügyintéző`;
+                  const clerkLabel = updatedDesk.clerk?.substituteActive
+                    ? (updatedDesk.clerk?.substituteName || updatedDesk.clerk?.name)
+                    : (updatedDesk.clerk?.name || `${updatedDesk.id}. sz. Ügyintéző`);
                   const computedWaitSec = typeof ticketSource.waitSec === 'number' && ticketSource.waitSec > 0
                     ? ticketSource.waitSec
                     : (typeof ticketSource.calledAt === 'number'
@@ -3789,6 +4516,7 @@ function App() {
                     if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                     newState.reputation = Math.min(100, newState.reputation + 2);
                     updatedDesk.condition = Math.max(0, updatedDesk.condition - (Math.random() * 1.4));
+                    someoneCompletedCleanly = true;
                     tickEventsRef.current.push({
                       type: 'notify',
                       msg: `Különleges eljárás (${cust.ticket} – ${spec?.shortName || cust.type.name}) teljes körűen lezárva a(z) ${updatedDesk.id}. ablaknál! (+${fullSpecialReward.toLocaleString()} Ft kiemelt illeték)`,
@@ -3827,6 +4555,7 @@ function App() {
                     newState.stats.totalIncome = (newState.stats.totalIncome || 0) + reward;
                     newState.stats.dailyServed++;
                     newState.stats.totalServed++;
+                    someoneCompletedCleanly = true;
                     if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                   } else if (traitId === 'CALM_NATURE' && Math.random() < 0.5) {
                     tickEventsRef.current.push({
@@ -3839,6 +4568,7 @@ function App() {
                     newState.stats.totalIncome = (newState.stats.totalIncome || 0) + reward;
                     newState.stats.dailyServed++;
                     newState.stats.totalServed++;
+                    someoneCompletedCleanly = true;
                     if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                   } else {
                     tickEventsRef.current.push({
@@ -3847,7 +4577,7 @@ function App() {
                       level: 'error'
                     });
                     updatedDesk.condition = Math.max(0, updatedDesk.condition - Math.floor(Math.random() * 20 + 18));
-                    newState.reputation = Math.max(0, newState.reputation - (gameMode === 'normal' ? 4 : 3));
+                    newState.reputation = Math.max(0, newState.reputation - ((gameMode === 'normal' || gameMode === 'challenge') ? 4 : 3));
                   }
                 } else {
                   newState.money += reward;
@@ -3855,9 +4585,28 @@ function App() {
                   newState.stats.totalIncome = (newState.stats.totalIncome || 0) + reward;
                   newState.stats.dailyServed++;
                   newState.stats.totalServed++;
+                  someoneCompletedCleanly = true;
                   if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
-                  if (gameMode === 'normal') {
-                    const waitRatio = (cust.waitTime || 0) / Math.max(1, cust.maxPatience || 900);
+                  const waitRatio = (cust.waitTime || 0) / Math.max(1, cust.maxPatience || 900);
+                  if (cust.persona === 'senior' && traitId === 'CALM_NATURE') {
+                    newState.reputation = Math.min(100, newState.reputation + 3);
+                    newState.stats.dailySeniorPraises = (newState.stats.dailySeniorPraises || 0) + 1;
+                    newState.repProgressCounter = 0;
+                    tickEventsRef.current.push({
+                      type: 'notify',
+                      msg: `Kedves idős ügyfél (${cust.ticket}) külön megdicsérte ${updatedDesk.clerk?.name || `${updatedDesk.id}. ablak`} türelmes segítségét! (+3% elégedettség)`,
+                      level: 'success'
+                    });
+                  } else if (cust.persona === 'complaint_lover' && waitRatio >= 0.75) {
+                    newState.reputation = Math.max(0, newState.reputation - 2);
+                    newState.stats.dailyComplaintPenalties = (newState.stats.dailyComplaintPenalties || 0) + 1;
+                    newState.repProgressCounter = 0;
+                    tickEventsRef.current.push({
+                      type: 'notify',
+                      msg: `A panaszkönyv-imádó ügyfél (${cust.ticket}) a hosszú sor miatt panaszbejegyzést tett távozáskor (-2% elégedettség).`,
+                      level: 'error'
+                    });
+                  } else if (gameMode === 'normal' || gameMode === 'challenge') {
                     if (waitRatio >= 0.92) {
                       newState.reputation = Math.max(0, newState.reputation - 1);
                       newState.repProgressCounter = 0;
@@ -3924,7 +4673,9 @@ function App() {
               calledAt: newState.time,
               waitSec: ticketWaitSec,
               calledAtDesk: updatedDesk.id,
-              servedByClerk: updatedDesk.clerk?.name || `${updatedDesk.id}. sz. Ügyintéző`
+              servedByClerk: updatedDesk.clerk?.substituteActive
+                ? (updatedDesk.clerk?.substituteName || updatedDesk.clerk?.name)
+                : (updatedDesk.clerk?.name || `${updatedDesk.id}. sz. Ügyintéző`)
             };
             ticketChanged = true;
             tickEventsRef.current.push({
@@ -3936,8 +4687,74 @@ function App() {
           anyDeskChanged = true;
           return updatedDesk;
         });
+
+        // „Csak kérdezni jöttem!” sorszám nélküli ablak-feltartás (normál/kihívás/sandbox)
+        if ((gameMode === 'normal' || gameMode === 'challenge' || gameMode === 'sandbox') && !isAfterClose && activeDesksCount > 0 && (newState.day >= 2 || activeChallengeSpec?.justAskingMult)) {
+          const jaChance = 0.00055 * (activeChallengeSpec?.justAskingMult || 1.0) * stepSeconds;
+          if (Math.random() < jaChance) {
+            if (wUp.includes('info_desk') || newState.guards > 0) {
+              newState.stats.dailyJustAskingBlocked = (newState.stats.dailyJustAskingBlocked || 0) + 1;
+              if ((newState.stats.dailyJustAskingBlocked || 0) === 1 || Math.random() < 0.25) {
+                tickEventsRef.current.push({
+                  type: 'notify',
+                  msg: wUp.includes('info_desk')
+                    ? 'Az Információs Pult megállított egy sorszám nélkül berontó „Csak kérdezni jöttem!” látogatót!'
+                    : 'A Hivatali Őrség a sorszámhúzó kioszkhoz irányított egy „Csak kérdezni jöttem!” látogatót!',
+                  level: 'success'
+                });
+              }
+            } else {
+              const candIndices = [];
+              mappedDesks.forEach((d, idx) => {
+                const onShift = d.clerk &&
+                  !(d.clerk.sickToday && !d.clerk.substituteActive) &&
+                  (newState.time >= d.clerk.shiftStart * 3600) &&
+                  (newState.time < d.clerk.shiftEnd * 3600) &&
+                  d.condition > 0 &&
+                  !d.interruption;
+                if (onShift) candIndices.push(idx);
+              });
+              if (candIndices.length > 0) {
+                const chosenIdx = candIndices[Math.floor(Math.random() * candIndices.length)];
+                const targetD = mappedDesks[chosenIdx];
+                const dur = 240 + Math.floor(Math.random() * 121);
+                mappedDesks[chosenIdx] = {
+                  ...targetD,
+                  interruption: {
+                    remainingSec: dur,
+                    totalSec: dur,
+                    quote: JUST_ASKING_QUOTES[Math.floor(Math.random() * JUST_ASKING_QUOTES.length)]
+                  }
+                };
+                anyDeskChanged = true;
+                tickEventsRef.current.push({
+                  type: 'notify',
+                  msg: `„Csak kérdezni jöttem!”: Sorszám nélküli látogató tartja fel a(z) ${targetD.id}. ablakot!`,
+                  level: 'info'
+                });
+              }
+            }
+          }
+        }
+
         if (anyDeskChanged) {
           newState.desks = mappedDesks;
+        }
+
+        if (newState.reputation <= 0) {
+          newState.hitZeroReputationToday = true;
+        }
+
+        // Titkos kitüntetés: Üres hivatal (nyitvatartási időben nincs aktív/nyitott ablak)
+        if (
+          gameMode !== 'customer' &&
+          gameMode !== 'clerk' &&
+          gameMode !== 'tutorial' &&
+          !isAfterClose &&
+          newState.time >= cfg.openHour * 3600 + 60 &&
+          activeDesksCount === 0
+        ) {
+          tickEventsRef.current.push({ type: 'unlockAchievement', id: 'empty_office' });
         }
 
         if (ticketChanged && updatedActiveTicket) {
@@ -3945,7 +4762,7 @@ function App() {
         }
 
         if (gameMode !== 'customer' && gameMode !== 'clerk') {
-          const hiredDesks = newState.desks.filter(d => d.clerk);
+          const hiredDesks = newState.desks.filter(d => d.clerk && !(d.clerk.sickToday && !d.clerk.substituteActive));
           if (hiredDesks.length > 0 && hiredDesks.every(d => d.condition === 0)) {
             tickEventsRef.current.push({ type: 'allBroken' });
             return newState;
@@ -3954,6 +4771,9 @@ function App() {
 
         if (someoneCalled) {
           tickEventsRef.current.push({ type: 'chime' });
+        }
+        if (someoneCompletedCleanly && gameMode !== 'customer') {
+          tickEventsRef.current.push({ type: 'sfx', kind: 'stamp' });
         }
         return newState;
       });
@@ -3964,7 +4784,7 @@ function App() {
 
   const getExpectedDailySalaries = (desks) => {
     return desks.reduce((sum, desk) => {
-      if (!desk.clerk) return sum;
+      if (!desk.clerk || desk.clerk.sickToday) return sum;
       return sum + ((desk.clerk.shiftEnd - desk.clerk.shiftStart) * COSTS.CLERK_HOURLY_WAGE);
     }, 0);
   };
@@ -3977,7 +4797,7 @@ function App() {
     const overtimePay = summary ? summary.overtimePay : (() => {
       const overtimeSeconds = Math.max(0, state.time - cfg.closeHour * 3600);
       const overtimeHours = overtimeSeconds / 3600;
-      const eligibleClerks = state.desks.filter(d => d.clerk && d.clerk.shiftEnd === cfg.closeHour).length;
+      const eligibleClerks = state.desks.filter(d => d.clerk && !d.clerk.sickToday && d.clerk.shiftEnd === cfg.closeHour).length;
       return Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
     })();
     const overheadCost = summary && typeof summary.overheadCost === 'number'
@@ -4045,7 +4865,80 @@ function App() {
     let recoveredFromInsolvency = false;
     let survivedBankruptcyNotice = false;
 
-    if (gameMode === 'normal') {
+    if (gameMode === 'challenge') {
+      const scenario = getChallengeById(simState.challengeId || selectedChallengeId);
+      const evalRes = evaluateChallengeProgress(scenario, simState, newMoney);
+      if (newMoney < 0) nextInsolvencyDays += 1;
+      else nextInsolvencyDays = 0;
+
+      if (nextInsolvencyDays >= 3) {
+        setSpeed(0);
+        setSystemAlert({
+          title: `Kihívás Sikertelen: ${scenario.title}`,
+          message: `A hivatal 3 egymást követő munkanapon zárt hiánnyal (${newMoney.toLocaleString()} Ft), a Kincstár felfüggesztette a működést!`,
+          type: 'error',
+          confirmLabel: 'Újrapróbálás',
+          onConfirm: () => startGame()
+        });
+        return;
+      }
+
+      if (evalRes.hardFailed) {
+        setSpeed(0);
+        setSystemAlert({
+          title: `Kihívás Sikertelen: ${scenario.title}`,
+          message: evalRes.failureReason || 'Sérült a küldetés feltétele!',
+          type: 'error',
+          confirmLabel: 'Újrapróbálás',
+          onConfirm: () => startGame()
+        });
+        return;
+      }
+
+      if (simState.day >= scenario.targetDays) {
+        setSpeed(0);
+        if (evalRes.allMet) {
+          const nextDone = saveCompletedChallenge(scenario.id);
+          setCompletedChallenges(nextDone);
+          unlockAchievement('challenge_victor');
+          playSfx('stamp');
+          setSystemAlert({
+            title: `Kihívás Teljesítve: ${scenario.title}!`,
+            message: `Bravó! Sikeresen teljesítette a(z) „${scenario.title}” küldetést (${scenario.targetDays} nap • Záróegyenleg: ${newMoney.toLocaleString()} Ft • Elégedettség: ${simState.reputation}%).`,
+            type: 'success',
+            confirmLabel: 'Vissza a küldetésekhez',
+            onConfirm: () => setGameState('setup')
+          });
+        } else {
+          setSystemAlert({
+            title: `Kihívás Sikertelen: ${scenario.title}`,
+            message: evalRes.failureReason || 'Sajnos nem teljesült minden célkitűzés az utolsó nap végére.',
+            type: 'error',
+            confirmLabel: 'Újrapróbálás',
+            onConfirm: () => startGame()
+          });
+        }
+        return;
+      }
+
+      if (newMoney < 0 && nextInsolvencyDays === 1) {
+        insolvencyAlert = {
+          title: "Kihívás — Kincstári Figyelmeztetés!",
+          message: `A napi levonások után az egyenleg ${newMoney.toLocaleString()} Ft-ra csökkent (1/2 haladék). A küldetés végéig rendezze a mérleget!`,
+          type: "warning",
+          confirmLabel: "Folytatás",
+          onConfirm: () => setSpeed(60)
+        };
+      } else if (newMoney < 0 && nextInsolvencyDays >= 2) {
+        insolvencyAlert = {
+          title: "Kihívás — Utolsó Haladék (2/2)!",
+          message: `Második egymást követő hiányos zárás (${newMoney.toLocaleString()} Ft)! Ha holnap is mínuszban marad, csőddel ér véget a küldetés!`,
+          type: "error",
+          confirmLabel: "Folytatás",
+          onConfirm: () => setSpeed(60)
+        };
+      }
+    } else if (gameMode === 'normal') {
       if (newMoney < 0) {
         nextInsolvencyDays += 1;
         if (nextInsolvencyDays >= 3) {
@@ -4094,9 +4987,12 @@ function App() {
     const nextDay = simState.day + 1;
     const nextOpen = gameMode === 'tutorial' ? 13 : setupConfig.openHour;
     const nextClose = gameMode === 'tutorial' ? 14 : setupConfig.closeHour;
+    const activeScenario = gameMode === 'challenge' ? getChallengeById(simState.challengeId || selectedChallengeId) : null;
 
     let nextDailyEvent = null;
-    if (gameMode === 'normal' && nextDay >= 2 && Math.random() < 0.55) {
+    if (gameMode === 'challenge' && activeScenario?.forcedDailyEventId) {
+      nextDailyEvent = DAILY_EVENTS.find(ev => ev.id === activeScenario.forcedDailyEventId) || null;
+    } else if ((gameMode === 'normal' || gameMode === 'challenge') && nextDay >= 2 && Math.random() < 0.55) {
       const evPool = DAILY_EVENTS.filter(ev => ev.id !== simState.dailyEvent?.id);
       nextDailyEvent = evPool[Math.floor(Math.random() * evPool.length)] || null;
     }
@@ -4106,6 +5002,9 @@ function App() {
       setTutorialStep(11);
       setTutorialCollapsed(false);
     }
+
+    let rolledSickDeskName = null;
+    let rolledSickDeskId = null;
 
     setDailyEventBannerDismissed(false);
     setEodNoticesCollapsed(false);
@@ -4120,6 +5019,39 @@ function App() {
             ];
           })()
         : [];
+      const preppedDesks = prev.desks.map(d => {
+        if (!d.clerk) return { ...d, activeCustomer: null, interruption: null };
+        let clerkMeta = d.clerk;
+        if (!clerkMeta.name || !clerkMeta.traitId) {
+          const prof = generateClerkProfile(usedNames);
+          usedNames.push(prof.name);
+          clerkMeta = { ...clerkMeta, ...prof };
+        }
+        return {
+          ...d,
+          activeCustomer: null,
+          interruption: null,
+          clerk: {
+            ...clerkMeta,
+            dailyServed: 0,
+            sickToday: false,
+            substituteActive: false,
+            substituteName: null,
+            shiftStart: Math.max(nextOpen, Math.min(clerkMeta.shiftStart, nextClose - 1)),
+            shiftEnd: Math.min(nextClose, Math.max(clerkMeta.shiftEnd, nextOpen + 1))
+          }
+        };
+      });
+
+      const sickResult = (gameMode === 'normal' || gameMode === 'challenge')
+        ? rollMorningSickLeave(preppedDesks, nextDay, prev.lastSickLeaveDay || 0, !!activeScenario?.guaranteedSickLeave)
+        : { desks: preppedDesks, sickDesk: null, lastSickLeaveDay: prev.lastSickLeaveDay || 0 };
+
+      if (sickResult.sickDesk) {
+        rolledSickDeskName = sickResult.sickDesk.clerk.name;
+        rolledSickDeskId = sickResult.sickDesk.id;
+      }
+
       return {
         ...prev,
         time: nextOpen * 3600,
@@ -4132,28 +5064,12 @@ function App() {
         serverStatus: 'online',
         serverFixTimer: 0,
         coffeeBoostLeft: 0,
+        hitZeroReputationToday: (prev.reputation || 0) <= 0,
+        lastSickLeaveDay: sickResult.lastSickLeaveDay,
         currentWave: TRAFFIC_WAVES.CALM,
         waveTimer: 900,
         endOfDaySummary: null,
-        desks: prev.desks.map(d => {
-          if (!d.clerk) return { ...d, activeCustomer: null };
-          let clerkMeta = d.clerk;
-          if (!clerkMeta.name || !clerkMeta.traitId) {
-            const prof = generateClerkProfile(usedNames);
-            usedNames.push(prof.name);
-            clerkMeta = { ...clerkMeta, ...prof };
-          }
-          return {
-            ...d,
-            activeCustomer: null,
-            clerk: {
-              ...clerkMeta,
-              dailyServed: 0,
-              shiftStart: Math.max(nextOpen, Math.min(clerkMeta.shiftStart, nextClose - 1)),
-              shiftEnd: Math.min(nextClose, Math.max(clerkMeta.shiftEnd, nextOpen + 1))
-            }
-          };
-        }),
+        desks: sickResult.desks,
         stats: {
           ...prev.stats,
           dailyServed: 0,
@@ -4161,7 +5077,13 @@ function App() {
           dailyProblems: 0,
           dailyWalkouts: 0,
           dailyAppointments: 0,
-          dailySpecialCompleted: 0
+          dailySpecialCompleted: 0,
+          dailyCoffeesBrewed: 0,
+          dailySelfServed: 0,
+          dailyInfoDeskSaved: 0,
+          dailyJustAskingBlocked: 0,
+          dailySeniorPraises: 0,
+          dailyComplaintPenalties: 0
         }
       };
     });
@@ -4182,6 +5104,9 @@ function App() {
       unlockAchievement('survived_bankruptcy');
     }
     addNotification(`Új munkanap indult (${nextDay}. nap, ${nextOpen}:00–${nextClose}:00).`, "info");
+    if (rolledSickDeskId) {
+      addNotification(`Betegszabadság (${rolledSickDeskId}. ablak): ${rolledSickDeskName} ma lebetegedett! Hívhat beugrót (${COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft).`, "error");
+    }
     if (nextDailyEvent) {
       addNotification(`Miniszteri körlevél (${nextDay}. nap): ${nextDailyEvent.title} — ${nextDailyEvent.desc}`, "info");
     }
@@ -4402,12 +5327,15 @@ function App() {
     handleResolveMissingDoc,
     hireClerk,
     fireClerk,
+    hireSubstituteClerk,
+    dismissDeskInterruption,
     repairDesk,
     trainClerkSpecial,
     cancelKauLogin: () => setGameState('menu'),
     completeKauLogin: (method = 'dap') => { const session = saveKauSession(method); setKauSession(session); setGameState('menu'); setLoginModalOpen(true); },
     showKauInfo: (title, message) => setSystemAlert({ title, message, type: 'info' }),
     playScanSound: () => { initAudio(); playChime(); },
+    playUiClickSound: () => playSfx('keyClick'),
     openCareerDiplomaModal: () => openCareerFinaleModal('diploma'),
     updateCareerDiplomaHolderName: handleCareerDiplomaHolderNameChange,
     handleDownloadCareerDiplomaPng,
@@ -4592,11 +5520,20 @@ function App() {
           <button
             type="button"
             onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
-            title={audioEnabled ? "Hang némítása" : "Hang bekapcsolása"}
-            aria-label={audioEnabled ? "Hang némítása" : "Hang bekapcsolása"}
+            title={audioEnabled ? "Háttérzene némítása" : "Háttérzene bekapcsolása"}
+            aria-label={audioEnabled ? "Háttérzene némítása" : "Háttérzene bekapcsolása"}
             className="w-8 h-8 rounded flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent transition-colors"
           >
-            <i className={`fa-solid ${audioEnabled ? 'fa-volume-high text-emerald-300' : 'fa-volume-xmark text-slate-300'}`}></i>
+            <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-300' : 'fa-volume-xmark text-slate-300'}`}></i>
+          </button>
+          <button
+            type="button"
+            onClick={toggleSfxEnabled}
+            title={sfxEnabled ? "Hangeffektek némítása (ding-dong, pecsét, kávé)" : "Hangeffektek bekapcsolása"}
+            aria-label={sfxEnabled ? "Hangeffektek némítása" : "Hangeffektek bekapcsolása"}
+            className="w-8 h-8 rounded flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent transition-colors"
+          >
+            <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-sky-300' : 'fa-volume-off text-slate-400'}`}></i>
           </button>
           <button
             type="button"
@@ -4798,11 +5735,25 @@ function App() {
                 className="w-full flex items-center justify-between px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold transition-colors"
               >
                 <span className="flex items-center gap-2 text-slate-800">
-                  <i className={`fa-solid ${audioEnabled ? 'fa-volume-high text-emerald-600' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
-                  <span>Hangjelzések és háttérzene</span>
+                  <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-600' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
+                  <span>Háttérzene</span>
                 </span>
                 <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${audioEnabled ? 'bg-emerald-100 text-emerald-800 a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
                   {audioEnabled ? 'BE' : 'KI'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleSfxEnabled}
+                className="w-full flex items-center justify-between px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold transition-colors"
+              >
+                <span className="flex items-center gap-2 text-slate-800">
+                  <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-off text-slate-500'} w-4 text-center`}></i>
+                  <span>Hangeffektek (ding-dong, pecsét)</span>
+                </span>
+                <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${sfxEnabled ? 'bg-blue-100 text-mo-blue a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                  {sfxEnabled ? 'BE' : 'KI'}
                 </span>
               </button>
 
@@ -4861,12 +5812,13 @@ function App() {
   };
 
   const renderSzechenyiBadge = () => {
-    const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : 'bottom-9';
+    const hideBadgeOnMobile = gameState === 'playing' || gameState === 'endOfDay';
+    const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : gameState === 'endOfDay' ? 'bottom-16 md:bottom-2' : 'bottom-9';
     if (szechenyiDismissed) {
       return (
         <button
           onClick={() => setSzechenyiDismissed(false)}
-          className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 items-center gap-1 ${gameState === 'playing' ? 'hidden md:flex' : 'flex'}`}
+          className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 items-center gap-1 ${hideBadgeOnMobile ? 'hidden md:flex' : 'flex'}`}
         >
           <span>SZÉCHENYI 3000</span>
           <i className="fa-solid fa-chevron-up text-[9px]"></i>
@@ -4874,7 +5826,7 @@ function App() {
       );
     }
     return (
-      <div className={`szechenyi-corner ${gameState === 'playing' ? 'szechenyi-playing' : ''}`}>
+      <div className={`szechenyi-corner ${hideBadgeOnMobile ? 'szechenyi-playing' : ''}`}>
         <button
           onClick={() => setSzechenyiDismissed(true)}
           className="absolute top-3 right-3 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 border border-slate-300 rounded-full px-2 py-0.5 text-[10px] font-extrabold shadow-sm"
@@ -5188,6 +6140,7 @@ function App() {
         changeDiplomaHolderNameCb={changeDiplomaHolderNameCb}
         changePassportHolderNameCb={changePassportHolderNameCb}
         citizenPassport={citizenPassport}
+        completedChallengesCount={completedChallenges.length}
         closeAchievementsModalCb={closeAchievementsModalCb}
         closeDiplomaModalCb={closeDiplomaModalCb}
         closePassportModalCb={closePassportModalCb}
@@ -5309,12 +6262,15 @@ function App() {
         renderSystemAlertModal={renderSystemAlertModal}
         renderSzechenyiBadge={renderSzechenyiBadge}
         selectOfficeCb={selectOfficeCb}
+        selectedChallengeId={selectedChallengeId}
         setCitizenSetupConfig={setCitizenSetupConfig}
         setGameState={setGameState}
         setOfficeRegionFilter={setOfficeRegionFilter}
         setOfficeSearch={setOfficeSearch}
         setPassportModalOpen={setPassportModalOpen}
+        setSelectedChallengeId={setSelectedChallengeId}
         setupConfig={setupConfig}
+        completedChallenges={completedChallenges}
         startGame={startGame}
         triggerPassportImportCb={triggerPassportImportCb}
         unlockedAchievements={unlockedAchievements}
@@ -5406,6 +6362,9 @@ function App() {
         tutorialBriefingOpen={tutorialBriefingOpen}
         tutorialCollapsed={tutorialCollapsed}
         tutorialStep={tutorialStep}
+        buyWaitingRoomUpgrade={buyWaitingRoomUpgrade}
+        completedChallenges={completedChallenges}
+        restartChallengeCb={startGame}
         unlockCategory={unlockCategory}
         unlockedAchievements={unlockedAchievements}
         updateShift={updateShift}
@@ -5469,6 +6428,7 @@ function App() {
       audioEnabled={audioEnabled}
       buyAutoCoffeeMachine={buyAutoCoffeeMachine}
       buyNewDesk={buyNewDesk}
+      buyWaitingRoomUpgrade={buyWaitingRoomUpgrade}
       changeDiplomaHolderNameCb={changeDiplomaHolderNameCb}
       changePassportHolderNameCb={changePassportHolderNameCb}
       citizenPassport={citizenPassport}
@@ -5488,6 +6448,7 @@ function App() {
       customerActiveDesksCount={customerActiveDesksCount}
       dailyEventBannerDismissed={dailyEventBannerDismissed}
       diplomaModalOpen={diplomaModalOpen}
+      dismissInterruptionCb={dismissInterruptionCb}
       downloadDiplomaPdfCb={downloadDiplomaPdfCb}
       downloadDiplomaPngCb={downloadDiplomaPngCb}
       downloadStoryPngCb={downloadStoryPngCb}
@@ -5514,6 +6475,7 @@ function App() {
       handleSetSpeed={handleSetSpeed}
       hireClerkCb={hireClerkCb}
       hireGuard={hireGuard}
+      hireSubstituteCb={hireSubstituteCb}
       inGameGuideOpen={inGameGuideOpen}
       initAudio={initAudio}
       kioskInitialView={kioskInitialView}
@@ -5532,6 +6494,7 @@ function App() {
       openPassportFromRatingCb={openPassportFromRatingCb}
       openTutorialBriefingCb={openTutorialBriefingCb}
       passportModalOpen={passportModalOpen}
+      playUiClickSoundCb={playUiClickSoundCb}
       privacyModalOpen={privacyModalOpen}
       ratingTerminalData={ratingTerminalData}
       redeemEAppointmentCb={redeemEAppointmentCb}
@@ -5562,11 +6525,14 @@ function App() {
       setPrivacyModalOpen={setPrivacyModalOpen}
       setSandboxSpawnMultiplier={setSandboxSpawnMultiplier}
       setSelectedNewsArticle={setSelectedNewsArticle}
+      setSfxEnabled={setSfxEnabled}
       setSpeed={setSpeed}
       setSystemAlert={setSystemAlert}
       setSzechenyiDismissed={setSzechenyiDismissed}
       setTutorialCollapsed={setTutorialCollapsed}
       setupConfig={setupConfig}
+      sfxEnabled={sfxEnabled}
+      toggleSfxEnabled={toggleSfxEnabled}
       simState={simState}
       speed={speed}
       startChainCb={startChainCb}
@@ -5585,6 +6551,7 @@ function App() {
       tutorialBriefingOpen={tutorialBriefingOpen}
       tutorialCollapsed={tutorialCollapsed}
       tutorialStep={tutorialStep}
+      unlockAllWaitingRoomSandbox={unlockAllWaitingRoomSandbox}
       unlockedAchievements={unlockedAchievements}
     />
     );

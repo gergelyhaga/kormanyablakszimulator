@@ -86,7 +86,12 @@ export const ICON_GUIDE_ITEMS = [
   { icon: "fa-folder-plus", color: "text-indigo-700", title: "Állami Ügykör-engedélyek", desc: "Kezdetben csak az OKMÁNYOK ügykör aktív. A nap végi záráskor új állami hatásköröket válthat ki a magasabb illetékekért." },
   { icon: "fa-star", color: "text-purple-700", title: "Különleges Eljárás (K-9xx)", desc: "Ritka, kiemelt illetékű ügyirat (pl. Apostille, Honosítás, Levéltár). A teljes díjhoz hivatali szakrendszer-fejlesztés ÉS az ügyintéző képzése is kell!" },
   { icon: "fa-wheelchair", color: "text-slate-800", title: "Akadálymentesített Nézet", desc: "Nagy kontrasztú (fekete alapon élénksárga) és megnövelt betűméretű megjelenítés gyengénlátóknak." },
-  { icon: "fa-hand-pointer", color: "text-mo-blue", title: "Hosszú nyomás (Mobilon)", desc: "Telefonon tartsa hosszan az ujját bármely tulajdonságon (pl. Gyorsgépelő), ikonon vagy felső sávbeli mutatón a részletes magyarázat megjelenítéséhez." }
+  { icon: "fa-hand-pointer", color: "text-mo-blue", title: "Hosszú nyomás (Mobilon)", desc: "Telefonon tartsa hosszan az ujját bármely tulajdonságon (pl. Gyorsgépelő), ikonon vagy felső sávbeli mutatón a részletes magyarázat megjelenítéséhez." },
+  { icon: "fa-volume-high", color: "text-mo-blue", title: "Háttérzene & Hangeffektek (SFX)", desc: "A bal sávban és a Hivatali Menüben külön-külön némítható a háttérzene és a hanghatások (sorszámhívó ding-dong, pecsétcsattanás, kávésziszegés, szerverriasztó)." },
+  { icon: "fa-couch", color: "text-emerald-700", title: "Várótermi Fejlesztések", desc: "A nap végén Vízautomata (Hőhullám-védelem!), Székek, Gyereksarok, Önkiszolgáló terminál és hiánypótlás-előszűrő Infópult is vásárolható." },
+  { icon: "fa-person-cane", color: "text-teal-700", title: "Ügyféltípusok & Kérdezősködők", desc: "Kedves idős ügyfél (Nyugodt ügyintézőnél +3% dicséret), Panaszkönyv-kedvelő (2× hírnévvesztés!), illetve sorszám nélkül beugró „Csak kérdezni jöttem!” kérdező." },
+  { icon: "fa-bed-pulse", color: "text-rose-600", title: "Reggeli Betegszabadság & Beugró", desc: "Ritkán lebetegedhet egy ügyintéző (0 Ft bérköltség); az ablak zárva marad, vagy napi 36 000 Ft-ért azonnal hívható hozzá beugró." },
+  { icon: "fa-trophy", color: "text-amber-600", title: "Kihívás Mód (Küldetések)", desc: "4 előre beállított célfeladat (Csőd szélén, Hőhullám, Élő Adás, Influenzaszezon) önálló teljesítési jelvényekkel." }
 ];
 
 export const PORTAL_NEWS = [
@@ -109,8 +114,8 @@ export const PORTAL_NEWS = [
         badge: "Áttekintés",
         text: "A portál mögött egy teljes körű közigazgatási menedzsment- és életkép-szimuláció fut, tele ismerős helyzetekkel és valós rendszerelemekkel:",
         bullets: [
-          { icon: "fa-briefcase", label: "Vezess valódi hivatalt:", detail: "Nyiss meg ablakokat, oszd be a különböző tulajdonságú (pl. Gyorsgépelő, Kávéfüggő) tisztviselők műszakját, indíts kávészünetet, és indítsd újra a túlterhelt KEK KH szervert (PC-n az 1 / 2 / 3 gombokkal a tempót, az Esc-el a Menüt is vezérelheted)." },
-          { icon: "fa-people-group", label: "Kezeld a váratlan rohamokat:", detail: "Élj túl torlódási hullámokat, távolsági buszokat, E-xxx időpontos ügyfeleket, hiánypótlásokat és 6 féle váratlan eseményt." },
+          { icon: "fa-briefcase", label: "Vezess valódi hivatalt:", detail: "Nyiss meg ablakokat, oszd be a különböző tulajdonságú (pl. Gyorsgépelő, Kávéfüggő) tisztviselők műszakját, bővítsd a várótermet (vízautomata, önkiszolgáló, infópult), indíts kávészünetet, és indítsd újra a túlterhelt KEK KH szervert (PC-n az 1 / 2 / 3 gombokkal a tempót, az Esc-el a Menüt is vezérelheted)." },
+          { icon: "fa-people-group", label: "Kezeld a váratlan rohamokat:", detail: "Élj túl torlódási hullámokat, távolsági buszokat, E-xxx időpontos ügyfeleket, kérdezősködőket, 9 féle váratlan eseményt (köztük Helyi TV-stábot) és 4 kemény Kihívás küldetést." },
           { icon: "fa-trophy", label: "Gyűjts mérföldköveket:", detail: "Zsebelj be hivatali kitüntetéseket (minden újdonság felugró sávval is megünnepelhető), névre szóló PNG/PDF Oklevelet, valamint Állampolgári Útlevél-pecséteket és trófeákat." }
         ]
       },
@@ -244,7 +249,7 @@ export const PORTAL_NEWS = [
         tip: "Az első napokban érdemes tartalékolni, majd a 4. munkanap végén felvenni a Hivatali Gyakornokot — onnantól 4 500 Ft-ért olcsón kezeli a csúcsokat."
       },
       {
-        heading: "6. Személyzet, Személyiségjegyek, Szakvizsga és Karbantartás",
+        heading: "6. Személyzet, Személyiségjegyek, Szakvizsga és Betegszabadság",
         icon: "fa-user-tie",
         iconColor: "text-sky-700",
         borderClass: "border-l-sky-600",
@@ -253,10 +258,11 @@ export const PORTAL_NEWS = [
         bullets: [
           { icon: "fa-desktop", label: "Ablakok, bővítés és szakvizsga:", detail: "2 ablakkal indul, maximum 20 ablakig bővíthető (új ablak: 145 000 Ft). Az ablakok Szakvizsgája (45 000 Ft/szint, max. 3. szint) szintenként +20% sebességet ad." },
           { icon: "fa-clock-rotate-left", label: "Órabér és túlóra:", detail: "A tisztviselők alapbére 3 500 Ft/óra; aki a záróra után is bent maradt ügyfelet szolgál ki, arra 2× túlórapótlék számolódik el." },
-          { icon: "fa-screwdriver-wrench", label: "Terminál állapot és Hivatali Őrség:", detail: "A használattól kopó gépek 0%-nál leállnak (javítás 5 000 Ft-tól; 5 ablak felett a munkanap végén – Sandboxban napközben is – elérhető az Összes javítása 15 000 Ft alapdíjjal). A Hivatali Őrség (22 000 Ft/nap) megelőzi a randalírozásból fakadó rongálást." },
+          { icon: "fa-bed-pulse", label: "Reggeli betegszabadság és Beugró (36 000 Ft):", detail: "Ritkán előfordulhat, hogy valamelyik ügyintéző reggel lebetegszik — ilyenkor nem kerül bérbe, az ablaka zárva marad, vagy aznapra drágább Beugrót hívhatsz az ablak kártyájáról!" },
+          { icon: "fa-screwdriver-wrench", label: "Terminál állapot és Hivatali Őrség:", detail: "A használattól kopó gépek 0%-nál leállnak (javítás 5 000 Ft-tól; 5 ablak felett a munkanap végén – Sandboxban napközben is – elérhető az Összes javítása 15 000 Ft alapdíjjal). A Hivatali Őrség (22 000 Ft/nap) megelőzi a randalírozást és kiszűri a „Csak kérdezni jöttem!” kérdezősködőket." },
           { icon: "fa-keyboard", label: "Gyorsgépelő:", detail: "+10% állandó ügyintézési sebesség minden ügynél." },
           { icon: "fa-mug-hot", label: "Kávéfüggő:", detail: "Kávészünet alatt +60% extra sebesség, kávé nélkül viszont -5% tempó." },
-          { icon: "fa-dove", label: "Nyugodt természet:", detail: "Lassítja a várótermi türelemvesztést, és 50% eséllyel konfliktus nélkül lecsendesíti a hőbörgőket." },
+          { icon: "fa-dove", label: "Nyugodt természet:", detail: "Lassítja a várótermi türelemvesztést, 50% eséllyel konfliktus nélkül lecsendesíti a hőbörgőket, kedves idős ügyfelektől pedig +3% extra hírnevet és dicséretet szerez!" },
           { icon: "fa-stamp", label: "Bürokrata:", detail: "+500 Ft extra illeték minden lezárt ügynél, cserébe +10% esély a hiányzó mellékletre." },
           { icon: "fa-medal", label: "A Nap Dolgozója:", detail: "Munkanap zárásakor a legtöbb hibátlan ügyiratot elintéző munkatárs külön hivatali elismerést kap." }
         ]
@@ -272,12 +278,12 @@ export const PORTAL_NEWS = [
           { icon: "fa-wallet", label: "Helyszínfüggő induló tőke és napi rezsi:", detail: "Karrier módban a kezdőtőke 55 000 Ft (község), 65 000 Ft (kis-/középváros) vagy 80 000 Ft (megyeszékhely/Budapest); minden nap végén levonódik a bér, túlóra, őrség/IT díj és a Hivatali rezsi + KEK KH-licenc." },
           { icon: "fa-triangle-exclamation", label: "1/2 haladék (Első hiányos zárás):", detail: "Nem jár azonnali csőddel — az Államkincstár figyelmeztetést és folyószámla-haladékot ad a következő napra." },
           { icon: "fa-circle-exclamation", label: "2/2 CSŐDVESZÉLY!:", detail: "Sorozatban a 2. mínuszos napon csődbiztost rendelnek ki; a következő műszak végére nullára vagy pozitívba kell fordítani a mérleget." },
-          { icon: "fa-ban", label: "3. mínuszos nap — Hivatal bezárása:", detail: "Csak a harmadik egymást követő hiányos záráskor zárolja a Kincstár a pecséteket. Amint pozitívba tér a kassza, a figyelmeztetések nullázódnak!" }
+          { icon: "fa-ban", label: "3. mínuszos nap — Hivatal bezárása:", detail: "Csak a harmadik egymást követő hiányos záráskor zárolja a Kincstár a pecséteket. Amint pozitívba tér a kassza, a figyelmeztések nullázódnak!" }
         ],
         tip: "Ha fejlesztésre költene és a Levonások utáni várható egyenleg pirosba fordul, érdemes vagy egy napot várni a vásárlással, vagy visszavenni a túlzott műszakórákból."
       },
       {
-        heading: "8. Váratlan Események (6 féle napi kihívás)",
+        heading: "8. Váratlan Események (9 féle napi kihívás)",
         icon: "fa-bullhorn",
         iconColor: "text-rose-700",
         borderClass: "border-l-rose-600",
@@ -285,11 +291,14 @@ export const PORTAL_NEWS = [
         text: "Karrier módban a 2. munkanaptól véletlenszerűen egy-egy egynapos hatású váratlan esemény jelenik meg a felső sáv alatt, amely aznapi taktikaváltásra ösztönöz:",
         bullets: [
           { icon: "fa-id-card", label: "Lejárt okmányok hete:", detail: "Az átlagosnál lényegesen több az Okmányok-ügyfél, cserébe ma +15% az illeték." },
-          { icon: "fa-temperature-high", label: "Hőhullám / Légkondi-hiba:", detail: "Leállt a hűtés a váróban — az állampolgárok türelme 15%-kal gyorsabban fogy." },
+          { icon: "fa-temperature-high", label: "Hőhullám / Légkondi-hiba:", detail: "Leállt a hűtés a váróban — az állampolgárok türelme 15%-kal gyorsabban fogy (Vízautomata fejlesztéssel semlegesíthető!)." },
           { icon: "fa-magnifying-glass-chart", label: "Központi Ellenőrzés (ÁSZ / Kormányhivatal):", detail: "Ha 85%+ elégedettséggel zár, +25 000 Ft állami jutalom jár; 60% alatti eredménynél viszont 18 000 Ft bírság!" },
           { icon: "fa-server", label: "Éjszakai KEK KH rendszerfrissítés:", detail: "Aznap 2× gyakoribb a szerverhiba, de az IT Rendszergazda duplán gyorsan hárítja el." },
           { icon: "fa-globe", label: "Ügyfélkapu+ / E-ügyintézés leállás:", detail: "Az online akadozás miatt +25%-kal több állampolgár érkezik személyesen, viszont ma +10% extra illeték jár minden ügy után!" },
-          { icon: "fa-print", label: "Nyomtatvány- és tonerhiány:", detail: "Gyakoribb a hiányzó melléklet (+10%), de a helyszíni segítség ma +2 500 Ft-ot fizet (+1 000 Ft bónusz)!" }
+          { icon: "fa-print", label: "Nyomtatvány- és tonerhiány:", detail: "Gyakoribb a hiányzó melléklet (+10%), de a helyszíni segítség ma +2 500 Ft-ot fizet (+1 000 Ft bónusz)!" },
+          { icon: "fa-video", label: "Helyi tévé forgat a váróban!:", detail: "Élő kamera forog a váróteremben: tiszta, gyors műszak (≤2 távozó és 80%+) +10% hírnevet és +20 000 Ft díjat hoz; ha viszont káosz van, botrány (-10% hírnév)!" },
+          { icon: "fa-person-cane", label: "Nyugdíjas Ügyintézési Nap:", detail: "Sok idős állampolgár érkezik — több türelemre van szükség és 15%-kal tovább tartanak az ügyek, Nyugodt természetű ügyintézővel viszont aranybánya!" },
+          { icon: "fa-clipboard-check", label: "Minikihívás: Próbavásárlói Tesztnap:", detail: "Teljesítsd a napi elvárt esetszámot legfeljebb 1 távozó ügyféllel, és +30 000 Ft szakmai nívódíjat nyersz!" }
         ]
       },
       {
@@ -308,33 +317,34 @@ export const PORTAL_NEWS = [
         ]
       },
       {
-        heading: "10. Kiegészítő módok: Sandbox és Ügyintézői Szolgálat",
+        heading: "10. Kiegészítő módok: Kihívás Mód, Sandbox és Ügyintézői Szolgálat",
         icon: "fa-sliders",
         iconColor: "text-slate-700",
         borderClass: "border-l-slate-500",
         badge: "Kiegészítő",
-        text: "A fő módok mellett két kiegészítő játékmód ad extra kikapcsolódást vagy kísérletezési lehetőséget a módválasztó alsó részén:",
+        text: "A fő módok mellett három további játékmód ad extra próbatételt, kikapcsolódást vagy kísérletezési lehetőséget a módválasztó alsó részén:",
         bullets: [
-          { icon: "fa-infinity", label: "Rendkívüli Hatáskör (Sandbox):", detail: "Korlátlan keret (∞ Ft), azonnal feloldott ügykörök és K-9xx szakrendszerek, kézzel állítható forgalmi hullám és szorzó (0x–4x), valamint +5 Ügyfél és +1 Különleges tesztgombok." },
-          { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött 3 sebességfokozattal (⏸ Szünet, 30× lassított, 60× fő tempó): minden ügyfél egyedi személyit, jogosítványt vagy útlevelet, csak az azt igénylő ügyeknél lakcímkártyát, valamint az adott ügyre szabott iratokat hoz — érdemes nagyítani is, és figyelni a 2026. 12. 07. referencia-dátumot!" },
+          { icon: "fa-trophy", label: "Kihívás Mód (4 előre beállított küldetés):", detail: "Csőd szélén (3 nap pozitív záróegyenleggel), Hőhullám a Kormányablakban (2 nap max. 3 távozóval), Élő Adásban a Hivatal! (Helyi TV + 65 ügy + 85%+) és Influenzaszezon (napi betegszabadság + kérdezősködők)!" },
+          { icon: "fa-infinity", label: "Rendkívüli Hatáskör (Sandbox):", detail: "Korlátlan keret (∞ Ft), azonnal feloldott ügykörök, K-9xx rendszerek és várótermi fejlesztések, kézzel állítható forgalmi hullám és szorzó (0x–4x), valamint +5 Ügyfél és +1 Különleges tesztgombok." },
+          { icon: "fa-stamp", label: "Ügyintézői Szolgálat (Hivatalnok Mód):", detail: "08:00–12:00-s pultos műszak az 1. ablak mögött 3 sebességfokozattal: az ügyek a beépített KEK KH Integrált Ügyintézői Rendszer (IÜR 2026) képernyőjén futnak! Kérdezze le a nyilvántartást, egyeztesse a pult dokumentumait a 2026. 12. 07. referencia-dátummal, elutasításnál adja meg a pontos jogcímet (+500 Ft), iktatáskor pedig párosítsa az ügykört a papír űrlapkódjával (+500 Ft E-Iktató bónusz)!" },
           { icon: "fa-bolt", label: "Energia, fáradtság és Termoszkávé:", detail: "20% energia alatt fáradtság (-25% jutalék), 0%-nál pedig kényszer-kávészünet (+5 perc +50% energia termoszkávéval) lép életbe a pultnál." }
         ]
       },
       {
-        heading: "11. Hivatali Kitüntetések és Élő Értesítő",
+        heading: "11. Hivatali Kitüntetések (16 db), Titkos Easter Eggek és Élő Értesítő",
         icon: "fa-trophy",
         iconColor: "text-amber-600",
         borderClass: "border-l-amber-500",
         badge: "Kitüntetések",
-        text: "A Kitüntetések táblán (elérhető a bal szürke ikonsávból, mobil sávról, a Hivatali Menüből, illetve feloldáskor közvetlenül a felugró kitüntetés-értesítő diszkrét gombjával is) hosszú távú szakmai mérföldköveket (11 nyilvános + 1 titkos) gyűjthet össze:",
+        text: "A Kitüntetések táblán (elérhető a bal szürke ikonsávból, mobil sávról, a Hivatali Menüből, illetve feloldáskor közvetlenül a felugró kitüntetés-értesítő diszkrét gombjával is) hosszú távú szakmai mérföldköveket és rejtett humort (12 nyilvános + 4 titkos „????” kitüntetés) gyűjthet össze:",
         bullets: [
           { icon: "fa-graduation-cap", label: "Okleveles Hivatalvezető:", detail: "Az Oktatási Központ Hivatalvezetői Betanulás (Tutorial) teljesítése és a névre szóló, letölthető Hivatalvezetői Oklevél megszerzése." },
           { icon: "fa-sun", label: "Első Túlélőnap & Veterán Hivatalvezető:", detail: "Az 1. munkanap lezárása, illetve eljutás legalább a 7. munkanap végéig Karrier módban." },
-          { icon: "fa-crown", label: "Országos Mintahivatal:", detail: "Mind a 4 miniszteri Karrier-kritérium (14. nap, 7 ügykör + 3 K-9xx, 6+ ablak, 85%+ elégedettség és pozitív tartalék) teljesítése — Minisztériumi Arany Oklevél és utána Végtelen mód!" },
+          { icon: "fa-crown", label: "Országos Mintahivatal & Kihívások Bajnoka:", detail: "Mind a 4 miniszteri Karrier-kritérium teljesítése, valamint bármelyik Kihívás küldetés sikeres végrehajtása." },
           { icon: "fa-coins", label: "Első Millió & Pecsétkirály:", detail: "1 000 000 Ft tőkeállomány elérése, illetve 100+ lezárt ügyirat 0 távozó ügyféllel egy nap alatt." },
           { icon: "fa-life-ring", label: "Túléltük a Csődöt & Feddhetetlen Hivatal:", detail: "Visszatérés 2/2-es kincstári csődvészből pozitívba, valamint 85%+ elégedettség Központi Ellenőrzés napján." },
           { icon: "fa-star", label: "Teljes Hatáskör & Mindenre Van Emberünk:", detail: "Mind a 7 ügykör + az összes különleges szakrendszer és képzés megszerzése." },
-          { icon: "fa-user-tie", label: "Minta-Ügyintéző:", detail: "Ügyintézői Szolgálat módban 10+ ügyirat hibátlan lezárása egyetlen műszak alatt, 0 alaki hibával." }
+          { icon: "fa-user-tie", label: "Minta-Ügyintéző & Titkos Kitüntetések (????):", detail: "Ügyintézői Szolgálatban 10+ hibátlan ügy, illetve 4 rejtett easter egg (pl. adatvédelmi tájékoztató elolvasása, extrém kávézás, üres hivatal vagy 0%-os elégedettség túlélése)!" }
         ]
       },
       {
@@ -349,9 +359,45 @@ export const PORTAL_NEWS = [
           { icon: "fa-mobile", label: "Telefonos felépítés:", detail: "Mobilon alul fülek váltanak a Kijelző (TV + várakozók), az Ablakok (Pultom) és aktív ügy esetén a Sorszám között; a Széchenyi 3000 sarokbanner játék közben el van rejtve mobilon a zsúfoltság elkerüléséért." },
           { icon: "fa-bars", label: "Letisztult mobil felső és kék sáv:", detail: "Felül csak a valódi akciógombok (⏸ Szünet / 15× / 60×, Kávé/Gyakornok, hiba esetén Szerver újraindítása, Menü) látszanak; a friss üzenetek mobilon röviden az alsó sáv felett, PC-n az alsó állapotsorban jelennek meg." },
           { icon: "fa-hand-pointer", label: "Hosszú nyomás (Mobilon):", detail: "Érintőképernyőn tartsa kb. fél másodpercig az ujját bármely tulajdonságon (pl. Gyorsgépelő), ablak-szintjelzőn vagy kék sávbeli mutatón, és sötét információs buborékban jelenik meg a magyarázat." },
-          { icon: "fa-floppy-disk", label: "Automatikus mentés és v4 .json csomag:", detail: "Karrier módban automatikus mentés (autosave) védi az állást, a teljes v4 .json export pedig az oklevelet, a kitüntetéseket és az Útlevelet is menti; a játék sütimentes és akadálymentesített." }
+          { icon: "fa-floppy-disk", label: "Automatikus mentés és v4 .json csomag:", detail: "Karrier módban automatikus mentés (autosave) védi az állást, a teljes v4 .json export pedig az oklevelet, a kitüntetéseket, a Kihívás-haladást és az Útlevelet is menti; a játék sütimentes és akadálymentesített." }
         ],
         tip: "Asztali gépen ugyanazok a részletes magyarázatok egyszerűen az egérmutató ráhúzásával (hover) is azonnal olvashatók."
+      }
+    ]
+  },
+  {
+    featuredBadge: "ÚJDONSÁG • NAGY FRISSÍTÉS",
+    ctaAction: "login",
+    title: "Nagy Ügyfélszolgálati Frissítés: Hanghatások, Várótermi Bővítések, TV-Stáb és Kihívás Mód!",
+    category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
+    desc: "Külön némítható hangeffektek, 5 várótermi fejlesztés (vízautomata, infópult, önkiszolgáló), új ügyféltípusok, reggeli betegszabadság és 4 kemény Kihívás küldetés.",
+    body: "A legújabb frissítéssel a váróterem és a háttérfolyamatok is életre keltek: külön kapcsolhatod a sorszámhívó ding-dongot és pecsétcsattanást, bővítheted magát a várótermet, új karakterekkel találkozhatsz, és célzott Kihívás küldetésekben is bizonyíthatsz!",
+    icon: "fa-star",
+    color: "from-amber-600 via-mo-blue to-indigo-800",
+    sections: [
+      {
+        heading: "1. Külön némítható hangeffektek és Várótermi Fejlesztések",
+        icon: "fa-couch",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
+        badge: "Komfort & Audio",
+        text: "Mostantól a háttérzenétől függetlenül némíthatók a hangjelzések (ding-dong, pecsétcsattanás, kávégép sziszegés, szerverriasztó), a nap végén pedig a várótermet is fejlesztheted:",
+        bullets: [
+          { icon: "fa-glass-water", label: "Vízautomata, Kényelmesebb székek és Gyereksarok:", detail: "Tartós +12% / +15% / +18% türelemnövelés — a Vízautomata még a Hőhullámot is semlegesíti!" },
+          { icon: "fa-tablet-screen-button", label: "Önkiszolgáló terminál és Információs pult:", detail: "Az egyszerű ügyek egy részét az ügyfelek maguk elintézik (70% illeték, 0 ablakidő), az Infópult pedig kiszűri a hiányos papírok ~90%-át és elhárítja a kérdezősködőket!" }
+        ]
+      },
+      {
+        heading: "2. Életszerű ügyfelek, Betegszabadság, Helyi TV és 4 Kihívás",
+        icon: "fa-trophy",
+        iconColor: "text-amber-600",
+        borderClass: "border-l-amber-500",
+        badge: "Új Kihívások",
+        text: "A folyosókon már kedves idős ügyfelek, panaszkönyv-kedvelők és sorszám nélkül odatelepedő „Csak kérdezni jöttem!” vendégek is feltűnnek, reggelente pedig ritkán betegszabadságra szorulhat egy tisztviselő (beugró hívható hozzá).",
+        bullets: [
+          { icon: "fa-video", label: "Helyi tévé forgat a váróban & Próbavásárlói Tesztnap:", detail: "A 9 váratlan esemény között már élő stáb és minikihívás is szerepel zárás utáni értékeléssel." },
+          { icon: "fa-life-ring", label: "4 Kihívás küldetés & 3 új titkos Easter Egg:", detail: "Próbáld ki a Kihívás Módot (Csőd szélén, Hőhullám, Élő Adás, Influenzaszezon), és kutasd fel az új titkos ???? kitüntetéseket!" }
+        ]
       }
     ]
   },

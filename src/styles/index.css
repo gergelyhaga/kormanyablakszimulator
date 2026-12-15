@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body {
+    overflow-x: clip;
+}
 body {
     font-family: 'Open Sans', sans-serif;
     background-color: #f4f6f8;
@@ -51,6 +55,11 @@ html.a11y-mode .a11y-invert {
     background-color: #ffff00 !important;
     color: #000000 !important;
     border-color: #ffff00 !important;
+}
+html.a11y-mode .menu-desktop-logo {
+    background-color: #ffffff !important;
+    border-radius: 6px;
+    padding: 6px 8px;
 }
 html.a11y-mode .a11y-invert,
 html.a11y-mode .a11y-invert * {
@@ -389,7 +398,8 @@ html.a11y-mode .diploma-watermark { opacity: 0.12 !important; }
     }
 }
 @media (max-width: 767px) {
-    .szechenyi-corner.szechenyi-playing {
+    .szechenyi-corner.szechenyi-playing,
+    .szechenyi-corner.szechenyi-mobile-hidden {
         display: none !important;
     }
 }
@@ -408,4 +418,13 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
         -webkit-user-select: none;
         user-select: none;
     }
+}
+html.modal-scroll-locked,
+html.modal-scroll-locked body {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+}
+[role="dialog"][aria-modal="true"],
+[role="dialog"][aria-modal="true"] .overflow-y-auto {
+    overscroll-behavior: contain;
 }
