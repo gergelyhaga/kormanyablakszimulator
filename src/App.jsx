@@ -5812,12 +5812,13 @@ function App() {
   };
 
   const renderSzechenyiBadge = () => {
-    const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : 'bottom-9';
+    const hideBadgeOnMobile = gameState === 'playing' || gameState === 'endOfDay';
+    const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : gameState === 'endOfDay' ? 'bottom-16 md:bottom-2' : 'bottom-9';
     if (szechenyiDismissed) {
       return (
         <button
           onClick={() => setSzechenyiDismissed(false)}
-          className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 items-center gap-1 ${gameState === 'playing' ? 'hidden md:flex' : 'flex'}`}
+          className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 items-center gap-1 ${hideBadgeOnMobile ? 'hidden md:flex' : 'flex'}`}
         >
           <span>SZÉCHENYI 3000</span>
           <i className="fa-solid fa-chevron-up text-[9px]"></i>
@@ -5825,7 +5826,7 @@ function App() {
       );
     }
     return (
-      <div className={`szechenyi-corner ${gameState === 'playing' ? 'szechenyi-playing' : ''}`}>
+      <div className={`szechenyi-corner ${hideBadgeOnMobile ? 'szechenyi-playing' : ''}`}>
         <button
           onClick={() => setSzechenyiDismissed(true)}
           className="absolute top-3 right-3 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 border border-slate-300 rounded-full px-2 py-0.5 text-[10px] font-extrabold shadow-sm"

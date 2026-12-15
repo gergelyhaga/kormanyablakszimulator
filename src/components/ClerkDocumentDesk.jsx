@@ -605,7 +605,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-start justify-center lg:justify-start gap-3">
+      <div className="flex flex-wrap items-start justify-center lg:justify-start gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={() => setInspectedDoc('id')}
@@ -613,7 +613,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
           title="Kattintson az igazolvány nagyításához"
         >
           {renderIdentityCard(false)}
-          <span className="absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
             <i className="fa-solid fa-magnifying-glass-plus mr-0.5"></i> Nagyítás
           </span>
         </button>
@@ -628,7 +628,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
             <div className="w-full flex flex-col">
               <HungarianAddressCard card={task.addressCard} large={false} />
             </div>
-            <span className="absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
+            <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
               <i className="fa-solid fa-magnifying-glass-plus mr-0.5"></i> Nagyítás
             </span>
           </button>
@@ -643,7 +643,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
           <div className="w-full flex flex-col">
             <CasePaperCard paper={task.casePaper} large={false} />
           </div>
-          <span className="absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
             <i className="fa-solid fa-magnifying-glass-plus mr-0.5"></i> Nagyítás
           </span>
         </button>
@@ -656,35 +656,37 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
           aria-modal="true"
           data-clerk-doc-modal="true"
           onClick={() => setInspectedDoc(null)}
-          className="fixed inset-0 bg-slate-950/75 z-[68] flex items-center justify-center p-3 sm:p-6 animate-fade-in"
+          className="fixed inset-0 bg-slate-950/75 z-[68] flex items-center justify-center p-2.5 sm:p-6 animate-fade-in"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-panel w-full max-w-lg bg-white rounded-2xl border-2 border-mo-blue shadow-2xl overflow-hidden"
+            className="modal-panel w-full max-w-lg max-h-[92dvh] flex flex-col bg-white rounded-2xl border-2 border-mo-blue shadow-2xl overflow-hidden"
           >
-            <div className="bg-mo-blue text-white px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
-              <span className="font-extrabold uppercase tracking-wide flex items-center gap-1.5">
-                <i className="fa-solid fa-id-card"></i>
-                {inspectedDoc === 'id'
-                  ? `${task.idDoc.kindLabel} — Nagyított nézet`
-                  : inspectedDoc === 'address'
-                  ? 'Lakcímkártya — Nagyított nézet'
-                  : `${task.casePaper.paperTitle} — Nagyított nézet`}
+            <div className="bg-mo-blue text-white px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 text-xs shrink-0">
+              <span className="font-extrabold uppercase tracking-wide flex items-center gap-1.5 min-w-0 truncate">
+                <i className="fa-solid fa-id-card shrink-0"></i>
+                <span className="truncate">
+                  {inspectedDoc === 'id'
+                    ? `${task.idDoc.kindLabel} — Nagyított nézet`
+                    : inspectedDoc === 'address'
+                    ? 'Lakcímkártya — Nagyított nézet'
+                    : `${task.casePaper.paperTitle} — Nagyított nézet`}
+                </span>
               </span>
-              <span className="font-mono text-[11px] text-blue-100">Ma: {refDateLabel}</span>
+              <span className="font-mono text-[10.5px] sm:text-[11px] text-blue-100 shrink-0">Ma: {refDateLabel}</span>
             </div>
-            <div className="p-4 bg-mo-bg">
+            <div className="p-3 sm:p-4 bg-mo-bg flex-1 overflow-y-auto scrollbar-thin">
               <div className="w-full max-w-[460px] mx-auto">
                 {inspectedDoc === 'id' && renderIdentityCard(true)}
                 {inspectedDoc === 'address' && task.addressCard && <HungarianAddressCard card={task.addressCard} large={true} />}
                 {inspectedDoc === 'paper' && <CasePaperCard paper={task.casePaper} large={true} />}
               </div>
             </div>
-            <div className="px-4 py-2.5 bg-white border-t border-slate-200 flex justify-end">
+            <div className="px-3.5 sm:px-4 py-2.5 bg-white border-t border-slate-200 flex justify-end shrink-0">
               <button
                 type="button"
                 onClick={() => setInspectedDoc(null)}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs px-4 py-1.5 rounded"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs px-4 py-2 sm:py-1.5 rounded"
               >
                 Bezárás (Esc)
               </button>

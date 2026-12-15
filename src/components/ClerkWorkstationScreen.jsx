@@ -1,10 +1,10 @@
 import { memo, useEffect, useState } from 'react';
 
 const MONITOR_TABS = [
-  { id: 'queue', label: 'Sorszámhívó', icon: 'fa-bell' },
-  { id: 'registry', label: 'KEK KH Nyilvántartó', icon: 'fa-database' },
-  { id: 'filing', label: 'E-Iktató & Pecsét', icon: 'fa-stamp' },
-  { id: 'manual', label: 'Kézikönyv', icon: 'fa-book-open' }
+  { id: 'queue', label: 'Sorszámhívó', shortLabel: 'Hívó', icon: 'fa-bell' },
+  { id: 'registry', label: 'KEK KH Nyilvántartó', shortLabel: 'KEK KH', icon: 'fa-database' },
+  { id: 'filing', label: 'E-Iktató & Pecsét', shortLabel: 'E-Iktató', icon: 'fa-stamp' },
+  { id: 'manual', label: 'Kézikönyv', shortLabel: 'Súgó', icon: 'fa-book-open' }
 ];
 
 const REJECT_GROUNDS = [
@@ -119,7 +119,7 @@ export const ClerkWorkstationScreen = memo(({
       </div>
 
       {/* Programfülek a monitoron belül */}
-      <div className="bg-slate-800/95 px-2 pt-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-slate-700">
+      <div className="bg-slate-800/95 px-1.5 sm:px-2 pt-1.5 flex items-center gap-1 border-b border-slate-700">
         {MONITOR_TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           const showPendingDot =
@@ -136,16 +136,17 @@ export const ClerkWorkstationScreen = memo(({
                 onUiClickSound?.();
                 setActiveTab(tab.id);
               }}
-              className={`px-2.5 py-1.5 rounded-t text-[11px] font-extrabold flex items-center gap-1.5 shrink-0 border-t border-x transition-colors ${
+              className={`flex-1 sm:flex-none justify-center px-1.5 sm:px-2.5 py-2 sm:py-1.5 rounded-t text-[10.5px] sm:text-[11px] font-extrabold flex items-center gap-1 sm:gap-1.5 shrink-0 border-t border-x transition-colors min-w-0 ${
                 isActive
                   ? 'bg-[#f4f7fb] text-mo-blue border-slate-600'
                   : 'bg-slate-900/60 hover:bg-slate-700/80 text-slate-300 border-transparent'
               }`}
             >
-              <i className={`fa-solid ${tab.icon} text-[10px]`}></i>
-              <span>{tab.label}</span>
+              <i className={`fa-solid ${tab.icon} text-[10px] shrink-0`}></i>
+              <span className="sm:hidden truncate">{tab.shortLabel || tab.label}</span>
+              <span className="hidden sm:inline">{tab.label}</span>
               {tab.id === 'queue' && (
-                <span className={`px-1.5 py-0.2 rounded-full text-[9px] font-mono ${isActive ? 'bg-blue-100 text-mo-blue' : 'bg-slate-700 text-slate-200'}`}>
+                <span className={`px-1 sm:px-1.5 py-0.2 rounded-full text-[9px] font-mono shrink-0 ${isActive ? 'bg-blue-100 text-mo-blue' : 'bg-slate-700 text-slate-200'}`}>
                   {queueLen}
                 </span>
               )}

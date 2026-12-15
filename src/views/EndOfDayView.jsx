@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AchievementsModal } from '../components/AchievementsModal';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
@@ -102,6 +103,7 @@ export default function EndOfDayView({
   updateShift,
   upgradeDeskLevel,
 }) {
+  const [waitingRoomCollapsed, setWaitingRoomCollapsed] = useState(false);
   const summary = simState.endOfDaySummary;
   const { salaries: projectedSalaries, guardCosts, itCosts, overtimePay, overheadCost, totalCosts: totalDailyCosts } = getPendingEndOfDayCosts(simState, setupConfig);
   const projectedAfterWages = simState.money - totalDailyCosts;
@@ -973,65 +975,76 @@ export default function EndOfDayView({
             {gameMode !== 'tutorial' && (
               <div className="bg-white border border-slate-300 rounded shadow p-3 sm:p-4 space-y-2.5">
                 <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2">
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
-                      <i className="fa-solid fa-couch text-mo-cyan"></i>
-                      Várótermi Fejlesztések &amp; Ügyfélkomfort
+                      <i className="fa-solid fa-couch text-mo-cyan shrink-0"></i>
+                      <span>Várótermi Fejlesztések &amp; Ügyfélkomfort</span>
                     </h3>
                     <p className="text-[11px] text-slate-500">
                       Várótermi komfortnövelés, önkiszolgáló terminál és előszűrő infópult ({(simState.waitingRoomUpgrades || []).length}/{WAITING_ROOM_UPGRADES.length} aktív).
                     </p>
                   </div>
+                  <button
+                    type="button"
+                    data-toggle-waiting-room="true"
+                    onClick={() => setWaitingRoomCollapsed((prev) => !prev)}
+                    className="shrink-0 text-[11px] font-bold text-mo-blue bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded flex items-center gap-1"
+                  >
+                    <span>{waitingRoomCollapsed ? 'Mutat' : 'Elrejt'}</span>
+                    <i className={`fa-solid ${waitingRoomCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-[10px]`}></i>
+                  </button>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {WAITING_ROOM_UPGRADES.map((upg) => {
-                    const owned = (simState.waitingRoomUpgrades || []).includes(upg.id);
-                    const dayLocked = gameMode === 'normal' && simState.day < (upg.unlockDay || 1);
-                    const canAfford = gameMode === 'sandbox' || simState.money >= upg.cost;
-                    return (
-                      <div
-                        key={upg.id}
-                        className={`p-3 rounded border flex flex-col justify-between gap-2 ${
-                          owned ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'
-                        }`}
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-1.5">
-                            <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 min-w-0">
-                              <i className={`fa-solid ${upg.icon} ${owned ? 'text-emerald-600' : 'text-mo-blue'}`}></i>
-                              <span className="truncate">{upg.name}</span>
-                            </span>
-                            {owned ? (
-                              <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
-                                ✓ Aktív
+                {!waitingRoomCollapsed && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {WAITING_ROOM_UPGRADES.map((upg) => {
+                      const owned = (simState.waitingRoomUpgrades || []).includes(upg.id);
+                      const dayLocked = gameMode === 'normal' && simState.day < (upg.unlockDay || 1);
+                      const canAfford = gameMode === 'sandbox' || simState.money >= upg.cost;
+                      return (
+                        <div
+                          key={upg.id}
+                          className={`p-2.5 sm:p-3 rounded border flex flex-col justify-between gap-2 ${
+                            owned ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 min-w-0">
+                                <i className={`fa-solid ${upg.icon} ${owned ? 'text-emerald-600' : 'text-mo-blue'} shrink-0`}></i>
+                                <span className="truncate">{upg.name}</span>
                               </span>
-                            ) : dayLocked ? (
-                              <span className="text-[10px] font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded shrink-0">
-                                {upg.unlockDay}. naptól
-                              </span>
-                            ) : (
-                              <span className="text-[10px] font-bold text-slate-500 shrink-0">Elérhető</span>
-                            )}
+                              {owned ? (
+                                <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
+                                  ✓ Aktív
+                                </span>
+                              ) : dayLocked ? (
+                                <span className="text-[10px] font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded shrink-0">
+                                  {upg.unlockDay}. naptól
+                                </span>
+                              ) : (
+                                <span className="text-[10px] font-bold text-slate-500 shrink-0">Elérhető</span>
+                              )}
+                            </div>
+                            <div className="text-[10.5px] text-slate-600 mt-1 leading-snug">{upg.desc}</div>
                           </div>
-                          <div className="text-[10.5px] text-slate-600 mt-1 leading-snug">{upg.desc}</div>
+                          {!owned && (
+                            <button
+                              type="button"
+                              data-buy-waiting-room={upg.id}
+                              onClick={() => buyWaitingRoomUpgrade?.(upg.id)}
+                              disabled={!canAfford || dayLocked}
+                              className="w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-2 md:py-1.5 px-3 rounded transition-colors"
+                            >
+                              {dayLocked
+                                ? `Elérhető a ${upg.unlockDay}. nap végétől`
+                                : `Beszerzés (${gameMode === 'sandbox' ? '0' : upg.cost.toLocaleString()} Ft)`}
+                            </button>
+                          )}
                         </div>
-                        {!owned && (
-                          <button
-                            type="button"
-                            data-buy-waiting-room={upg.id}
-                            onClick={() => buyWaitingRoomUpgrade?.(upg.id)}
-                            disabled={!canAfford || dayLocked}
-                            className="w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-3 rounded transition-colors"
-                          >
-                            {dayLocked
-                              ? `Elérhető a ${upg.unlockDay}. nap végétől`
-                              : `Beszerzés (${gameMode === 'sandbox' ? '0' : upg.cost.toLocaleString()} Ft)`}
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 
@@ -1259,6 +1272,42 @@ export default function EndOfDayView({
         onClose={closeTutorialBriefingCb}
       />
       {renderEnglishEasterEggModal()}
+
+      {/* MOBIL ALSÓ LEBEGŐ NAPINDÍTÓ ÉS EGYENLEG SÁV */}
+      <div
+        data-eod-mobile-bar="true"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t-2 border-mo-blue px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_14px_rgba(0,0,0,0.12)] flex items-center justify-between gap-2.5"
+      >
+        <div className="min-w-0">
+          <div className="text-[9.5px] uppercase font-bold text-slate-500 leading-tight truncate">
+            {gameMode === 'sandbox' ? 'Tőke (Sandbox)' : 'Várható egyenleg'}
+          </div>
+          <div className={`font-mono font-extrabold text-sm tabular-nums truncate ${
+            (gameMode === 'normal' || gameMode === 'challenge') && projectedAfterWages < 0
+              ? 'text-red-700'
+              : 'text-mo-blue'
+          }`}>
+            {gameMode === 'sandbox' ? '∞ Ft' : `${projectedAfterWages.toLocaleString()} Ft`}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={handleNextDay}
+          className={`shrink-0 font-extrabold text-xs py-2.5 px-4 rounded shadow-sm transition-colors ${
+            gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
+              ? 'bg-slate-300 hover:bg-slate-400 text-slate-700'
+              : 'bg-emerald-600 hover:bg-emerald-700 text-white a11y-invert'
+          }`}
+        >
+          {gameMode === 'tutorial' && simState.day >= 2
+            ? 'Betanulás vége ✓'
+            : gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
+            ? `Még ${eodPendingCount} feladat`
+            : gameMode === 'challenge' && currentChallengeScenario && simState.day >= currentChallengeScenario.targetDays
+            ? 'Kihívás kiértékelése ✓'
+            : 'Következő nap →'}
+        </button>
+      </div>
     </div>
   );
 }

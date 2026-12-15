@@ -154,7 +154,7 @@ export const DeskCard = memo(({
                 data-hire-substitute={desk.id}
                 onClick={() => onHireSubstitute?.(desk.id)}
                 disabled={!canAffordSubstitute}
-                className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-[10.5px] font-extrabold py-1.5 px-2 rounded shadow-xs flex items-center justify-center gap-1"
+                className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-[10.5px] font-extrabold py-2 md:py-1.5 px-2 rounded shadow-xs flex items-center justify-center gap-1"
               >
                 <i className="fa-solid fa-user-plus"></i>
                 <span>Beugró hívása ({COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft)</span>
@@ -180,7 +180,7 @@ export const DeskCard = memo(({
                 type="button"
                 data-dismiss-interruption={desk.id}
                 onClick={() => onDismissInterruption?.(desk.id)}
-                className="w-full bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-extrabold py-1 px-2 rounded shadow-2xs"
+                className="w-full bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-extrabold py-2 md:py-1 px-2.5 md:px-2 rounded shadow-2xs"
               >
                 Elküldés a sorszámhúzóhoz
               </button>
@@ -263,13 +263,13 @@ export const DeskCard = memo(({
                 <div className="flex gap-1.5">
                   <button
                     onClick={() => onResolveMissingDoc(desk.id, 'assist')}
-                    className="flex-1 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] md:text-[9px] font-bold py-1.5 md:py-1 rounded shadow-sm"
+                    className="flex-1 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] md:text-[9px] font-bold py-2 md:py-1 rounded shadow-sm"
                   >
                     Segítség (+{assistReward.toLocaleString()} Ft)
                   </button>
                   <button
                     onClick={() => onResolveMissingDoc(desk.id, 'reject')}
-                    className="flex-1 bg-white hover:bg-red-50 text-red-700 border border-red-300 text-[10px] md:text-[9px] font-bold py-1.5 md:py-1 rounded shadow-sm"
+                    className="flex-1 bg-white hover:bg-red-50 text-red-700 border border-red-300 text-[10px] md:text-[9px] font-bold py-2 md:py-1 rounded shadow-sm"
                   >
                     Elküldés
                   </button>
