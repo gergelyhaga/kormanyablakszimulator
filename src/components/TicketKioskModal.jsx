@@ -120,28 +120,28 @@ export const TicketKioskModal = memo(({
   const pendingChainStep = pendingChain ? pendingChain.steps[activeCitizenChain.stepIndex || 0] : null;
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-1.5 sm:p-4 z-50 animate-fade-in">
-      <div className="modal-panel kiosk-bezel w-full max-w-3xl max-h-[94dvh] rounded-2xl flex flex-col overflow-hidden p-1.5 sm:p-3.5 text-slate-100">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-1.5 sm:p-4 z-50">
+      <div className="modal-panel kiosk-bezel w-full max-w-3xl max-h-[94dvh] rounded-sm flex flex-col overflow-hidden p-1.5 sm:p-3.5 text-slate-100">
         <div className="flex items-center justify-between gap-2 pb-2 px-1 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-950 border border-slate-600 shadow-inner hidden sm:inline-block" title="Közelségérzékelő szenzor"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-slate-950 border border-slate-600 hidden sm:inline-block" title="Közelségérzékelő szenzor"></span>
             <span className="inline-flex flex-col w-6 h-2 rounded-sm overflow-hidden border border-slate-500/60 shrink-0">
               <span className="h-1/3 bg-red-600"></span>
               <span className="h-1/3 bg-white"></span>
-              <span className="h-1/3 bg-emerald-600"></span>
+              <span className="h-1/3 bg-mo-green"></span>
             </span>
             <span className="text-[10px] font-mono font-bold tracking-widest text-slate-300 uppercase truncate">
               KORMÁNYABLAK • KIOSZK TERMINÁL KABL-T01
             </span>
           </div>
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-green-300">
+              <span className="w-2 h-2 rounded-full bg-green-400"></span>
               ONLINE
             </span>
             <button
               onClick={onClose}
-              className="w-7 h-7 rounded-full bg-slate-700/80 hover:bg-red-600 text-slate-200 hover:text-white flex items-center justify-center text-xs transition-colors"
+              className="w-7 h-7 rounded-sm border border-slate-500 bg-slate-700/80 hover:bg-red-600 text-slate-200 hover:text-white flex items-center justify-center text-xs"
               title="Kioszk bezárása"
             >
               <i className="fa-solid fa-xmark"></i>
@@ -149,17 +149,17 @@ export const TicketKioskModal = memo(({
           </div>
         </div>
 
-        <div className="kiosk-lcd rounded-xl border-2 border-slate-950 flex-1 flex flex-col overflow-hidden relative text-slate-800">
-          <div className="bg-gradient-to-r from-mo-blue-dark via-mo-blue to-sky-700 text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 border-b-2 border-mo-cyan relative z-10">
+        <div className="kiosk-lcd rounded-sm border-2 border-slate-950 flex-1 flex flex-col overflow-hidden relative text-slate-800">
+          <div className="bg-mo-blue text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 border-b-2 border-mo-blue-dark relative z-10">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-7 h-7 rounded bg-white/95 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-7 h-7 rounded-sm bg-white/95 flex items-center justify-center shrink-0">
                 <AltCoatOfArmsIcon className="w-4 h-6" />
               </div>
               <div className="min-w-0">
                 <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wide truncate">
                   {officeName || 'Kormányablak Ügyfélszolgálat'}
                 </div>
-                <div className="text-[10px] text-sky-100 flex items-center gap-2 font-mono">
+                <div className="text-[10px] text-blue-200 flex items-center gap-2 font-mono">
                   <span><i className="fa-regular fa-clock mr-1"></i>{timeLabel}</span>
                   <span>•</span>
                   <span><i className="fa-solid fa-users mr-1"></i>{queueLength} fő várakozik (~{estWaitMin}p)</span>
@@ -168,24 +168,24 @@ export const TicketKioskModal = memo(({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <div className="flex items-center bg-slate-950/35 border border-white/25 rounded-md p-0.5 text-[10px] font-extrabold">
+              <div className="flex items-center bg-slate-950/35 border border-white/25 rounded-sm p-0.5 text-[10px] font-extrabold">
                 <button
                   onClick={() => onNotify('Ügyfélirányító terminál: Magyar nyelv aktív.', 'info')}
-                  className="px-2 py-1 rounded bg-white text-mo-blue shadow-sm a11y-invert"
+                  className="px-2 py-1 rounded-sm bg-white text-mo-blue a11y-invert"
                   title="Magyar nyelv (Aktív)"
                 >
                   HU
                 </button>
                 <button
                   onClick={() => onLanguageEasterEgg('EN')}
-                  className="px-2 py-1 rounded text-blue-100 hover:bg-white/15 transition-colors"
+                  className="px-2 py-1 rounded-sm text-blue-100 hover:bg-white/15"
                   title="English interface"
                 >
                   EN
                 </button>
                 <button
                   onClick={() => onLanguageEasterEgg('DE')}
-                  className="px-2 py-1 rounded text-blue-100 hover:bg-white/15 transition-colors"
+                  className="px-2 py-1 rounded-sm text-blue-100 hover:bg-white/15"
                   title="Deutsche Oberfläche"
                 >
                   DE
@@ -193,7 +193,7 @@ export const TicketKioskModal = memo(({
               </div>
               <button
                 onClick={onToggleA11y}
-                className={`w-7 h-7 rounded flex items-center justify-center border transition-colors ${a11yMode ? 'bg-yellow-400 text-black border-black a11y-invert' : 'bg-white/15 hover:bg-white/25 text-white border-white/25'}`}
+                className={`w-7 h-7 rounded-sm flex items-center justify-center border ${a11yMode ? 'bg-yellow-400 text-black border-black a11y-invert' : 'bg-white/15 hover:bg-white/25 text-white border-white/25'}`}
                 title="Akadálymentesített nagykontrasztú kijelző"
               >
                 <i className="fa-solid fa-wheelchair text-xs"></i>
@@ -203,24 +203,24 @@ export const TicketKioskModal = memo(({
 
           <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 scrollbar-thin relative z-10">
             {pendingChain && pendingChainStep && kioskView !== 'printing' && (
-              <div className="bg-indigo-50 border-2 border-indigo-500 rounded-lg p-3 shadow-sm space-y-2 animate-fade-in">
+              <div className="bg-blue-50 border-2 border-mo-blue rounded-sm p-3 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-extrabold uppercase text-indigo-900 flex items-center gap-1.5">
-                    <i className="fa-solid fa-arrows-turn-to-dots text-indigo-700"></i>
+                  <span className="text-[11px] font-extrabold uppercase text-mo-blue-dark flex items-center gap-1.5">
+                    <i className="fa-solid fa-arrows-turn-to-dots text-mo-blue"></i>
                     Folyamatban lévő ügyintézési lánc — {(activeCitizenChain.stepIndex || 0) + 1}/{pendingChain.steps.length}. lépés
                   </span>
-                  <span className="text-[10px] font-bold bg-indigo-200 text-indigo-950 px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-bold bg-blue-100 text-mo-blue-dark px-2 py-0.5 rounded-sm">
                     {pendingChain.title}
                   </span>
                 </div>
                 {activeCitizenChain.lastHandover && (
-                  <p className="text-xs text-slate-700 bg-white border border-indigo-200 rounded px-2.5 py-1.5 italic">
+                  <p className="text-xs text-slate-700 bg-white border border-blue-300 rounded-sm px-2.5 py-1.5 italic">
                     „{activeCitizenChain.lastHandover}”
                   </p>
                 )}
                 <button
                   onClick={() => applyActionResult(onContinueChain())}
-                  className="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-xs py-2.5 px-4 rounded-lg shadow flex items-center justify-center gap-2 transition-colors"
+                  className="w-full bg-mo-blue-dark hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-4 rounded-sm flex items-center justify-center gap-2"
                 >
                   <i className="fa-solid fa-print"></i>
                   <span>{pendingChainStep.stepTitle} ({pendingChainStep.subCaseName}) — Sorszám nyomtatása →</span>
@@ -234,38 +234,38 @@ export const TicketKioskModal = memo(({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <button
                       onClick={() => { setKioskPinError(''); setKioskView('eAppointment'); }}
-                      className="bg-gradient-to-br from-sky-600 to-mo-blue hover:from-sky-700 hover:to-mo-blue-dark text-white rounded-lg p-3.5 text-left shadow-md border border-sky-400/50 transition-colors flex items-center justify-between gap-3"
+                      className="bg-mo-blue hover:bg-mo-blue-dark text-white rounded-sm p-3.5 text-left border border-blue-300 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide">
                           <i className="fa-solid fa-calendar-check text-amber-300"></i>
                           <span>E-Időpont Aktiválása</span>
                         </div>
-                        <div className="text-[11px] text-sky-100 mt-1 leading-snug">
+                        <div className="text-[11px] text-blue-200 mt-1 leading-snug">
                           {activeBooking && !activeBooking.redeemed
                             ? <>Aktív kód: <strong className="font-mono text-amber-200">{activeBooking.pin}</strong> ({activeBooking.slotLabel})</>
                             : 'Előzetes időpontfoglalás 6 jegyű KAÜ PIN-kóddal'}
                         </div>
                       </div>
-                      <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-sm bg-white/15 flex items-center justify-center shrink-0">
                         <i className="fa-solid fa-keyboard text-base"></i>
                       </div>
                     </button>
 
                     <button
                       onClick={() => setKioskView('chains')}
-                      className="bg-gradient-to-br from-indigo-700 to-purple-800 hover:from-indigo-800 hover:to-purple-900 text-white rounded-lg p-3.5 text-left shadow-md border border-indigo-400/50 transition-colors flex items-center justify-between gap-3"
+                      className="bg-mo-green hover:bg-mo-green-dark text-white rounded-sm p-3.5 text-left border border-blue-300 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide">
                           <i className="fa-solid fa-diagram-project text-amber-300"></i>
                           <span>Ügyintézési Láncok</span>
                         </div>
-                        <div className="text-[11px] text-indigo-100 mt-1 leading-snug">
+                        <div className="text-[11px] text-blue-200 mt-1 leading-snug">
                           Összetett, 3 ablakon átívelő eljárások (+különleges pecsét)
                         </div>
                       </div>
-                      <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-sm bg-white/15 flex items-center justify-center shrink-0">
                         <i className="fa-solid fa-route text-base"></i>
                       </div>
                     </button>
@@ -284,21 +284,21 @@ export const TicketKioskModal = memo(({
                         <button
                           key={cat.id}
                           onClick={() => { setSelectedCategory(cat); setKioskView('category'); }}
-                          className="bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-mo-blue rounded-lg p-3 text-left transition-colors shadow-sm flex items-center justify-between gap-2.5 group"
+                          className="bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-mo-blue rounded-sm p-3 text-left flex items-center justify-between gap-2.5 group"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-10 h-10 rounded-lg bg-blue-50 group-hover:bg-mo-blue text-mo-blue group-hover:text-white border border-blue-200 flex items-center justify-center shrink-0 transition-colors">
+                            <div className="w-10 h-10 rounded-sm bg-blue-50 group-hover:bg-mo-blue text-mo-blue group-hover:text-white border border-blue-200 flex items-center justify-center shrink-0">
                               <i className={`fa-solid ${KIOSK_CAT_ICONS[cat.id] || 'fa-folder'} text-base`}></i>
                             </div>
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-[9px] font-mono font-extrabold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{cat.code}</span>
+                                <span className="text-[9px] font-mono font-extrabold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-sm">{cat.code}</span>
                                 <span className="text-xs font-extrabold text-slate-800 group-hover:text-mo-blue truncate">{cat.name}</span>
                               </div>
                               <div className="text-[10px] text-slate-500 mt-0.5 flex items-center gap-2">
                                 <span>~{estWaitMin} perc várakozás</span>
                                 {hasStamp && (
-                                  <span className="text-emerald-700 font-extrabold">✓ Pecsét</span>
+                                  <span className="text-mo-green font-extrabold">✓ Pecsét</span>
                                 )}
                               </div>
                             </div>
@@ -313,7 +313,7 @@ export const TicketKioskModal = memo(({
             )}
 
             {kioskView === 'category' && selectedCategory && (
-              <div className="space-y-3 animate-fade-in">
+              <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 pb-2">
                   <button
                     onClick={() => { setSelectedCategory(null); setKioskView('home'); }}
@@ -321,7 +321,7 @@ export const TicketKioskModal = memo(({
                   >
                     <i className="fa-solid fa-arrow-left"></i> Vissza a főképernyőre
                   </button>
-                  <span className="text-xs font-extrabold text-slate-700 bg-white border border-slate-300 px-2.5 py-1 rounded">
+                  <span className="text-xs font-extrabold text-slate-700 bg-white border border-slate-300 px-2.5 py-1 rounded-sm">
                     {selectedCategory.code} — {selectedCategory.name}
                   </span>
                 </div>
@@ -330,7 +330,7 @@ export const TicketKioskModal = memo(({
                     <button
                       key={idx}
                       onClick={() => applyActionResult(onDrawTicket(selectedCategory, subCase))}
-                      className="bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-500 rounded-lg p-3.5 text-left transition-colors shadow-sm"
+                      className="bg-white hover:bg-mo-green-bg border-2 border-slate-200 hover:border-mo-green rounded-sm p-3.5 text-left"
                     >
                       <div className="text-xs font-extrabold text-slate-800">{subCase.name}</div>
                       <div className="flex items-center justify-between text-[10px] text-slate-500 mt-1.5 pt-1.5 border-t border-slate-100">
@@ -344,7 +344,7 @@ export const TicketKioskModal = memo(({
             )}
 
             {kioskView === 'chains' && (
-              <div className="space-y-3 animate-fade-in">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-300 pb-2">
                   <button
                     onClick={() => setKioskView('home')}
@@ -352,17 +352,17 @@ export const TicketKioskModal = memo(({
                   >
                     <i className="fa-solid fa-arrow-left"></i> Vissza a főképernyőre
                   </button>
-                  <span className="text-[11px] font-extrabold text-indigo-800 uppercase">Összetett Ügyintézési Láncok</span>
+                  <span className="text-[11px] font-extrabold text-mo-blue-dark uppercase">Összetett Ügyintézési Láncok</span>
                 </div>
 
                 <div className="space-y-2.5">
                   {CITIZEN_CASE_CHAINS.map(chain => {
                     const hasChainStamp = !!citizenStamps?.[`chain_${chain.id}`];
                     return (
-                      <div key={chain.id} className="bg-white border-2 border-indigo-200 rounded-lg p-3.5 shadow-sm space-y-2.5">
+                      <div key={chain.id} className="bg-white border-2 border-blue-300 rounded-sm p-3.5 space-y-2.5">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0">
+                            <div className="w-9 h-9 rounded-sm bg-blue-50 text-mo-blue-dark flex items-center justify-center shrink-0">
                               <i className={`fa-solid ${chain.icon} text-base`}></i>
                             </div>
                             <div>
@@ -371,7 +371,7 @@ export const TicketKioskModal = memo(({
                             </div>
                           </div>
                           {hasChainStamp && (
-                            <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] font-extrabold bg-mo-green-bg text-mo-green-dark border border-mo-green-border px-2 py-0.5 rounded-sm">
                               ✓ Lánc-pecsét megszerezve
                             </span>
                           )}
@@ -381,8 +381,8 @@ export const TicketKioskModal = memo(({
                           {chain.steps.map((st, sIdx) => {
                             const stCat = CATEGORIES.find(c => c.id === st.categoryId);
                             return (
-                              <div key={sIdx} className="bg-slate-50 border border-slate-200 rounded p-2">
-                                <div className="font-extrabold text-indigo-800">{sIdx + 1}. {st.stepTitle}</div>
+                              <div key={sIdx} className="bg-slate-50 border border-slate-200 rounded-sm p-2">
+                                <div className="font-extrabold text-mo-blue-dark">{sIdx + 1}. {st.stepTitle}</div>
                                 <div className="text-slate-600 truncate mt-0.5">{stCat?.name}</div>
                               </div>
                             );
@@ -392,7 +392,7 @@ export const TicketKioskModal = memo(({
                         <button
                           onClick={() => applyActionResult(onStartChain(chain))}
                           disabled={!!activeCitizenChain || hasActiveUnfinishedTicket}
-                          className="w-full bg-indigo-700 hover:bg-indigo-800 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-xs py-2 px-4 rounded shadow-sm flex items-center justify-center gap-2"
+                          className="w-full bg-mo-blue-dark hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-xs py-2 px-4 rounded-sm flex items-center justify-center gap-2"
                         >
                           <i className="fa-solid fa-play"></i>
                           <span>{activeCitizenChain ? 'Már van folyamatban lévő lánca' : 'Ügyintézési lánc indítása (1. sorszám húzása) →'}</span>
@@ -405,7 +405,7 @@ export const TicketKioskModal = memo(({
             )}
 
             {kioskView === 'eAppointment' && (
-              <div className="space-y-3 animate-fade-in">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-300 pb-2">
                   <button
                     onClick={() => { setKioskView('home'); setKioskPinError(''); }}
@@ -413,35 +413,35 @@ export const TicketKioskModal = memo(({
                   >
                     <i className="fa-solid fa-arrow-left"></i> Vissza a főképernyőre
                   </button>
-                  <span className="text-[11px] font-extrabold text-sky-900 uppercase">KAÜ E-Időpont Bejelentkezés</span>
+                  <span className="text-[11px] font-extrabold text-mo-blue-dark uppercase">KAÜ E-Időpont Bejelentkezés</span>
                 </div>
 
                 {activeBooking && !activeBooking.redeemed ? (
-                  <div className="bg-amber-50 border border-amber-300 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="bg-amber-50 border border-amber-300 rounded-sm p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="text-amber-950">
                       <i className="fa-solid fa-ticket text-amber-700 mr-1.5"></i>
                       Előzetes foglalása: <strong className="font-mono text-sm">{activeBooking.pin}</strong> • Idősáv: <strong>{activeBooking.slotLabel}</strong>
                     </div>
                     <button
                       onClick={() => { setKioskPinInput(activeBooking.pin.replace(/\D/g, '')); setKioskPinError(''); }}
-                      className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2.5 py-1 rounded text-[11px]"
+                      className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2.5 py-1 rounded-sm text-[11px]"
                     >
                       Kód beillesztése
                     </button>
                   </div>
                 ) : (
-                  <div className="bg-slate-100 border border-slate-300 rounded-lg p-2.5 text-[11px] text-slate-600">
+                  <div className="bg-slate-100 border border-slate-300 rounded-sm p-2.5 text-[11px] text-slate-600">
                     Nincs aktív előzetes E-Időpont foglalása erre a látogatásra — új E-Időpontot a belépés előtti képernyőn foglalhat!
                   </div>
                 )}
 
-                <div className="max-w-xs mx-auto bg-white border-2 border-slate-300 rounded-xl p-3 sm:p-4 shadow-md space-y-2.5 sm:space-y-3">
-                  <div className="bg-slate-950 text-emerald-400 font-mono text-xl sm:text-2xl font-black text-center tracking-widest py-2.5 sm:py-3 rounded-lg border-2 border-slate-700 shadow-inner">
+                <div className="max-w-xs mx-auto bg-white border-2 border-slate-300 rounded-sm p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+                  <div className="bg-slate-950 text-green-300 font-mono text-xl sm:text-2xl font-black text-center tracking-widest py-2.5 sm:py-3 rounded-sm border-2 border-slate-700">
                     {formattedLedPin}
                   </div>
 
                   {kioskPinError && (
-                    <div className="bg-red-50 border border-red-300 text-red-700 text-[11px] font-bold px-2.5 py-1.5 rounded text-center">
+                    <div className="bg-red-50 border border-red-300 text-red-700 text-[11px] font-bold px-2.5 py-1.5 rounded-sm text-center">
                       {kioskPinError}
                     </div>
                   )}
@@ -454,14 +454,14 @@ export const TicketKioskModal = memo(({
                           setKioskPinError('');
                           setKioskPinInput(prev => ((prev || '').replace(/\D/g, '') + digit).slice(0, 6));
                         }}
-                        className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2 sm:py-2.5 rounded-lg shadow-sm transition-colors"
+                        className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2 sm:py-2.5 rounded-sm"
                       >
                         {digit}
                       </button>
                     ))}
                     <button
                       onClick={() => { setKioskPinInput(''); setKioskPinError(''); }}
-                      className="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm py-2 sm:py-2.5 rounded-lg"
+                      className="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-sm py-2 sm:py-2.5 rounded-sm"
                       title="Törlés"
                     >
                       C
@@ -471,7 +471,7 @@ export const TicketKioskModal = memo(({
                         setKioskPinError('');
                         setKioskPinInput(prev => ((prev || '').replace(/\D/g, '') + '0').slice(0, 6));
                       }}
-                      className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2 sm:py-2.5 rounded-lg shadow-sm transition-colors"
+                      className="bg-slate-100 hover:bg-mo-blue hover:text-white border border-slate-300 font-mono font-black text-lg py-2 sm:py-2.5 rounded-sm"
                     >
                       0
                     </button>
@@ -480,7 +480,7 @@ export const TicketKioskModal = memo(({
                         setKioskPinError('');
                         setKioskPinInput(prev => (prev || '').replace(/\D/g, '').slice(0, -1));
                       }}
-                      className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-extrabold text-sm py-2 sm:py-2.5 rounded-lg"
+                      className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-extrabold text-sm py-2 sm:py-2.5 rounded-sm"
                       title="Visszatörlés"
                     >
                       ⌫
@@ -489,7 +489,7 @@ export const TicketKioskModal = memo(({
 
                   <button
                     onClick={() => redeemCurrentPin()}
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-lg shadow flex items-center justify-center gap-2"
+                    className="w-full bg-mo-green hover:bg-mo-green-dark text-white font-extrabold text-xs py-2.5 rounded-sm flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-check-double"></i>
                     <span>E-Időpont Ellenőrzése és Nyomtatása</span>
@@ -499,18 +499,18 @@ export const TicketKioskModal = memo(({
             )}
 
             {kioskView === 'printing' && printedTicketPreview && (
-              <div className="py-1 sm:py-2 flex flex-col items-center space-y-2.5 sm:space-y-3 animate-fade-in">
-                <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-emerald-700 bg-emerald-50 border border-emerald-300 px-3 py-1 rounded-full">
+              <div className="py-1 sm:py-2 flex flex-col items-center space-y-2.5 sm:space-y-3">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-mo-green bg-mo-green-bg border border-mo-green-border px-3 py-1 rounded-sm">
                   <i className="fa-solid fa-print"></i>
                   <span>Hőpapír sorszám kiadva — Kérjük, tépje le!</span>
                 </div>
 
-                <div className="ticket-dispense w-full max-w-xs bg-white border-2 border-dashed border-slate-400 rounded-md p-3 sm:p-4 shadow-xl text-center text-slate-800 space-y-2">
+                <div className="ticket-dispense w-full max-w-xs bg-white border-2 border-dashed border-slate-400 rounded-sm p-3 sm:p-4 text-center text-slate-800 space-y-2">
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">
                     {officeName || 'Kormányablak'}
                   </div>
                   {printedTicketPreview.hasAppointment && (
-                    <div className="inline-block bg-sky-100 text-mo-blue border border-mo-cyan px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase">
+                    <div className="inline-block bg-blue-50 text-mo-blue border border-mo-blue px-2 py-0.5 rounded-sm text-[9px] font-extrabold uppercase">
                       E-IDŐPONT • ELSŐBBSÉGI
                     </div>
                   )}
@@ -536,7 +536,7 @@ export const TicketKioskModal = memo(({
                     onClose();
                     if (window.innerWidth < 768) onSwitchMobileTicketTab();
                   }}
-                  className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-6 rounded-lg shadow-md flex items-center gap-2"
+                  className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-6 rounded-sm flex items-center gap-2"
                 >
                   <i className="fa-solid fa-hand-holding-hand"></i>
                   <span>Sorszám eltépése és várakozás →</span>
@@ -553,14 +553,14 @@ export const TicketKioskModal = memo(({
 
         <div className="pt-2.5 px-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400">
-            <span className="border border-slate-600 bg-slate-800/80 px-2 py-0.5 rounded flex items-center gap-1.5">
-              <i className="fa-solid fa-wifi rotate-90 text-mo-cyan"></i> eSzemélyi / NFC (hamarosan)
+            <span className="border border-slate-600 bg-slate-800/80 px-2 py-0.5 rounded-sm flex items-center gap-1.5">
+              <i className="fa-solid fa-wifi rotate-90 text-blue-200"></i> eSzemélyi / NFC (hamarosan)
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className={`w-2 h-2 rounded-full ${kioskView === 'printing' ? 'bg-emerald-400' : 'bg-slate-500'}`}></span>
-            <div className={`kiosk-printer-slot w-36 sm:w-44 h-3 rounded-sm flex items-center justify-center ${kioskView === 'printing' ? 'ring-1 ring-emerald-400/80' : ''}`}>
-              <div className={`w-28 sm:w-36 h-0.5 ${kioskView === 'printing' ? 'bg-emerald-300' : 'bg-slate-900'}`}></div>
+            <span className={`w-2 h-2 rounded-full ${kioskView === 'printing' ? 'bg-green-400' : 'bg-slate-500'}`}></span>
+            <div className={`kiosk-printer-slot w-36 sm:w-44 h-3 rounded-sm flex items-center justify-center ${kioskView === 'printing' ? 'ring-1 ring-mo-green-border' : ''}`}>
+              <div className={`w-28 sm:w-36 h-0.5 ${kioskView === 'printing' ? 'bg-green-400' : 'bg-slate-900'}`}></div>
             </div>
           </div>
         </div>

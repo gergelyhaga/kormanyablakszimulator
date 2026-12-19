@@ -67,8 +67,8 @@ export default function SetupView({
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
       <div className="flex-1 p-2 sm:p-4 md:p-8 overflow-y-auto pb-28 sm:pb-36">
-        <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6 animate-fade-in">
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
+        <div className="max-w-4xl mx-auto bg-white border border-mo-border border-t-4 border-t-mo-blue rounded-sm p-3 sm:p-4 md:p-5 space-y-3.5 sm:space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b-2 border-mo-blue pb-2">
             <div className="min-w-0">
               <h2 className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight">Hivatali Helyszín és Működési Rend</h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -78,7 +78,7 @@ export default function SetupView({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => setGameState('menu')}
-                className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-2 sm:py-1.5 rounded"
+                className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-2 sm:py-1.5 rounded-sm"
               >
                 ← Vissza a portálra
               </button>
@@ -87,12 +87,12 @@ export default function SetupView({
           </div>
 
           {gameMode === 'challenge' && (
-            <div className="bg-amber-50/70 border border-amber-300 rounded-lg p-3 sm:p-3.5 space-y-2.5">
+            <div className="bg-amber-50/70 border border-amber-300 rounded-sm p-3 sm:p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
                   <i className="fa-solid fa-trophy text-amber-600"></i> Válasszon Küldetést
                 </div>
-                <span className="text-[11px] font-bold text-amber-900 bg-white border border-amber-300 px-2 py-0.5 rounded shrink-0">
+                <span className="text-[11px] font-bold text-amber-900 bg-white border border-amber-300 px-2 py-0.5 rounded-sm shrink-0">
                   {completedChallenges.length}/{CHALLENGE_SCENARIOS.length} teljesítve
                 </span>
               </div>
@@ -106,9 +106,9 @@ export default function SetupView({
                       type="button"
                       data-challenge-id={sc.id}
                       onClick={() => setSelectedChallengeId(sc.id)}
-                      className={`text-left rounded-lg border-2 p-2.5 sm:p-3 transition-colors ${
+                      className={`text-left rounded-sm border-2 p-2.5 sm:p-3  ${
                         selected
-                          ? 'bg-white border-amber-600 shadow-sm'
+                          ? 'bg-white border-amber-600 '
                           : 'bg-white/80 border-amber-200 hover:border-amber-400'
                       }`}
                     >
@@ -119,22 +119,22 @@ export default function SetupView({
                         </div>
                         <div className="flex flex-wrap items-center justify-end gap-1 shrink-0">
                           {completed && (
-                            <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-1.5 py-0.5 rounded">
+                            <span className="text-[10px] font-extrabold bg-mo-green-bg text-mo-green-dark border border-mo-green-border px-1.5 py-0.5 rounded-sm">
                               ✓ Kész
                             </span>
                           )}
                           {sc.exclusiveAchievementId && (
-                            <span className="text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300 px-1.5 py-0.5 rounded">
+                            <span className="text-[10px] font-extrabold bg-mo-red-bg text-mo-red-dark border border-mo-red-border px-1.5 py-0.5 rounded-sm">
                               Exkluzív kitüntetés
                             </span>
                           )}
-                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${sc.badgeClass}`}>
+                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-sm border ${sc.badgeClass}`}>
                             {sc.difficulty}
                           </span>
                         </div>
                       </div>
                       <div className="text-[11px] text-slate-600 mt-1">{sc.subtitle}</div>
-                      <div className="text-[10.5px] font-bold text-amber-950 bg-amber-100/70 border border-amber-200 rounded px-2 py-1 mt-2 leading-snug">
+                      <div className="text-[10.5px] font-bold text-amber-950 bg-amber-100/70 border border-amber-200 rounded-sm px-2 py-1 mt-2 leading-snug">
                         {sc.goalSummary}
                       </div>
                     </button>
@@ -157,7 +157,7 @@ export default function SetupView({
               <select
                 value={officeRegionFilter}
                 onChange={(e) => setOfficeRegionFilter(e.target.value)}
-                className="w-full border border-slate-300 rounded px-3 py-2 text-xs font-bold bg-white"
+                className="w-full border border-slate-300 rounded-sm px-3 py-2 text-xs font-bold bg-white"
               >
                 <option value="ALL">Összes vármegye ({REAL_OFFICES.length} Kormányablak)</option>
                 {ALL_REGIONS.map(r => (
@@ -172,7 +172,7 @@ export default function SetupView({
                 value={officeSearch}
                 onChange={(e) => setOfficeSearch(e.target.value)}
                 placeholder="Pl. Szeged, 1133, Kossuth..."
-                className="w-full border border-slate-300 rounded px-3 py-2 text-xs"
+                className="w-full border border-slate-300 rounded-sm px-3 py-2 text-xs"
               />
             </div>
           </div>
@@ -186,23 +186,23 @@ export default function SetupView({
 
           {/* NYITVATARTÁS (Karrier és Sandbox módban) */}
           {(gameMode === 'normal' || gameMode === 'sandbox') && (
-            <div className="bg-slate-50 border border-slate-200 rounded p-3 sm:p-4">
+            <div className="bg-slate-50 border border-slate-200 rounded-sm p-3 sm:p-4">
               <div className="text-xs font-extrabold text-slate-700 uppercase mb-2.5 sm:mb-3">Napi Hivatali Nyitvatartás</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-2.5 sm:p-3">
+                <div className="flex items-center justify-between bg-white border border-slate-300 rounded-sm p-2.5 sm:p-3">
                   <span className="text-xs font-bold text-slate-600">Nyitás:</span>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => handleOpenHourChange(Math.max(6, setupConfig.openHour - 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                    <button onClick={() => handleOpenHourChange(Math.max(6, setupConfig.openHour - 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded-sm bg-slate-200 hover:bg-slate-300 font-bold">-</button>
                     <span className="font-mono font-extrabold text-lg text-mo-blue">{setupConfig.openHour.toString().padStart(2, '0')}:00</span>
-                    <button onClick={() => handleOpenHourChange(Math.min(12, setupConfig.openHour + 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
+                    <button onClick={() => handleOpenHourChange(Math.min(12, setupConfig.openHour + 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded-sm bg-slate-200 hover:bg-slate-300 font-bold">+</button>
                   </div>
                 </div>
-                <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-2.5 sm:p-3">
+                <div className="flex items-center justify-between bg-white border border-slate-300 rounded-sm p-2.5 sm:p-3">
                   <span className="text-xs font-bold text-slate-600">Zárás:</span>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => handleCloseHourChange(Math.max(setupConfig.openHour + 2, setupConfig.closeHour - 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                    <button onClick={() => handleCloseHourChange(Math.max(setupConfig.openHour + 2, setupConfig.closeHour - 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded-sm bg-slate-200 hover:bg-slate-300 font-bold">-</button>
                     <span className="font-mono font-extrabold text-lg text-mo-blue">{setupConfig.closeHour.toString().padStart(2, '0')}:00</span>
-                    <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold">+</button>
+                    <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-8 h-8 sm:w-7 sm:h-7 rounded-sm bg-slate-200 hover:bg-slate-300 font-bold">+</button>
                   </div>
                 </div>
               </div>
@@ -212,27 +212,27 @@ export default function SetupView({
           {gameMode === 'normal' && (() => {
             const prof = getOfficeCareerProfile(setupConfig.selectedOffice);
             return (
-              <div className="bg-blue-50/70 border border-mo-blue/30 rounded p-3.5 space-y-2 text-xs">
+              <div className="bg-blue-50/70 border border-mo-blue/30 rounded-sm p-3.5 space-y-2 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
                     <i className="fa-solid fa-building-columns"></i>
                     <span>Választott Hivatal Karrier-profilja</span>
                   </span>
-                  <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded border ${prof.badgeClass}`}>
+                  <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-sm border ${prof.badgeClass}`}>
                     {prof.label}
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-700 leading-snug">{prof.desc}</p>
                 <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-                  <div className="bg-white border border-slate-200 rounded p-2">
+                  <div className="bg-white border border-slate-200 rounded-sm p-2">
                     <div className="text-[9px] uppercase font-bold text-slate-500">Kezdőtőke</div>
                     <div className="font-mono font-extrabold text-mo-blue">{prof.startMoney.toLocaleString()} Ft</div>
                   </div>
-                  <div className="bg-white border border-slate-200 rounded p-2">
+                  <div className="bg-white border border-slate-200 rounded-sm p-2">
                     <div className="text-[9px] uppercase font-bold text-slate-500">Ügyfélforgalom</div>
                     <div className="font-mono font-extrabold text-slate-800">{Math.round(prof.trafficMult * 100)}%</div>
                   </div>
-                  <div className="bg-white border border-slate-200 rounded p-2">
+                  <div className="bg-white border border-slate-200 rounded-sm p-2">
                     <div className="text-[9px] uppercase font-bold text-slate-500">Napi alaprezsi</div>
                     <div className="font-mono font-extrabold text-red-700">{prof.baseRent.toLocaleString()} Ft+</div>
                   </div>
@@ -242,31 +242,31 @@ export default function SetupView({
           })()}
 
           {gameMode === 'tutorial' && (
-            <div className="border-2 border-[#00995d] rounded overflow-hidden shadow-sm">
-              <div className="bg-white px-3 py-2 flex items-center justify-between gap-2 border-b border-[#c5d7cd]">
+            <div className="border-2 border-[#236b32] rounded-sm overflow-hidden">
+              <div className="bg-white px-3 py-2 flex items-center justify-between gap-2 border-b border-[#c4d3c7]">
                 <div className="flex items-center gap-2.5">
                   <OktatasiBagolyIcon className="w-9 h-9 shrink-0" />
                   <div>
                     <div className="text-xs font-black text-slate-900 uppercase tracking-tight leading-none">
                       OKTATÁSI KÖZPONT
                     </div>
-                    <div className="text-[10px] font-bold text-[#007c4b] uppercase tracking-wider mt-0.5">
+                    <div className="text-[10px] font-bold text-[#1a5226] uppercase tracking-wider mt-0.5">
                       Hivatalvezetői Betanulás • Képzési Program
                     </div>
                   </div>
                 </div>
-                <span className="bg-[#00995d] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-sm uppercase a11y-invert">
+                <span className="bg-[#236b32] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-sm uppercase a11y-invert">
                   Gyakorlati mód
                 </span>
               </div>
-              <div className="bg-[#d6e4dc] p-3 text-xs text-slate-800 leading-relaxed">
-                <strong className="text-[#006d42]">Nincs üresjárat — próbáljon ki minden funkciót élesben!</strong> Két pörgős <strong>gyakorló műszak</strong> során kötelezően kipróbálja a Hivatali Menüt, a <strong>3 sebességfokozatot</strong>, a presszókávét, a hiánypótlást, a nap végi beruházásokat (<strong>ügykör, szakvizsga, háttérszolgálat</strong>), valamint a szerverhiba-elhárítást.
+              <div className="bg-[#e4ece6] p-3 text-xs text-slate-800 leading-relaxed">
+                <strong className="text-[#164620]">Nincs üresjárat — próbáljon ki minden funkciót élesben!</strong> Két pörgős <strong>gyakorló műszak</strong> során kötelezően kipróbálja a Hivatali Menüt, a <strong>3 sebességfokozatot</strong>, a presszókávét, a hiánypótlást, a nap végi beruházásokat (<strong>ügykör, szakvizsga, háttérszolgálat</strong>), valamint a szerverhiba-elhárítást.
               </div>
             </div>
           )}
 
           {gameMode === 'clerk' && (
-            <div className="bg-indigo-50 border border-indigo-300 rounded p-3.5 text-xs text-indigo-950">
+            <div className="bg-blue-50 border border-blue-300 rounded-sm p-3.5 text-xs text-mo-blue-dark">
               <strong>Ügyintézői Szolgálat (Hivatalnok Mód):</strong> Üljön be a <strong>1. számú ablak</strong> mögé egy <strong>08:00–12:00</strong> órás délelőtti műszakra! Vizsgálja át az ügyfél pultjára tett okmányokat, futtasson lekérdezést a <strong>KEK KH Integrált Ügyintézői Rendszer (IÜR)</strong> képernyőn, döntsön a pontos jogcímről, majd iktassa az ügyet az űrlapkóddal!
             </div>
           )}
@@ -274,21 +274,21 @@ export default function SetupView({
           {gameMode === 'customer' && (() => {
             const savedRep = getSavedOfficeReputation(setupConfig.selectedOffice?.id);
             return (
-              <div className="bg-sky-50/70 border-2 border-mo-cyan rounded-lg p-4 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2.5">
+              <div className="bg-blue-50 border-2 border-mo-blue rounded-sm p-4 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-300 pb-2.5">
                   <div>
                     <div className="text-xs font-extrabold text-mo-blue uppercase tracking-wide flex items-center gap-1.5">
-                      <i className="fa-solid fa-calendar-days text-mo-cyan"></i>
+                      <i className="fa-solid fa-calendar-days text-mo-blue"></i>
                       <span>Belépési Mód — Helyszíni Sorszám vagy E-Időpont</span>
                     </div>
                     <div className="text-[11px] text-slate-600 mt-0.5">
-                      Kiválasztott hivatal hírneve: <strong className={`font-mono ${savedRep >= 75 ? 'text-emerald-700' : savedRep >= 45 ? 'text-amber-700' : 'text-red-700'}`}>{savedRep}%</strong>
+                      Kiválasztott hivatal hírneve: <strong className={`font-mono ${savedRep >= 75 ? 'text-mo-green' : savedRep >= 45 ? 'text-amber-700' : 'text-red-700'}`}>{savedRep}%</strong>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setPassportModalOpen(true)}
-                    className="bg-white hover:bg-red-50 text-red-900 border border-red-300 px-2.5 py-1.5 rounded text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm"
+                    className="bg-white hover:bg-red-50 text-red-900 border border-red-300 px-2.5 py-1.5 rounded-sm text-[11px] font-extrabold flex items-center gap-1.5"
                   >
                     <i className="fa-solid fa-passport text-red-700"></i>
                     <span>Útlevél ({Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS} pecsét)</span>
@@ -299,9 +299,9 @@ export default function SetupView({
                   <button
                     type="button"
                     onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'walkin' }))}
-                    className={`p-3 rounded-lg border-2 text-left transition-colors ${
+                    className={`p-3 rounded-sm border-2 text-left  ${
                       citizenSetupConfig.mode === 'walkin'
-                        ? 'bg-white border-mo-blue shadow-md a11y-invert'
+                        ? 'bg-white border-mo-blue  a11y-invert'
                         : 'bg-white/60 border-slate-300 hover:border-mo-blue/60'
                     }`}
                   >
@@ -317,15 +317,15 @@ export default function SetupView({
                   <button
                     type="button"
                     onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'eAppointment' }))}
-                    className={`p-3 rounded-lg border-2 text-left transition-colors ${
+                    className={`p-3 rounded-sm border-2 text-left  ${
                       citizenSetupConfig.mode === 'eAppointment'
-                        ? 'bg-white border-mo-cyan shadow-md a11y-invert'
-                        : 'bg-white/60 border-slate-300 hover:border-mo-cyan/60'
+                        ? 'bg-white border-mo-blue  a11y-invert'
+                        : 'bg-white/60 border-slate-300 hover:border-mo-blue'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 font-extrabold text-xs text-slate-800">
-                      <span><i className="fa-solid fa-calendar-check mr-1.5 text-mo-cyan"></i>Előzetes E-Időpontfoglalás</span>
-                      {citizenSetupConfig.mode === 'eAppointment' && <i className="fa-solid fa-circle-check text-mo-cyan"></i>}
+                      <span><i className="fa-solid fa-calendar-check mr-1.5 text-mo-blue"></i>Előzetes E-Időpontfoglalás</span>
+                      {citizenSetupConfig.mode === 'eAppointment' && <i className="fa-solid fa-circle-check text-mo-blue"></i>}
                     </div>
                     <p className="text-[11px] text-slate-600 mt-1 leading-snug">
                       Kap egy 6 jegyű KAÜ PIN-kódot egy fix idősávra: a kioszkban beütve <strong>E-xxx elsőbbségi</strong> sorszámot kap!
@@ -334,7 +334,7 @@ export default function SetupView({
                 </div>
 
                 {citizenSetupConfig.mode === 'walkin' ? (
-                  <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-2">
+                  <div className="bg-white border border-slate-300 rounded-sm p-3 space-y-2">
                     <label className="text-[11px] font-extrabold text-slate-700 uppercase block">
                       Érkezési időpont / Várótermi hangulat:
                     </label>
@@ -344,7 +344,7 @@ export default function SetupView({
                           key={preset.id}
                           type="button"
                           onClick={() => setCitizenSetupConfig(prev => ({ ...prev, walkinPreset: preset.id }))}
-                          className={`px-3 py-2 rounded border text-left text-xs transition-colors ${
+                          className={`px-3 py-2 rounded-sm border text-left text-xs  ${
                             citizenSetupConfig.walkinPreset === preset.id
                               ? 'bg-blue-50 border-mo-blue font-extrabold text-mo-blue a11y-invert'
                               : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
@@ -360,14 +360,14 @@ export default function SetupView({
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-white border border-mo-cyan/60 rounded-lg p-3.5 space-y-3">
+                  <div className="bg-white border border-mo-blue rounded-sm p-3.5 space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="text-[11px] font-extrabold text-slate-700 uppercase block mb-1">Lefoglalt idősáv:</label>
                         <select
                           value={citizenSetupConfig.slotIndex}
                           onChange={(e) => setCitizenSetupConfig(prev => ({ ...prev, slotIndex: parseInt(e.target.value, 10) }))}
-                          className="w-full border border-slate-300 rounded px-2.5 py-2 text-xs font-bold bg-slate-50"
+                          className="w-full border border-slate-300 rounded-sm px-2.5 py-2 text-xs font-bold bg-slate-50"
                         >
                           {CITIZEN_E_APPOINTMENT_SLOTS.map((slot, idx) => (
                             <option key={idx} value={idx}>{slot.label} ({slot.desc})</option>
@@ -386,7 +386,7 @@ export default function SetupView({
                               setCitizenSetupConfig(prev => ({ ...prev, bookingKind: 'category', bookingCategoryId: parseInt(val.slice(4), 10) }));
                             }
                           }}
-                          className="w-full border border-slate-300 rounded px-2.5 py-2 text-xs font-bold bg-slate-50"
+                          className="w-full border border-slate-300 rounded-sm px-2.5 py-2 text-xs font-bold bg-slate-50"
                         >
                           <optgroup label="Normál hatósági ügykörök">
                             {CATEGORIES.map(c => (
@@ -403,7 +403,7 @@ export default function SetupView({
                     </div>
 
                     {citizenSetupConfig.bookingKind === 'chain' && citizenSetupConfig.slotIndex >= 3 && (
-                      <div className="bg-red-50 border border-red-300 text-red-900 rounded px-3 py-2 text-[11px] leading-snug flex items-start gap-2">
+                      <div className="bg-red-50 border border-red-300 text-red-900 rounded-sm px-3 py-2 text-[11px] leading-snug flex items-start gap-2">
                         <i className="fa-solid fa-clock text-red-600 mt-0.5 shrink-0"></i>
                         <span>
                           <strong>Késői idősáv figyelmeztetés:</strong> A Kormányablak <strong>16:00-kor bezár</strong>, és a 2–3. lépésnél már normál sorba kerül! Ha zárásig nem ér végig a láncon, a látogatás félbeszakad (Game Over).
@@ -411,10 +411,10 @@ export default function SetupView({
                       </div>
                     )}
 
-                    <div className="bg-amber-50 border border-amber-300 rounded px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="bg-amber-50 border border-amber-300 rounded-sm px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div>
                         <span className="text-amber-900 font-bold">KAÜ Foglalási PIN-kódja:</span>{' '}
-                        <strong className="font-mono text-base text-slate-900 bg-white px-2 py-0.5 rounded border border-amber-300 ml-1">{citizenSetupConfig.pin}</strong>
+                        <strong className="font-mono text-base text-slate-900 bg-white px-2 py-0.5 rounded-sm border border-amber-300 ml-1">{citizenSetupConfig.pin}</strong>
                       </div>
                       <button
                         type="button"
@@ -433,7 +433,7 @@ export default function SetupView({
           <div className="flex justify-end gap-3 pt-2">
             <button
               onClick={startGame}
-              className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95"
+              className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded-sm"
             >
               {gameMode === 'customer'
                 ? 'Belépés a Kormányablakba →'

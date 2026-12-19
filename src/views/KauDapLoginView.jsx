@@ -11,8 +11,8 @@ export const DapIdBadge = ({ size = 'md', gray = false }) => {
       : 'w-10 h-10';
   return (
     <svg viewBox="0 0 40 40" className={`${sizeClass} shrink-0`} aria-hidden="true">
-      <rect x="2" y="2" width="36" height="36" rx="10" fill={gray ? '#64748b' : '#4f46e5'} stroke="#0f172a" strokeWidth="2.5" />
-      <rect x="5.5" y="5.5" width="29" height="29" rx="7" fill="none" stroke={gray ? '#cbd5e1' : '#a5b4fc'} strokeWidth="1.2" strokeDasharray="3 2.5" />
+      <rect x="2" y="2" width="36" height="36" rx="10" fill={gray ? '#64748b' : '#004b93'} stroke="#0f172a" strokeWidth="2.5" />
+      <rect x="5.5" y="5.5" width="29" height="29" rx="7" fill="none" stroke={gray ? '#cbd5e1' : '#b8cde0'} strokeWidth="1.2" strokeDasharray="3 2.5" />
       <circle cx="13" cy="12.5" r="2.1" fill="#ffffff" />
       <rect x="10.8" y="16.4" width="4.4" height="12.2" rx="1.6" fill="#ffffff" />
       <path
@@ -36,7 +36,7 @@ export const DapFooterBar = memo(({ onShowInfo, onOpenPrivacy }) => (
         <button
           type="button"
           onClick={onOpenPrivacy}
-          className="underline hover:text-indigo-700 transition-colors"
+          className="underline hover:text-mo-blue"
         >
           Adatkezelési és Cookie-tájékoztató
         </button>
@@ -44,7 +44,7 @@ export const DapFooterBar = memo(({ onShowInfo, onOpenPrivacy }) => (
         <button
           type="button"
           onClick={() => onShowInfo('Akadálymentesítési nyilatkozat', 'A szimulátor teljes billentyűzetes navigációval (Esc kilépés) és az akadálymentesített nagykontrasztú móddal is használható.')}
-          className="underline hover:text-indigo-700 transition-colors"
+          className="underline hover:text-mo-blue"
         >
           Akadálymentesítési nyilatkozat
         </button>
@@ -52,7 +52,7 @@ export const DapFooterBar = memo(({ onShowInfo, onOpenPrivacy }) => (
         <button
           type="button"
           onClick={() => onShowInfo('Általános szerződési feltételek', 'Kormányablak Szimulátor — jó szórakozást az ügyintézéshez (és türelmet a hétfő reggeli rohamokhoz)!')}
-          className="underline hover:text-indigo-700 transition-colors"
+          className="underline hover:text-mo-blue"
         >
           Általános szerződési feltételek
         </button>
@@ -65,11 +65,11 @@ export const DapPromoIllustration = memo(() => (
   <svg viewBox="0 0 320 198" className="w-full h-auto block select-none mt-2" aria-hidden="true">
     {/* Színes képregényes konfetti és geometriai pecsétek */}
     <circle cx="48" cy="48" r="10" fill="#fbbf24" stroke="#0f172a" strokeWidth="2.5" />
-    <polygon points="88,28 100,48 76,48" fill="#34d399" stroke="#0f172a" strokeWidth="2.2" strokeLinejoin="round" />
-    <rect x="234" y="34" width="16" height="16" rx="4" transform="rotate(18 242 42)" fill="#f472b6" stroke="#0f172a" strokeWidth="2.2" />
+    <polygon points="88,28 100,48 76,48" fill="#236b32" stroke="#0f172a" strokeWidth="2.2" strokeLinejoin="round" />
+    <rect x="234" y="34" width="16" height="16" rx="4" transform="rotate(18 242 42)" fill="#b71c2b" stroke="#0f172a" strokeWidth="2.2" />
     <circle cx="278" cy="76" r="8" fill="#fbbf24" stroke="#0f172a" strokeWidth="2.2" />
-    <circle cx="28" cy="168" r="14" fill="#34d399" stroke="#0f172a" strokeWidth="2.5" />
-    <polygon points="282,160 302,174 276,184" fill="#f472b6" stroke="#0f172a" strokeWidth="2.2" strokeLinejoin="round" />
+    <circle cx="28" cy="168" r="14" fill="#236b32" stroke="#0f172a" strokeWidth="2.5" />
+    <polygon points="282,160 302,174 276,184" fill="#b71c2b" stroke="#0f172a" strokeWidth="2.2" strokeLinejoin="round" />
 
     {/* Bal oldali lebegő sárga sorszámjegy (A-042) */}
     <g transform="translate(52, 106) rotate(-14)">
@@ -82,7 +82,7 @@ export const DapPromoIllustration = memo(() => (
     <g transform="translate(162, 108) rotate(-7)">
       <rect x="-46" y="-66" width="92" height="156" rx="15" fill="#1e293b" stroke="#0f172a" strokeWidth="3" />
       <rect x="-40" y="-58" width="80" height="140" rx="10" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
-      <rect x="-36" y="-52" width="72" height="17" rx="5" fill="#4f46e5" stroke="#0f172a" strokeWidth="1.5" />
+      <rect x="-36" y="-52" width="72" height="17" rx="5" fill="#004b93" stroke="#0f172a" strokeWidth="1.5" />
       <text x="0" y="-41" textAnchor="middle" fill="#ffffff" fontSize="7.2" fontWeight="800" fontFamily="sans-serif">PECSÉT-APP</text>
 
       {/* Stilizált mini QR-kód a kijelzőn */}
@@ -94,12 +94,12 @@ export const DapPromoIllustration = memo(() => (
       <rect x="-17" y="2" width="13" height="13" rx="2.5" fill="none" stroke="#0f172a" strokeWidth="2.5" />
       <rect x="-13" y="6" width="5" height="5" rx="1" fill="#0f172a" />
       <rect x="3" y="1" width="6.5" height="6.5" rx="1.5" fill="#0f172a" />
-      <rect x="11.5" y="1" width="6.5" height="6.5" rx="1.5" fill="#4f46e5" />
+      <rect x="11.5" y="1" width="6.5" height="6.5" rx="1.5" fill="#004b93" />
       <rect x="11.5" y="9.5" width="6.5" height="6.5" rx="1.5" fill="#0f172a" />
-      <rect x="4" y="10.5" width="5" height="5" rx="1.2" fill="#4f46e5" />
+      <rect x="4" y="10.5" width="5" height="5" rx="1.2" fill="#004b93" />
 
       {/* Alsó állapotjelző sáv */}
-      <rect x="-28" y="30" width="56" height="12" rx="6" fill="#34d399" stroke="#0f172a" strokeWidth="1.8" />
+      <rect x="-28" y="30" width="56" height="12" rx="6" fill="#236b32" stroke="#0f172a" strokeWidth="1.8" />
       <text x="0" y="38.5" textAnchor="middle" fill="#0f172a" fontSize="6.5" fontWeight="900" fontFamily="sans-serif">OKÉ • 0 MB</text>
     </g>
 
@@ -243,18 +243,18 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
   if (phase === 'redirect_in' || phase === 'redirect_out') {
     return (
       <div className="min-h-screen flex flex-col dap-sim-bg text-slate-800">
-        <main className="flex-1 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
-          <div className="bg-white rounded-2xl border-2 border-slate-900 shadow-[5px_5px_0_#1e293b] px-7 py-6 flex flex-col items-center space-y-4 max-w-sm w-full">
-            <span className="bg-amber-100 text-amber-900 border border-amber-400 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
+        <main className="flex-1 flex flex-col items-center justify-center p-6 text-center">
+          <div className="bg-white rounded-sm border-2 border-slate-600 px-7 py-6 flex flex-col items-center space-y-4 max-w-sm w-full">
+            <span className="bg-amber-100 text-amber-900 border border-amber-400 rounded-sm px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
               KAÜ-SIM • JÁTÉKBELI BELÉPÉS
             </span>
             <div className="flex items-center gap-3">
               <DapIdBadge size="md" />
-              <span className="text-indigo-700 font-extrabold text-base sm:text-lg tracking-tight text-left leading-tight">
+              <span className="text-mo-blue font-extrabold text-base sm:text-lg tracking-tight text-left leading-tight">
                 Központi Azonosítási Szimulátor
               </span>
             </div>
-            <div className="w-8 h-8 rounded-full border-[3px] border-indigo-200 border-t-indigo-600 animate-spin" aria-hidden="true"></div>
+            <div className="w-8 h-8 rounded-full border-[3px] border-blue-300 border-t-mo-blue animate-spin" aria-hidden="true"></div>
             <p className="text-xs sm:text-sm font-semibold text-slate-600">
               {phase === 'redirect_out'
                 ? (authMethod === 'ukp'
@@ -273,14 +273,14 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
     return (
       <div className="min-h-screen flex flex-col dap-sim-bg max-md:bg-white text-slate-800">
         <main className="flex-1 flex items-center justify-center p-2 sm:p-4 md:p-6">
-          <div className="modal-panel bg-white rounded-none border-0 shadow-none md:rounded-2xl md:border-2 md:border-slate-900 md:shadow-[6px_6px_0_#1e293b] w-full max-w-[880px] p-3 sm:p-5 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 animate-fade-in">
+          <div className="modal-panel bg-white rounded-none border-0  md:rounded-sm md:border md:border-mo-border-strong w-full max-w-[880px] p-3 sm:p-5 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
             {/* BAL OSZLOP: DÁP + ÜGYFÉLKAPU+ LENYÍLÓ ALTERNATÍVA */}
             <div className="md:col-span-6 flex flex-col justify-between py-1 sm:px-3">
               <div>
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-700 transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-mo-blue"
                 >
                   <i className="fa-solid fa-arrow-left text-[11px]"></i>
                   <span>Azonosítás megszakítása</span>
@@ -302,7 +302,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                   <button
                     type="button"
                     onClick={() => { setAuthMethod('dap'); setPhase('qr_scan'); }}
-                    className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 active:translate-y-[1px] text-white border-2 border-slate-900 shadow-[3px_3px_0_#0f172a] font-extrabold text-sm py-3.5 px-6 transition-colors a11y-invert flex items-center justify-center gap-2"
+                    className="w-full rounded-sm bg-mo-blue hover:bg-mo-blue-dark active:translate-y-[1px] text-white border border-mo-border-strong font-extrabold text-sm py-3.5 px-6 a11y-invert flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-qrcode text-xs"></i>
                     <span>DÁP mobilalkalmazás</span>
@@ -313,18 +313,18 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                       type="button"
                       onClick={() => setUkpExpanded(prev => !prev)}
                       aria-expanded={ukpExpanded}
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-700 hover:text-indigo-900 px-3 py-1 rounded transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-mo-blue hover:text-mo-blue-dark px-3 py-1 rounded-sm"
                     >
                       <span>Ügyfélkapu+</span>
                       <i className={`fa-solid ${ukpExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-[11px]`}></i>
                     </button>
 
                     {ukpExpanded && (
-                      <div className="w-full animate-fade-in pt-0.5">
+                      <div className="w-full pt-0.5">
                         <button
                           type="button"
                           onClick={startUkpChallenge}
-                          className="w-full rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border-2 border-slate-900 shadow-[2px_2px_0_#0f172a] font-bold text-sm py-2.5 px-5 transition-colors flex items-center justify-center gap-2"
+                          className="w-full rounded-sm bg-white hover:bg-blue-50 text-mo-blue border border-mo-border-strong font-bold text-sm py-2.5 px-5 flex items-center justify-center gap-2"
                         >
                           <i className="fa-solid fa-shield-halved text-xs"></i>
                           <span>Ügyfélkapu+ hitelesítő alkalmazással</span>
@@ -339,7 +339,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                 <button
                   type="button"
                   onClick={() => onShowInfo('Azonosítási súgó', 'Választhatja a „DÁP mobilalkalmazás” QR-kódos bejelentkezést, vagy lenyithatja az „Ügyfélkapu+” opciót a telefonos kódgenerátoros minijátékhoz!')}
-                  className="text-xs font-bold text-slate-600 hover:text-indigo-700 underline"
+                  className="text-xs font-bold text-slate-600 hover:text-mo-blue underline"
                 >
                   Súgó
                 </button>
@@ -348,15 +348,15 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
 
             {/* JOBB OSZLOP: HUMOROS PECSÉT-APP MEMÓRIAVÉDŐ PARÓDIA KÁRTYA */}
             <div className="md:col-span-6">
-              <div className="rounded-2xl bg-indigo-600 border-2 border-slate-900 shadow-[4px_4px_0_#0f172a] text-white pt-5 sm:pt-6 px-5 sm:px-6 pb-0 flex flex-col justify-between overflow-hidden h-full min-h-[360px] sm:min-h-[430px]">
+              <div className="rounded-sm bg-mo-blue border border-mo-blue-dark text-white pt-5 sm:pt-6 px-5 sm:px-6 pb-0 flex flex-col justify-between overflow-hidden h-full min-h-[360px] sm:min-h-[430px]">
                 <div className="space-y-3 relative z-10">
-                  <span className="bg-amber-300 text-slate-900 border border-slate-900 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase inline-block w-fit">
+                  <span className="bg-amber-300 text-slate-900 border border-slate-900 rounded-sm px-2.5 py-0.5 text-[10px] font-black uppercase inline-block w-fit">
                     🧠 MEMÓRIAVÉDŐ KAMPÁNY • NE TÖLTSE LE!
                   </span>
                   <h2 className="text-lg sm:text-[21px] font-extrabold leading-snug tracking-tight">
                     Ne töltse le a Pecsét-App mobilalkalmazást!
                   </h2>
-                  <p className="text-xs sm:text-[13px] text-indigo-100 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-blue-200 leading-relaxed">
                     Miért fosztaná meg az agyát a mindennapi tornától? Egy halom teljesen felesleges azonosító, 18 karakteres, speciális jelszó és rég elfeledett PIN-kód fejben tartása igazi kincs a memóriának! Az alkalmazás letöltői nem szeretik megdolgoztatni az elméjüket: szellemi edzés helyett csak lustán, buta QR-kódokat olvasgatnak be.
                   </p>
                   <div>
@@ -373,7 +373,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                     <button
                       type="button"
                       onClick={() => onShowInfo('Pecsétbolt', 'A Pecsétbolt jelenleg ebédszüneten van (12:00–12:00). Kattintson inkább a bal oldali „DÁP mobilalkalmazás” gombra a belépéshez!')}
-                      className="bg-slate-900 hover:bg-slate-800 border-2 border-slate-950 rounded-xl px-3 py-1.5 shadow-[2px_2px_0_#0f172a] flex items-center gap-2 text-left transition-colors"
+                      className="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-sm px-3 py-1.5 flex items-center gap-2 text-left"
                     >
                       <i className="fa-solid fa-stamp text-lg text-amber-300"></i>
                       <div className="leading-none">
@@ -384,9 +384,9 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                     <button
                       type="button"
                       onClick={() => onShowInfo('Gémkapocs Store', 'A letöltéshez három példányban, kék tollal kéne kérvényezni — szerencsére a bal oldali gombbal enélkül is beléphet!')}
-                      className="bg-slate-900 hover:bg-slate-800 border-2 border-slate-950 rounded-xl px-3 py-1.5 shadow-[2px_2px_0_#0f172a] flex items-center gap-2 text-left transition-colors"
+                      className="bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-sm px-3 py-1.5 flex items-center gap-2 text-left"
                     >
-                      <i className="fa-solid fa-paperclip text-lg text-emerald-300"></i>
+                      <i className="fa-solid fa-paperclip text-lg text-green-300"></i>
                       <div className="leading-none">
                         <div className="text-[8px] text-slate-300 uppercase font-semibold">CSAK KÉRVÉNNYEL</div>
                         <div className="text-[11px] font-bold text-white mt-0.5">Gémkapocs Store</div>
@@ -412,18 +412,18 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
       <div className="min-h-screen flex flex-col dap-sim-bg text-slate-800">
         <main className="flex-1 flex flex-col items-center justify-center p-2.5 sm:p-5 gap-3 sm:gap-4 overflow-hidden">
           {/* FELSŐ KAÜ ÜGYFÉLKAPU+ KÁRTYA */}
-          <div className="modal-panel bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_#1e293b] w-full max-w-[420px] overflow-hidden animate-fade-in">
+          <div className="modal-panel bg-white rounded-sm border-2 border-slate-600 w-full max-w-[420px] overflow-hidden">
             <div className="px-5 pt-4 pb-3 border-b-2 border-slate-200 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-700 transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-mo-blue"
                 >
                   <i className="fa-solid fa-arrow-left text-[11px]"></i>
                   <span>Azonosítás megszakítása</span>
                 </button>
-                <span className="bg-amber-100 text-amber-900 border border-amber-400 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider shrink-0">
+                <span className="bg-amber-100 text-amber-900 border border-amber-400 rounded-sm px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider shrink-0">
                   SZIMULÁLT 2FA MINIJÁTÉK
                 </span>
               </div>
@@ -439,12 +439,12 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
             </div>
 
             <form onSubmit={handleUkpSubmit} className="px-5 py-4 space-y-3">
-              <div className="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+              <div className="bg-slate-50 border border-slate-300 rounded-sm px-3 py-2 flex items-center justify-between text-xs">
                 <span className="text-slate-600 font-medium flex items-center gap-1.5">
                   <i className="fa-regular fa-user text-slate-500"></i>
                   <strong className="font-mono text-slate-800">minta.janos</strong>
                 </span>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-mo-green bg-mo-green-bg border border-mo-green-border px-2 py-0.5 rounded-full">
                   Jelszó rendben ✓
                 </span>
               </div>
@@ -464,12 +464,12 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                   value={ukpInput}
                   onChange={(e) => handleUkpInputChange(e.target.value)}
                   placeholder="••••••"
-                  className="w-full text-center font-mono text-2xl font-black tracking-[0.35em] py-2.5 px-3 border-2 border-slate-900 focus:border-indigo-600 rounded-xl outline-none bg-slate-50 text-slate-900"
+                  className="w-full text-center font-mono text-2xl font-black tracking-[0.35em] py-2.5 px-3 border border-mo-border-strong focus:border-mo-blue rounded-sm outline-none bg-slate-50 text-slate-900"
                 />
               </div>
 
               {ukpError && (
-                <div className="bg-red-50 border border-red-300 text-red-700 rounded-lg px-3 py-1.5 text-[11px] font-bold text-center flex items-center justify-center gap-1.5">
+                <div className="bg-red-50 border border-red-300 text-red-700 rounded-sm px-3 py-1.5 text-[11px] font-bold text-center flex items-center justify-center gap-1.5">
                   <i className="fa-solid fa-circle-exclamation shrink-0"></i>
                   <span>{ukpError}</span>
                 </div>
@@ -477,7 +477,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 active:translate-y-[1px] text-white border-2 border-slate-900 shadow-[3px_3px_0_#0f172a] font-extrabold text-sm py-3 px-6 transition-colors a11y-invert"
+                className="w-full rounded-sm bg-mo-blue hover:bg-mo-blue-dark active:translate-y-[1px] text-white border border-mo-border-strong font-extrabold text-sm py-3 px-6 a11y-invert"
               >
                 Bejelentkezés
               </button>
@@ -486,11 +486,11 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
 
           {/* ALULRÓL FELJÖVŐ TELEFON — KÓDGENERÁTOR ALKALMAZÁS ÉS SZÓ NÉLKÜLI FOGYÓ KÖR */}
           <div className="ukp-phone-rise w-full max-w-[300px] select-none">
-            <div className="bg-slate-900 rounded-t-[26px] rounded-b-2xl p-2 border-2 border-slate-950 shadow-[5px_5px_0_#1e293b]">
+            <div className="bg-slate-900 rounded-t-[26px] rounded-b-2xl p-2 border border-slate-700">
               <div className="flex justify-center mb-1.5">
-                <div className="w-16 h-1.5 rounded-full bg-slate-700"></div>
+                <div className="w-16 h-1 rounded-sm bg-slate-700"></div>
               </div>
-              <div className="bg-slate-100 rounded-[18px] overflow-hidden border border-slate-800">
+              <div className="bg-slate-100 rounded-sm overflow-hidden border border-slate-800">
                 <div className="bg-slate-900 text-slate-200 px-3.5 py-1 flex items-center justify-between text-[9px] font-mono">
                   <span>09:41</span>
                   <span className="flex items-center gap-1.5">
@@ -499,12 +499,12 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                     <i className="fa-solid fa-battery-three-quarters text-[9px]"></i>
                   </span>
                 </div>
-                <div className="bg-indigo-600 text-white px-3.5 py-2 flex items-center justify-between">
+                <div className="bg-mo-blue text-white px-3.5 py-2 flex items-center justify-between">
                   <div className="flex items-center gap-2 min-w-0">
-                    <i className="fa-solid fa-shield-halved text-indigo-200 text-xs"></i>
+                    <i className="fa-solid fa-shield-halved text-blue-200 text-xs"></i>
                     <span className="text-[11px] font-extrabold tracking-wide truncate">KAÜ-SIM Hitelesítő</span>
                   </div>
-                  <span className="text-[9px] font-bold bg-slate-900/35 px-1.5 py-0.5 rounded uppercase shrink-0">Kódgenerátor</span>
+                  <span className="text-[9px] font-bold bg-slate-900/35 px-1.5 py-0.5 rounded-sm uppercase shrink-0">Kódgenerátor</span>
                 </div>
 
                 <div className="p-3 bg-white flex items-center justify-between gap-2">
@@ -560,7 +560,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
     return (
       <div className="min-h-screen flex flex-col dap-sim-bg text-slate-800">
         <main className="flex-1 flex items-center justify-center p-3 sm:p-6">
-          <div className="modal-panel bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_#991b1b] w-full max-w-[430px] p-6 sm:p-8 text-center space-y-5 animate-fade-in">
+          <div className="modal-panel bg-white rounded-sm border-2 border-slate-600 w-full max-w-[430px] p-6 sm:p-8 text-center space-y-5">
             <div className="mx-auto w-14 h-14 rounded-full bg-red-100 border-2 border-red-400 text-red-600 flex items-center justify-center text-2xl">
               <i className="fa-solid fa-xmark"></i>
             </div>
@@ -573,7 +573,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
             <button
               type="button"
               onClick={onCancel}
-              className="w-full rounded-xl bg-slate-800 hover:bg-slate-900 text-white border-2 border-slate-900 shadow-[3px_3px_0_#0f172a] font-extrabold text-sm py-3 px-6 transition-colors a11y-invert"
+              className="w-full rounded-sm bg-slate-800 hover:bg-slate-900 text-white border border-mo-border-strong font-extrabold text-sm py-3 px-6 a11y-invert"
             >
               ← Vissza a főmenübe
             </button>
@@ -587,13 +587,13 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
   return (
     <div className="min-h-screen flex flex-col dap-sim-bg max-md:bg-white text-slate-800">
       <main className="flex-1 flex items-center justify-center p-2 sm:p-4 md:p-6">
-        <div className="modal-panel bg-white rounded-none border-0 shadow-none md:rounded-2xl md:border-2 md:border-slate-900 md:shadow-[6px_6px_0_#1e293b] w-full max-w-[430px] overflow-hidden animate-fade-in">
+        <div className="modal-panel bg-white rounded-none border-0  md:rounded-sm md:border md:border-mo-border-strong w-full max-w-[430px] overflow-hidden">
           {/* FEJLÉC */}
           <div className="px-5 sm:px-6 pt-5 pb-4 border-b-2 border-slate-200 space-y-3.5">
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-indigo-700 transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-mo-blue"
             >
               <i className="fa-solid fa-arrow-left text-[11px]"></i>
               <span>Azonosítás megszakítása</span>
@@ -618,15 +618,15 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
               </p>
             </div>
 
-            <div className="bg-indigo-50 border-2 border-dashed border-indigo-300 rounded-xl p-4 sm:p-5 flex items-center justify-center relative min-h-[228px] overflow-hidden select-none">
-              <div className={`bg-white p-2 rounded-lg border-2 border-slate-900 shadow-[3px_3px_0_#1e293b] transition-transform duration-200 ${qrZoomed ? 'scale-110' : 'scale-100'}`}>
+            <div className="bg-blue-50 border-2 border-dashed border-blue-300 rounded-sm p-4 sm:p-5 flex items-center justify-center relative min-h-[228px] overflow-hidden select-none">
+              <div className={`bg-white p-2 rounded-sm border border-mo-border-strong ${qrZoomed ? 'scale-110' : 'scale-100'}`}>
                 <DapQrCodeSvg className="w-40 h-40 sm:w-44 sm:h-44 block" />
               </div>
 
               {/* KARAKTERTELEN ANIMÁLT KÉZ OKOSTELEFONNAL */}
               <div className="absolute inset-0 pointer-events-none flex items-center justify-center z-20" aria-hidden="true">
                 <div className={`dap-hand-rig dap-hand-stage-${scanStage} w-52 h-52 flex items-center justify-center`}>
-                  <svg viewBox="0 0 220 220" className="w-full h-full drop-shadow-lg">
+                  <svg viewBox="0 0 220 220" className="w-full h-full drop-">
                     {/* Bal oldali tartó ujjak */}
                     <rect x="44" y="54" width="20" height="11" rx="5.5" fill="#e7a474" />
                     <rect x="42" y="69" width="22" height="11" rx="5.5" fill="#e7a474" />
@@ -638,7 +638,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
 
                     {/* Telefon felső sáv */}
                     <rect x="60" y="29" width="94" height="133" rx="10" fill="#1e293b" />
-                    <rect x="66" y="34" width="82" height="14" rx="4" fill="#4f46e5" />
+                    <rect x="66" y="34" width="82" height="14" rx="4" fill="#004b93" />
                     <text x="107" y="44" textAnchor="middle" fill="#ffffff" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">DÁP-SIM olvasó</text>
 
                     {/* Átlátszó kamera keresőablak */}
@@ -652,7 +652,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                     />
 
                     {/* Kereső sarkok */}
-                    <g stroke={scanStage === 3 ? '#34d399' : '#38bdf8'} strokeWidth="2.6" fill="none" strokeLinecap="round">
+                    <g stroke={scanStage === 3 ? '#236b32' : '#38bdf8'} strokeWidth="2.6" fill="none" strokeLinecap="round">
                       <path d="M71 62 V57 H76" />
                       <path d="M138 57 H143 V62" />
                       <path d="M71 126 V131 H76" />
@@ -693,11 +693,11 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
 
               {/* SIKERES BEOLVASÁS JELZÉS */}
               {scanStage === 4 && (
-                <div className="dap-check-pop absolute z-30 bg-white/95 border-2 border-emerald-500 rounded-xl px-4 py-3 shadow-lg flex flex-col items-center gap-1.5 text-center">
-                  <div className="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
+                <div className="dap-check-pop absolute z-30 bg-white/95 border-2 border-mo-green rounded-sm px-4 py-3 flex flex-col items-center gap-1.5 text-center">
+                  <div className="w-10 h-10 rounded-full bg-mo-green text-white flex items-center justify-center text-lg">
                     <i className="fa-solid fa-check"></i>
                   </div>
-                  <span className="text-xs font-extrabold text-emerald-800">Bejelentkezés engedélyezve!</span>
+                  <span className="text-xs font-extrabold text-mo-green-dark">Bejelentkezés engedélyezve!</span>
                 </div>
               )}
             </div>
@@ -706,7 +706,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
               <button
                 type="button"
                 onClick={() => setQrZoomed(prev => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-900 text-indigo-700 hover:bg-indigo-50 font-bold text-xs px-4 py-1.5 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-slate-900 text-mo-blue hover:bg-blue-50 font-bold text-xs px-4 py-1.5"
               >
                 <i className={`fa-solid ${qrZoomed ? 'fa-magnifying-glass-minus' : 'fa-magnifying-glass-plus'} text-[11px]`}></i>
                 <span>{qrZoomed ? 'Normál méret' : 'QR-kód nagyítása'}</span>
@@ -723,25 +723,25 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                   return (
                     <li
                       key={idx}
-                      className={`flex items-start gap-2 rounded px-1.5 py-0.5 transition-colors ${
+                      className={`flex items-start gap-2 rounded-sm px-1.5 py-0.5  ${
                         isDone
-                          ? 'text-emerald-700 font-bold'
+                          ? 'text-mo-green font-bold'
                           : isCurrent
-                          ? 'text-indigo-700 font-bold bg-indigo-50'
+                          ? 'text-mo-blue font-bold bg-blue-50'
                           : 'text-slate-600'
                       }`}
                     >
                       <span className="font-mono font-bold shrink-0">{stepNum}.</span>
                       <span className="flex-1">{stepText}</span>
-                      {isDone && <i className="fa-solid fa-check text-[10px] text-emerald-600 mt-1 shrink-0"></i>}
+                      {isDone && <i className="fa-solid fa-check text-[10px] text-mo-green mt-1 shrink-0"></i>}
                     </li>
                   );
                 })}
               </ol>
             </div>
 
-            <div className="rounded-lg border-2 border-amber-400 bg-amber-50/60 px-3.5 py-2.5 flex items-start gap-2.5 text-xs">
-              <i className="fa-solid fa-circle-info text-indigo-600 text-sm mt-0.5 shrink-0"></i>
+            <div className="rounded-sm border-2 border-amber-400 bg-amber-50/60 px-3.5 py-2.5 flex items-start gap-2.5 text-xs">
+              <i className="fa-solid fa-circle-info text-mo-blue text-sm mt-0.5 shrink-0"></i>
               <div className="min-w-0 leading-snug">
                 <div className="font-extrabold text-slate-900">Még nincs meg a képzeletbeli Pecsét-App?</div>
                 <p className="text-[11px] text-slate-600 mt-0.5">

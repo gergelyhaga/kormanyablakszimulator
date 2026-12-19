@@ -1755,7 +1755,7 @@ function App() {
       type: 'info',
       message: (
         <div className="space-y-3 text-xs text-slate-700 leading-relaxed">
-          <div className="flex flex-col items-center text-center bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-1.5">
+          <div className="flex flex-col items-center text-center bg-slate-50 border border-slate-200 rounded-sm p-3.5 space-y-1.5">
             <AltCoatOfArmsIcon className="w-24 sm:w-28 h-auto block shrink-0" />
             <div className="text-sm font-extrabold text-slate-900 tracking-tight">
               Kormányablak Szimulátor
@@ -1764,7 +1764,7 @@ function App() {
               Közigazgatási szimulációs webalkalmazás
             </div>
           </div>
-          <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-1.5">
+          <div className="bg-slate-50 border border-slate-200 rounded-sm p-3 space-y-1.5">
             <div>
               <span className="font-bold text-slate-600">Üzemeltető és alkotó: </span>
               <strong className="text-slate-900">Haga Gergely</strong>
@@ -5669,9 +5669,9 @@ function App() {
     };
 
     const greyBtnClass = (isActive) =>
-      `relative w-8 h-8 rounded flex items-center justify-center transition-colors border ${
+      `relative w-8 h-8 rounded-sm flex items-center justify-center  border ${
         isActive
-          ? 'bg-white border-white text-slate-800 shadow-sm a11y-invert'
+          ? 'bg-white border-white text-slate-800  a11y-invert'
           : 'bg-white/[0.06] hover:bg-white/20 active:bg-white/30 border-transparent text-slate-100/90 hover:text-white'
       }`;
 
@@ -5683,9 +5683,9 @@ function App() {
             onClick={() => setAchievementsModalOpen(true)}
             title={`Kitüntetések (${unlockedAchievements.length}/${ACHIEVEMENTS.length})`}
             aria-label="Kitüntetések megnyitása"
-            className={`relative w-8 h-8 rounded flex items-center justify-center transition-colors ${
+            className={`relative w-8 h-8 rounded-sm flex items-center justify-center  ${
               achievementsModalOpen
-                ? 'bg-amber-400 text-slate-950 shadow-sm a11y-invert'
+                ? 'bg-amber-400 text-slate-950  a11y-invert'
                 : 'bg-white/10 hover:bg-amber-400/25 text-amber-300'
             }`}
           >
@@ -5699,9 +5699,9 @@ function App() {
             onClick={() => setPassportModalOpen(true)}
             title={`Állampolgári Útlevél (${Object.keys(citizenPassport.stamps || {}).length}/${TOTAL_CITIZEN_STAMPS} pecsét)`}
             aria-label="Állampolgári Útlevél megnyitása"
-            className={`relative w-8 h-8 rounded flex items-center justify-center transition-colors ${
+            className={`relative w-8 h-8 rounded-sm flex items-center justify-center  ${
               passportModalOpen
-                ? 'bg-red-600 text-white shadow-sm a11y-invert'
+                ? 'bg-red-600 text-white  a11y-invert'
                 : 'bg-white/10 hover:bg-red-500/35 text-red-200'
             }`}
           >
@@ -5764,7 +5764,7 @@ function App() {
           >
             <i className="fa-solid fa-scroll text-xs"></i>
             {hasEarnedDiploma && (
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-mo-gray-bar"></span>
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-green-400 border border-mo-gray-bar"></span>
             )}
           </button>
 
@@ -5794,25 +5794,25 @@ function App() {
             onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
             title={audioEnabled ? "Háttérzene némítása" : "Háttérzene bekapcsolása"}
             aria-label={audioEnabled ? "Háttérzene némítása" : "Háttérzene bekapcsolása"}
-            className="w-8 h-8 rounded flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent transition-colors"
+            className="w-8 h-8 rounded-sm flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent"
           >
-            <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-300' : 'fa-volume-xmark text-slate-300'}`}></i>
+            <i className={`fa-solid ${audioEnabled ? 'fa-music text-green-300' : 'fa-volume-xmark text-slate-300'}`}></i>
           </button>
           <button
             type="button"
             onClick={toggleSfxEnabled}
             title={sfxEnabled ? "Hangeffektek némítása (ding-dong, pecsét, kávé)" : "Hangeffektek bekapcsolása"}
             aria-label={sfxEnabled ? "Hangeffektek némítása" : "Hangeffektek bekapcsolása"}
-            className="w-8 h-8 rounded flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent transition-colors"
+            className="w-8 h-8 rounded-sm flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent"
           >
-            <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-sky-300' : 'fa-volume-off text-slate-400'}`}></i>
+            <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-blue-200' : 'fa-volume-off text-slate-400'}`}></i>
           </button>
           <button
             type="button"
             onClick={() => setA11yMode(prev => !prev)}
             title={a11yMode ? "Normál nézet visszaállítása" : "Akadálymentesített (nagy kontrasztú, megnövelt betűméretű) nézet"}
             aria-label="Akadálymentesített nézet kapcsolása"
-            className={`w-8 h-8 rounded flex items-center justify-center transition-colors border ${a11yMode ? 'bg-yellow-400 text-black border-white font-bold ring-2 ring-white a11y-invert' : 'bg-white/[0.06] hover:bg-white/20 border-transparent hover:text-amber-200'}`}
+            className={`w-8 h-8 rounded-sm flex items-center justify-center border ${a11yMode ? 'bg-yellow-400 text-black border-white font-bold ring-2 ring-white a11y-invert' : 'bg-white/[0.06] hover:bg-white/20 border-transparent hover:text-amber-200'}`}
           >
             <i className="fa-solid fa-wheelchair text-base"></i>
           </button>
@@ -5829,11 +5829,11 @@ function App() {
         onClick={() => setMobileGreyMenuOpen(true)}
         aria-label="Menü megnyitása"
         title="Menü"
-        className="md:hidden relative h-8 px-2.5 rounded-[3px] border border-slate-300 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-xs inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
+        className="md:hidden relative h-8 px-2.5 rounded-sm border border-slate-300 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-xs inline-flex items-center justify-center gap-1.5 shrink-0"
       >
         <i className="fa-solid fa-bars text-xs"></i>
         {hasEarnedDiploma && (
-          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 border border-white"></span>
+          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-mo-green border border-white"></span>
         )}
       </button>
     );
@@ -5871,11 +5871,11 @@ function App() {
         role="dialog"
         aria-modal="true"
         onClick={() => setMobileGreyMenuOpen(false)}
-        className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-3 z-[52] animate-fade-in"
+        className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-3 z-[52]"
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="modal-panel bg-white border-t-4 border-mo-blue rounded w-full max-w-sm max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl"
+          className="modal-panel bg-white border-2 border-slate-600 border-t-4 border-t-mo-blue rounded-sm w-full max-w-sm max-h-[90dvh] flex flex-col overflow-hidden"
         >
           <div className="bg-mo-blue text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2 font-extrabold text-sm">
@@ -5886,27 +5886,27 @@ function App() {
               type="button"
               onClick={() => setMobileGreyMenuOpen(false)}
               aria-label="Menü bezárása"
-              className="w-7 h-7 rounded hover:bg-white/15 flex items-center justify-center text-white transition-colors"
+              className="w-7 h-7 rounded-sm hover:bg-white/15 flex items-center justify-center text-white"
             >
               <i className="fa-solid fa-xmark"></i>
             </button>
           </div>
 
           <div className="p-3.5 space-y-3 bg-mo-bg overflow-y-auto scrollbar-thin text-xs">
-            <div className="bg-white border border-slate-200 rounded p-2.5 space-y-2">
+            <div className="bg-white border border-slate-200 rounded-sm p-2.5 space-y-2">
               <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider px-0.5">
                 Gyűjtemény és Haladás
               </div>
               <button
                 type="button"
                 onClick={() => { setMobileGreyMenuOpen(false); setAchievementsModalOpen(true); }}
-                className="w-full bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2 transition-colors"
+                className="w-full bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-between gap-2"
               >
                 <span className="flex items-center gap-2">
                   <i className="fa-solid fa-trophy text-amber-600 w-4 text-center"></i>
                   <span>Hivatali Kitüntetések</span>
                 </span>
-                <span className="font-mono text-[11px] bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded font-extrabold">
+                <span className="font-mono text-[11px] bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-sm font-extrabold">
                   {unlockedAchievements.length}/{ACHIEVEMENTS.length}
                 </span>
               </button>
@@ -5914,13 +5914,13 @@ function App() {
               <button
                 type="button"
                 onClick={() => { setMobileGreyMenuOpen(false); setPassportModalOpen(true); }}
-                className="w-full bg-red-50 hover:bg-red-100 text-red-950 border border-red-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2 transition-colors"
+                className="w-full bg-red-50 hover:bg-red-100 text-red-950 border border-red-300 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-between gap-2"
               >
                 <span className="flex items-center gap-2">
                   <i className="fa-solid fa-passport text-red-700 w-4 text-center"></i>
                   <span>Állampolgári Útlevél</span>
                 </span>
-                <span className="font-mono text-[11px] bg-red-200/80 text-red-950 px-2 py-0.5 rounded font-extrabold">
+                <span className="font-mono text-[11px] bg-red-200/80 text-red-950 px-2 py-0.5 rounded-sm font-extrabold">
                   {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
                 </span>
               </button>
@@ -5928,21 +5928,21 @@ function App() {
               <button
                 type="button"
                 onClick={handleMobileDiploma}
-                className="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2 transition-colors"
+                className="w-full bg-mo-green-bg hover:bg-mo-green-bg text-mo-green-dark border border-mo-green-border font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-between gap-2"
               >
                 <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-scroll text-emerald-700 w-4 text-center"></i>
+                  <i className="fa-solid fa-scroll text-mo-green w-4 text-center"></i>
                   <span>Hivatalvezetői Oklevél</span>
                 </span>
-                <span className={`font-mono text-[10px] px-2 py-0.5 rounded font-extrabold ${
-                  hasEarnedDiploma ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+                <span className={`font-mono text-[10px] px-2 py-0.5 rounded-sm font-extrabold ${
+                  hasEarnedDiploma ? 'bg-mo-green text-white' : 'bg-slate-200 text-slate-600'
                 }`}>
                   {hasEarnedDiploma ? 'PNG/PDF' : 'Betanulás után'}
                 </span>
               </button>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded p-2.5 space-y-1.5">
+            <div className="bg-white border border-slate-200 rounded-sm p-2.5 space-y-1.5">
               <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider px-0.5">
                 Útmutatók és Mentés
               </div>
@@ -5950,13 +5950,13 @@ function App() {
                 <button
                   type="button"
                   onClick={() => { setMobileGreyMenuOpen(false); handleResumeCareerAutosave(); }}
-                  className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 font-extrabold text-emerald-900 text-left transition-colors"
+                  className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-sm border border-mo-green-border bg-mo-green-bg hover:bg-mo-green-bg font-extrabold text-mo-green-dark text-left"
                 >
                   <span className="flex items-center gap-2 min-w-0">
-                    <i className="fa-solid fa-play text-emerald-600 w-4 text-center shrink-0"></i>
+                    <i className="fa-solid fa-play text-mo-green w-4 text-center shrink-0"></i>
                     <span className="truncate">Karrier folytatása</span>
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0">
+                  <span className="font-mono text-[10px] px-2 py-0.5 rounded-sm bg-mo-green text-white shrink-0">
                     {careerAutosave.simState?.day || 1}. nap
                   </span>
                 </button>
@@ -5964,15 +5964,15 @@ function App() {
               <button
                 type="button"
                 onClick={() => { setMobileGreyMenuOpen(false); setSelectedNewsArticle(beginnerArticle); }}
-                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold text-slate-800 text-left transition-colors"
+                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 font-bold text-slate-800 text-left"
               >
-                <i className="fa-solid fa-compass text-emerald-600 w-4 text-center shrink-0"></i>
+                <i className="fa-solid fa-compass text-mo-green w-4 text-center shrink-0"></i>
                 <span>Kezdő útmutató — Első lépések</span>
               </button>
               <button
                 type="button"
                 onClick={() => { setMobileGreyMenuOpen(false); setSelectedNewsArticle(codexArticle); }}
-                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold text-slate-800 text-left transition-colors"
+                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 font-bold text-slate-800 text-left"
               >
                 <i className="fa-solid fa-book-atlas text-mo-blue w-4 text-center shrink-0"></i>
                 <span>Teljes Hivatalvezetői Kódex (12 fejezet)</span>
@@ -5981,36 +5981,36 @@ function App() {
                 <button
                   type="button"
                   onClick={() => { setMobileGreyMenuOpen(false); setSelectedNewsArticle(iconGuideArticle); }}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold text-slate-800 text-left transition-colors"
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 font-bold text-slate-800 text-left"
                 >
-                  <i className="fa-solid fa-icons text-mo-cyan w-4 text-center shrink-0"></i>
+                  <i className="fa-solid fa-icons text-mo-blue w-4 text-center shrink-0"></i>
                   <span>Ikon- és Jelmagyarázat</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => { setMobileGreyMenuOpen(false); triggerFileLoadDialog(); }}
-                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold text-slate-800 text-left transition-colors"
+                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 font-bold text-slate-800 text-left"
               >
                 <i className="fa-solid fa-folder-open text-mo-blue w-4 text-center shrink-0"></i>
                 <span>Mentett állás betöltése (.json)</span>
               </button>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded p-2.5 space-y-2">
+            <div className="bg-white border border-slate-200 rounded-sm p-2.5 space-y-2">
               <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider px-0.5">
                 Megjelenítés és Hang
               </div>
               <button
                 type="button"
                 onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
-                className="w-full flex items-center justify-between px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold transition-colors"
+                className="w-full flex items-center justify-between px-2.5 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 font-bold"
               >
                 <span className="flex items-center gap-2 text-slate-800">
-                  <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-600' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
+                  <i className={`fa-solid ${audioEnabled ? 'fa-music text-mo-green' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
                   <span>Háttérzene</span>
                 </span>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${audioEnabled ? 'bg-emerald-100 text-emerald-800 a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                <span className={`px-2 py-0.5 rounded-sm text-[10px] font-extrabold ${audioEnabled ? 'bg-mo-green-bg text-mo-green-dark a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
                   {audioEnabled ? 'BE' : 'KI'}
                 </span>
               </button>
@@ -6018,13 +6018,13 @@ function App() {
               <button
                 type="button"
                 onClick={toggleSfxEnabled}
-                className="w-full flex items-center justify-between px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold transition-colors"
+                className="w-full flex items-center justify-between px-2.5 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 font-bold"
               >
                 <span className="flex items-center gap-2 text-slate-800">
                   <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-off text-slate-500'} w-4 text-center`}></i>
                   <span>Hangeffektek (ding-dong, pecsét)</span>
                 </span>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${sfxEnabled ? 'bg-blue-100 text-mo-blue a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                <span className={`px-2 py-0.5 rounded-sm text-[10px] font-extrabold ${sfxEnabled ? 'bg-blue-100 text-mo-blue a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
                   {sfxEnabled ? 'BE' : 'KI'}
                 </span>
               </button>
@@ -6032,19 +6032,19 @@ function App() {
               <button
                 type="button"
                 onClick={() => setA11yMode(prev => !prev)}
-                className="w-full flex items-center justify-between px-2.5 py-2 rounded border border-slate-200 hover:bg-slate-50 font-bold transition-colors"
+                className="w-full flex items-center justify-between px-2.5 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 font-bold"
               >
                 <span className="flex items-center gap-2 text-slate-800">
                   <i className="fa-solid fa-wheelchair text-mo-blue w-4 text-center"></i>
                   <span>Akadálymentesített nézet</span>
                 </span>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${a11yMode ? 'bg-yellow-400 text-black a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                <span className={`px-2 py-0.5 rounded-sm text-[10px] font-extrabold ${a11yMode ? 'bg-yellow-400 text-black a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
                   {a11yMode ? 'AKTÍV' : 'KI'}
                 </span>
               </button>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded p-2.5 space-y-1.5">
+            <div className="bg-white border border-slate-200 rounded-sm p-2.5 space-y-1.5">
               <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider px-0.5">
                 Információk
               </div>
@@ -6052,7 +6052,7 @@ function App() {
                 <button
                   type="button"
                   onClick={() => { setMobileGreyMenuOpen(false); setPrivacyModalOpen(true); }}
-                  className="bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-[11px] py-2 px-2.5 rounded flex items-center justify-center gap-1.5 transition-colors"
+                  className="bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-[11px] py-2 px-2.5 rounded-sm flex items-center justify-center gap-1.5"
                 >
                   <i className="fa-solid fa-shield-halved text-mo-blue"></i>
                   <span>Adatkezelés</span>
@@ -6060,7 +6060,7 @@ function App() {
                 <button
                   type="button"
                   onClick={() => { setMobileGreyMenuOpen(false); openImpresszumModal(); }}
-                  className="bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-[11px] py-2 px-2.5 rounded flex items-center justify-center gap-1.5 transition-colors"
+                  className="bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-[11px] py-2 px-2.5 rounded-sm flex items-center justify-center gap-1.5"
                 >
                   <i className="fa-solid fa-circle-info text-mo-blue"></i>
                   <span>Impresszum</span>
@@ -6070,7 +6070,7 @@ function App() {
                 <button
                   type="button"
                   onClick={handleMobileHomeOrLogin}
-                  className="w-full mt-1 bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2 transition-colors"
+                  className="w-full mt-1 bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-2"
                 >
                   <i className="fa-solid fa-house"></i>
                   <span>Vissza a főoldalra</span>
@@ -6093,7 +6093,7 @@ function App() {
       return (
         <button
           onClick={() => setSzechenyiDismissed(false)}
-          className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 items-center gap-1 ${hideBadgeOnMobile ? 'hidden md:flex' : 'flex'}`}
+          className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-sm border border-mo-blue-dark items-center gap-1 ${hideBadgeOnMobile ? 'hidden md:flex' : 'flex'}`}
         >
           <span>SZÉCHENYI 3000</span>
           <i className="fa-solid fa-chevron-up text-[9px]"></i>
@@ -6104,7 +6104,7 @@ function App() {
       <div className={`szechenyi-corner ${hideBadgeOnMobile ? 'szechenyi-playing' : ''}`}>
         <button
           onClick={() => setSzechenyiDismissed(true)}
-          className="absolute top-3 right-3 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 border border-slate-300 rounded-full px-2 py-0.5 text-[10px] font-extrabold shadow-sm"
+          className="absolute top-3 right-3 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 border border-slate-300 rounded-sm px-2 py-0.5 text-[10px] font-bold"
           title="Széchenyi 3000 banner leküldése"
         >
           Leküldés ✕
@@ -6112,7 +6112,7 @@ function App() {
         <div className="text-right mt-4">
           <div className="flex items-center justify-end gap-1.5">
             <span className="text-base sm:text-xl font-extrabold tracking-tight text-slate-800">SZÉCHENYI</span>
-            <span className="bg-mo-cyan text-white text-xs sm:text-sm font-black px-1.5 py-0.5 rounded-full">3000</span>
+            <span className="bg-mo-blue text-white text-xs sm:text-sm font-mono font-bold px-1.5 py-0.5 rounded-sm">3000</span>
           </div>
           <div className="mt-2 flex items-center justify-end gap-2 text-[8px] sm:text-[9px] text-slate-600 font-bold leading-tight">
             <div className="text-right">
@@ -6133,8 +6133,8 @@ function App() {
     if (!englishModalOpen) return null;
     const isGerman = easterEggLang === 'DE';
     return (
-      <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[60] animate-fade-in">
-        <div className="modal-panel bg-white border-t-4 border-red-600 rounded w-full max-w-md max-h-[90dvh] overflow-y-auto shadow-2xl">
+      <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[60]">
+        <div className="modal-panel bg-white border-2 border-slate-600 border-t-4 border-t-mo-red rounded-sm w-full max-w-md max-h-[90dvh] overflow-y-auto">
           <div className="p-4 bg-red-600 text-white flex justify-between items-center">
             <div className="flex items-center gap-2 font-extrabold text-sm">
               <i className="fa-solid fa-language"></i>
@@ -6155,7 +6155,7 @@ function App() {
                 <>The English language module is <em>momentan under konstruksön</em>, because the only colleague who speaks ángol is currently on <strong>betegszabadság</strong> (or went to the posta for illetékbélyeg).</>
               )}
             </p>
-            <p className="text-xs bg-amber-50 border border-amber-300 p-2.5 rounded text-amber-900">
+            <p className="text-xs bg-amber-50 border border-amber-300 p-2.5 rounded-sm text-amber-900">
               {isGerman
                 ? 'Bitte kommen Sie vissza jövő kedden zwischen 08:15 und 08:20 mit einem magyar tolmács! Danke schön a megértést!'
                 : 'Please bring a Hungarian-speaking rokon, or try again next kedd between 08:15 and 08:20! Köszönjük the understanding!'}
@@ -6163,7 +6163,7 @@ function App() {
             <div className="pt-2 flex justify-end">
               <button
                 onClick={() => setEnglishModalOpen(false)}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-4 rounded"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-4 rounded-sm"
               >
                 {isGerman ? 'Rendben, maradok a Magyarnál' : 'Okay, maradok a Magyarnál'}
               </button>
@@ -6205,9 +6205,9 @@ function App() {
       if (typeof cb === 'function') cb();
     };
     return (
-      <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
-        <div className={`modal-panel bg-white border-t-4 ${isErr ? 'border-red-600' : isWarn ? 'border-amber-500' : isOk ? 'border-emerald-600' : 'border-mo-blue'} rounded w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl`}>
-          <div className={`p-3.5 sm:p-4 ${isErr ? 'bg-red-50 text-red-700 border-red-200' : isWarn ? 'bg-amber-50 text-amber-900 border-amber-200' : isOk ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-blue-50 text-mo-blue border-blue-200'} border-b flex items-center gap-2 font-extrabold text-sm shrink-0`}>
+      <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50">
+        <div className={`modal-panel bg-white border-2 border-slate-600 border-t-4 ${isErr ? 'border-t-mo-red' : isWarn ? 'border-t-mo-amber' : isOk ? 'border-t-mo-green' : 'border-t-mo-blue'} rounded-sm w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden`}>
+          <div className={`p-3.5 sm:p-4 ${isErr ? 'bg-red-50 text-red-700 border-red-200' : isWarn ? 'bg-amber-50 text-amber-900 border-amber-200' : isOk ? 'bg-mo-green-bg text-mo-green-dark border-mo-green-border' : 'bg-blue-50 text-mo-blue border-blue-200'} border-b flex items-center gap-2 font-extrabold text-sm shrink-0`}>
             <i className={`fa-solid ${(isErr || isWarn) ? 'fa-triangle-exclamation' : isOk ? 'fa-circle-check' : 'fa-circle-info'}`}></i>
             <span>{systemAlert.title}</span>
           </div>
@@ -6217,7 +6217,7 @@ function App() {
           <div className="p-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
             <button
               onClick={handleConfirm}
-              className={`${isErr ? 'bg-red-600 hover:bg-red-700' : isWarn ? 'bg-amber-600 hover:bg-amber-700' : 'bg-mo-blue hover:bg-mo-blue-dark'} text-white font-bold text-xs py-1.5 px-5 rounded`}
+              className={`${isErr ? 'bg-red-600 hover:bg-red-700' : isWarn ? 'bg-amber-600 hover:bg-amber-700' : 'bg-mo-blue hover:bg-mo-blue-dark'} text-white font-bold text-xs py-1.5 px-5 rounded-sm`}
             >
               {systemAlert.confirmLabel || 'Rendben'}
             </button>
@@ -6234,17 +6234,17 @@ function App() {
     const showLoginCta = selectedNewsArticle.ctaAction === 'login' && gameState === 'menu';
     const hasExtraActions = showCodexShortcut || showLoginCta;
     return (
-      <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[55] animate-fade-in">
-        <div className={`modal-panel bg-white border-t-4 border-mo-blue rounded w-full ${selectedNewsArticle.sections ? 'max-w-3xl' : 'max-w-2xl'} max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl`}>
-          <div className={`p-4 sm:p-5 bg-gradient-to-r ${selectedNewsArticle.color} text-white flex justify-between items-start gap-4 shrink-0`}>
+      <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[55]">
+        <div className={`modal-panel bg-white border-2 border-slate-600 border-t-4 border-t-mo-blue rounded-sm w-full ${selectedNewsArticle.sections ? 'max-w-3xl' : 'max-w-2xl'} max-h-[92dvh] flex flex-col overflow-hidden`}>
+          <div className={`p-4 sm:p-5 ${selectedNewsArticle.color} border-b border-mo-blue-dark text-white flex justify-between items-start gap-4 shrink-0`}>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider bg-black/25 px-2 py-0.5 rounded inline-flex items-center gap-1.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider bg-black/25 px-2 py-0.5 rounded-sm inline-flex items-center gap-1.5">
                 {selectedNewsArticle.icon && <i className={`fa-solid ${selectedNewsArticle.icon}`}></i>}
                 <span>{selectedNewsArticle.featuredBadge || selectedNewsArticle.category}</span>
               </span>
               <h3 className="text-base sm:text-lg font-extrabold mt-2 leading-snug">{selectedNewsArticle.title}</h3>
             </div>
-            <button onClick={() => setSelectedNewsArticle(null)} className="w-8 h-8 rounded hover:bg-white/15 flex items-center justify-center text-white shrink-0">
+            <button onClick={() => setSelectedNewsArticle(null)} className="w-8 h-8 rounded-sm hover:bg-white/15 flex items-center justify-center text-white shrink-0">
               <i className="fa-solid fa-xmark"></i>
             </button>
           </div>
@@ -6254,7 +6254,7 @@ function App() {
             </p>
 
             {selectedNewsArticle.sections && selectedNewsArticle.sections.length >= 6 && (
-              <div className="bg-blue-50/70 border border-blue-200 rounded-lg p-3">
+              <div className="bg-blue-50/70 border border-blue-200 rounded-sm p-3">
                 <div className="text-[10px] font-extrabold text-mo-blue uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <i className="fa-solid fa-list-ul"></i>
                   <span>Tartalomjegyzék ({selectedNewsArticle.sections.length} fejezet)</span>
@@ -6265,7 +6265,7 @@ function App() {
                       key={sIdx}
                       type="button"
                       onClick={() => document.getElementById(`codex-sec-${sIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                      className="inline-flex items-center gap-1.5 bg-white hover:bg-mo-blue hover:text-white text-slate-700 border border-slate-300 rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors shadow-sm"
+                      className="inline-flex items-center gap-1.5 bg-white hover:bg-mo-blue hover:text-white text-slate-700 border border-slate-300 rounded-sm px-2 py-1 text-[10px] font-bold"
                     >
                       {sec.icon && <i className={`fa-solid ${sec.icon} ${sec.iconColor || 'text-mo-blue'} text-[10px]`}></i>}
                       <span>{sec.heading}</span>
@@ -6281,12 +6281,12 @@ function App() {
                   <div
                     key={sIdx}
                     id={`codex-sec-${sIdx}`}
-                    className={`bg-slate-50 border border-slate-200 border-l-4 ${sec.borderClass || 'border-l-mo-blue'} rounded-lg p-3.5 sm:p-4 scroll-mt-3`}
+                    className={`bg-slate-50 border border-slate-200 border-l-4 ${sec.borderClass || 'border-l-mo-blue'} rounded-sm p-3.5 sm:p-4 scroll-mt-3`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         {sec.icon && (
-                          <div className="w-7 h-7 rounded-md bg-white border border-slate-200 shadow-sm flex items-center justify-center shrink-0">
+                          <div className="w-7 h-7 rounded-sm bg-white border border-slate-200 flex items-center justify-center shrink-0">
                             <i className={`fa-solid ${sec.icon} ${sec.iconColor || 'text-mo-blue'} text-xs`}></i>
                           </div>
                         )}
@@ -6295,7 +6295,7 @@ function App() {
                         </h4>
                       </div>
                       {sec.badge && (
-                        <span className="text-[9px] font-extrabold uppercase tracking-wider bg-white text-slate-700 border border-slate-300 px-2 py-0.5 rounded-full shrink-0">
+                        <span className="text-[9px] font-extrabold uppercase tracking-wider bg-white text-slate-700 border border-slate-300 px-2 py-0.5 rounded-sm shrink-0">
                           {sec.badge}
                         </span>
                       )}
@@ -6317,7 +6317,7 @@ function App() {
                       </ul>
                     )}
                     {sec.tip && (
-                      <div className="mt-2.5 bg-amber-50 border border-amber-200 rounded px-2.5 py-1.5 text-[11px] text-amber-950 flex items-start gap-2 leading-snug">
+                      <div className="mt-2.5 bg-amber-50 border border-amber-200 rounded-sm px-2.5 py-1.5 text-[11px] text-amber-950 flex items-start gap-2 leading-snug">
                         <i className="fa-solid fa-lightbulb text-amber-600 mt-0.5 shrink-0"></i>
                         <span><strong>Tipp:</strong> {sec.tip}</span>
                       </div>
@@ -6330,8 +6330,8 @@ function App() {
             {selectedNewsArticle.iconGuide && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {selectedNewsArticle.iconGuide.map((g, gIdx) => (
-                  <div key={gIdx} className="bg-slate-50 border border-slate-200 rounded p-3 flex items-start gap-3">
-                    <div className="w-9 h-9 rounded bg-white border border-slate-300 flex items-center justify-center shrink-0 shadow-sm">
+                  <div key={gIdx} className="bg-slate-50 border border-slate-200 rounded-sm p-3 flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-sm bg-white border border-slate-300 flex items-center justify-center shrink-0">
                       <i className={`fa-solid ${g.icon} ${g.color} text-base`}></i>
                     </div>
                     <div className="min-w-0">
@@ -6350,7 +6350,7 @@ function App() {
                     <button
                       type="button"
                       onClick={() => { setSelectedNewsArticle(null); openKauLogin(); }}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 px-4 rounded shadow-sm flex items-center gap-1.5 transition-colors"
+                      className="bg-mo-green hover:bg-mo-green-dark text-white font-extrabold text-xs py-2 px-4 rounded-sm flex items-center gap-1.5"
                     >
                       <i className="fa-solid fa-right-to-bracket"></i>
                       <span>{isKauAuthenticated ? 'JÁTÉKMÓDOK MEGNYITÁSA' : 'BEJELENTKEZÉS ÉS INDÍTÁS'}</span>
@@ -6360,7 +6360,7 @@ function App() {
                     <button
                       type="button"
                       onClick={() => setSelectedNewsArticle(codexItem)}
-                      className="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3.5 rounded flex items-center gap-1.5 transition-colors"
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3.5 rounded-sm flex items-center gap-1.5"
                     >
                       <i className="fa-solid fa-book-atlas text-mo-blue"></i>
                       <span>Teljes Kódex megnyitása</span>
@@ -6371,7 +6371,7 @@ function App() {
               <button
                 type="button"
                 onClick={() => setSelectedNewsArticle(null)}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-5 rounded transition-colors"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-5 rounded-sm"
               >
                 Bezárás
               </button>

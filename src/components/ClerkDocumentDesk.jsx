@@ -4,7 +4,7 @@ import { AltCoatOfArmsIcon } from './BrandIcons';
 const EuFlagBadge = ({ code = 'HU', compact = false }) => (
   <div
     className={`bg-[#003399] text-white flex flex-col items-center justify-center relative shrink-0 select-none ${
-      compact ? 'w-9 h-6 rounded-[2px]' : 'w-12 h-8 rounded-[3px]'
+      compact ? 'w-9 h-6 rounded-sm' : 'w-12 h-8 rounded-sm'
     }`}
   >
     <svg viewBox="0 0 36 24" className="w-full h-full">
@@ -39,7 +39,7 @@ const DocumentPortraitSvg = ({ seed = {}, sizeClass = 'w-16 h-20 sm:w-20 sm:h-24
   return (
     <svg
       viewBox="0 0 80 100"
-      className={`${sizeClass} rounded-[2px] border border-slate-400/70 bg-gradient-to-b from-slate-200 to-slate-300 shrink-0 select-none ${
+      className={`${sizeClass} rounded-sm border border-slate-400/70 bg-gradient-to-b from-slate-200 to-slate-300 shrink-0 select-none ${
         ghost ? 'opacity-70' : ''
       }`}
       aria-hidden="true"
@@ -98,7 +98,7 @@ const DocumentPortraitSvg = ({ seed = {}, sizeClass = 'w-16 h-20 sm:w-20 sm:h-24
 };
 
 const HungarianIdCard = ({ doc, large = false }) => (
-  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-xl border-2 border-sky-400/80 bg-gradient-to-br from-[#d9eef8] via-[#edf7ec] to-[#f9f4df] text-slate-900 shadow-sm select-none flex flex-col justify-between">
+  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-sm border-2 border-blue-300 bg-gradient-to-br from-[#d9eef8] via-[#edf7ec] to-[#f9f4df] text-slate-900 select-none flex flex-col justify-between">
     {/* Guilloché biztonsági hullámok */}
     <svg viewBox="0 0 400 250" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none opacity-35" aria-hidden="true">
       <path d="M-15,90 C85,35 190,155 310,75 C355,45 385,75 415,65" fill="none" stroke="#0ea5e9" strokeWidth="1.2" />
@@ -107,7 +107,7 @@ const HungarianIdCard = ({ doc, large = false }) => (
     </svg>
 
     {/* Felső nemzeti trikolór csík */}
-    <div className="relative z-10 flex items-start justify-between gap-2 px-2.5 pt-1.5 pb-1 bg-gradient-to-r from-[#cfe8f6] via-[#ebf6f3] to-[#f4f1de] border-b border-sky-300/70">
+    <div className="relative z-10 flex items-start justify-between gap-2 px-2.5 pt-1.5 pb-1 bg-gradient-to-r from-[#cfe8f6] via-[#ebf6f3] to-[#f4f1de] border-b border-blue-300">
       <div className="flex items-start gap-2 min-w-0 flex-1">
         <EuFlagBadge code="HU" compact={!large} />
         <div className="min-w-0 flex-1">
@@ -116,14 +116,14 @@ const HungarianIdCard = ({ doc, large = false }) => (
               MAGYARORSZÁG / HUNGARY
             </span>
             {/* Stilizált e-személyi aranyszínű érintkező chip */}
-            <svg viewBox="0 0 28 18" className="w-5 h-3 shrink-0 rounded-[2px] border border-amber-900/50 shadow-2xs" aria-hidden="true">
+            <svg viewBox="0 0 28 18" className="w-5 h-3 shrink-0 rounded-sm border border-amber-900/50" aria-hidden="true">
               <rect width="28" height="18" fill="#d97706" rx="2" />
               <line x1="9" y1="0" x2="9" y2="18" stroke="#fef3c7" strokeWidth="0.9" />
               <line x1="19" y1="0" x2="19" y2="18" stroke="#fef3c7" strokeWidth="0.9" />
               <circle cx="14" cy="9" r="4" fill="none" stroke="#fef3c7" strokeWidth="1" />
             </svg>
           </div>
-          <div className="h-[3px] w-full max-w-[210px] rounded-full my-0.5 bg-gradient-to-b from-red-600 via-white to-emerald-600 opacity-85"></div>
+          <div className="h-[3px] w-full max-w-[210px] rounded-full my-0.5 bg-gradient-to-b from-red-600 via-white to-mo-blue-dark opacity-85"></div>
           <div className={`${large ? 'text-[10px] sm:text-xs' : 'text-[8.5px] sm:text-[9.5px]'} font-black tracking-tight text-[#123c84] leading-tight`}>
             SZEMÉLYAZONOSÍTÓ IGAZOLVÁNY / IDENTITY CARD
           </div>
@@ -148,7 +148,7 @@ const HungarianIdCard = ({ doc, large = false }) => (
             {doc.docNumber}
           </span>
         </div>
-        <div className="mt-1 flex items-center gap-1 bg-white/70 border border-slate-300/80 rounded-full px-1.5 py-0.5 shadow-2xs">
+        <div className="mt-1 flex items-center gap-1 bg-white/70 border border-slate-300/80 rounded-full px-1.5 py-0.5">
           <svg viewBox="0 0 18 22" className="w-3.5 h-4 rounded-full bg-slate-200 border border-slate-400 shrink-0" aria-hidden="true">
             <circle cx="9" cy="8" r="3.6" fill="#64748b" />
             <path d="M3,20 C4,14 14,14 15,20 Z" fill="#64748b" />
@@ -217,7 +217,7 @@ const HungarianIdCard = ({ doc, large = false }) => (
 );
 
 const HungarianDriverLicenseCard = ({ doc, large = false }) => (
-  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-xl border-2 border-pink-300 bg-gradient-to-br from-[#fdf2f7] via-[#fbe4ef] to-[#f8d7e6] text-slate-900 shadow-sm select-none flex flex-col justify-between">
+  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-sm border-2 border-mo-red-border bg-gradient-to-br from-[#fdf2f7] via-[#fbe4ef] to-[#f8d7e6] text-slate-900 select-none flex flex-col justify-between">
     {/* Rózsaszín guilloché rozetta háttér */}
     <svg viewBox="0 0 400 250" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none opacity-30" aria-hidden="true">
       <circle cx="290" cy="145" r="72" fill="none" stroke="#db2777" strokeWidth="1" />
@@ -237,11 +237,11 @@ const HungarianDriverLicenseCard = ({ doc, large = false }) => (
           VEZETŐI ENGEDÉLY
         </div>
       </div>
-      <span className="text-[6px] font-mono uppercase tracking-wider text-pink-900/60 shrink-0 hidden sm:inline">
+      <span className="text-[6px] font-mono uppercase tracking-wider text-mo-red-dark/60 shrink-0 hidden sm:inline">
         SZIMULÁTOR
       </span>
     </div>
-    <div className="relative z-10 bg-pink-300/45 border-y border-pink-400/40 px-2 py-0.5 text-[6px] font-bold tracking-widest text-pink-900/75 uppercase truncate text-center">
+    <div className="relative z-10 bg-mo-red-bg border-y border-mo-red-border/60 px-2 py-0.5 text-[6px] font-bold tracking-widest text-mo-red-dark/80 uppercase truncate text-center">
       EURÓPAI UNIÓ VEZETŐI ENGEDÉLY • EURÓPAI UNIÓ VEZETŐI ENGEDÉLY
     </div>
 
@@ -254,11 +254,11 @@ const HungarianDriverLicenseCard = ({ doc, large = false }) => (
             seed={doc.portraitSeed}
             sizeClass={large ? 'w-20 h-24 sm:w-24 sm:h-28' : 'w-14 h-[72px] sm:w-16 sm:h-20'}
           />
-          <span className="absolute -bottom-1 -right-1 px-1 py-0.5 rounded bg-cyan-200/80 border border-cyan-500/80 text-[8px] font-black text-cyan-950 leading-none shadow-xs">
+          <span className="absolute -bottom-1 -right-1 px-1 py-0.5 rounded-sm bg-blue-100 border border-blue-300 text-[8px] font-black text-mo-blue-dark leading-none">
             H
           </span>
         </div>
-        <div className={`${large ? 'w-14 h-7 text-xs' : 'w-11 h-5 text-[10px]'} rounded-full bg-gradient-to-br from-amber-600 via-yellow-500 to-amber-800 text-pink-100 font-black flex items-center justify-center border border-amber-900/40 shadow-inner tracking-wider`}>
+        <div className={`${large ? 'w-14 h-7 text-xs' : 'w-11 h-5 text-[10px]'} rounded-full bg-gradient-to-br from-amber-600 via-yellow-500 to-amber-800 text-amber-100 font-black flex items-center justify-center border border-amber-900/40 tracking-wider`}>
           H
         </div>
       </div>
@@ -311,7 +311,7 @@ const HungarianDriverLicenseCard = ({ doc, large = false }) => (
               </span>
             ))}
           </div>
-          <span className="px-2 py-0.5 rounded-full bg-white/95 border border-pink-300 shadow-[0_0_6px_rgba(255,255,255,0.9)] text-[8px] font-black text-slate-800">
+          <span className="px-2 py-0.5 rounded-full bg-white/95 border border-mo-red-border text-[8px] font-black text-slate-800">
             HUN
           </span>
         </div>
@@ -321,7 +321,7 @@ const HungarianDriverLicenseCard = ({ doc, large = false }) => (
 );
 
 const HungarianPassportCard = ({ doc, large = false }) => (
-  <div className="w-full sm:aspect-[125/88] relative overflow-hidden rounded-xl border-2 border-teal-500/60 bg-gradient-to-br from-[#e0eff0] via-[#efeae4] to-[#dcebe8] text-slate-900 shadow-sm select-none flex flex-col justify-between">
+  <div className="w-full sm:aspect-[125/88] relative overflow-hidden rounded-sm border-2 border-mo-green bg-gradient-to-br from-[#e0eff0] via-[#efeae4] to-[#dcebe8] text-slate-900 select-none flex flex-col justify-between">
     {/* Pasztell biztonsági guilloché hullámok */}
     <svg viewBox="0 0 400 280" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none opacity-35" aria-hidden="true">
       <path d="M-20,65 Q120,15 240,90 T420,55" fill="none" stroke="#0d9488" strokeWidth="1.2" />
@@ -340,7 +340,7 @@ const HungarianPassportCard = ({ doc, large = false }) => (
     </div>
 
     {/* Felső fejléc */}
-    <div className="relative z-10 px-2.5 pt-1.5 pb-1 border-b border-teal-600/30 text-center">
+    <div className="relative z-10 px-2.5 pt-1.5 pb-1 border-b border-mo-green text-center">
       <div className={`${large ? 'text-xs sm:text-sm' : 'text-[10px]'} font-serif font-black tracking-[0.28em] text-slate-700 uppercase`}>
         MAGYARORSZÁG
       </div>
@@ -359,7 +359,7 @@ const HungarianPassportCard = ({ doc, large = false }) => (
             sizeClass={large ? 'w-20 h-24 sm:w-22 sm:h-28' : 'w-14 h-[70px] sm:w-16 sm:h-20'}
           />
           <div
-            className="absolute top-0 bottom-0 right-0 w-3 bg-cyan-400/20 border-l border-cyan-600/40 flex flex-col items-center justify-center text-[7px] font-black text-teal-900/75 pointer-events-none"
+            className="absolute top-0 bottom-0 right-0 w-3 bg-blue-50/70 border-l border-blue-300 flex flex-col items-center justify-center text-[7px] font-black text-mo-green-dark/75 pointer-events-none"
             aria-hidden="true"
           >
             <span>H</span>
@@ -369,7 +369,7 @@ const HungarianPassportCard = ({ doc, large = false }) => (
 
       {/* Jobb adatok */}
       <div className="min-w-0 flex-1 space-y-0.5">
-        <div className="flex items-start justify-between gap-2 border-b border-teal-700/20 pb-0.5">
+        <div className="flex items-start justify-between gap-2 border-b border-mo-green pb-0.5">
           <div className="flex gap-3">
             <div>
               <div className="text-[7px] text-slate-500">Típus / Type</div>
@@ -444,7 +444,7 @@ const HungarianPassportCard = ({ doc, large = false }) => (
 );
 
 const HungarianAddressCard = ({ card, large = false }) => (
-  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-xl border-2 border-emerald-500/70 bg-gradient-to-br from-[#e7f5ee] via-[#f1faf6] to-[#e4f0f5] text-slate-900 shadow-sm select-none flex flex-col justify-between">
+  <div className="w-full sm:aspect-[856/540] relative overflow-hidden rounded-sm border-2 border-mo-green bg-gradient-to-br from-[#e7f5ee] via-[#f1faf6] to-[#e4f0f5] text-slate-900 select-none flex flex-col justify-between">
     {/* Guilloché biztonsági háttérminta */}
     <svg viewBox="0 0 400 250" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none opacity-25" aria-hidden="true">
       <path d="M0,180 C90,110 180,230 280,145 C340,95 375,130 400,115" fill="none" stroke="#10b981" strokeWidth="1.2" />
@@ -452,40 +452,40 @@ const HungarianAddressCard = ({ card, large = false }) => (
       <circle cx="330" cy="185" r="46" fill="none" stroke="#059669" strokeWidth="0.9" strokeDasharray="3 3" />
     </svg>
 
-    <div className="relative z-10 px-2.5 pt-2 pb-1.5 bg-gradient-to-r from-emerald-700 to-teal-700 text-white flex items-center justify-between gap-2">
+    <div className="relative z-10 px-2.5 pt-2 pb-1.5 bg-gradient-to-r from-mo-navy to-mo-blue-dark text-white flex items-center justify-between gap-2">
       <div className="flex items-center gap-2 min-w-0">
         <AltCoatOfArmsIcon className="w-4 h-6 inline-block shrink-0" />
         <div className="min-w-0">
           <div className={`${large ? 'text-xs' : 'text-[9.5px] sm:text-[10px]'} font-extrabold tracking-wide leading-tight truncate`}>
             MAGYARORSZÁG • LAKCÍMKÁRTYA
           </div>
-          <div className="text-[7.5px] text-emerald-100 truncate">
+          <div className="text-[7.5px] text-green-300 truncate">
             LAKCÍMET IGAZOLÓ HATÓSÁGI IGAZOLVÁNY
           </div>
         </div>
       </div>
-      <span className="font-mono text-[8.5px] bg-white/15 px-1.5 py-0.5 rounded shrink-0">
+      <span className="font-mono text-[8.5px] bg-white/15 px-1.5 py-0.5 rounded-sm shrink-0">
         {card.docNo}
       </span>
     </div>
 
     <div className={`relative z-10 ${large ? 'p-3.5 sm:p-4 space-y-2' : 'p-2.5 space-y-1'} text-xs flex-1 flex flex-col justify-between`}>
       <div>
-        <div className="text-[7.5px] uppercase font-bold text-emerald-800 leading-none">Név</div>
+        <div className="text-[7.5px] uppercase font-bold text-mo-green-dark leading-none">Név</div>
         <div className={`${large ? 'text-sm' : 'text-[11px] sm:text-xs'} font-black text-slate-900 uppercase leading-tight truncate`}>
           {card.holderName}
         </div>
       </div>
       <div>
-        <div className="text-[7.5px] uppercase font-bold text-emerald-800 leading-none">Bejelentett lakóhely</div>
+        <div className="text-[7.5px] uppercase font-bold text-mo-green-dark leading-none">Bejelentett lakóhely</div>
         <div className={`${large ? 'text-xs' : 'text-[10px] sm:text-[10.5px]'} font-bold text-slate-800 leading-snug`}>
           {card.address}
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-x-2 gap-y-1 pt-1 border-t border-emerald-200/80 text-[9.5px]">
+      <div className="grid grid-cols-2 gap-x-2 gap-y-1 pt-1 border-t border-mo-green-border text-[9.5px]">
         <div>
           <div className="text-[7px] uppercase font-bold text-slate-500 leading-none">Személyi azonosító</div>
-          <div className="font-mono font-extrabold text-emerald-950">{card.personalId || '—'}</div>
+          <div className="font-mono font-extrabold text-mo-green-dark">{card.personalId || '—'}</div>
         </div>
         <div>
           <div className="text-[7px] uppercase font-bold text-slate-500 leading-none">Bejelentés dátuma</div>
@@ -496,7 +496,7 @@ const HungarianAddressCard = ({ card, large = false }) => (
             <span className="text-[7px] uppercase font-bold text-slate-500 mr-1">Állapot:</span>
             <span className="font-bold text-slate-800">{card.statusText}</span>
           </div>
-          <span className="text-[6.5px] font-mono text-emerald-800/70 tracking-wider uppercase shrink-0">
+          <span className="text-[6.5px] font-mono text-mo-green-dark/70 tracking-wider uppercase shrink-0">
             SZIMULÁTOR JÁTÉKOKMÁNY
           </span>
         </div>
@@ -506,11 +506,11 @@ const HungarianAddressCard = ({ card, large = false }) => (
 );
 
 const CasePaperCard = ({ paper, large = false }) => (
-  <div className="relative overflow-hidden rounded-xl border-2 border-slate-300 bg-white text-slate-900 shadow-sm flex flex-col justify-between pl-3.5">
+  <div className="relative overflow-hidden rounded-sm border-2 border-slate-300 bg-white text-slate-900 flex flex-col justify-between pl-3.5">
     {/* Bal oldali iktatólyukasztás-sáv */}
     <div className="absolute left-0 top-0 bottom-0 w-3.5 bg-slate-50 border-r border-slate-200 flex flex-col justify-evenly items-center pointer-events-none" aria-hidden="true">
-      <span className="w-2 h-2 rounded-full bg-slate-200 border border-slate-300 shadow-inner"></span>
-      <span className="w-2 h-2 rounded-full bg-slate-200 border border-slate-300 shadow-inner"></span>
+      <span className="w-2 h-2 rounded-full bg-slate-200 border border-slate-300"></span>
+      <span className="w-2 h-2 rounded-full bg-slate-200 border border-slate-300"></span>
     </div>
 
     <div className="px-3 pt-2.5 pb-1.5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-2">
@@ -523,7 +523,7 @@ const CasePaperCard = ({ paper, large = false }) => (
         </div>
       </div>
       <div className="shrink-0 flex flex-col items-end gap-0.5">
-        <span className="font-mono text-[9.5px] font-black bg-blue-100 text-mo-blue border border-blue-300 px-1.5 py-0.5 rounded shadow-2xs">
+        <span className="font-mono text-[9.5px] font-black bg-blue-100 text-mo-blue border border-blue-300 px-1.5 py-0.5 rounded-sm">
           {paper.formCode}
         </span>
         <svg viewBox="0 0 60 12" className="w-12 h-2.5 opacity-75" aria-hidden="true">
@@ -547,7 +547,7 @@ const CasePaperCard = ({ paper, large = false }) => (
 
     <div className="px-3 py-1.5 bg-slate-50/90 border-t border-slate-200 flex items-center justify-between gap-2 text-[9.5px]">
       <span className="text-slate-500 font-bold shrink-0">{paper.stampRow?.label}:</span>
-      <span className="font-bold text-slate-900 text-right truncate border border-dashed border-slate-300 bg-white px-1.5 py-0.5 rounded">
+      <span className="font-bold text-slate-900 text-right truncate border border-dashed border-slate-300 bg-white px-1.5 py-0.5 rounded-sm">
         {paper.stampRow?.value}
       </span>
     </div>
@@ -595,11 +595,11 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
           {!task.addressCard && (
-            <span className="text-[10px] font-semibold bg-blue-50 border border-blue-200 text-mo-blue px-2 py-0.5 rounded">
+            <span className="text-[10px] font-semibold bg-blue-50 border border-blue-200 text-mo-blue px-2 py-0.5 rounded-sm">
               Ehhez az ügyhöz nem kell lakcímkártya
             </span>
           )}
-          <span className="text-[10px] font-mono bg-slate-100 border border-slate-300 px-2 py-0.5 rounded text-slate-700">
+          <span className="text-[10px] font-mono bg-slate-100 border border-slate-300 px-2 py-0.5 rounded-sm text-slate-700">
             Hivatali dátum: {refDateLabel}
           </span>
         </div>
@@ -609,11 +609,11 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
         <button
           type="button"
           onClick={() => setInspectedDoc('id')}
-          className="w-full max-w-[355px] shrink-0 text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-blue rounded-xl"
+          className="w-full max-w-[355px] shrink-0 text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-blue rounded-sm"
           title="Kattintson az igazolvány nagyításához"
         >
           {renderIdentityCard(false)}
-          <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-sm opacity-85 group-hover:opacity-100">
             <i className="fa-solid fa-magnifying-glass-plus mr-0.5"></i> Nagyítás
           </span>
         </button>
@@ -622,13 +622,13 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
           <button
             type="button"
             onClick={() => setInspectedDoc('address')}
-            className="w-full max-w-[340px] shrink-0 text-left group relative focus:outline-none focus:ring-2 focus:ring-emerald-600 rounded-xl flex"
+            className="w-full max-w-[340px] shrink-0 text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-green rounded-sm flex"
             title="Kattintson a lakcímkártya nagyításához"
           >
             <div className="w-full flex flex-col">
               <HungarianAddressCard card={task.addressCard} large={false} />
             </div>
-            <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
+            <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-sm opacity-85 group-hover:opacity-100">
               <i className="fa-solid fa-magnifying-glass-plus mr-0.5"></i> Nagyítás
             </span>
           </button>
@@ -637,13 +637,13 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
         <button
           type="button"
           onClick={() => setInspectedDoc('paper')}
-          className="w-full sm:max-w-[380px] lg:flex-1 lg:min-w-[270px] lg:max-w-[420px] text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-blue rounded-xl flex"
+          className="w-full sm:max-w-[380px] lg:flex-1 lg:min-w-[270px] lg:max-w-[420px] text-left group relative focus:outline-none focus:ring-2 focus:ring-mo-blue rounded-sm flex"
           title="Kattintson az ügyirat nagyításához"
         >
           <div className="w-full flex flex-col">
             <CasePaperCard paper={task.casePaper} large={false} />
           </div>
-          <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-85 group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-1.5 right-2 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-sm opacity-85 group-hover:opacity-100">
             <i className="fa-solid fa-magnifying-glass-plus mr-0.5"></i> Nagyítás
           </span>
         </button>
@@ -656,11 +656,11 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
           aria-modal="true"
           data-clerk-doc-modal="true"
           onClick={() => setInspectedDoc(null)}
-          className="fixed inset-0 bg-slate-950/75 z-[68] flex items-center justify-center p-2.5 sm:p-6 animate-fade-in"
+          className="fixed inset-0 bg-slate-950/75 z-[68] flex items-center justify-center p-2.5 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-panel w-full max-w-lg max-h-[92dvh] flex flex-col bg-white rounded-2xl border-2 border-mo-blue shadow-2xl overflow-hidden"
+            className="modal-panel w-full max-w-lg max-h-[92dvh] flex flex-col bg-white rounded-sm border-2 border-mo-blue overflow-hidden"
           >
             <div className="bg-mo-blue text-white px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 text-xs shrink-0">
               <span className="font-extrabold uppercase tracking-wide flex items-center gap-1.5 min-w-0 truncate">
@@ -686,7 +686,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
               <button
                 type="button"
                 onClick={() => setInspectedDoc(null)}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs px-4 py-2 sm:py-1.5 rounded"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs px-4 py-2 sm:py-1.5 rounded-sm"
               >
                 Bezárás (Esc)
               </button>

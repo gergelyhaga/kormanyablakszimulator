@@ -166,15 +166,15 @@ export const CITIZEN_WALKIN_PRESETS = [
 
 export const CITIZEN_STAMP_META = [
   { key: 'cat_1', shortCode: 'OKM', title: 'Okmányirodai Pecsét', icon: 'fa-id-card', color: 'blue' },
-  { key: 'cat_2', shortCode: 'LAK', title: 'Ingatlan & Lakcím', icon: 'fa-house-chimney', color: 'emerald' },
+  { key: 'cat_2', shortCode: 'LAK', title: 'Ingatlan & Lakcím', icon: 'fa-house-chimney', color: 'green' },
   { key: 'cat_3', shortCode: 'GEP', title: 'Közlekedésigazgatás', icon: 'fa-car', color: 'blue' },
-  { key: 'cat_4', shortCode: 'CSA', title: 'Családtámogatási', icon: 'fa-children', color: 'emerald' },
+  { key: 'cat_4', shortCode: 'CSA', title: 'Családtámogatási', icon: 'fa-children', color: 'green' },
   { key: 'cat_5', shortCode: 'VAL', title: 'Cég- és Adóügyi', icon: 'fa-briefcase', color: 'blue' },
-  { key: 'cat_6', shortCode: 'OKT', title: 'Oktatási & Diák', icon: 'fa-graduation-cap', color: 'emerald' },
+  { key: 'cat_6', shortCode: 'OKT', title: 'Oktatási & Diák', icon: 'fa-graduation-cap', color: 'green' },
   { key: 'cat_7', shortCode: 'KOZ', title: 'E-Ügyintézési', icon: 'fa-landmark', color: 'blue' },
-  { key: 'chain_car_import', shortCode: 'LÁNC-1', title: 'Gépjármű Honosító', icon: 'fa-car-side', color: 'indigo' },
-  { key: 'chain_business_launch', shortCode: 'LÁNC-2', title: 'Vállalkozás Alapító', icon: 'fa-briefcase', color: 'indigo' },
-  { key: 'chain_family_home', shortCode: 'LÁNC-3', title: 'Családi Ügyintéző', icon: 'fa-house-user', color: 'indigo' }
+  { key: 'chain_car_import', shortCode: 'LÁNC-1', title: 'Gépjármű Honosító', icon: 'fa-car-side', color: 'navy' },
+  { key: 'chain_business_launch', shortCode: 'LÁNC-2', title: 'Vállalkozás Alapító', icon: 'fa-briefcase', color: 'navy' },
+  { key: 'chain_family_home', shortCode: 'LÁNC-3', title: 'Családi Ügyintéző', icon: 'fa-house-user', color: 'navy' }
 ];
 
 export const TOTAL_CITIZEN_STAMPS = CITIZEN_STAMP_META.length;

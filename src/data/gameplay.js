@@ -1,8 +1,8 @@
 import bgmAudioUrl from '../../assets/audio/audio_1808fbf07a.mp3';
 
 export const TRAFFIC_WAVES = {
-  LULL: { key: 'LULL', name: 'Ebédidő / Átmeneti szünet', shortName: 'Ebédidő / Szünet', mult: 0.2, badge: 'bg-sky-50 text-sky-800 border-sky-300', icon: 'fa-mug-saucer' },
-  CALM: { key: 'CALM', name: 'Csendes ügymenet', shortName: 'Csendes forgalom', mult: 0.45, badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', icon: 'fa-feather' },
+  LULL: { key: 'LULL', name: 'Ebédidő / Átmeneti szünet', shortName: 'Ebédidő / Szünet', mult: 0.2, badge: 'bg-blue-50 text-mo-blue-dark border-blue-300', icon: 'fa-mug-saucer' },
+  CALM: { key: 'CALM', name: 'Csendes ügymenet', shortName: 'Csendes forgalom', mult: 0.45, badge: 'bg-mo-green-bg text-mo-green-dark border-mo-green-border', icon: 'fa-feather' },
   STEADY: { key: 'STEADY', name: 'Átlagos ügyfélforgalom', shortName: 'Átlagos forgalom', mult: 1.0, badge: 'bg-blue-50 text-mo-blue border-blue-300', icon: 'fa-users' },
   RUSH: { key: 'RUSH', name: 'Torlódási hullám!', shortName: 'Torlódási hullám!', mult: 1.85, badge: 'bg-amber-50 text-amber-900 border-amber-400', icon: 'fa-people-group' },
   BUS_ARRIVED: { key: 'BUS_ARRIVED', name: 'Beérkezett a távolsági busz!', shortName: 'Távolsági busz!', mult: 2.25, badge: 'bg-red-50 text-red-800 border-red-400', icon: 'fa-bus' }
@@ -28,7 +28,7 @@ export const DAILY_EVENTS = [
     title: 'Központi Ellenőrzés (ÁSZ / Kormányhivatal)',
     desc: 'Helyszíni vizsgálat! Ha a nap végén 85%+ az elégedettség: +25 000 Ft jutalom; 60% alatt 18 000 Ft bírság.',
     icon: 'fa-magnifying-glass-chart',
-    badge: 'bg-purple-50 text-purple-950 border-purple-300'
+    badge: 'bg-slate-100 text-mo-blue-dark border-mo-blue'
   },
   {
     id: 'NIGHT_PATCH',
@@ -49,28 +49,28 @@ export const DAILY_EVENTS = [
     title: 'Nyomtatvány- és tonerhiány',
     desc: 'Összekeveredtek a formanyomtatványok: gyakoribb a hiányzó melléklet (+10%), de a helyszíni segítség ma +2 500 Ft-ot fizet (+1 000 Ft bónusz)!',
     icon: 'fa-print',
-    badge: 'bg-teal-50 text-teal-950 border-teal-400'
+    badge: 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'
   },
   {
     id: 'LOCAL_TV_CREW',
     title: 'Helyi tévé forgat a váróban!',
     desc: 'A városi televízió híradója élőben forgat a váróteremben! Tiszta, gyors napnál (≤1 távozó, 0 leállt ablak, 80%+ elégedettség): +10% hírnév és +20 000 Ft prémium; káosznál (≥4 távozó vagy <60%): botrány (-10% hírnév)!',
     icon: 'fa-video',
-    badge: 'bg-rose-50 text-rose-950 border-rose-400'
+    badge: 'bg-mo-red-bg text-mo-red-dark border-mo-red-border'
   },
   {
     id: 'SENIOR_DISCOUNT_DAY',
     title: 'Nyugdíjas Ügyintézési Nap',
     desc: 'Ma lényegesen több kedves idős ügyfél érkezik: kicsit lassabb a pult-tempó, de a Nyugodt természetű ügyintézők sorra gyűjtik a +3% elégedettségi dicséreteket!',
     icon: 'fa-person-cane',
-    badge: 'bg-teal-50 text-teal-950 border-teal-400'
+    badge: 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'
   },
   {
     id: 'INSPECTION_MYSTERY_SHOPPER',
     title: 'Minikihívás: Próbavásárlói Tesztnap',
     desc: 'Napi minikihívás! Szolgáljon ki legalább 18 ügyfelet legfeljebb 1 távozóval a műszakban: jutalom +18 000 Ft gyorsasági prémium és +4% hírnév!',
     icon: 'fa-user-secret',
-    badge: 'bg-indigo-50 text-indigo-950 border-indigo-400'
+    badge: 'bg-blue-50 text-mo-blue-dark border-mo-blue'
   }
 ];
 
@@ -82,7 +82,7 @@ export const WAITING_ROOM_UPGRADES = [
     cost: 28000,
     unlockDay: 1,
     icon: 'fa-glass-water',
-    badgeClass: 'bg-sky-50 text-sky-900 border-sky-300',
+    badgeClass: 'bg-blue-50 text-mo-blue-dark border-blue-300',
     desc: '+12% ügyféltürelem, és Hőhullám napján teljesen kivédi a forróság miatti extra türelemvesztést!'
   },
   {
@@ -92,7 +92,7 @@ export const WAITING_ROOM_UPGRADES = [
     cost: 38000,
     unlockDay: 1,
     icon: 'fa-chair',
-    badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+    badgeClass: 'bg-mo-green-bg text-mo-green-dark border-mo-green-border',
     desc: 'Ergonomikus várótermi székek: +15% türelem minden várakozó állampolgárnak.'
   },
   {
@@ -112,7 +112,7 @@ export const WAITING_ROOM_UPGRADES = [
     cost: 78000,
     unlockDay: 2,
     icon: 'fa-tablet-screen-button',
-    badgeClass: 'bg-indigo-50 text-indigo-950 border-indigo-300',
+    badgeClass: 'bg-blue-50 text-mo-blue-dark border-blue-300',
     desc: 'A rövid alapügyek ~35%-át az ügyfelek sorban állás nélkül maguk elintézik (70% illeték, 0 ablak-terhelés)!'
   },
   {
@@ -122,7 +122,7 @@ export const WAITING_ROOM_UPGRADES = [
     cost: 92000,
     unlockDay: 3,
     icon: 'fa-circle-info',
-    badgeClass: 'bg-teal-50 text-teal-950 border-teal-300',
+    badgeClass: 'bg-mo-green-bg text-mo-green-dark border-mo-green-border',
     desc: 'Még sorba állás előtt kiszűri a hiányos papírral érkezők ~90%-át, és megállítja a „Csak kérdezni jöttem!” látogatókat is!'
   }
 ];
@@ -133,7 +133,7 @@ export const CUSTOMER_ARCHETYPES = {
     label: 'Idős ügyfél',
     shortLabel: 'Idős',
     icon: 'fa-person-cane',
-    badge: 'bg-teal-100 text-teal-900 border-teal-300',
+    badge: 'bg-mo-green-bg text-mo-green-dark border-mo-green-border',
     desc: 'Lassabb ügyintézés (+35% idő), de Nyugodt természetű ügyintézőnél +3% extra hírnevet és dicséretet hagy maga után!'
   },
   complaint_lover: {
@@ -141,7 +141,7 @@ export const CUSTOMER_ARCHETYPES = {
     label: 'Panaszkönyv-imádó',
     shortLabel: 'Panaszkönyv',
     icon: 'fa-book-open',
-    badge: 'bg-rose-100 text-rose-900 border-rose-300',
+    badge: 'bg-mo-red-bg text-mo-red-dark border-mo-red-border',
     desc: 'Türelmetlenebb, és ha túl sokat vár vagy távozik, dupla hírnévvesztést okoz!'
   }
 };
@@ -167,7 +167,7 @@ export const CLERK_TRAITS = {
     name: 'Gyorsgépelő',
     shortDesc: '+10% ügyintézési sebesség minden ügynél.',
     icon: 'fa-keyboard',
-    badge: 'bg-sky-100 text-sky-900 border-sky-300'
+    badge: 'bg-blue-100 text-mo-blue-dark border-blue-300'
   },
   COFFEE_ADDICT: {
     id: 'COFFEE_ADDICT',
@@ -181,14 +181,14 @@ export const CLERK_TRAITS = {
     name: 'Nyugodt természet',
     shortDesc: 'Lassítja a várótermi türelemvesztést, lecsendesíti a hőbörgőket és extra dicséretet kap az idős ügyfelektől.',
     icon: 'fa-dove',
-    badge: 'bg-emerald-100 text-emerald-900 border-emerald-300'
+    badge: 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'
   },
   BUREAUCRAT: {
     id: 'BUREAUCRAT',
     name: 'Bürokrata',
     shortDesc: '+500 Ft extra illeték ügynként, de +10% esély hiányzó mellékletre.',
     icon: 'fa-stamp',
-    badge: 'bg-indigo-100 text-indigo-900 border-indigo-300'
+    badge: 'bg-slate-100 text-mo-blue-dark border-slate-400'
   }
 };
 

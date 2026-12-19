@@ -174,18 +174,18 @@ export const MobileLongPressTooltip = memo(() => {
         width: `${tip.cardWidth}px`,
         transform: tip.placement === 'above' ? 'translateY(-100%)' : 'none'
       }}
-      className="fixed z-[95] bg-slate-900 text-white border-2 border-mo-cyan rounded-xl shadow-2xl px-3 py-2.5 text-left animate-fade-in"
+      className="fixed z-[95] bg-slate-900 text-white border-2 border-blue-300 rounded-sm px-3 py-2.5 text-left"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-300 leading-tight">
-          <i className="fa-solid fa-circle-info text-mo-cyan shrink-0"></i>
+          <i className="fa-solid fa-circle-info text-blue-200 shrink-0"></i>
           <span>{tip.title}</span>
         </div>
         <button
           type="button"
           onClick={() => setTip(null)}
           aria-label="Magyarázat bezárása"
-          className="w-5 h-5 rounded bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-[10px] shrink-0"
+          className="w-5 h-5 rounded-sm bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-[10px] shrink-0"
         >
           ✕
         </button>

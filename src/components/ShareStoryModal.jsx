@@ -49,15 +49,15 @@ export const ShareStoryModal = memo(({ data, onClose, onDownloadPng, onNotify })
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="story-modal-title" className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-2.5 sm:p-4 z-[75] animate-fade-in">
-      <div className="modal-panel bg-slate-900 border-2 border-amber-400/70 rounded-2xl w-full max-w-md max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl text-white">
-        <div className="px-4 py-3 bg-gradient-to-r from-mo-blue via-sky-800 to-indigo-900 border-b border-white/15 flex items-center justify-between gap-2 shrink-0">
+    <div role="dialog" aria-modal="true" aria-labelledby="story-modal-title" className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-2.5 sm:p-4 z-[75]">
+      <div className="modal-panel bg-slate-900 border-2 border-amber-400/70 rounded-sm w-full max-w-md max-h-[94dvh] flex flex-col overflow-hidden text-white">
+        <div className="px-4 py-3 bg-mo-blue border-b border-mo-blue-dark border-b border-white/15 flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
             <h3 id="story-modal-title" className="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white truncate flex items-center gap-1.5">
               <i className="fa-solid fa-camera-retro text-amber-300"></i>
               <span className="truncate">{headerTitle}</span>
             </h3>
-            <p className="text-[10px] sm:text-[11px] text-sky-200 truncate">
+            <p className="text-[10px] sm:text-[11px] text-blue-200 truncate">
               Full HD 1080×1920 PNG • kormanyablakszimulator.hu
             </p>
           </div>
@@ -76,7 +76,7 @@ export const ShareStoryModal = memo(({ data, onClose, onDownloadPng, onNotify })
             <img
               src={previewUrl}
               alt="9:16 Full HD megosztási kép előnézet"
-              className="h-[52dvh] sm:h-[58dvh] max-h-[540px] w-auto max-w-full rounded-xl shadow-2xl border border-white/20 object-contain"
+              className="h-[52dvh] sm:h-[58dvh] max-h-[540px] w-auto max-w-full rounded-sm border border-white/20 object-contain"
             />
           )}
         </div>
@@ -86,7 +86,7 @@ export const ShareStoryModal = memo(({ data, onClose, onDownloadPng, onNotify })
             <button
               type="button"
               onClick={() => onDownloadPng?.(data)}
-              className="w-full bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-500 hover:to-yellow-500 text-slate-950 font-extrabold text-xs py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2"
+              className="w-full bg-amber-700 hover:bg-amber-800 text-white border border-amber-900 font-bold text-xs py-2.5 px-4 rounded-sm flex items-center justify-center gap-2"
             >
               <i className="fa-solid fa-download"></i>
               <span>PNG letöltése (1080×1920)</span>
@@ -96,7 +96,7 @@ export const ShareStoryModal = memo(({ data, onClose, onDownloadPng, onNotify })
                 type="button"
                 onClick={handleWebShare}
                 disabled={sharing}
-                className="w-full bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-700 hover:to-indigo-700 disabled:opacity-60 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2"
+                className="w-full bg-mo-blue hover:bg-mo-blue-dark border border-mo-blue-dark disabled:opacity-60 text-white font-extrabold text-xs py-2.5 px-4 rounded-sm flex items-center justify-center gap-2"
               >
                 <i className="fa-solid fa-share-from-square"></i>
                 <span>{sharing ? 'Előkészítés...' : 'Megosztás'}</span>

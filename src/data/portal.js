@@ -3,70 +3,70 @@ export const PORTAL_HIGHLIGHTS = [
     title: "EPAPÍR szolgáltatás",
     category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
     icon: "fa-paper-plane",
-    color: "from-mo-cyan to-mo-blue",
+    color: "bg-mo-blue",
     body: "Az e-Papír egy ingyenes, hitelesített elektronikus levélküldő szolgáltatás, amellyel Ügyfélkapu+ vagy DÁP azonosítást követően közvetlenül nyújthat be beadványokat a közigazgatási szervekhez, önkormányzatokhoz és kormányablakokhoz."
   },
   {
     title: "Vezetői engedély hosszabbítás",
     category: "OKMÁNYOK",
     icon: "fa-id-card",
-    color: "from-blue-700 to-slate-800",
+    color: "bg-mo-blue-dark",
     body: "A lejárt vagy hamarosan lejáró vezetői engedély megújításához érvényes orvosi alkalmassági vélemény szükséges, amelyet a háziorvos elektronikusan továbbít a nyilvántartásba. Az igénylés személyesen a Kormányablakban vagy elektronikusan is elindítható."
   },
   {
     title: "Tájékoztatás közúti közlekedési előéleti pontokról",
     category: "GÉPJÁRMŰ ÜGYINTÉZÉS",
     icon: "fa-car",
-    color: "from-indigo-700 to-mo-blue-dark",
+    color: "bg-mo-navy",
     body: "A közúti közlekedési előéleti pontrendszer nyilvántartásából az ügyfelek Ügyfélkapu+ hozzáféréssel bármikor lekérdezhetik aktuális büntetőpontjaik számát, vagy személyesen a Kormányablakban kérhetnek hatósági tájékoztatást."
   },
   {
     title: "Időpontfoglalás kormányablakba, Központi Kormányablakba",
     category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
     icon: "fa-calendar-check",
-    color: "from-mo-blue to-sky-700",
+    color: "bg-mo-blue",
     body: "Az online időpontfoglaló rendszeren keresztül előre lefoglalhatja az Önnek legmegfelelőbb időpontot az ország 322 Kormányablakának bármelyikébe. A szimulátorban az E-xxx sorszámmal érkező állampolgárok elsőbbséget élveznek és +35% illetéket fizetnek."
   },
   {
     title: "EESZT - ELEKTRONIKUS EGÉSZSÉGÜGYI SZOLGÁLTATÁSI TÉR",
     category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
     icon: "fa-notes-medical",
-    color: "from-teal-700 to-mo-blue",
+    color: "bg-mo-green",
     body: "Az EESZT Lakossági Portálon megtekintheti e-Receptjeit, beutalóit, leleteit és TB-jogviszonyát. A hozzáféréshez Ügyfélkapu+ vagy DÁP mobilalkalmazás szükséges, amelynek aktiválásában a Kormányablakok munkatársai is segítenek."
   },
   {
     title: "NAV Ügyfélportál szolgáltatások",
     category: "VÁLLALKOZÁS, PÉNZÜGY",
     icon: "fa-briefcase",
-    color: "from-emerald-700 to-teal-900",
+    color: "bg-mo-green-dark",
     body: "A Nemzeti Adó- és Vámhivatal Ügyfélportálján (ÜPO) lekérdezhető az adószámla-kivonat, igényelhető nullás adóigazolás, valamint egyszerűsített foglalkoztatás és egyéni vállalkozói ügyek is intézhetők."
   },
   {
     title: "JÜB2 - Jogügyletek Biztonságát Erősítő Adatszolgáltatási Keretrendszer",
     category: "TULAJDON, LAKCÍM",
     icon: "fa-shield-halved",
-    color: "from-mo-blue to-mo-blue-dark",
+    color: "bg-mo-blue-dark",
     body: "A JÜB2 rendszer lehetővé teszi az ügyvédek és közjegyzők számára az okmányok érvényességének valós idejű ellenőrzését ingatlan-adásvétel és egyéb jogügyletek során a visszaélések megelőzése érdekében."
   },
   {
     title: "Lakcímváltozás bejelentése",
     category: "TULAJDON, LAKCÍM",
     icon: "fa-house",
-    color: "from-mo-blue to-mo-blue-dark",
+    color: "bg-mo-blue-dark",
     body: "Új lakóhely vagy tartózkodási hely létesítése esetén a beköltözéstől számított 3 munkanapon belül be kell jelenteni a lakcímváltozást a Kormányablakban vagy elektronikusan, a szállásadó hozzájárulásával."
   },
   {
     title: "ADATIGÉNYLÉS A JÁRMŰ SZOLGÁLTATÁSI PLATFORMON",
     category: "GÉPJÁRMŰ ÜGYINTÉZÉS",
     icon: "fa-magnifying-glass",
-    color: "from-indigo-700 to-mo-blue-dark",
+    color: "bg-mo-navy",
     body: "A Jármű Szolgáltatási Platformon (JSZP) rendszám alapján díjmentesen ellenőrizhető a gépjárművek műszaki állapota, futásteljesítménye, eredetiségvizsgálati adatai és esetleges forgalmi korlátozásai vásárlás előtt."
   },
   {
     title: "e-Bejelentő regisztráció",
     category: "KÖZIGAZGATÁS, E-ÜGYINTÉZÉS",
     icon: "fa-inbox",
-    color: "from-mo-cyan to-mo-blue-dark",
+    color: "bg-mo-blue-dark",
     body: "Az e-Bejelentő segítségével egyetlen felületen értesítheti közműszolgáltatóit és pénzintézeteit név-, okmány- vagy lakcímváltozásáról, így nem szükséges külön-külön minden szolgáltatónál sorban állnia."
   }
 ];
@@ -74,7 +74,7 @@ export const PORTAL_HIGHLIGHTS = [
 export const ICON_GUIDE_ITEMS = [
   { icon: "fa-gauge-high", color: "text-mo-blue", title: "Idővezérlés (⏸ • 15× • 60×)", desc: "3 sebességfokozat: ⏸ Szünet, 15× lassított / taktikai áttekintés, valamint 60× fő játéktempó (PC-n az 1, 2, 3 billentyűkkel is váltható)." },
   { icon: "fa-coins", color: "text-amber-500", title: "Hivatali Költségvetés (Ft)", desc: "Az aktuális likvid egyenleg. Ebből fizeti a napi munkabéreket, az új ablakokat, a javításokat és a kávét." },
-  { icon: "fa-face-smile", color: "text-emerald-600", title: "Elégedettségi Index (%)", desc: "Az állampolgárok elégedettsége. 85% felett +15% állami jutalék jár minden lezárt ügyirat után!" },
+  { icon: "fa-face-smile", color: "text-mo-green", title: "Elégedettségi Index (%)", desc: "Az állampolgárok elégedettsége. 85% felett +15% állami jutalék jár minden lezárt ügyirat után!" },
   { icon: "fa-people-group", color: "text-amber-600", title: "Forgalmi Hullám Jelző", desc: "Mutatja a váróterem aktuális terhelését (Csendes, Átlagos, Torlódási hullám, vagy Beérkezett a távolsági busz)." },
   { icon: "fa-server", color: "text-mo-blue", title: "KEK KH Központi Szerver", desc: "Zölden online. Ha pirosan villog (HIBA!), kattintson rá a szerver azonnali újraindításához!" },
   { icon: "fa-mug-hot", color: "text-amber-700", title: "Hivatali Kávészünet és Gyakornok", desc: "12 000 Ft-ért 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A 4. naptól a munkanap végén feloldható Hivatali Gyakornok roham esetén magától, mindössze 4 500 Ft-ért főzi le." },
@@ -82,15 +82,15 @@ export const ICON_GUIDE_ITEMS = [
   { icon: "fa-keyboard", color: "text-slate-800", title: "Billentyűparancsok (PC)", desc: "Játék közben az 1 (Szünet), 2 (Lassított tempó) és 3 (60× fő tempó) billentyűk állítják a sebességet, az Esc pedig a Hivatali Menüt nyitja meg vagy csukja be." },
   { icon: "fa-shield-halved", color: "text-mo-blue", title: "Hivatali Őrszolgálat", desc: "Megvédi a munkaállomásokat a randalírozó, türelmetlen ügyfelek okozta rongálástól." },
   { icon: "fa-stamp", color: "text-amber-700", title: "Hiányzó Melléklet", desc: "Ügyintézés közben megjelenő döntés: segíthet helyben kitölteni (+1 500 Ft, Tonerhiánynál +2 500 Ft és +elégedettség), vagy elküldheti az ügyfelet." },
-  { icon: "fa-calendar-check", color: "text-mo-cyan", title: "E-Időpontos Ügyfél (E-xxx)", desc: "Online időponttal érkező elsőbbségi állampolgár: a sor elejére kerül és +35% illetéket fizet." },
-  { icon: "fa-folder-plus", color: "text-indigo-700", title: "Állami Ügykör-engedélyek", desc: "Kezdetben csak az OKMÁNYOK ügykör aktív. A nap végi záráskor új állami hatásköröket válthat ki a magasabb illetékekért." },
-  { icon: "fa-star", color: "text-purple-700", title: "Különleges Eljárás (K-9xx)", desc: "Ritka, kiemelt illetékű ügyirat (pl. Apostille, Honosítás, Levéltár). A teljes díjhoz hivatali szakrendszer-fejlesztés ÉS az ügyintéző képzése is kell!" },
+  { icon: "fa-calendar-check", color: "text-mo-blue", title: "E-Időpontos Ügyfél (E-xxx)", desc: "Online időponttal érkező elsőbbségi állampolgár: a sor elejére kerül és +35% illetéket fizet." },
+  { icon: "fa-folder-plus", color: "text-mo-blue", title: "Állami Ügykör-engedélyek", desc: "Kezdetben csak az OKMÁNYOK ügykör aktív. A nap végi záráskor új állami hatásköröket válthat ki a magasabb illetékekért." },
+  { icon: "fa-star", color: "text-mo-blue-dark", title: "Különleges Eljárás (K-9xx)", desc: "Ritka, kiemelt illetékű ügyirat (pl. Apostille, Honosítás, Levéltár). A teljes díjhoz hivatali szakrendszer-fejlesztés ÉS az ügyintéző képzése is kell!" },
   { icon: "fa-wheelchair", color: "text-slate-800", title: "Akadálymentesített Nézet", desc: "Nagy kontrasztú (fekete alapon élénksárga) és megnövelt betűméretű megjelenítés gyengénlátóknak." },
   { icon: "fa-hand-pointer", color: "text-mo-blue", title: "Hosszú nyomás (Mobilon)", desc: "Telefonon tartsa hosszan az ujját bármely tulajdonságon (pl. Gyorsgépelő), ikonon vagy felső sávbeli mutatón a részletes magyarázat megjelenítéséhez." },
   { icon: "fa-volume-high", color: "text-mo-blue", title: "Háttérzene & Hangeffektek (SFX)", desc: "A bal sávban és a Hivatali Menüben külön-külön némítható a háttérzene és a hanghatások (sorszámhívó ding-dong, pecsétcsattanás, kávésziszegés, szerverriasztó)." },
-  { icon: "fa-couch", color: "text-emerald-700", title: "Várótermi Fejlesztések", desc: "A nap végén Vízautomata (Hőhullám-védelem!), Székek, Gyereksarok, Önkiszolgáló terminál és hiánypótlás-előszűrő Infópult is vásárolható." },
-  { icon: "fa-person-cane", color: "text-teal-700", title: "Ügyféltípusok & Kérdezősködők", desc: "Kedves idős ügyfél (Nyugodt ügyintézőnél +3% dicséret), Panaszkönyv-kedvelő (2× hírnévvesztés!), illetve sorszám nélkül beugró „Csak kérdezni jöttem!” kérdező." },
-  { icon: "fa-bed-pulse", color: "text-rose-600", title: "Reggeli Betegszabadság & Beugró", desc: "Ritkán lebetegedhet egy ügyintéző (0 Ft bérköltség); az ablak zárva marad, vagy napi 36 000 Ft-ért azonnal hívható hozzá beugró." },
+  { icon: "fa-couch", color: "text-mo-green", title: "Várótermi Fejlesztések", desc: "A nap végén Vízautomata (Hőhullám-védelem!), Székek, Gyereksarok, Önkiszolgáló terminál és hiánypótlás-előszűrő Infópult is vásárolható." },
+  { icon: "fa-person-cane", color: "text-mo-green", title: "Ügyféltípusok & Kérdezősködők", desc: "Kedves idős ügyfél (Nyugodt ügyintézőnél +3% dicséret), Panaszkönyv-kedvelő (2× hírnévvesztés!), illetve sorszám nélkül beugró „Csak kérdezni jöttem!” kérdező." },
+  { icon: "fa-bed-pulse", color: "text-mo-red", title: "Reggeli Betegszabadság & Beugró", desc: "Ritkán lebetegedhet egy ügyintéző (0 Ft bérköltség); az ablak zárva marad, vagy napi 36 000 Ft-ért azonnal hívható hozzá beugró." },
   { icon: "fa-trophy", color: "text-amber-600", title: "Küldetések", desc: "4 előre beállított célfeladat (Csőd szélén, Hőhullám, Élőben a hivatal, Influenzaszezon) önálló teljesítési jelvényekkel és exkluzív kitüntetéssel." }
 ];
 
@@ -104,13 +104,13 @@ export const PORTAL_NEWS = [
     desc: "Kezdő útmutató 2 percben: mi ez a játékélmény, hogyan működik a belépés, és miért érdemes a Hivatalvezetői Betanulással kezdened.",
     body: "Üdvözlünk a Kormányablak Szimulátorban! Ez egy humoros, mégis részletgazdag magyar közigazgatási ügyintézős webes szimulátor, amelyben az ország 322 valódi Kormányablakának bármelyikében próbálhatod ki magad hivatalvezetőként, pult mögötti ügyintézőként vagy épp sorszámot húzó állampolgárként — ingyen, sütimentesen, közvetlenül a böngészőből.",
     icon: "fa-compass",
-    color: "from-emerald-700 via-teal-700 to-mo-blue",
+    color: "bg-mo-green",
     sections: [
       {
         heading: "1. Mi ez a játékélmény?",
         icon: "fa-landmark",
-        iconColor: "text-emerald-700",
-        borderClass: "border-l-emerald-600",
+        iconColor: "text-mo-green",
+        borderClass: "border-l-mo-green",
         badge: "Áttekintés",
         text: "A portál mögött egy teljes körű közigazgatási menedzsment- és életkép-szimuláció fut, tele ismerős helyzetekkel és valós rendszerelemekkel:",
         bullets: [
@@ -148,8 +148,8 @@ export const PORTAL_NEWS = [
       {
         heading: "4. Harmadik lépés: Karrier, Állampolgári Vizit és a bal szürke menü",
         icon: "fa-rocket",
-        iconColor: "text-indigo-700",
-        borderClass: "border-l-indigo-600",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "3. Lépés",
         text: "Ha már zsebben az Oklevél, vágj bele a Hivatalvezetői Karrierbe (2 ablakkal, csak az OKMÁNYOK ügykörrel indulva érd el a 4 pontos Országos Mintahivatal célt, majd játssz tovább Végtelen módban!) vagy pihenj meg az Állampolgári Vizitben!",
         bullets: [
@@ -166,7 +166,7 @@ export const PORTAL_NEWS = [
     desc: "Részletes, 12 fejezetes államigazgatási kézikönyv ikonokkal: belépés és módok, mind a 7 ügykör, K-9xx eljárások, forgalmi görbe, személyiségjegyek, pénzügy és mobilhasználat.",
     body: "Üdvözöljük a Kormányablak Szimulátor teljes, minden mechanikára kiterjedő hivatalos kézikönyvében! Az alábbi 12 fejezet pontos számokkal, költségekkel és taktikai tanácsokkal foglalja össze a hivatal működését az első bejelentkezéstől a csúcsforgalmi rohamokon át az Állampolgári Útlevélig.",
     icon: "fa-book-atlas",
-    color: "from-mo-blue-dark via-mo-blue to-mo-cyan",
+    color: "bg-mo-navy",
     sections: [
       {
         heading: "1. Belépés és a játékmódok hierarchiája",
@@ -188,8 +188,8 @@ export const PORTAL_NEWS = [
       {
         heading: "2. A 7 állami ügykör és az organikus feloldás",
         icon: "fa-folder-tree",
-        iconColor: "text-indigo-700",
-        borderClass: "border-l-indigo-600",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "7 Ügykör",
         text: "Karrier módban csak az OKMÁNYOK ügykörrel indul a hivatal. Az 1. munkanap végén nyílik meg az első új engedély, a továbbiak pedig akkor válnak láthatóvá, ha kettőnél kevesebb meg nem vásárolt fejlesztés várakozik, és Karrierben legalább 2 munkanap telt el az előző rendelet óta.",
         bullets: [
@@ -206,8 +206,8 @@ export const PORTAL_NEWS = [
       {
         heading: "3. Különleges hatósági eljárások (K-9xx) és a kettős feltétel",
         icon: "fa-star",
-        iconColor: "text-purple-700",
-        borderClass: "border-l-purple-600",
+        iconColor: "text-mo-blue-dark",
+        borderClass: "border-l-slate-700",
         badge: "K-9xx",
         text: "Minden 3. megvásárolt hivatali fejlesztés után – legkorábban az 5., 8. és 10. munkanaptól – feloldódik egy különleges K-9xx szakrendszer megvásárlási lehetősége. A ritka kiemelt ügyfelek csak akkor térnek be, ha a szakrendszer megvan — a maximális bevételhez az ablak ügyintézőjét is ki kell képezni!",
         bullets: [
@@ -251,8 +251,8 @@ export const PORTAL_NEWS = [
       {
         heading: "6. Személyzet, Személyiségjegyek, Szakvizsga és Betegszabadság",
         icon: "fa-user-tie",
-        iconColor: "text-sky-700",
-        borderClass: "border-l-sky-600",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "Személyzet",
         text: "Minden kirendelt tisztviselő saját névvel, testreszabható munkarenddel (kezdés/vége csúszkával nap végén) és egyedi személyiségjeggyel dolgozik.",
         bullets: [
@@ -270,8 +270,8 @@ export const PORTAL_NEWS = [
       {
         heading: "7. Költségvetés, Túlköltekezés és Kincstári Csődvédelem",
         icon: "fa-coins",
-        iconColor: "text-emerald-700",
-        borderClass: "border-l-emerald-600",
+        iconColor: "text-mo-green",
+        borderClass: "border-l-mo-green",
         badge: "Pénzügy",
         text: "A napi záróképernyő először a Jelenlegi tőkeállományt (levonások előtt) mutatja, majd tételesen listázza a bért, az őrséget, az IT-t és a napi hivatali rezsit, alul pedig nagyban kiemeli a Levonások utáni várható egyenleget.",
         bullets: [
@@ -285,8 +285,8 @@ export const PORTAL_NEWS = [
       {
         heading: "8. Váratlan Események (9 féle napi kihívás)",
         icon: "fa-bullhorn",
-        iconColor: "text-rose-700",
-        borderClass: "border-l-rose-600",
+        iconColor: "text-mo-red",
+        borderClass: "border-l-mo-red",
         badge: "Váratlan Esemény",
         text: "Karrier módban a 2. munkanaptól véletlenszerűen egy-egy egynapos hatású váratlan esemény jelenik meg a felső sáv alatt, amely aznapi taktikaváltásra ösztönöz:",
         bullets: [
@@ -304,8 +304,8 @@ export const PORTAL_NEWS = [
       {
         heading: "9. Állampolgári Vizit: Kioszk, Láncok, Útlevél és Értékelő",
         icon: "fa-ticket",
-        iconColor: "text-sky-700",
-        borderClass: "border-l-mo-cyan",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "Látogatói Mód",
         text: "Állampolgári Vizit módban Ön lép be ügyfélként az ország 322 Kormányablakának egyikébe — itt nem kell a kasszával foglalkozni, a fókusz a sorban álláson, várótermi minieseményeken, láncokon és gyűjteményen van.",
         bullets: [
@@ -351,7 +351,7 @@ export const PORTAL_NEWS = [
         heading: "12. Kezelőfelület, Billentyűparancsok, Mobilnézet és Mentés",
         icon: "fa-mobile-screen-button",
         iconColor: "text-mo-blue",
-        borderClass: "border-l-mo-cyan",
+        borderClass: "border-l-mo-blue",
         badge: "Kezelés & Mobil",
         text: "A szimulátor asztali monitoron és okostelefonon is kényelmesen játszható — mobilon tudatosan szétválasztottuk a kattintható gombokat és a szöveges mutatókat.",
         bullets: [
@@ -373,7 +373,7 @@ export const PORTAL_NEWS = [
     desc: "Külön némítható hangeffektek, 5 várótermi fejlesztés, új ügyféltípusok, IÜR 2026 ügyintézői képernyő, mobil optimalizálás és 4 küldetés köztük az Élőben a hivatal.",
     body: "A legújabb frissítéssel a váróterem, az ügyintézői pult és a küldetések is teljesen új szintre léptek: külön kapcsolhatod a hangeffekteket, bővítheted a várótermet, próbára teheted magad az IÜR 2026 pultrendszerben, valamint az Élőben a hivatal küldetésben a Miniszterelnök úr élő közvetítése előtt is bizonyíthatsz!",
     icon: "fa-star",
-    color: "from-amber-600 via-mo-blue to-indigo-800",
+    color: "bg-mo-blue-dark",
     sections: [
       {
         heading: "1. Külön némítható hangeffektek és Várótermi Fejlesztések",
@@ -403,8 +403,8 @@ export const PORTAL_NEWS = [
       {
         heading: "3. IÜR 2026 Pult-képernyő és Teljes Mobil Optimalizálás",
         icon: "fa-mobile-screen-button",
-        iconColor: "text-emerald-700",
-        borderClass: "border-l-emerald-600",
+        iconColor: "text-mo-green",
+        borderClass: "border-l-mo-green",
         badge: "Pult & Mobil",
         text: "Az Ügyintézői Szolgálat és a telefonos felület is alapos ráncfelvarrást kapott a kényelmesebb játékmenet érdekében:",
         bullets: [
@@ -420,7 +420,7 @@ export const PORTAL_NEWS = [
     desc: "Miért csak az OKMÁNYOK aktív az induláskor, mekkora az illeték, és hogyan működik a 85%-os jutalék plusz a hiánypótlás?",
     body: "Minden új Hivatalvezetői Karrier kizárólag az OKMÁNYOK (100–199) ügykörrel nyitja meg a kapuit: a személyi igazolványok, útlevelek és vezetői engedélyek képezik a hivatal kiszámítható napi alapbevételét, amelyen gyorsan begyakorolhatod a pultok és a váróterem egyensúlyát.",
     icon: "fa-id-card",
-    color: "from-blue-700 to-slate-800",
+    color: "bg-mo-blue-dark",
     sections: [
       {
         heading: "1. Díjtételek és az első napi ügymenet",
@@ -455,7 +455,7 @@ export const PORTAL_NEWS = [
     desc: "Hogyan működik az organikus fejlesztés-feloldás, mikor éri meg a 35 000 Ft-os engedély, és mi hozza el a K-9xx rendszereket?",
     body: "A hivatal valódi növekedése a nap végi záráskor dől el: új állami hatáskörök kiváltásával jóval magasabb illetékű ügyiratok érkeznek a várótermedbe, és lépésről lépésre megnyílnak a legértékesebb szakrendszerek is.",
     icon: "fa-house-chimney",
-    color: "from-mo-blue to-mo-blue-dark",
+    color: "bg-mo-blue-dark",
     sections: [
       {
         heading: "1. A TULAJDON, LAKCÍM (200–299) megtérülése",
@@ -472,8 +472,8 @@ export const PORTAL_NEWS = [
       {
         heading: "2. Organikus feloldási szabály és a K-9xx mérföldkő",
         icon: "fa-folder-plus",
-        iconColor: "text-indigo-700",
-        borderClass: "border-l-indigo-600",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "Haladás",
         text: "A játék nem önt rád egyszerre tíz gombot: újabb fejlesztési engedély legfeljebb akkor érkezik a nap végi listára, ha legfeljebb 1 megvásárolatlan bővítés várakozik előtted, és Karrier módban a miniszteri rendeletek között legalább 2 munkanap szünet van.",
         bullets: [
@@ -489,13 +489,13 @@ export const PORTAL_NEWS = [
     desc: "Ismerd meg a DÁP és Ügyfélkapu+ belépő játékokat, az E-xxx elsőbbségi szabályt és a KEK KH szerverhibák gyors elhárítását.",
     body: "A digitális ügyintézés egyszerre jelenik meg a játék főmenüjében és a hivatal mindennapjaiban: az online időponttal érkező állampolgárok nagyobb bevételt hoznak, miközben a központi informatika terhelése próbára teszi a reflexeidet.",
     icon: "fa-server",
-    color: "from-mo-cyan to-mo-blue",
+    color: "bg-mo-blue",
     sections: [
       {
         heading: "1. Kétféle belépés és a E-Időpontos (E-xxx) szabály",
         icon: "fa-calendar-check",
         iconColor: "text-mo-blue",
-        borderClass: "border-l-mo-cyan",
+        borderClass: "border-l-mo-blue",
         badge: "E-Ügyintézés",
         text: "A BEJELENTKEZÉS után 100%-ban szimulált beléptetőben választhatsz azonnali DÁP QR-olvasás vagy pörgős Ügyfélkapu+ kódgenerátoros minijáték között. Hivatalvezetőként pedig figyelj az E-xxx sorszámokra!",
         bullets: [
@@ -524,7 +524,7 @@ export const PORTAL_NEWS = [
     desc: "Miért morognak a várakozók, hogyan véd a Hivatali Őrség a rongálástól, és mire számíts az Állampolgári Vizit ügyfélmódban?",
     body: "A váróterem nem statikus lista: a családtámogatási és egyéb kérelmekkel érkező ügyfelek reagálnak a várakozási időre és a hőmérsékletre. Ráadásul az Állampolgári Vizit módban Te magad is beleülhetsz az ő székükbe!",
     icon: "fa-children",
-    color: "from-sky-600 to-mo-blue",
+    color: "bg-mo-blue",
     sections: [
       {
         heading: "1. Türelem, morgolódás és Hivatali Őrség",
@@ -541,8 +541,8 @@ export const PORTAL_NEWS = [
       {
         heading: "2. Állampolgári Vizit: Tapasztald meg a pult túloldalát!",
         icon: "fa-ticket",
-        iconColor: "text-sky-700",
-        borderClass: "border-l-sky-600",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "Látogatói mód",
         text: "A fő módválasztó 3. kártyájában az ország 322 valódi Kormányablakának egyikébe léphetsz be ügyfélként pénzügyi nyomás nélkül:",
         bullets: [
@@ -557,13 +557,13 @@ export const PORTAL_NEWS = [
     desc: "Tanuld meg olvasni a forgalmi hullámokat, gyorsítsd az ablakokat Szakvizsgával, és használd a 3 sebességfokozatot!",
     body: "Amikor beindulnak a nagy átfutású ügykörök — mint a 7. naptól elérhető GÉPJÁRMŰ ÜGYINTÉZÉS (85 000 Ft, akár 6 200 Ft átírási illetékkel) —, már nem elég két lassú pulttal várni a távolsági buszt: profi forgalomkezelésre van szükség.",
     icon: "fa-car",
-    color: "from-indigo-700 to-mo-blue-dark",
+    color: "bg-mo-navy",
     sections: [
       {
         heading: "1. Az 5 forgalmi hullám és a 60× fő játéktempó",
         icon: "fa-people-group",
-        iconColor: "text-indigo-700",
-        borderClass: "border-l-indigo-600",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "Forgalom",
         text: "A felső sávban (mobilon a kék sávban) folyamatosan látszik a várótermet terhelő hullám — a játék a 60× tempóra van hangolva, de bármikor visszalassíthatsz:",
         bullets: [
@@ -574,8 +574,8 @@ export const PORTAL_NEWS = [
       {
         heading: "2. Szakvizsga, Új ablak és Terminál-karbantartás",
         icon: "fa-screwdriver-wrench",
-        iconColor: "text-sky-700",
-        borderClass: "border-l-sky-600",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "Kapacitás",
         text: "A zsúfolt pultokon nem csak új ablakkal (145 000 Ft, max. 20 ablak), hanem meglévő pultok gyorsításával és karbantartásával is úrrá lehetsz:",
         bullets: [
@@ -591,7 +591,7 @@ export const PORTAL_NEWS = [
     desc: "Mikor éri meg a 12 000 Ft-os kávé, mikortól termel profitot a Hivatali Gyakornok, és hogyan véd a 3 napos Kincstári haladék?",
     body: "Egyetlen jól időzített pénzügyi döntés megmentheti a hónapot: a VÁLLALKOZÁS, PÉNZÜGY és a többi bővítés bevételeit okosan kell beosztani a műszakvégi munkabérek, túlórák, a napi hivatali rezsi és a beruházások között.",
     icon: "fa-coins",
-    color: "from-emerald-700 to-teal-900",
+    color: "bg-mo-green-dark",
     sections: [
       {
         heading: "1. Kávészünet vagy Hivatali Gyakornok (4. naptól, nap végén)?",
@@ -608,8 +608,8 @@ export const PORTAL_NEWS = [
       {
         heading: "2. Bérek, túlóra és Kincstári Csődvédelem",
         icon: "fa-wallet",
-        iconColor: "text-emerald-700",
-        borderClass: "border-l-emerald-600",
+        iconColor: "text-mo-green",
+        borderClass: "border-l-mo-green",
         badge: "Kincstár",
         text: "A tisztviselők órabére 3 500 Ft/óra, a zárás után bent ragadt ügyfél kiszolgálása viszont 2× túlórapótlékba kerül. Ha mégis mínuszba fordulna a nap végi zárás:",
         bullets: [
@@ -625,7 +625,7 @@ export const PORTAL_NEWS = [
     desc: "Prioritási áttekintő a három fő élményről (Betanulás, Karrier, Állampolgári Vizit) és a két kiegészítő módról.",
     body: "A BEJELENTKEZÉS után megjelenő módválasztóban az első sorban a három teljes értékű fő játékmód fogad, alattuk pedig két ráadás játékmód ad gyors kikapcsolódást vagy kísérletezést.",
     icon: "fa-book-open",
-    color: "from-mo-blue to-sky-700",
+    color: "bg-mo-blue",
     sections: [
       {
         heading: "A 3 fő mód és 2 kiegészítő röviden",
@@ -649,13 +649,13 @@ export const PORTAL_NEWS = [
     desc: "Ritka csúcsilletékű eljárások (Apostille, Honosítás, Levéltár) feloldása, és hogyan kerüld el a Járási áttételt.",
     body: "Minden 3. megvásárolt hivatali fejlesztés után feloldódik egy különleges K-9xx szakrendszer a nap végi listán. Ezek a legritkább, legbőkezűbb eljárások — de szigorú kétlépcsős szabály vonatkozik rájuk.",
     icon: "fa-star",
-    color: "from-purple-700 to-indigo-900",
+    color: "bg-slate-800",
     sections: [
       {
         heading: "Kettős feltétel: Szakrendszer + Ügyintézői Képzés",
         icon: "fa-certificate",
-        iconColor: "text-purple-700",
-        borderClass: "border-l-purple-600",
+        iconColor: "text-mo-blue-dark",
+        borderClass: "border-l-slate-700",
         badge: "K-9xx",
         text: "Amint megvan a hivatali szakrendszer, megjelennek a K-9xx sorszámú ügyfelek, de a kiemelt jutalomhoz az adott ablak ügyintézőjét is képezni kell:",
         bullets: [
@@ -674,13 +674,13 @@ export const PORTAL_NEWS = [
     desc: "Mit ad a Gyorsgépelő, Kávéfüggő, Nyugodt természet és Bürokrata jegy, milyen 6 váratlan esemény érkezhet, és mire jók az 1 / 2 / 3 és Esc billentyűk?",
     body: "A hivatalod nem gépezetből, hanem egyedi tulajdonságú munkatársakból áll — ráadásul Karrier módban a 2. naptól 6 különböző váratlan esemény kavarhatja fel a napot asztali és mobil nézetben egyaránt.",
     icon: "fa-user-tie",
-    color: "from-cyan-700 to-mo-blue-dark",
+    color: "bg-mo-blue-dark",
     sections: [
       {
         heading: "1. Tisztviselői tulajdonságok és műszakbeosztás",
         icon: "fa-users-gear",
-        iconColor: "text-cyan-700",
-        borderClass: "border-l-cyan-600",
+        iconColor: "text-mo-blue",
+        borderClass: "border-l-mo-blue",
         badge: "Csapat",
         text: "Nap végén minden ablak nyitási/zárási órája csúszkával finomhangolható, az esti eredmények alapján pedig kiosztásra kerül A Nap Dolgozója cím. A négy tulajdonság pontos hatása:",
         bullets: [
@@ -711,7 +711,7 @@ export const PORTAL_NEWS = [
     desc: "Képes útmutató a Kormányablak irányítópultján található összes ikon, jelzőfény és gomb pontos jelentéséről.",
     body: "Az alábbi összefoglaló segít a frissen kinevezett hivatalvezetőknek és állampolgároknak gyorsan kiigazodni a Kormányablak Szimulátor kezelőfelületén. Ez a segédlet bármikor egy kattintással megnyitható a bal oldali szürke ikonsávból vagy játék közben a Hivatali Menüből (☰).",
     icon: "fa-icons",
-    color: "from-mo-cyan to-mo-blue-dark",
+    color: "bg-mo-blue-dark",
     iconGuide: ICON_GUIDE_ITEMS
   }
 ];

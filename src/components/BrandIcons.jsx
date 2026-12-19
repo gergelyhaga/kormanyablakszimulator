@@ -1,7 +1,7 @@
 import { memo, useId } from 'react';
 import logoHorizontalImg from '../../assets/images/logo_horizontal.png';
 
-export const AltCoatOfArmsIcon = memo(({ className = "w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150", outlineOnly = false } = {}) => {
+export const AltCoatOfArmsIcon = memo(({ className = "w-4 h-7 inline-block shrink-0", outlineOnly = false } = {}) => {
   const clipId = useId();
   const strokeCol = outlineOnly ? '#94a3b8' : '#000';
   const detailStroke = outlineOnly ? '#94a3b8' : '#c81e1e';
@@ -117,7 +117,7 @@ export const OktatasiBagolyIcon = memo(({ className = "w-10 h-10 shrink-0" } = {
     <path
       d="M21 20 C24 14 29 13 32 16 C35 13 40 14 43 20 L42 23 C46 27 48 34 46 42 C44 49 38 53 32 54 C26 53 20 49 18 42 C16 34 18 27 22 23 Z"
       fill="#ffffff"
-      stroke="#00995d"
+      stroke="#236b32"
       strokeWidth="2.8"
       strokeLinejoin="round"
       className="oh-owl-ring"
@@ -125,18 +125,18 @@ export const OktatasiBagolyIcon = memo(({ className = "w-10 h-10 shrink-0" } = {
     <path
       d="M19.5 23 C25 19.5 29.5 21 32 25.5 C34.5 21 39 19.5 44.5 23"
       fill="none"
-      stroke="#00995d"
+      stroke="#236b32"
       strokeWidth="2.9"
       strokeLinecap="round"
       className="oh-owl-stroke"
     />
-    <polygon points="29.5,27 34.5,27 32,33.5" fill="#00995d" className="oh-owl-fill" />
-    <circle cx="26" cy="25.2" r="2.2" fill="#00995d" className="oh-owl-fill" />
-    <circle cx="38" cy="25.2" r="2.2" fill="#00995d" className="oh-owl-fill" />
+    <polygon points="29.5,27 34.5,27 32,33.5" fill="#236b32" className="oh-owl-fill" />
+    <circle cx="26" cy="25.2" r="2.2" fill="#236b32" className="oh-owl-fill" />
+    <circle cx="38" cy="25.2" r="2.2" fill="#236b32" className="oh-owl-fill" />
     <path
       d="M24 34 C21.5 39 22 46 27.5 50.5"
       fill="none"
-      stroke="#00995d"
+      stroke="#236b32"
       strokeWidth="2.4"
       strokeLinecap="round"
       className="oh-owl-stroke"
@@ -144,7 +144,7 @@ export const OktatasiBagolyIcon = memo(({ className = "w-10 h-10 shrink-0" } = {
     <path
       d="M40 34 C42.5 39 42 46 36.5 50.5"
       fill="none"
-      stroke="#00995d"
+      stroke="#236b32"
       strokeWidth="2.4"
       strokeLinecap="round"
       className="oh-owl-stroke"
@@ -152,7 +152,7 @@ export const OktatasiBagolyIcon = memo(({ className = "w-10 h-10 shrink-0" } = {
     <path
       d="M28.5 39 Q32 42 35.5 39 M29.5 44 Q32 46.5 34.5 44"
       fill="none"
-      stroke="#00995d"
+      stroke="#236b32"
       strokeWidth="2"
       strokeLinecap="round"
       className="oh-owl-stroke"

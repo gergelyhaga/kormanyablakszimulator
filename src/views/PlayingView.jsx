@@ -201,8 +201,8 @@ export default function PlayingView({
 
       {/* KILÉPÉS MEGERŐSÍTŐ MODAL */}
       {exitModalOpen && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="modal-panel bg-white border-t-4 border-red-600 rounded w-full max-w-md overflow-hidden shadow-2xl">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-4 z-50">
+          <div className="modal-panel bg-white border-2 border-slate-600 border-t-4 border-t-mo-red rounded-sm w-full max-w-md overflow-hidden">
             <div className="p-4 bg-red-50 border-b border-red-200 flex items-center gap-2 text-red-700 font-extrabold text-sm">
               <i className="fa-solid fa-triangle-exclamation"></i>
               <span>Eljárás megszakítása</span>
@@ -211,8 +211,8 @@ export default function PlayingView({
               <p>Biztosan ki kíván lépni a főmenübe? A nem mentett napi haladás elvész.</p>
             </div>
             <div className="p-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2 text-xs">
-              <button onClick={() => setExitModalOpen(false)} className="bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded font-bold">Maradok</button>
-              <button onClick={confirmExitToMenu} className="bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 rounded font-bold">Kilépés</button>
+              <button onClick={() => setExitModalOpen(false)} className="bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded-sm font-bold">Maradok</button>
+              <button onClick={confirmExitToMenu} className="bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 rounded-sm font-bold">Kilépés</button>
             </div>
           </div>
         </div>
@@ -248,16 +248,16 @@ export default function PlayingView({
 
       {/* HIVATALI MENÜ MODAL */}
       {gameMenuOpen && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
-          <div className="modal-panel bg-white border-t-4 border-mo-blue rounded w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50">
+          <div className="modal-panel bg-white border-2 border-slate-600 border-t-4 border-t-mo-blue rounded-sm w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden">
             <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
               <div className="flex items-center gap-2.5">
-                <i className="fa-solid fa-bars text-mo-cyan"></i>
+                <i className="fa-solid fa-bars text-blue-200"></i>
                 <h3 className="text-sm font-extrabold uppercase tracking-wide">
                   {inGameGuideOpen ? 'Ikon- és Jelmagyarázat' : 'Hivatali Menü és Beállítások'}
                 </h3>
               </div>
-              <button onClick={() => { setGameMenuOpen(false); setInGameGuideOpen(false); }} className="w-7 h-7 rounded hover:bg-white/10 flex items-center justify-center text-white">
+              <button onClick={() => { setGameMenuOpen(false); setInGameGuideOpen(false); }} className="w-7 h-7 rounded-sm hover:bg-white/10 flex items-center justify-center text-white">
                 <i className="fa-solid fa-xmark"></i>
               </button>
             </div>
@@ -271,8 +271,8 @@ export default function PlayingView({
                   <i className="fa-solid fa-arrow-left"></i> Vissza a menübe
                 </button>
                 {ICON_GUIDE_ITEMS.map((g, idx) => (
-                  <div key={idx} className="bg-white border border-slate-200 rounded p-2.5 flex items-start gap-2.5">
-                    <div className="w-8 h-8 rounded bg-slate-50 border border-slate-300 flex items-center justify-center shrink-0">
+                  <div key={idx} className="bg-white border border-slate-200 rounded-sm p-2.5 flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-sm bg-slate-50 border border-slate-300 flex items-center justify-center shrink-0">
                       <i className={`fa-solid ${g.icon} ${g.color} text-sm`}></i>
                     </div>
                     <div className="min-w-0">
@@ -284,74 +284,74 @@ export default function PlayingView({
               </div>
             ) : (
               <div className="p-4 space-y-3 bg-mo-bg overflow-y-auto">
-                <div className="bg-white border border-slate-200 rounded p-3 space-y-2">
+                <div className="bg-white border border-slate-200 rounded-sm p-3 space-y-2">
                   <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Megjelenítés és Hang</div>
                   <button
                     onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 text-xs font-bold"
                   >
                     <span className="flex items-center gap-2">
-                      <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-600' : 'fa-volume-xmark text-slate-500'}`}></i>
+                      <i className={`fa-solid ${audioEnabled ? 'fa-music text-mo-green' : 'fa-volume-xmark text-slate-500'}`}></i>
                       Háttérzene
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] ${audioEnabled ? 'bg-emerald-100 text-emerald-800 a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                    <span className={`px-2 py-0.5 rounded-sm text-[10px] ${audioEnabled ? 'bg-mo-green-bg text-mo-green-dark a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
                       {audioEnabled ? 'BE' : 'KI'}
                     </span>
                   </button>
 
                   <button
                     onClick={toggleSfxEnabled}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 text-xs font-bold"
                   >
                     <span className="flex items-center gap-2">
                       <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-xmark text-slate-500'}`}></i>
                       Hangeffektek (ding-dong, pecsét)
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] ${sfxEnabled ? 'bg-sky-100 text-mo-blue a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                    <span className={`px-2 py-0.5 rounded-sm text-[10px] ${sfxEnabled ? 'bg-blue-50 text-mo-blue a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
                       {sfxEnabled ? 'BE' : 'KI'}
                     </span>
                   </button>
 
                   <button
                     onClick={() => setA11yMode(prev => !prev)}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 text-xs font-bold"
                   >
                     <span className="flex items-center gap-2">
                       <i className="fa-solid fa-wheelchair text-mo-blue"></i>
                       Akadálymentesített (nagy kontrasztú) nézet
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] ${a11yMode ? 'bg-yellow-400 text-black font-extrabold a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                    <span className={`px-2 py-0.5 rounded-sm text-[10px] ${a11yMode ? 'bg-yellow-400 text-black font-extrabold a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
                       {a11yMode ? 'AKTÍV' : 'KI'}
                     </span>
                   </button>
 
                   <button
                     onClick={() => setSzechenyiDismissed(prev => !prev)}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 text-xs font-bold"
                   >
                     <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-award text-mo-cyan"></i>
+                      <i className="fa-solid fa-award text-blue-200"></i>
                       Széchenyi 3000 sarokív
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] bg-slate-200 text-slate-700">
+                    <span className="px-2 py-0.5 rounded-sm text-[10px] bg-slate-200 text-slate-700">
                       {szechenyiDismissed ? 'Rejtett' : 'Látható'}
                     </span>
                   </button>
                 </div>
 
                 {gameMode !== 'customer' && gameMode !== 'clerk' && (
-                  <div className="bg-white border border-slate-200 rounded p-3 space-y-2">
+                  <div className="bg-white border border-slate-200 rounded-sm p-3 space-y-2">
                     <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Adatkezelés</div>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={() => { handleSaveGameToFile(); setGameMenuOpen(false); }}
-                        className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                        className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-1.5"
                       >
                         <i className="fa-solid fa-floppy-disk"></i> Mentés (.json)
                       </button>
                       <button
                         onClick={() => { triggerFileLoadDialog(); setGameMenuOpen(false); }}
-                        className="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                        className="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-1.5"
                       >
                         <i className="fa-solid fa-folder-open"></i> Betöltés
                       </button>
@@ -359,26 +359,26 @@ export default function PlayingView({
                   </div>
                 )}
 
-                <div className="bg-white border border-slate-200 rounded p-3 space-y-2">
+                <div className="bg-white border border-slate-200 rounded-sm p-3 space-y-2">
                   <button
                     onClick={() => { setGameMenuOpen(false); setAchievementsModalOpen(true); }}
-                    className="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2"
+                    className="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-between gap-2"
                   >
                     <span className="flex items-center gap-2">
                       <i className="fa-solid fa-trophy text-amber-600"></i> Hivatali Kitüntetések
                     </span>
-                    <span className="font-mono text-[11px] bg-amber-200/70 text-amber-950 px-2 py-0.5 rounded font-extrabold">
+                    <span className="font-mono text-[11px] bg-amber-200/70 text-amber-950 px-2 py-0.5 rounded-sm font-extrabold">
                       {unlockedAchievements.length}/{ACHIEVEMENTS.length}
                     </span>
                   </button>
                   <button
                     onClick={() => { setGameMenuOpen(false); setPassportModalOpen(true); }}
-                    className="w-full bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2"
+                    className="w-full bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-between gap-2"
                   >
                     <span className="flex items-center gap-2">
                       <i className="fa-solid fa-passport text-red-700"></i> Állampolgári Útlevél
                     </span>
-                    <span className="font-mono text-[11px] bg-red-200/70 text-red-950 px-2 py-0.5 rounded font-extrabold">
+                    <span className="font-mono text-[11px] bg-red-200/70 text-red-950 px-2 py-0.5 rounded-sm font-extrabold">
                       {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
                     </span>
                   </button>
@@ -388,7 +388,7 @@ export default function PlayingView({
                       setGameMenuOpen(false);
                       setSelectedNewsArticle(codexItem);
                     }}
-                    className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                    className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-book-atlas"></i> Teljes Hivatalvezetői Kódex (12 fejezet)
                   </button>
@@ -406,30 +406,30 @@ export default function PlayingView({
                         });
                       }
                     }}
-                    className="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2"
+                    className="w-full bg-mo-green-bg hover:bg-mo-green-bg text-mo-green-dark border border-mo-green-border font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-between gap-2"
                   >
                     <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-scroll text-emerald-700"></i> Hivatalvezetői Oklevél
+                      <i className="fa-solid fa-scroll text-mo-green"></i> Hivatalvezetői Oklevél
                     </span>
                     {(unlockedAchievements.includes('tutorial_graduate') || Boolean(managerDiploma)) && (
-                      <span className="font-mono text-[10px] bg-emerald-200/80 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">PNG/PDF</span>
+                      <span className="font-mono text-[10px] bg-[#dceade] text-mo-green-dark px-1.5 py-0.5 rounded-sm font-extrabold">PNG/PDF</span>
                     )}
                   </button>
                   <button
                     onClick={() => setInGameGuideOpen(true)}
-                    className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                    className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-icons"></i> Ikon- és Jelmagyarázat Megnyitása
                   </button>
                   <button
                     onClick={() => { setGameMenuOpen(false); setPrivacyModalOpen(true); }}
-                    className="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                    className="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-shield-halved text-mo-blue"></i> Cookie- és adatkezelési tájékoztató
                   </button>
                   <button
                     onClick={() => { setGameMenuOpen(false); setExitModalOpen(true); }}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-right-from-bracket"></i> Kilépés a főmenübe
                   </button>
@@ -444,7 +444,7 @@ export default function PlayingView({
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
 
         {/* FELSŐ PORTÁL FEJLÉC */}
-        <header className="bg-white border-b-2 border-mo-blue px-2.5 md:px-5 py-1.5 md:py-2 flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-1.5 md:gap-2 shrink-0 shadow-sm z-20">
+        <header className="bg-white border-b-2 border-mo-blue px-2.5 md:px-5 py-1.5 md:py-2 flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-1.5 md:gap-2 shrink-0 z-20">
 
           {/* 1. SOR: Hivatal neve + Mobil Óra/Menü */}
           <div className="flex items-center justify-between gap-2 w-full md:w-auto">
@@ -464,7 +464,7 @@ export default function PlayingView({
 
             <div className="flex md:hidden items-center gap-1.5 shrink-0">
               <span
-                className={`px-1.5 py-0.5 rounded font-mono font-extrabold text-[11px] flex items-center gap-1 select-none ${
+                className={`px-1.5 py-0.5 rounded-sm font-mono font-extrabold text-[11px] flex items-center gap-1 select-none ${
                   simState.time >= setupConfig.closeHour * 3600
                     ? 'bg-red-100 text-red-700 animate-pulse'
                     : 'text-slate-700 bg-slate-100/80'
@@ -476,7 +476,7 @@ export default function PlayingView({
               </span>
               <button
                 onClick={handleOpenGameMenu}
-                className={`px-2.5 py-1 bg-mo-blue hover:bg-mo-blue-dark text-white rounded-lg border border-mo-blue-dark shadow-sm text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] a11y-invert ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
+                className={`px-2.5 py-1 bg-mo-blue hover:bg-mo-blue-dark text-white rounded-sm border border-mo-blue-dark text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] a11y-invert ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
                 title="Hivatali Menü: Beállítások, Mentés, Súgó és Kilépés"
               >
                 <i className="fa-solid fa-bars"></i>
@@ -489,10 +489,10 @@ export default function PlayingView({
           <div className="flex md:hidden items-center justify-between gap-1.5 w-full pt-1 border-t border-slate-100">
             {gameMode === 'clerk' ? (
               <>
-                <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Szünet (⏸)"><i className="fa-solid fa-pause"></i></button>
-                  <button onClick={() => handleSetSpeed(1)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 1 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Lassított (30×)"><i className="fa-solid fa-play text-[9px]"></i><span>30×</span></button>
-                  <button onClick={() => handleSetSpeed(2)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 2 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Hivatali tempó (60×)"><i className="fa-solid fa-forward-fast text-[9px]"></i><span>60×</span></button>
+                <div className="flex bg-slate-200/80 rounded-sm border border-slate-300 p-0.5 gap-0.5 shrink-0">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-sm text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'bg-white text-slate-700 '}`} title="Szünet (⏸)"><i className="fa-solid fa-pause"></i></button>
+                  <button onClick={() => handleSetSpeed(1)} className={`px-1.5 py-1 rounded-sm text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 1 ? 'bg-mo-blue text-white a11y-invert' : 'bg-white text-slate-700 '}`} title="Lassított (30×)"><i className="fa-solid fa-play text-[9px]"></i><span>30×</span></button>
+                  <button onClick={() => handleSetSpeed(2)} className={`px-1.5 py-1 rounded-sm text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 2 ? 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert' : 'bg-white text-slate-700 '}`} title="Hivatali tempó (60×)"><i className="fa-solid fa-forward-fast text-[9px]"></i><span>60×</span></button>
                 </div>
                 <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar">
                   <span className="text-[11px] font-semibold text-slate-700 whitespace-nowrap select-none">
@@ -504,7 +504,7 @@ export default function PlayingView({
                 </div>
                 <button
                   onClick={handleClerkFinishShiftEarly}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-emerald-800 bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1 whitespace-nowrap shadow-sm shrink-0 a11y-invert"
+                  className="px-2.5 py-1 rounded-sm text-[11px] font-extrabold border border-mo-green bg-mo-green hover:bg-mo-green-dark text-white flex items-center gap-1 whitespace-nowrap shrink-0 a11y-invert"
                   title="Műszak zárása: Műszak azonnali lezárása és értékelés megtekintése"
                 >
                   <i className="fa-solid fa-flag-checkered"></i>
@@ -513,10 +513,10 @@ export default function PlayingView({
               </>
             ) : gameMode === 'customer' ? (
               <>
-                <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Szünet (⏸)"><i className="fa-solid fa-pause"></i></button>
-                  <button onClick={() => handleSetSpeed(15)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Lassított (15×)"><i className="fa-solid fa-play text-[9px]"></i><span>15×</span></button>
-                  <button onClick={() => handleSetSpeed(60)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 60 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Hivatali fő tempó (60×)"><i className="fa-solid fa-forward-fast text-[9px]"></i><span>60×</span></button>
+                <div className="flex bg-slate-200/80 rounded-sm border border-slate-300 p-0.5 gap-0.5 shrink-0">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-sm text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'bg-white text-slate-700 '}`} title="Szünet (⏸)"><i className="fa-solid fa-pause"></i></button>
+                  <button onClick={() => handleSetSpeed(15)} className={`px-1.5 py-1 rounded-sm text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'bg-white text-slate-700 '}`} title="Lassított (15×)"><i className="fa-solid fa-play text-[9px]"></i><span>15×</span></button>
+                  <button onClick={() => handleSetSpeed(60)} className={`px-1.5 py-1 rounded-sm text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 60 ? 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert' : 'bg-white text-slate-700 '}`} title="Hivatali fő tempó (60×)"><i className="fa-solid fa-forward-fast text-[9px]"></i><span>60×</span></button>
                 </div>
                 <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar">
                   <span className="text-[11px] font-bold text-slate-700 whitespace-nowrap select-none" title="Ezen Kormányablak aktuális állampolgári hírneve">
@@ -525,7 +525,7 @@ export default function PlayingView({
                   {activeBooking && !activeBooking.redeemed && (
                     <button
                       onClick={() => openKiosk('eAppointment')}
-                      className="bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-500 px-2 py-0.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap flex items-center gap-1 shadow-sm"
+                      className="bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-500 px-2 py-0.5 rounded-sm text-[10px] font-extrabold whitespace-nowrap flex items-center gap-1"
                       title="Kattintson az E-Időpont kioszkos aktiválásához!"
                     >
                       <i className="fa-solid fa-key text-amber-700"></i>
@@ -534,7 +534,7 @@ export default function PlayingView({
                   )}
                   <button
                     onClick={() => setPassportModalOpen(true)}
-                    className="bg-white hover:bg-red-50 text-red-900 border-2 border-red-400 px-2 py-0.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap flex items-center gap-1 shadow-sm"
+                    className="bg-white hover:bg-red-50 text-red-900 border-2 border-red-400 px-2 py-0.5 rounded-sm text-[10px] font-extrabold whitespace-nowrap flex items-center gap-1"
                     title="Állampolgári Útlevél és gyűjtött pecsétek"
                   >
                     <i className="fa-solid fa-passport text-red-700"></i>
@@ -544,18 +544,18 @@ export default function PlayingView({
               </>
             ) : (
               <>
-                <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold inline-flex items-center gap-1 ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
+                <div className="flex bg-slate-200/80 rounded-sm border border-slate-300 p-0.5 gap-0.5 shrink-0">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-sm text-xs font-bold inline-flex items-center gap-1 ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'bg-white text-slate-700 '} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
                     <i className="fa-solid fa-pause"></i>
                     {tutSpotPause && <span className="text-[10px] font-extrabold">Szünet</span>}
                   </button>
-                  <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×)">
+                  <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded-sm text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'bg-white text-slate-700 '} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×)">
                     <i className="fa-solid fa-play text-[9px]"></i>
                     <span>15×</span>
                   </button>
                   <button
                     onClick={() => handleSetSpeed(60)}
-                    className={`px-2 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 60 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotFast ? 'tutorial-spotlight' : ''}`}
+                    className={`px-2 py-1 rounded-sm text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 60 ? 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert' : 'bg-white text-slate-700 '} ${tutSpotFast ? 'tutorial-spotlight' : ''}`}
                     title="Hivatali fő tempó (60×)"
                   >
                     <i className="fa-solid fa-forward-fast text-[9px]"></i>
@@ -568,7 +568,7 @@ export default function PlayingView({
                     <button
                       onClick={handleManualServerReboot}
                       title="SZERVER HIBA: Kattintson a KEK KH központi rendszer azonnali újraindításához!"
-                      className={`bg-red-600 text-white border-2 border-red-800 rounded-lg px-2.5 py-1 text-[11px] font-extrabold shadow-sm animate-pulse flex items-center gap-1 whitespace-nowrap a11y-invert ${tutSpotServer ? 'tutorial-spotlight' : ''}`}
+                      className={`bg-red-600 text-white border-2 border-red-800 rounded-sm px-2.5 py-1 text-[11px] font-extrabold animate-pulse flex items-center gap-1 whitespace-nowrap a11y-invert ${tutSpotServer ? 'tutorial-spotlight' : ''}`}
                     >
                       <i className="fa-solid fa-server"></i>
                       <span>Szerver hiba!</span>
@@ -578,7 +578,7 @@ export default function PlayingView({
                   {simState.coffeeBoostLeft > 0 ? (
                     <span
                       title={`${simState.autoCoffeeUnlocked ? 'Hivatali Gyakornok kávé' : 'Hivatali kávészünet'}: +40% sebesség aktív még ${Math.ceil(simState.coffeeBoostLeft / 60)} percig!`}
-                      className="bg-amber-100 text-amber-900 border border-amber-400 rounded-lg px-2 py-1 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap select-none"
+                      className="bg-amber-100 text-amber-900 border border-amber-400 rounded-sm px-2 py-1 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap select-none"
                     >
                       <i className="fa-solid fa-mug-hot text-amber-700"></i>
                       <span>+40% • {Math.ceil(simState.coffeeBoostLeft / 60)}p</span>
@@ -589,7 +589,7 @@ export default function PlayingView({
                       title={simState.autoCoffeeUnlocked
                         ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért főz kávét (+40% sebesség 30 percre).`
                         : `Hivatali presszókávé (${COSTS.COFFEE_BREW.toLocaleString()} Ft): 30 percre +40% sebesség minden munkaállomáson.`}
-                      className={`bg-amber-600 hover:bg-amber-700 text-white border border-amber-800 rounded-lg px-2 sm:px-2.5 py-1 text-[11px] font-extrabold shadow-sm flex items-center gap-1 whitespace-nowrap active:translate-y-[1px] a11y-invert ${tutSpotCoffee ? 'tutorial-spotlight' : ''}`}
+                      className={`bg-amber-600 hover:bg-amber-700 text-white border border-amber-800 rounded-sm px-2 sm:px-2.5 py-1 text-[11px] font-extrabold flex items-center gap-1 whitespace-nowrap active:translate-y-[1px] a11y-invert ${tutSpotCoffee ? 'tutorial-spotlight' : ''}`}
                     >
                       <i className="fa-solid fa-mug-hot text-amber-200"></i>
                       <span>
@@ -615,27 +615,27 @@ export default function PlayingView({
           <div className="hidden md:flex flex-wrap items-center justify-start gap-2 w-auto">
             {gameMode === 'clerk' ? (
               <div className="flex flex-wrap items-center gap-1.5 min-w-0 shrink">
-                <div className="bg-sky-100 text-sky-900 text-[11px] px-2 py-1 rounded border border-sky-300 font-extrabold whitespace-nowrap">
+                <div className="bg-blue-50 text-mo-blue-dark text-[11px] px-2 py-1 rounded-sm border border-blue-300 font-extrabold whitespace-nowrap">
                   <i className="fa-solid fa-stamp mr-1"></i>ÜGYINTÉZŐI SZOLGÁLAT
                 </div>
-                <div className="bg-slate-100 px-2 py-1 rounded text-[11px] border border-slate-300 font-semibold whitespace-nowrap">
+                <div className="bg-slate-100 px-2 py-1 rounded-sm text-[11px] border border-slate-300 font-semibold whitespace-nowrap">
                   Ügyek: <strong className="text-mo-blue font-mono">{simState.clerkStats?.served || 0}</strong>{' '}
-                  (<span className="text-emerald-700 font-bold">{simState.clerkStats?.perfect || 0} ✓</span>)
+                  (<span className="text-mo-green font-bold">{simState.clerkStats?.perfect || 0} ✓</span>)
                 </div>
-                <div className="bg-slate-100 px-2 py-1 rounded text-[11px] border border-slate-300 font-semibold whitespace-nowrap">
-                  Jutalék: <strong className="text-emerald-700 font-mono">+{(simState.clerkStats?.commission || 0).toLocaleString()} Ft</strong>
+                <div className="bg-slate-100 px-2 py-1 rounded-sm text-[11px] border border-slate-300 font-semibold whitespace-nowrap">
+                  Jutalék: <strong className="text-mo-green font-mono">+{(simState.clerkStats?.commission || 0).toLocaleString()} Ft</strong>
                 </div>
-                <div className="bg-slate-100 px-2 py-1 rounded text-[11px] border border-slate-300 font-semibold whitespace-nowrap">
+                <div className="bg-slate-100 px-2 py-1 rounded-sm text-[11px] border border-slate-300 font-semibold whitespace-nowrap">
                   Energia: <strong className={`font-mono ${(simState.clerkStats?.energy || 0) < 30 ? 'text-red-600' : 'text-mo-blue'}`}>{Math.round(simState.clerkStats?.energy || 0)}%</strong>
                 </div>
               </div>
             ) : gameMode !== 'customer' ? (
               <div className="flex flex-wrap items-center gap-1.5 min-w-0 shrink">
-                <div className="bg-slate-100 px-2.5 py-1 rounded text-xs border border-slate-300 font-semibold whitespace-nowrap">
+                <div className="bg-slate-100 px-2.5 py-1 rounded-sm text-xs border border-slate-300 font-semibold whitespace-nowrap">
                   <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
                 </div>
 
-                <div className={`px-2.5 py-1 rounded text-xs border flex items-center justify-end gap-1 whitespace-nowrap min-w-[88px] ${
+                <div className={`px-2.5 py-1 rounded-sm text-xs border flex items-center justify-end gap-1 whitespace-nowrap min-w-[88px] ${
                   gameMode !== 'sandbox' && (simState.money < 0 || (simState.insolvencyDays || 0) > 0)
                     ? 'bg-red-50 border-red-400 text-red-700'
                     : 'bg-slate-100 border-slate-300'
@@ -648,7 +648,7 @@ export default function PlayingView({
 
                 {(gameMode === 'normal' || gameMode === 'challenge') && (simState.insolvencyDays || 0) > 0 && (
                   <div
-                    className={`px-2.5 py-1 rounded text-[11px] font-extrabold border flex items-center gap-1 whitespace-nowrap ${
+                    className={`px-2.5 py-1 rounded-sm text-[11px] font-extrabold border flex items-center gap-1 whitespace-nowrap ${
                       simState.insolvencyDays >= 2
                         ? 'bg-red-600 text-white border-red-800 animate-pulse a11y-invert'
                         : 'bg-amber-100 text-amber-900 border-amber-400'
@@ -662,13 +662,13 @@ export default function PlayingView({
                   </div>
                 )}
 
-                <div className="bg-slate-100 px-2.5 py-1 rounded text-xs border border-slate-300 flex items-center justify-center gap-1 whitespace-nowrap min-w-[52px]" title="Hivatali Elégedettségi Index (85% felett +15% jutalék)">
-                  <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-emerald-600' : simState.reputation >= 45 ? 'text-amber-500' : 'text-red-600'}`}></i>
+                <div className="bg-slate-100 px-2.5 py-1 rounded-sm text-xs border border-slate-300 flex items-center justify-center gap-1 whitespace-nowrap min-w-[52px]" title="Hivatali Elégedettségi Index (85% felett +15% jutalék)">
+                  <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-mo-green' : simState.reputation >= 45 ? 'text-amber-500' : 'text-red-600'}`}></i>
                   <span className="font-bold tabular-nums">{simState.reputation}%</span>
                 </div>
 
                 <div
-                  className={`px-2.5 py-1 rounded text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap xl:min-w-[195px] ${simState.currentWave.badge}`}
+                  className={`px-2.5 py-1 rounded-sm text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap xl:min-w-[195px] ${simState.currentWave.badge}`}
                   title={`${simState.currentWave.name}${(gameMode === 'normal' || gameMode === 'sandbox') ? ` • Napszak: ${getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).label}` : ''}`}
                 >
                   <i className={`fa-solid ${simState.currentWave.icon}`}></i>
@@ -677,13 +677,13 @@ export default function PlayingView({
               </div>
             ) : (
               <div className="flex flex-wrap items-center gap-1.5 min-w-0 shrink">
-                <div className="bg-sky-100 text-sky-900 text-[11px] px-2 py-1 rounded border border-sky-300 font-extrabold whitespace-nowrap">
+                <div className="bg-blue-50 text-mo-blue-dark text-[11px] px-2 py-1 rounded-sm border border-blue-300 font-extrabold whitespace-nowrap">
                   <i className="fa-solid fa-user-check mr-1"></i>ÁLLAMPOLGÁRI VIZIT
                 </div>
                 <div
-                  className={`px-2 py-1 rounded text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap ${
+                  className={`px-2 py-1 rounded-sm text-[11px] font-bold border flex items-center gap-1 whitespace-nowrap ${
                     simState.reputation >= 75
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                      ? 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'
                       : simState.reputation >= 45
                       ? 'bg-amber-50 text-amber-900 border-amber-300'
                       : 'bg-red-50 text-red-800 border-red-300'
@@ -696,7 +696,7 @@ export default function PlayingView({
                 {activeBooking && !activeBooking.redeemed && (
                   <button
                     onClick={() => openKiosk('eAppointment')}
-                    className="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 px-2 py-1 rounded text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1 shadow-sm"
+                    className="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 px-2 py-1 rounded-sm text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1"
                     title="Kattintson az E-Időpont kioszkos aktiválásához!"
                   >
                     <i className="fa-solid fa-key text-amber-700"></i>
@@ -705,7 +705,7 @@ export default function PlayingView({
                 )}
                 <button
                   onClick={() => setPassportModalOpen(true)}
-                  className="bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 px-2 py-1 rounded text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1"
+                  className="bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 px-2 py-1 rounded-sm text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1"
                   title="Állampolgári Útlevél és gyűjtött pecsétek"
                 >
                   <i className="fa-solid fa-passport text-red-700"></i>
@@ -719,7 +719,7 @@ export default function PlayingView({
               {gameMode === 'clerk' && (
                 <button
                   onClick={handleClerkFinishShiftEarly}
-                  className="px-2.5 py-1 rounded text-[11px] font-bold border bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700 flex items-center gap-1 whitespace-nowrap shadow-sm"
+                  className="px-2.5 py-1 rounded-sm text-[11px] font-bold border bg-mo-green hover:bg-mo-green-dark text-white border-mo-green flex items-center gap-1 whitespace-nowrap"
                   title="Műszak azonnali lezárása és értékelés megtekintése"
                 >
                   <i className="fa-solid fa-flag-checkered"></i>
@@ -732,10 +732,10 @@ export default function PlayingView({
                   <button
                     onClick={handleManualServerReboot}
                     title={simState.serverStatus === 'online' ? 'Központi Elektronikus Rendszer: ONLINE' : 'Kattintson a szerver azonnali újraindításához!'}
-                    className={`px-2.5 py-1 rounded text-[11px] font-bold border flex items-center gap-1 transition-colors whitespace-nowrap ${
+                    className={`px-2.5 py-1 rounded-sm text-[11px] font-bold border flex items-center gap-1  whitespace-nowrap ${
                       simState.serverStatus === 'online'
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300 cursor-default'
-                        : 'bg-red-600 text-white border-red-800 animate-pulse cursor-pointer shadow-md a11y-invert'
+                        ? 'bg-mo-green-bg text-mo-green-dark border-mo-green-border cursor-default'
+                        : 'bg-red-600 text-white border-red-800 animate-pulse cursor-pointer  a11y-invert'
                     } ${tutSpotServer ? 'tutorial-spotlight' : ''}`}
                   >
                     <i className="fa-solid fa-server"></i>
@@ -751,7 +751,7 @@ export default function PlayingView({
                     title={simState.autoCoffeeUnlocked
                       ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért főz kávét (+40% sebesség 30 percre).`
                       : `Hivatali presszókávé (${COSTS.COFFEE_BREW.toLocaleString()} Ft) - 30 percre +40% sebesség`}
-                    className={`px-2.5 py-1 rounded text-[11px] font-bold border flex items-center gap-1 transition-colors whitespace-nowrap ${
+                    className={`px-2.5 py-1 rounded-sm text-[11px] font-bold border flex items-center gap-1  whitespace-nowrap ${
                       simState.coffeeBoostLeft > 0
                         ? 'bg-amber-100 text-amber-900 border-amber-400'
                         : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-300'
@@ -768,7 +768,7 @@ export default function PlayingView({
                 </>
               )}
 
-              <div className={`px-2.5 py-1 rounded font-mono font-bold text-sm md:text-base border ${
+              <div className={`px-2.5 py-1 rounded-sm font-mono font-bold text-sm md:text-base border ${
                 simState.time >= setupConfig.closeHour * 3600
                   ? 'bg-red-100 text-red-700 border-red-400 animate-pulse'
                   : 'bg-mo-blue text-white border-mo-blue-dark'
@@ -777,32 +777,32 @@ export default function PlayingView({
               </div>
 
               {gameMode === 'clerk' ? (
-                <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5 gap-0.5">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Szünet (⏸) [Billentyű: 1]">
+                <div className="flex bg-slate-100 rounded-sm border border-slate-300 p-0.5 gap-0.5">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-sm text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Szünet (⏸) [Billentyű: 1]">
                     <i className="fa-solid fa-pause"></i>
                   </button>
-                  <button onClick={() => handleSetSpeed(1)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 1 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Lassított műszak (30×) [Billentyű: 2]">
+                  <button onClick={() => handleSetSpeed(1)} className={`px-2 py-1 rounded-sm text-xs font-extrabold inline-flex items-center gap-1 ${speed === 1 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Lassított műszak (30×) [Billentyű: 2]">
                     <i className="fa-solid fa-play text-[10px]"></i>
                     <span>30×</span>
                   </button>
-                  <button onClick={() => handleSetSpeed(2)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 2 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Hivatali műszaktempó (60×) [Billentyű: 3]">
+                  <button onClick={() => handleSetSpeed(2)} className={`px-2 py-1 rounded-sm text-xs font-extrabold inline-flex items-center gap-1 ${speed === 2 ? 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Hivatali műszaktempó (60×) [Billentyű: 3]">
                     <i className="fa-solid fa-forward-fast text-[10px]"></i>
                     <span>60×</span>
                   </button>
                 </div>
               ) : (
-                <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5 gap-0.5">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs inline-flex items-center ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸) [Billentyű: 1]">
+                <div className="flex bg-slate-100 rounded-sm border border-slate-300 p-0.5 gap-0.5">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-sm text-xs inline-flex items-center ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸) [Billentyű: 1]">
                     <i className="fa-solid fa-pause"></i>
                     {tutSpotPause && <span className="ml-1 font-extrabold">Szünet</span>}
                   </button>
-                  <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×) [Billentyű: 2]">
+                  <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded-sm text-xs font-extrabold inline-flex items-center gap-1 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×) [Billentyű: 2]">
                     <i className="fa-solid fa-play text-[10px]"></i>
                     <span>15×</span>
                   </button>
                   <button
                     onClick={() => handleSetSpeed(60)}
-                    className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 60 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotFast ? 'tutorial-spotlight' : ''}`}
+                    className={`px-2 py-1 rounded-sm text-xs font-extrabold inline-flex items-center gap-1 ${speed === 60 ? 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotFast ? 'tutorial-spotlight' : ''}`}
                     title="Hivatali fő tempó (60× — erre hangolva) [Billentyű: 3]"
                   >
                     <i className="fa-solid fa-forward-fast text-[10px]"></i>
@@ -813,7 +813,7 @@ export default function PlayingView({
 
               <button
                 onClick={handleOpenGameMenu}
-                className={`flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 hover:bg-mo-blue text-slate-700 hover:text-white rounded border border-slate-300 text-xs font-bold transition-colors ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
+                className={`flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 hover:bg-mo-blue text-slate-700 hover:text-white rounded-sm border border-slate-300 text-xs font-bold ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
                 title="Hivatali Menü (Beállítások, Mentés, Súgó, Kilépés) [Billentyű: Esc]"
               >
                 <i className="fa-solid fa-bars"></i>
@@ -850,7 +850,7 @@ export default function PlayingView({
                   </span>
                   {(gameMode === 'normal' || gameMode === 'challenge') && (simState.insolvencyDays || 0) > 0 && (
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[9px] font-black border whitespace-nowrap ${
+                      className={`px-1.5 py-0.5 rounded-sm text-[9px] font-black border whitespace-nowrap ${
                         simState.insolvencyDays >= 2
                           ? 'bg-red-600 text-white border-red-200 animate-pulse a11y-invert'
                           : 'bg-amber-400 text-slate-950 border-amber-200'
@@ -868,7 +868,7 @@ export default function PlayingView({
                   className="font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap"
                   title="Hivatali Elégedettségi Index: 85% felett +15% állami jutalék jár minden lezárt ügyirat után!"
                 >
-                  <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-emerald-300' : simState.reputation >= 45 ? 'text-amber-300' : 'text-red-300'}`}></i>
+                  <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-green-300' : simState.reputation >= 45 ? 'text-amber-300' : 'text-red-300'}`}></i>
                   <span>{simState.reputation}%</span>
                 </span>
               </div>
@@ -880,7 +880,7 @@ export default function PlayingView({
                       ? 'text-red-200 font-extrabold'
                       : simState.currentWave.key === 'RUSH'
                       ? 'text-amber-200 font-extrabold'
-                      : 'text-sky-100 font-bold'
+                      : 'text-blue-200 font-bold'
                   }`}
                   title={`${simState.currentWave.name}${(gameMode === 'normal' || gameMode === 'sandbox') ? ` • Napszak: ${getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).label}` : ''}`}
                 >
@@ -897,7 +897,7 @@ export default function PlayingView({
                   </span>
                   {simState.serverStatus === 'online' ? (
                     <span
-                      className="text-emerald-300 font-bold whitespace-nowrap flex items-center gap-1"
+                      className="text-green-300 font-bold whitespace-nowrap flex items-center gap-1"
                       title="KEK KH Központi Szerver: Online és stabilan működik"
                     >
                       <span className="text-[8px]">●</span>KEK KH
@@ -917,17 +917,17 @@ export default function PlayingView({
             {/* ASZTALI RÉSZLETES KÉK INFORMÁCIÓS SÁV */}
             <div className="hidden md:flex bg-mo-blue text-white px-4 py-1 text-[11px] items-center justify-between gap-3 shrink-0 overflow-x-auto no-scrollbar whitespace-nowrap">
               <div className="flex items-center gap-4">
-                <span><i className="fa-solid fa-folder-open text-mo-cyan mr-1"></i> Lezárt: <strong>{simState.stats.dailyServed}</strong></span>
+                <span><i className="fa-solid fa-folder-open text-blue-200 mr-1"></i> Lezárt: <strong>{simState.stats.dailyServed}</strong></span>
                 {(gameMode === 'normal' || gameMode === 'sandbox') && (
                   <span>
                     <i className="fa-solid fa-clock text-amber-300 mr-1"></i>
                     <strong>{getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).shortLabel}</strong>
                   </span>
                 )}
-                <span><i className="fa-solid fa-calendar-check text-mo-cyan mr-1"></i> E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
+                <span><i className="fa-solid fa-calendar-check text-blue-200 mr-1"></i> E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
                 <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i> Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
-                <span><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i> Ügykörök: <strong>{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></span>
-                <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i> Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
+                <span><i className="fa-solid fa-folder-plus text-blue-200 mr-1"></i> Ügykörök: <strong>{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></span>
+                <span><i className="fa-solid fa-shield-halved text-green-300 mr-1"></i> Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
               </div>
               <div className="font-mono text-blue-200">
                 Nyitvatartás: <strong className="text-white mr-3">{setupConfig.openHour}:00–{setupConfig.closeHour}:00</strong>
@@ -944,7 +944,7 @@ export default function PlayingView({
           return (
             <div
               data-challenge-hud="true"
-              className="px-3 md:px-4 py-1.5 bg-amber-50 border-b border-amber-300 flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-1.5 md:gap-2 text-[10px] md:text-[11px] shrink-0 animate-fade-in"
+              className="px-3 md:px-4 py-1.5 bg-amber-50 border-b border-amber-300 flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-1.5 md:gap-2 text-[10px] md:text-[11px] shrink-0"
               title={sc.goalSummary}
             >
               <div className="flex items-center justify-between md:justify-start gap-2 min-w-0 w-full md:w-auto">
@@ -955,7 +955,7 @@ export default function PlayingView({
                 <button
                   type="button"
                   onClick={() => setMobileChallengeGoalOpen((prev) => !prev)}
-                  className="md:hidden shrink-0 text-[10px] font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2 py-0.5 rounded flex items-center gap-1"
+                  className="md:hidden shrink-0 text-[10px] font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2 py-0.5 rounded-sm flex items-center gap-1"
                 >
                   <span>{mobileChallengeGoalOpen ? 'Elrejt' : 'Célok'}</span>
                   <i className={`fa-solid ${mobileChallengeGoalOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[9px]`}></i>
@@ -965,7 +965,7 @@ export default function PlayingView({
                 </span>
               </div>
               {mobileChallengeGoalOpen && (
-                <div className="md:hidden text-[10px] text-amber-900/90 font-medium leading-snug bg-amber-100/60 border border-amber-200 rounded px-2 py-1">
+                <div className="md:hidden text-[10px] text-amber-900/90 font-medium leading-snug bg-amber-100/60 border border-amber-200 rounded-sm px-2 py-1">
                   {sc.goalSummary}
                 </div>
               )}
@@ -973,11 +973,11 @@ export default function PlayingView({
                 {progress.criteria.map((c) => (
                   <span
                     key={c.id}
-                    className={`shrink-0 px-2 py-0.5 rounded border font-bold whitespace-nowrap ${
+                    className={`shrink-0 px-2 py-0.5 rounded-sm border font-bold whitespace-nowrap ${
                       c.failed
                         ? 'bg-red-100 text-red-900 border-red-300'
                         : c.done
-                        ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                        ? 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'
                         : 'bg-white text-amber-950 border-amber-300'
                     }`}
                   >
@@ -1001,10 +1001,10 @@ export default function PlayingView({
           return (
             <div
               data-sick-leave-banner="true"
-              className="px-3 md:px-4 py-1.5 bg-rose-50 border-b border-rose-300 text-rose-900 flex items-center justify-between gap-2 text-[10px] md:text-[11px] shrink-0 animate-fade-in"
+              className="px-3 md:px-4 py-1.5 bg-mo-red-bg border-b border-mo-red-border text-mo-red-dark flex items-center justify-between gap-2 text-[10px] md:text-[11px] shrink-0"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <i className="fa-solid fa-bed-pulse text-rose-600 shrink-0"></i>
+                <i className="fa-solid fa-bed-pulse text-mo-red shrink-0"></i>
                 <span className="min-w-0 leading-snug">
                   <strong>Betegszabadság:</strong> {namesText} ma hiányzik
                   <span className="hidden md:inline"> — hívható beugró ({COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft) közvetlenül az érintett ablak kártyáján!</span>
@@ -1019,7 +1019,7 @@ export default function PlayingView({
                     document.querySelector('[data-hire-substitute]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }, 80);
                 }}
-                className="md:hidden shrink-0 bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded shadow-2xs flex items-center gap-1"
+                className="md:hidden shrink-0 bg-mo-red hover:bg-mo-red-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-sm flex items-center gap-1"
               >
                 <span>Ugrás</span>
                 <i className="fa-solid fa-arrow-right text-[9px]"></i>
@@ -1030,12 +1030,12 @@ export default function PlayingView({
 
         {/* NAPI VÁRATLAN ESEMÉNY SÁV */}
         {(gameMode === 'normal' || gameMode === 'challenge') && simState.dailyEvent && !dailyEventBannerDismissed && (
-          <div className={`px-3 md:px-4 py-1.5 border-b flex items-center justify-between gap-2 text-[10px] md:text-[11px] shrink-0 animate-fade-in ${simState.dailyEvent.badge}`}>
+          <div className={`px-3 md:px-4 py-1.5 border-b flex items-center justify-between gap-2 text-[10px] md:text-[11px] shrink-0 ${simState.dailyEvent.badge}`}>
             <div className="flex items-start md:items-center gap-2 min-w-0">
               <i className={`fa-solid ${simState.dailyEvent.icon} text-xs shrink-0 mt-0.5 md:mt-0`}></i>
               <div className="min-w-0 leading-snug flex flex-wrap items-center gap-1.5 line-clamp-2 md:line-clamp-none">
                 {simState.dailyEvent.id === 'LOCAL_TV_CREW' && (
-                  <span className="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center gap-1 shrink-0">
+                  <span className="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-sm uppercase tracking-wider inline-flex items-center gap-1 shrink-0">
                     <i className="fa-solid fa-video text-[8px]"></i> ÉLŐ • HELYI TV
                   </span>
                 )}
@@ -1048,7 +1048,7 @@ export default function PlayingView({
             <button
               type="button"
               onClick={() => setDailyEventBannerDismissed(true)}
-              className="w-7 h-7 md:w-auto md:h-auto flex items-center justify-center bg-black/10 hover:bg-black/20 rounded md:px-1.5 md:py-0.5 text-xs font-bold shrink-0"
+              className="w-7 h-7 md:w-auto md:h-auto flex items-center justify-center bg-black/10 hover:bg-black/20 rounded-sm md:px-1.5 md:py-0.5 text-xs font-bold shrink-0"
               title="Váratlan esemény elrejtése"
             >
               ✕
@@ -1089,7 +1089,7 @@ export default function PlayingView({
             {(() => {
               const hasDeskTools = gameMode === 'sandbox' || !!simState.autoCoffeeUnlocked;
               return (
-                <div className="flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-2 bg-white p-2 md:p-3 rounded border border-slate-300 shadow-sm shrink-0 min-w-0">
+                <div className="flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-2 bg-white p-2 md:p-3 rounded-sm border border-slate-300 shrink-0 min-w-0">
                   <div className="flex items-center justify-between gap-2 w-full md:w-auto min-w-0">
                     <div className="min-w-0 flex-1">
                       <h2 className="text-xs md:text-sm font-extrabold text-mo-blue uppercase truncate">
@@ -1110,22 +1110,22 @@ export default function PlayingView({
                             return (
                               <span
                                 key={upg.id}
-                                className="shrink-0 text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded inline-flex items-center gap-1"
+                                className="shrink-0 text-[9.5px] font-bold bg-mo-green-bg text-mo-green-dark border border-mo-green-border px-1.5 py-0.5 rounded-sm inline-flex items-center gap-1"
                                 title={upg.desc}
                               >
-                                <i className={`fa-solid ${upg.icon} text-emerald-600`}></i>
+                                <i className={`fa-solid ${upg.icon} text-mo-green`}></i>
                                 <span className="md:hidden">{upg.shortLabel || upg.name}</span>
                                 <span className="hidden md:inline">{upg.name}</span>
                               </span>
                             );
                           })}
                           {(simState.stats?.dailySelfServed || 0) > 0 && (
-                            <span className="shrink-0 text-[9.5px] font-bold bg-sky-50 text-sky-800 border border-sky-200 px-1.5 py-0.5 rounded">
+                            <span className="shrink-0 text-[9.5px] font-bold bg-blue-50 text-mo-blue-dark border border-blue-300 px-1.5 py-0.5 rounded-sm">
                               Önkiszolgáló: {simState.stats.dailySelfServed} db
                             </span>
                           )}
                           {(simState.stats?.dailyInfoDeskSaved || 0) > 0 && (
-                            <span className="shrink-0 text-[9.5px] font-bold bg-teal-50 text-teal-800 border border-teal-200 px-1.5 py-0.5 rounded">
+                            <span className="shrink-0 text-[9.5px] font-bold bg-mo-green-bg text-mo-green-dark border border-mo-green-border px-1.5 py-0.5 rounded-sm">
                               Infópult szűrés: {simState.stats.dailyInfoDeskSaved} db
                             </span>
                           )}
@@ -1136,7 +1136,7 @@ export default function PlayingView({
                     {gameMode !== 'customer' && gameMode !== 'clerk' && hasDeskTools && (
                       <button
                         onClick={() => setMobileControlsOpen(prev => !prev)}
-                        className={`md:hidden shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border-2 shadow-sm transition-colors ${
+                        className={`md:hidden shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[11px] font-extrabold border-2   ${
                           mobileControlsOpen
                             ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert'
                             : 'bg-white text-mo-blue border-mo-blue/50 hover:bg-blue-50'
@@ -1150,7 +1150,7 @@ export default function PlayingView({
                   </div>
 
                   {gameMode !== 'customer' && gameMode !== 'clerk' && hasDeskTools && (
-                    <div className={`${mobileControlsOpen ? 'flex' : 'hidden'} md:flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200 w-full md:w-auto animate-fade-in`}>
+                    <div className={`${mobileControlsOpen ? 'flex' : 'hidden'} md:flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200 w-full md:w-auto`}>
                       <div className="flex flex-wrap items-center gap-1.5">
                         {gameMode === 'sandbox' && simState.desks.length > 5 && (() => {
                           const repairAllCost = getTotalRepairAllCost();
@@ -1158,7 +1158,7 @@ export default function PlayingView({
                             <button
                               onClick={repairAllDesks}
                               disabled={repairAllCost === 0}
-                              className="flex-1 md:flex-none bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors"
+                              className="flex-1 md:flex-none bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded-sm flex items-center justify-center gap-1.5"
                             >
                               <i className="fa-solid fa-screwdriver-wrench"></i>
                               <span>
@@ -1174,13 +1174,13 @@ export default function PlayingView({
                           <button
                             onClick={buyAutoCoffeeMachine}
                             title={`Várható eredmény: +15–25% teljesítmény; rohamkor önműködően főz kávét ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért.`}
-                            className="flex-1 md:flex-none bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors"
+                            className="flex-1 md:flex-none bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded-sm flex items-center justify-center gap-1.5"
                           >
                             <i className="fa-solid fa-user-graduate"></i>
                             <span>Hivatali Gyakornok ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)</span>
                           </button>
                         ) : simState.autoCoffeeUnlocked ? (
-                          <span className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1">
+                          <span className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded-sm flex items-center gap-1">
                             <i className="fa-solid fa-user-graduate text-amber-700"></i> Hivatali Gyakornok Aktív
                           </span>
                         ) : null}
@@ -1188,14 +1188,14 @@ export default function PlayingView({
 
                       {gameMode === 'sandbox' && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-wrap items-center gap-2">
-                          <div className="flex items-center justify-between gap-1.5 bg-amber-50 border border-amber-300 rounded px-2 py-1 text-xs">
+                          <div className="flex items-center justify-between gap-1.5 bg-amber-50 border border-amber-300 rounded-sm px-2 py-1 text-xs">
                             <span className="font-bold text-amber-900 text-[10px] uppercase shrink-0">
                               <i className="fa-solid fa-users-gear text-amber-700 mr-1"></i>Hullám:
                             </span>
                             <select
                               value={sandboxWaveOverride}
                               onChange={(e) => handleSandboxWaveSelect(e.target.value)}
-                              className="flex-1 md:flex-none bg-white border border-amber-300 rounded px-1.5 py-0.5 text-[11px] font-bold text-slate-800 outline-none min-w-0"
+                              className="flex-1 md:flex-none bg-white border border-amber-300 rounded-sm px-1.5 py-0.5 text-[11px] font-bold text-slate-800 outline-none min-w-0"
                             >
                               <option value="AUTO">Automatikus (Random)</option>
                               <option value="LULL">Ebédidő (0.2x)</option>
@@ -1206,12 +1206,12 @@ export default function PlayingView({
                             </select>
                           </div>
 
-                          <div className="flex items-center justify-between gap-1.5 bg-amber-50 border border-amber-300 rounded px-2 py-1 text-xs">
+                          <div className="flex items-center justify-between gap-1.5 bg-amber-50 border border-amber-300 rounded-sm px-2 py-1 text-xs">
                             <span className="font-bold text-amber-900 text-[10px] uppercase shrink-0">Mennyiség:</span>
                             <select
                               value={sandboxSpawnMultiplier}
                               onChange={(e) => setSandboxSpawnMultiplier(parseFloat(e.target.value))}
-                              className="flex-1 md:flex-none bg-white border border-amber-300 rounded px-1.5 py-0.5 text-[11px] font-bold text-slate-800 outline-none min-w-0"
+                              className="flex-1 md:flex-none bg-white border border-amber-300 rounded-sm px-1.5 py-0.5 text-[11px] font-bold text-slate-800 outline-none min-w-0"
                             >
                               <option value={0}>0x (Leállítva)</option>
                               <option value={0.5}>0.5x (Gyér)</option>
@@ -1224,32 +1224,32 @@ export default function PlayingView({
                           <div className="flex flex-wrap items-center gap-1.5 sm:col-span-2 md:col-span-1">
                             <button
                               onClick={() => triggerSandboxBurst(5)}
-                              className="flex-1 md:flex-none bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded shadow-sm transition-colors whitespace-nowrap"
+                              className="flex-1 md:flex-none bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-sm whitespace-nowrap"
                             >
                               +5 Ügyfél
                             </button>
                             <button
                               onClick={triggerSandboxSpecial}
-                              className="flex-1 md:flex-none bg-purple-700 hover:bg-purple-800 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded shadow-sm transition-colors whitespace-nowrap"
+                              className="flex-1 md:flex-none bg-mo-navy hover:bg-slate-900 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-sm whitespace-nowrap"
                               title="Ritka különleges hatósági ügyfél (K-9xx) beküldése teszteléshez"
                             >
                               +1 Különleges
                             </button>
-                            <button onClick={buyNewDesk} disabled={simState.desks.length >= MAX_DESKS} className="flex-1 md:flex-none bg-mo-blue hover:bg-mo-blue-dark text-white text-[11px] font-bold py-1.5 px-2.5 rounded shadow-sm disabled:opacity-40 whitespace-nowrap">
+                            <button onClick={buyNewDesk} disabled={simState.desks.length >= MAX_DESKS} className="flex-1 md:flex-none bg-mo-blue hover:bg-mo-blue-dark text-white text-[11px] font-bold py-1.5 px-2.5 rounded-sm disabled:opacity-40 whitespace-nowrap">
                               + Új Ablak
                             </button>
                             <button
                               type="button"
                               onClick={unlockAllWaitingRoomSandbox}
                               disabled={(simState.waitingRoomUpgrades || []).length >= WAITING_ROOM_UPGRADES.length}
-                              className="flex-1 md:flex-none bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-2.5 rounded shadow-sm whitespace-nowrap"
+                              className="flex-1 md:flex-none bg-mo-green-dark hover:bg-mo-green-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-2.5 rounded-sm whitespace-nowrap"
                             >
                               + Összes várótermi
                             </button>
-                            <div className="flex items-center gap-1 bg-slate-100 rounded border border-slate-300 px-2 py-1 text-xs font-bold shrink-0">
+                            <div className="flex items-center gap-1 bg-slate-100 rounded-sm border border-slate-300 px-2 py-1 text-xs font-bold shrink-0">
                               <i className="fa-solid fa-shield-halved text-mo-blue"></i>
                               <span>{simState.guards}</span>
-                              <button onClick={hireGuard} className="text-emerald-700 px-1.5">+</button>
+                              <button onClick={hireGuard} className="text-mo-green px-1.5">+</button>
                               <button onClick={fireGuard} className="text-red-700 px-1.5">-</button>
                             </div>
                           </div>
@@ -1273,31 +1273,31 @@ export default function PlayingView({
               const clerkActionsBlocked = isClerkPaused || isEnergyDepleted || clerkActionLock;
 
               return (
-                <div className="bg-white border-2 border-mo-blue border-t-4 rounded shadow-md p-3.5 md:p-4 space-y-3 shrink-0 animate-fade-in">
+                <div className="bg-white border-2 border-mo-blue border-t-4 rounded-sm p-3.5 md:p-4 space-y-3 shrink-0">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="bg-mo-blue text-white w-7 h-7 rounded font-mono font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
+                      <span className="bg-mo-blue text-white w-7 h-7 rounded-sm font-mono font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
                       <div className="min-w-0">
                         <div className="text-xs md:text-sm font-extrabold text-mo-blue uppercase tracking-wide flex flex-wrap items-center gap-1.5">
                           <span>Ügyintézői Pult — ÖN</span>
                           {cStats.streak >= 2 && (
-                            <span className="text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded font-extrabold">
+                            <span className="text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded-sm font-extrabold">
                               <i className="fa-solid fa-fire text-amber-600 mr-1"></i>{cStats.streak} hibátlan
                             </span>
                           )}
                         </div>
                         <div className="text-[10px] text-slate-500 font-semibold">
-                          08:00–12:00 Ügyfélfogadó szolgálat • Jutalék: <strong className="text-emerald-700">+{cStats.commission.toLocaleString()} Ft</strong>
+                          08:00–12:00 Ügyfélfogadó szolgálat • Jutalék: <strong className="text-mo-green">+{cStats.commission.toLocaleString()} Ft</strong>
                         </div>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <div className="bg-slate-100 border border-slate-300 rounded px-2 py-1 text-[10px] font-bold flex items-center gap-1.5">
+                      <div className="bg-slate-100 border border-slate-300 rounded-sm px-2 py-1 text-[10px] font-bold flex items-center gap-1.5">
                         <span className="text-slate-600">Energia:</span>
-                        <div className="w-16 h-2 bg-slate-200 rounded-full overflow-hidden a11y-progress-track">
+                        <div className="w-16 h-2 bg-slate-200 rounded-none overflow-hidden a11y-progress-track">
                           <div
-                            className={`w-full h-full origin-left transition-transform duration-200 a11y-progress-fill ${cStats.energy < 20 ? 'bg-red-500' : cStats.energy < 60 ? 'bg-amber-500' : 'bg-emerald-500'}`}
+                            className={`w-full h-full origin-left a11y-progress-fill ${cStats.energy < 20 ? 'bg-red-500' : cStats.energy < 60 ? 'bg-amber-500' : 'bg-mo-green'}`}
                             style={{ transform: `scaleX(${Math.max(0, Math.min(1, cStats.energy / 100))})` }}
                           ></div>
                          </div>
@@ -1306,7 +1306,7 @@ export default function PlayingView({
                       <button
                         onClick={handleClerkDrinkCoffee}
                         disabled={cStats.energy >= 95 || isClerkPaused}
-                        className="bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1 shadow-sm"
+                        className="bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold px-2.5 py-1 rounded-sm flex items-center gap-1"
                         title="Ingyenes szolgálati termoszkávé (+50% energia, +5 perc szünet)"
                       >
                         <i className="fa-solid fa-mug-hot"></i>
@@ -1376,8 +1376,8 @@ export default function PlayingView({
 
           {/* JOBB PANEL: SAJÁT ÁLLAMPOLGÁRI SORSZÁM ÉS ÜGYINTÉZÉSI LÁNC */}
           {(myActiveTicket || activeCitizenChain) && (
-            <section className={`w-full md:w-1/3 lg:w-1/4 shrink-0 flex-col animate-fade-in ${activeTab === 'ticket' ? 'flex h-full' : 'hidden md:flex'}`}>
-              <div className="bg-white border-t-4 border-mo-blue border border-slate-300 rounded shadow-lg p-3 sm:p-4 pb-28 md:pb-4 flex flex-col justify-between h-full overflow-y-auto scrollbar-thin">
+            <section className={`w-full md:w-1/3 lg:w-1/4 shrink-0 flex-col ${activeTab === 'ticket' ? 'flex h-full' : 'hidden md:flex'}`}>
+              <div className="bg-white border-2 border-slate-600 border-t-4 border-t-mo-blue border border-slate-300 rounded-sm p-3 sm:p-4 pb-28 md:pb-4 flex flex-col justify-between h-full overflow-y-auto scrollbar-thin">
                 <div className="space-y-3">
                   <div className="border-b border-slate-200 pb-2 flex items-center justify-between">
                     <h3 className="text-xs font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
@@ -1397,12 +1397,12 @@ export default function PlayingView({
                     const currentStep = chain.steps[stepIdx];
                     const waitingForNextDraw = !myActiveTicket || myActiveTicket.status === 'finished';
                     return (
-                      <div className="bg-indigo-50 border border-indigo-300 rounded p-2.5 space-y-2 text-left">
+                      <div className="bg-blue-50 border border-blue-300 rounded-sm p-2.5 space-y-2 text-left">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[10px] font-extrabold text-indigo-900 uppercase tracking-wide flex items-center gap-1">
+                          <span className="text-[10px] font-extrabold text-mo-blue-dark uppercase tracking-wide flex items-center gap-1">
                             <i className="fa-solid fa-diagram-project"></i> Ügyintézési Lánc
                           </span>
-                          <span className="text-[10px] font-mono font-bold bg-indigo-200 text-indigo-950 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-mono font-bold bg-blue-100 text-mo-blue-dark px-1.5 py-0.5 rounded-sm">
                             {stepIdx + 1} / {chain.steps.length}
                           </span>
                         </div>
@@ -1414,8 +1414,8 @@ export default function PlayingView({
                             return (
                               <div
                                 key={idx}
-                                className={`flex-1 h-2 rounded-full ${
-                                  done ? 'bg-emerald-500' : current ? 'bg-mo-blue' : (idx === stepIdx && waitingForNextDraw) ? 'bg-amber-500' : 'bg-slate-300'
+                                className={`flex-1 h-2 rounded-none ${
+                                  done ? 'bg-mo-green' : current ? 'bg-mo-blue' : (idx === stepIdx && waitingForNextDraw) ? 'bg-amber-500' : 'bg-slate-300'
                                 }`}
                                 title={st.stepTitle}
                               />
@@ -1425,16 +1425,16 @@ export default function PlayingView({
                         {waitingForNextDraw && currentStep && (
                           <div className="space-y-2 pt-1">
                             {activeCitizenChain.lastHandover && (
-                              <div className="text-[10px] bg-white border border-indigo-200 rounded p-2 text-slate-700 italic leading-snug">
+                              <div className="text-[10px] bg-white border border-blue-300 rounded-sm p-2 text-slate-700 italic leading-snug">
                                 „{activeCitizenChain.lastHandover}”
                               </div>
                             )}
-                            <div className="text-[10px] font-bold text-indigo-950">
+                            <div className="text-[10px] font-bold text-mo-blue-dark">
                               Következő állomás: <span className="underline">{currentStep.stepTitle}</span>
                             </div>
                             <button
                               onClick={() => openKiosk('home')}
-                              className="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-2 px-3 rounded text-[11px] shadow flex items-center justify-center gap-1.5"
+                              className="w-full bg-mo-blue-dark hover:bg-mo-blue-dark text-white font-extrabold py-2 px-3 rounded-sm text-[11px] flex items-center justify-center gap-1.5"
                             >
                               <i className="fa-solid fa-ticket"></i> Vissza a Kioszkhoz (Következő sorszám →)
                             </button>
@@ -1445,13 +1445,13 @@ export default function PlayingView({
                   })()}
 
                   {gameMode === 'customer' && citizenWaitEvent && myActiveTicket?.status === 'waiting' && (
-                    <div className="bg-amber-50 border-2 border-amber-400 rounded p-3 text-left space-y-2 animate-fade-in">
+                    <div className="bg-amber-50 border-2 border-amber-400 rounded-sm p-3 text-left space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
                           <i className={`fa-solid ${citizenWaitEvent.icon || 'fa-bolt'} text-amber-700`}></i>
                           <span>Várótermi Esemény</span>
                         </span>
-                        <span className="text-[9px] font-bold bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded uppercase">Döntés</span>
+                        <span className="text-[9px] font-bold bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded-sm uppercase">Döntés</span>
                       </div>
                       <div className="text-xs font-extrabold text-slate-900">{citizenWaitEvent.title}</div>
                       <p className="text-[11px] text-slate-700 leading-snug">{citizenWaitEvent.prompt}</p>
@@ -1461,7 +1461,7 @@ export default function PlayingView({
                             key={ch.id}
                             type="button"
                             onClick={() => handleResolveCitizenEvent(ch.id)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded border text-[11px] font-bold transition-colors ${
+                            className={`w-full text-left px-2.5 py-1.5 rounded-sm border text-[11px] font-bold  ${
                               cIdx === 0
                                 ? 'bg-mo-blue hover:bg-mo-blue-dark text-white border-mo-blue-dark a11y-invert'
                                 : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300'
@@ -1483,17 +1483,17 @@ export default function PlayingView({
                     const queuePos = simState.queue.findIndex(c => c.id === myActiveTicket.customerId);
                     const liveWaitSec = Math.max(0, simState.time - (myActiveTicket.joinedTime || simState.time));
                     return (
-                      <div className="bg-slate-50 border border-slate-200 rounded p-4 text-center space-y-2.5">
+                      <div className="bg-slate-50 border border-slate-200 rounded-sm p-4 text-center space-y-2.5">
                         {myActiveTicket.hasAppointment && (
-                          <div className="inline-flex items-center gap-1 bg-sky-100 text-mo-blue border border-mo-cyan px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase">
+                          <div className="inline-flex items-center gap-1 bg-blue-50 text-mo-blue border border-mo-blue px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase">
                             <i className="fa-solid fa-calendar-check"></i> E-Időpont • Elsőbbségi
                           </div>
                         )}
                         <div className="text-[10px] uppercase font-bold text-slate-500">Az Ön sorszáma:</div>
-                        <div className={`text-4xl font-mono font-black tracking-widest ${myActiveTicket.hasAppointment ? 'text-sky-700' : 'text-mo-blue'}`}>
+                        <div className={`text-4xl font-mono font-black tracking-widest ${myActiveTicket.hasAppointment ? 'text-mo-blue' : 'text-mo-blue'}`}>
                           {myActiveTicket.ticket}
                         </div>
-                        <div className="bg-blue-100 text-mo-blue text-[11px] px-3 py-1 rounded font-bold inline-block">
+                        <div className="bg-blue-100 text-mo-blue text-[11px] px-3 py-1 rounded-sm font-bold inline-block">
                           Várakozás behívásra...
                         </div>
                         <div className="text-left text-xs space-y-1 pt-2 border-t border-slate-200">
@@ -1502,7 +1502,7 @@ export default function PlayingView({
                           <div className="flex justify-between gap-2"><span className="text-slate-500">Sorban Ön előtt:</span><span className="font-mono font-bold text-slate-800">{queuePos >= 0 ? `${queuePos} fő` : 'Hamarosan'}</span></div>
                           <div className="flex justify-between gap-2"><span className="text-slate-500">Várakozási idő:</span><span className="font-mono font-bold text-mo-blue">{formatElapsedTime(liveWaitSec)}</span></div>
                         </div>
-                        <button onClick={handleCancelTicket} className="w-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold py-1.5 rounded text-xs transition-colors">
+                        <button onClick={handleCancelTicket} className="w-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold py-1.5 rounded-sm text-xs">
                           Sorszám eldobása és távozás
                         </button>
                       </div>
@@ -1510,16 +1510,16 @@ export default function PlayingView({
                   })()}
 
                   {myActiveTicket?.status === 'called' && (
-                    <div className="bg-emerald-50 border-2 border-emerald-500 rounded p-4 text-center space-y-2.5 animate-bounce-gentle">
-                      <span className="text-[10px] uppercase font-extrabold text-emerald-800">Most hívják!</span>
-                      <div className="text-5xl font-mono font-black text-emerald-700">
+                    <div className="bg-mo-green-bg border-2 border-mo-green rounded-sm p-4 text-center space-y-2.5">
+                      <span className="text-[10px] uppercase font-extrabold text-mo-green-dark">Most hívják!</span>
+                      <div className="text-5xl font-mono font-black text-mo-green">
                         {myActiveTicket.ticket}
                       </div>
-                      <div className="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded font-extrabold uppercase">
+                      <div className="bg-mo-green text-white text-xs px-3 py-1.5 rounded-sm font-extrabold uppercase">
                         Fáradjon a(z) {myActiveTicket.calledAtDesk}. sz. ablakhoz!
                       </div>
                       {myActiveTicket.servedByClerk && (
-                        <div className="text-[11px] font-bold text-emerald-900">
+                        <div className="text-[11px] font-bold text-mo-green-dark">
                           <i className="fa-solid fa-user-tie mr-1"></i> Ügyintéző: {myActiveTicket.servedByClerk}
                         </div>
                       )}
@@ -1527,18 +1527,18 @@ export default function PlayingView({
                   )}
 
                   {myActiveTicket?.status === 'finished' && !activeCitizenChain && (
-                    <div className="bg-blue-50 border-2 border-mo-blue rounded p-4 text-center space-y-2.5">
+                    <div className="bg-blue-50 border-2 border-mo-blue rounded-sm p-4 text-center space-y-2.5">
                       <div className="w-11 h-11 bg-mo-blue text-white rounded-full flex items-center justify-center mx-auto">
                         <i className="fa-solid fa-check text-xl"></i>
                       </div>
                       <div className="text-xs font-extrabold uppercase text-mo-blue">Ügyintézés Sikeresen Lezárva!</div>
                       <div className="text-3xl font-mono font-black text-slate-800">{myActiveTicket.ticket}</div>
                       <div className="space-y-1.5 pt-1">
-                        <button onClick={() => openKiosk('home')} className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white font-bold py-2 rounded text-xs">
+                        <button onClick={() => openKiosk('home')} className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white font-bold py-2 rounded-sm text-xs">
                           Új sorszám húzása (Kioszk)
                         </button>
                         {gameMode === 'customer' && (
-                          <button onClick={() => setPassportModalOpen(true)} className="w-full bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-1.5 rounded text-xs flex items-center justify-center gap-1.5">
+                          <button onClick={() => setPassportModalOpen(true)} className="w-full bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-1.5 rounded-sm text-xs flex items-center justify-center gap-1.5">
                             <i className="fa-solid fa-passport text-red-700"></i> Állampolgári Útlevél
                           </button>
                         )}
@@ -1562,11 +1562,11 @@ export default function PlayingView({
               role="status"
               aria-live="polite"
               onClick={() => setMobileToastDismissedId(notifications[0].id)}
-              className={`pointer-events-auto w-full max-w-md bg-white border border-slate-300 border-l-4 rounded-lg shadow-lg px-3 py-2 flex items-center gap-2.5 animate-fade-in cursor-pointer ${
+              className={`pointer-events-auto w-full max-w-md bg-white border border-slate-300 border-l-4 rounded-sm  px-3 py-2 flex items-center gap-2.5  cursor-pointer ${
                 notifications[0].type === 'error'
                   ? 'border-l-red-600'
                   : notifications[0].type === 'success'
-                    ? 'border-l-emerald-600'
+                    ? 'border-l-mo-green'
                     : 'border-l-mo-blue'
               }`}
             >
@@ -1575,7 +1575,7 @@ export default function PlayingView({
                   notifications[0].type === 'error'
                     ? 'fa-triangle-exclamation text-red-600'
                     : notifications[0].type === 'success'
-                      ? 'fa-circle-check text-emerald-600'
+                      ? 'fa-circle-check text-mo-green'
                       : 'fa-circle-info text-mo-blue'
                 }`}
               ></i>
@@ -1590,7 +1590,7 @@ export default function PlayingView({
                   setMobileToastDismissedId(notifications[0].id);
                 }}
                 aria-label="Értesítés bezárása"
-                className="w-6 h-6 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0"
+                className="w-6 h-6 rounded-sm border border-mo-border hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0"
               >
                 <i className="fa-solid fa-xmark text-xs"></i>
               </button>
@@ -1612,13 +1612,13 @@ export default function PlayingView({
             (d.clerk?.sickToday && !d.clerk?.substituteActive) || !!d.interruption || !!d.activeCustomer?.docPending
           );
           return (
-            <div className="md:hidden fixed bottom-0 left-0 right-0 min-h-[3.25rem] pb-[env(safe-area-inset-bottom)] bg-white border-t border-slate-300 shadow-[0_-2px_10px_rgba(0,0,0,0.08)] flex z-40">
+            <div className="md:hidden fixed bottom-0 left-0 right-0 min-h-[3.25rem] pb-[env(safe-area-inset-bottom)] bg-white border-t-2 border-mo-border-strong flex z-40">
               <button onClick={() => setActiveTab('display')} className={`flex-1 min-w-0 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'display' ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert' : 'text-slate-500'}`}>
                 <i className="fa-solid fa-tv shrink-0"></i>
                 <span className="truncate">Kijelző ({simState.queue.length})</span>
               </button>
               {(gameMode === 'customer' || gameMode === 'sandbox') && (!myActiveTicket || myActiveTicket.status === 'finished') && (
-                <button onClick={() => openKiosk('home')} className={`text-white px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 shrink-0 ${activeCitizenChain ? 'bg-indigo-700 hover:bg-indigo-800 ring-2 ring-indigo-300' : 'bg-mo-blue hover:bg-mo-blue-dark'}`}>
+                <button onClick={() => openKiosk('home')} className={`text-white px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 shrink-0 ${activeCitizenChain ? 'bg-mo-blue-dark hover:bg-mo-blue-dark ring-2 ring-blue-300' : 'bg-mo-blue hover:bg-mo-blue-dark'}`}>
                   <i className="fa-solid fa-ticket"></i>
                   <span>{activeCitizenChain ? 'Köv. lépés' : '+ Kioszk'}</span>
                 </button>
@@ -1636,11 +1636,11 @@ export default function PlayingView({
                 {gameMode === 'tutorial' && tutorialStep === 4 && activeTab !== 'desks' ? (
                   <span className="w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-black flex items-center justify-center animate-pulse shrink-0">!</span>
                 ) : activeTab !== 'desks' && hasUrgentDeskAlert ? (
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 border border-white animate-pulse shrink-0" aria-label="Figyelmet igénylő ablak"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-mo-red border border-white animate-pulse shrink-0" aria-label="Figyelmet igénylő ablak"></span>
                 ) : null}
               </button>
               {(myActiveTicket || activeCitizenChain) && (
-                <button onClick={() => setActiveTab('ticket')} className={`relative flex-1 min-w-0 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'ticket' ? 'text-emerald-700 border-t-2 border-emerald-600 bg-emerald-50/70 a11y-invert' : 'text-emerald-600'}`}>
+                <button onClick={() => setActiveTab('ticket')} className={`relative flex-1 min-w-0 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${activeTab === 'ticket' ? 'text-mo-green border-t-2 border-mo-green bg-mo-green-bg a11y-invert' : 'text-mo-green'}`}>
                   <i className="fa-solid fa-receipt shrink-0"></i>
                   <span className="truncate">{myActiveTicket?.ticket || 'Lánc'}</span>
                   {gameMode === 'customer' && citizenWaitEvent && (
@@ -1662,7 +1662,7 @@ export default function PlayingView({
         {/* ASZTALI ALSÓ ÁLLAPOTSOR */}
         <footer className="hidden md:flex bg-white border-t border-slate-300 px-5 py-2 justify-between items-center text-xs shrink-0 z-20 gap-4">
           <div className="text-slate-600 flex items-center gap-2 min-w-0 text-left truncate">
-            <span className={`w-2 h-2 rounded-full shrink-0 ${notifications[0]?.type === 'error' ? 'bg-red-600' : notifications[0]?.type === 'success' ? 'bg-emerald-600' : 'bg-mo-blue'}`}></span>
+            <span className={`w-2 h-2 rounded-full shrink-0 ${notifications[0]?.type === 'error' ? 'bg-red-600' : notifications[0]?.type === 'success' ? 'bg-mo-green' : 'bg-mo-blue'}`}></span>
             <span className="truncate">
               {notifications[0] ? (
                 <>
@@ -1681,7 +1681,7 @@ export default function PlayingView({
               {gameMode === 'customer' && (
                 <button
                   onClick={() => setPassportModalOpen(true)}
-                  className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-1.5 px-3 rounded flex items-center gap-1.5 text-xs shadow-sm"
+                  className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-1.5 px-3 rounded-sm flex items-center gap-1.5 text-xs"
                 >
                   <i className="fa-solid fa-passport text-red-700"></i>
                   <span>Útlevél ({Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS})</span>
@@ -1690,7 +1690,7 @@ export default function PlayingView({
               <button
                 onClick={() => openKiosk('home')}
                 disabled={myActiveTicket && myActiveTicket.status !== 'finished'}
-                className={`${activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'bg-indigo-700 hover:bg-indigo-800 ring-2 ring-indigo-300' : 'bg-mo-blue hover:bg-mo-blue-dark'} disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold py-1.5 px-4 rounded flex items-center gap-1.5 shadow-sm text-xs`}
+                className={`${activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'bg-mo-blue-dark hover:bg-mo-blue-dark ring-2 ring-blue-300' : 'bg-mo-blue hover:bg-mo-blue-dark'} disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold py-1.5 px-4 rounded-sm flex items-center gap-1.5 text-xs`}
               >
                 <i className="fa-solid fa-ticket"></i>
                 <span>{activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'Kioszk (Következő lépés)' : 'Sorszámhúzás (Kioszk)'}</span>

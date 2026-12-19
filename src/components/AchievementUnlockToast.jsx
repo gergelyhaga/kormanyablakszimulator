@@ -9,27 +9,27 @@ export const AchievementUnlockToast = memo(({ item, queueCount = 1, onDismiss, o
         role="status"
         aria-live="polite"
         data-achievement-toast="true"
-        className="pointer-events-auto bg-slate-900 text-white border-2 border-amber-400 rounded-xl shadow-2xl px-2.5 py-2 sm:px-4 sm:py-3 flex items-center gap-2 sm:gap-3 animate-fade-in"
+        className="pointer-events-auto bg-mo-navy text-white border-2 border-mo-amber-border rounded-sm px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center gap-2 sm:gap-2.5"
       >
-        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-amber-400 text-slate-950 border border-amber-300 flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-mo-amber-bg text-amber-950 border border-mo-amber-border flex items-center justify-center shrink-0">
           <i className={`fa-solid ${item.icon || 'fa-trophy'} text-sm sm:text-base`}></i>
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+            <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-amber-300">
               Új kitüntetés megszerezve
             </span>
             {queueCount > 1 && (
-              <span className="bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">
+              <span className="bg-mo-blue border border-blue-300 text-white text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-sm">
                 +{queueCount - 1}
               </span>
             )}
           </div>
-          <div className="text-xs sm:text-sm font-black text-white leading-tight truncate mt-0.5">
+          <div className="text-xs sm:text-sm font-bold text-white leading-tight truncate mt-0.5">
             {item.title}
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-300 leading-snug line-clamp-2 mt-0.5">
+          <p className="text-[10px] sm:text-[11px] text-slate-200 leading-snug line-clamp-2 mt-0.5">
             {item.desc}
           </p>
         </div>
@@ -38,7 +38,7 @@ export const AchievementUnlockToast = memo(({ item, queueCount = 1, onDismiss, o
           <button
             type="button"
             onClick={onOpenAchievements}
-            className="bg-white/10 hover:bg-white/20 border border-white/20 text-amber-200 hover:text-white text-[10px] sm:text-[10.5px] font-bold px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg whitespace-nowrap flex items-center gap-1 transition-colors"
+            className="bg-mo-blue hover:bg-mo-blue-dark border border-blue-300 text-white text-[10px] sm:text-[10.5px] font-bold px-2 py-1 sm:px-2.5 sm:py-1 rounded-sm whitespace-nowrap flex items-center gap-1"
             title="Összes kitüntetés megtekintése"
           >
             <i className="fa-solid fa-trophy text-[9.5px] sm:text-[10px]"></i>
@@ -48,7 +48,7 @@ export const AchievementUnlockToast = memo(({ item, queueCount = 1, onDismiss, o
             type="button"
             onClick={onDismiss}
             aria-label="Kitüntetés értesítés bezárása"
-            className="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center"
+            className="w-7 h-7 rounded-sm border border-slate-500 bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center"
           >
             <i className="fa-solid fa-xmark text-xs"></i>
           </button>
