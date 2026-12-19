@@ -25,7 +25,7 @@ export const DapIdBadge = ({ size = 'md', gray = false }) => {
 };
 
 export const DapFooterBar = memo(({ onShowInfo, onOpenPrivacy }) => (
-  <footer className="w-full bg-white/95 border-t-2 border-slate-300 py-3 px-4 sm:px-8 shrink-0">
+  <footer className="w-full bg-white gov-footer-line py-3 px-4 sm:px-8 shrink-0">
     <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-600">
       <div className="flex items-center gap-2.5 text-slate-500">
         <DapIdBadge size="xs" gray />
@@ -271,9 +271,10 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
 
   if (phase === 'choose_method') {
     return (
-      <div className="min-h-screen flex flex-col dap-sim-bg max-md:bg-white text-slate-800">
+      <div className="min-h-screen flex flex-col dap-sim-bg max-md:bg-white text-[#1c1c1c]">
+        <div className="h-2.5 bg-mo-blue-dark shrink-0"></div>
         <main className="flex-1 flex items-center justify-center p-2 sm:p-4 md:p-6">
-          <div className="modal-panel bg-white rounded-none border-0  md:rounded-sm md:border md:border-mo-border-strong w-full max-w-[880px] p-3 sm:p-5 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+          <div className="modal-panel bg-white rounded-none border-0 md:rounded-[2px] md:border md:border-mo-border-strong w-full max-w-[880px] p-3 sm:p-5 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
             {/* BAL OSZLOP: DÁP + ÜGYFÉLKAPU+ LENYÍLÓ ALTERNATÍVA */}
             <div className="md:col-span-6 flex flex-col justify-between py-1 sm:px-3">
               <div>

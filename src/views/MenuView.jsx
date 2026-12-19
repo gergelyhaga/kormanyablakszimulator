@@ -65,53 +65,69 @@ export default function MenuView({
   unlockedAchievements,
 }) {
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-white text-slate-800 relative">
+    <div className="min-h-screen flex flex-col bg-white text-[#1c1c1c] relative">
+      {/* kormanyhivatalok.hu ihletésű zöld tájékoztató szalag (egyértelmű paródia-jelzéssel) */}
+      <div className="w-full bg-mo-lime text-[#1b2e05] border-b border-[#7ab824] px-3 py-1 text-[10.5px] sm:text-[11px] font-semibold text-center leading-snug shrink-0 z-40">
+        Szintet lép a virtuális ügyintézés! Kormányablak Szimulátor — nem valódi hatósági portál, kizárólag szórakoztató paródia.
+      </div>
+
+      <div className="flex-1 flex flex-col md:flex-row min-w-0 relative">
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
 
-      {/* BAL OLDALI FEHÉR KATEGÓRIAMENÜ */}
-      <aside className="hidden lg:flex w-[238px] bg-white border-r border-mo-border flex-col shrink-0">
+      {/* BAL OLDALI FEHÉR KATEGÓRIAMENÜ (mo.hu / SZÜF) */}
+      <aside className="hidden lg:flex w-[240px] bg-white border-r border-mo-border flex-col shrink-0">
         <div className="pt-4 pb-3 px-4 flex flex-col items-center">
           <img
             src={logoVerticalSvg}
             alt="Kormányablak Szimulátor"
-            className="menu-desktop-logo w-[164px] max-w-full h-auto object-contain select-none"
+            className="menu-desktop-logo w-[160px] max-w-full h-auto object-contain select-none"
           />
         </div>
 
-        <div className="mx-5 border-b border-slate-300"></div>
+        <div className="mx-4 border-b border-[#b5b5b5]"></div>
 
         <div className="py-4 px-5 flex flex-col items-center gap-2">
-          <button
-            type="button"
-            onClick={openKauLogin}
-            className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-[11px] py-2 px-7 rounded-sm tracking-wider uppercase"
-          >
-            {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
-          </button>
-
-          {isKauAuthenticated && (
-            <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-mo-green">
-              <i className="fa-solid fa-circle-check text-[9px]"></i>
-              <span>{lastAuthMethod === 'ukp' ? 'Ügyfélkapu+' : 'DÁP'} aktív</span>
-              <span className="text-slate-300">•</span>
+          {isKauAuthenticated ? (
+            <>
+              <div className="text-[11px] font-extrabold tracking-wide text-[#111111] uppercase text-center">
+                SZIMULÁLT ÜGYFÉL
+              </div>
+              <button
+                type="button"
+                onClick={openKauLogin}
+                className="w-full max-w-[175px] bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-[11px] py-2 px-5 rounded-[3px] shadow-[0_2px_3px_rgba(0,0,0,0.2)] tracking-wider uppercase a11y-invert"
+              >
+                JÁTÉKMÓDOK
+              </button>
               <button
                 type="button"
                 onClick={handleKauLogout}
-                className="text-slate-500 hover:text-red-600 underline"
+                className="w-full max-w-[175px] bg-mo-red hover:bg-mo-red-dark text-white border border-mo-red-dark font-bold text-[11px] py-1.5 px-5 rounded-[3px] shadow-[0_2px_2px_rgba(0,0,0,0.18)] tracking-wider uppercase"
               >
-                Kilépés
+                KIJELENTKEZÉS
               </button>
-            </div>
+              <div className="text-[10px] font-semibold text-slate-600 text-center">
+                {lastAuthMethod === 'ukp' ? 'Ügyfélkapu+' : 'DÁP'} munkamenet aktív
+              </div>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={openKauLogin}
+              className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-[11px] py-2 px-7 rounded-[3px] shadow-[0_2px_3px_rgba(0,0,0,0.22)] tracking-wider uppercase a11y-invert"
+            >
+              BEJELENTKEZÉS
+            </button>
           )}
 
           {careerAutosave && (
             <button
               type="button"
               onClick={handleResumeCareerAutosave}
-              className="w-full max-w-[230px] bg-mo-green-bg hover:bg-mo-green-bg border border-mo-green-border text-mo-green-dark font-extrabold text-[11px] py-1.5 px-3 rounded-sm flex items-center justify-center gap-1.5"
+              className="w-full max-w-[210px] bg-mo-green-bg hover:bg-[#dfeee2] border border-mo-green-border text-mo-green-dark font-bold text-[11px] py-1.5 px-2.5 rounded-[2px] flex items-center justify-center gap-1.5"
             >
-              <i className="fa-solid fa-play text-mo-green"></i>
+              <i className="fa-solid fa-play text-mo-green text-[10px]"></i>
               <span className="truncate">Karrier folytatása ({careerAutosave.simState?.day || 1}. nap)</span>
             </button>
           )}
@@ -119,51 +135,51 @@ export default function MenuView({
           <button
             type="button"
             onClick={triggerFileLoadDialog}
-            className="text-[11px] font-semibold text-slate-500 hover:text-mo-blue flex items-center justify-center gap-1.5 py-0.5"
+            className="text-[10.5px] font-semibold text-slate-600 hover:text-mo-blue hover:underline flex items-center justify-center gap-1.5 py-0.5"
           >
             <i className="fa-solid fa-folder-open text-mo-blue"></i>
             <span>Mentés betöltése (.json)</span>
           </button>
         </div>
 
-        <div className="mx-5 border-b border-slate-300"></div>
+        <div className="mx-4 border-b border-[#b5b5b5]"></div>
 
-        <nav className="flex-1 overflow-y-auto py-3 px-4 space-y-0.5 text-[11px] font-extrabold text-slate-800">
+        <nav className="flex-1 overflow-y-auto py-3 px-3 space-y-0.5 text-[11px] font-extrabold text-[#1c1c1c]">
           {CATEGORIES.map(cat => (
             <button
               type="button"
               key={cat.id}
               onClick={() => setSelectedPortalCat(cat.name)}
-              className={`w-full flex items-center justify-between px-2 py-1.5 rounded-sm text-left  ${
+              className={`w-full flex items-center justify-between px-2 py-1.5 rounded-none text-left ${
                 selectedPortalCat === cat.name
-                  ? 'bg-blue-50/70 text-mo-blue border-l-2 border-mo-blue a11y-invert'
-                  : 'hover:bg-slate-50 hover:text-mo-blue'
+                  ? 'border-2 border-mo-blue bg-white text-mo-blue a11y-invert'
+                  : 'border-2 border-transparent hover:bg-mo-surface hover:text-mo-blue'
               }`}
             >
-              <span className="truncate">{cat.name}</span>
-              <i className="fa-solid fa-chevron-down text-[10px] text-slate-700 shrink-0"></i>
+              <span className="truncate tracking-[0.01em]">{cat.name}</span>
+              <i className={`fa-solid ${selectedPortalCat === cat.name ? 'fa-chevron-up text-mo-blue' : 'fa-chevron-down text-slate-700'} text-[9px] shrink-0 ml-1`}></i>
             </button>
           ))}
           <button
             type="button"
             onClick={() => setSelectedPortalCat('ALL')}
-            className={`w-full flex items-center justify-between px-2 py-1.5 rounded-sm text-left  ${
+            className={`w-full flex items-center justify-between px-2 py-1.5 rounded-none text-left ${
               selectedPortalCat === 'ALL'
-                ? 'bg-blue-50/70 text-mo-blue border-l-2 border-mo-blue a11y-invert'
-                : 'hover:bg-slate-50 hover:text-mo-blue'
+                ? 'border-2 border-mo-blue bg-white text-mo-blue a11y-invert'
+                : 'border-2 border-transparent hover:bg-mo-surface hover:text-mo-blue'
             }`}
           >
-            <span>ÖSSZES ÚTMUTATÓ ÉS HÍR</span>
-            <i className="fa-solid fa-chevron-right text-[10px] text-slate-700 shrink-0"></i>
+            <span className="tracking-[0.01em]">ÖSSZES ÚTMUTATÓ ÉS HÍR</span>
+            <i className="fa-solid fa-chevron-right text-[9px] text-slate-700 shrink-0 ml-1"></i>
           </button>
         </nav>
       </aside>
 
       {/* FŐ TARTALOM */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 bg-white">
         {/* FELSŐ KERESŐ ÉS NYELVVÁLASZTÓ SÁV */}
-        <header className="bg-white border-b border-mo-border lg:border-b-0 px-3 sm:px-4 md:px-8 lg:px-10 pt-3 lg:pt-6 pb-2.5 lg:pb-3 flex flex-col gap-2.5">
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden w-full justify-between pb-1.5 border-b border-slate-100">
+        <header className="bg-white border-b border-mo-border-strong px-3 sm:px-4 md:px-8 lg:px-10 pt-3 lg:pt-5 pb-3 flex flex-col gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden w-full justify-between pb-1.5 border-b border-mo-border">
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <AltCoatOfArmsIcon className="w-3.5 h-6 sm:w-4 sm:h-7 inline-block shrink-0" />
               <span data-mobile-brand-title="true" className="font-extrabold text-mo-blue text-[12px] min-[390px]:text-[13px] sm:text-sm leading-tight">
@@ -174,7 +190,7 @@ export default function MenuView({
               <button
                 type="button"
                 onClick={openKauLogin}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3.5 rounded-sm shrink-0"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3.5 rounded-[2px] shrink-0 a11y-invert"
               >
                 {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
               </button>
@@ -183,15 +199,15 @@ export default function MenuView({
           </div>
 
           <div className="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-4">
-            <div className="flex-1 min-w-[180px] flex items-center border border-slate-500 rounded-sm overflow-hidden bg-white h-9">
+            <div className="flex-1 min-w-[180px] flex items-center border border-mo-border-strong rounded-[2px] overflow-hidden bg-white h-9">
               <input
                 type="text"
                 value={portalSearch}
                 onChange={(e) => setPortalSearch(e.target.value)}
                 placeholder="KERESÉS A TARTALOMBAN"
-                className="flex-1 min-w-0 px-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 outline-none"
+                className="flex-1 min-w-0 px-3 py-1.5 text-xs text-[#1c1c1c] placeholder:text-[#6e6e6e] outline-none bg-white"
               />
-              <span className="px-3 h-full flex items-center justify-center text-mo-blue border-l border-slate-300 bg-white">
+              <span className="px-3 h-full flex items-center justify-center text-mo-blue border-l border-mo-border-strong bg-white">
                 <i className="fa-solid fa-magnifying-glass text-xs"></i>
               </span>
             </div>
@@ -200,17 +216,17 @@ export default function MenuView({
               <button
                 type="button"
                 onClick={openImpresszumModal}
-                className="text-[11px] font-extrabold tracking-wide text-slate-900 hover:text-mo-blue hidden sm:inline cursor-pointer"
+                className="text-[11px] font-extrabold tracking-wide text-[#111111] hover:text-mo-blue hover:underline hidden sm:inline cursor-pointer"
                 title="Impresszum és elérhetőségek megnyitása"
               >
                 KAPCSOLAT
               </button>
               <div className="flex items-center gap-1">
-                <span className="w-7 h-7 rounded-full bg-mo-blue text-white flex items-center justify-center text-[10px] font-extrabold a11y-invert">HU</span>
+                <span className="w-7 h-7 rounded-full bg-mo-blue-dark text-white flex items-center justify-center text-[10px] font-extrabold a11y-invert">HU</span>
                 <button
                   type="button"
                   onClick={() => openLanguageEasterEgg('EN')}
-                  className="px-1.5 h-7 rounded-sm hover:text-mo-blue text-slate-900 flex items-center justify-center text-[11px] font-extrabold"
+                  className="px-1.5 h-7 rounded-none hover:text-mo-blue hover:underline text-[#111111] flex items-center justify-center text-[11px] font-extrabold"
                   title="English version"
                 >
                   EN
@@ -221,10 +237,10 @@ export default function MenuView({
         </header>
 
         {/* MOBIL KATEGÓRIAVÁLASZTÓ */}
-        <div className="lg:hidden px-3 py-2 bg-slate-50 border-b border-mo-border flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="lg:hidden px-3 py-2 bg-mo-surface border-b border-mo-border flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setSelectedPortalCat('ALL')}
-            className={`px-2.5 py-1 rounded-sm text-[11px] font-bold whitespace-nowrap border ${selectedPortalCat === 'ALL' ? 'bg-mo-blue text-white border-mo-blue a11y-invert' : 'bg-white text-slate-700 border-slate-300'}`}
+            className={`px-2.5 py-1 rounded-[2px] text-[11px] font-bold whitespace-nowrap border ${selectedPortalCat === 'ALL' ? 'bg-mo-blue text-white border-mo-blue a11y-invert' : 'bg-white text-[#1c1c1c] border-mo-border-strong'}`}
           >
             Összes
           </button>
@@ -232,7 +248,7 @@ export default function MenuView({
             <button
               key={cat.id}
               onClick={() => setSelectedPortalCat(cat.name)}
-              className={`px-2.5 py-1 rounded-sm text-[11px] font-bold whitespace-nowrap border ${selectedPortalCat === cat.name ? 'bg-mo-blue text-white border-mo-blue a11y-invert' : 'bg-white text-slate-700 border-slate-300'}`}
+              className={`px-2.5 py-1 rounded-[2px] text-[11px] font-bold whitespace-nowrap border ${selectedPortalCat === cat.name ? 'bg-mo-blue text-white border-mo-blue a11y-invert' : 'bg-white text-[#1c1c1c] border-mo-border-strong'}`}
             >
               {cat.name}
             </button>
@@ -240,59 +256,67 @@ export default function MenuView({
         </div>
 
         {/* HÍREK ÉS KIEMELT SÁV */}
-        <div className="flex-1 overflow-y-auto px-4 md:px-8 lg:px-10 pt-2 pb-40">
+        <div className="flex-1 overflow-y-auto px-4 md:px-8 lg:px-10 pt-4 pb-40 bg-white">
           <div className="max-w-6xl mx-auto grid grid-cols-1 xl:grid-cols-4 gap-8">
-            {/* HÍREK RÁCS */}
+            {/* HÍREK RÁCS (mo.hu borderless csempék) */}
             <div className="xl:col-span-3">
-              <div className="flex items-center justify-between mb-3">
-                <h1 className="text-base font-bold uppercase tracking-wide text-mo-blue-dark border-b-2 border-mo-blue pb-1">
-                  {selectedPortalCat === 'ALL' ? 'Hírek' : selectedPortalCat}
-                </h1>
-                {selectedPortalCat !== 'ALL' && (
-                  <button onClick={() => setSelectedPortalCat('ALL')} className="text-xs font-bold text-mo-blue hover:underline">
+              {selectedPortalCat !== 'ALL' && (
+                <div className="text-[11px] text-slate-600 border-b border-mo-border pb-1.5 mb-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <button type="button" onClick={() => setSelectedPortalCat('ALL')} className="text-mo-blue hover:underline font-semibold">Főoldal</button>
+                    <span className="text-slate-400">/</span>
+                    <span className="font-semibold text-[#111111] truncate">{selectedPortalCat}</span>
+                  </div>
+                  <button type="button" onClick={() => setSelectedPortalCat('ALL')} className="text-[11px] font-bold text-mo-blue hover:underline shrink-0">
                     Összes mutatása
                   </button>
-                )}
+                </div>
+              )}
+
+              <div className="flex items-center justify-between mb-3.5">
+                <h1 className="text-[18px] font-bold tracking-normal text-[#1c1c1c]">
+                  {selectedPortalCat === 'ALL' ? 'Hírek' : selectedPortalCat}
+                </h1>
               </div>
 
               {filteredNews.length === 0 ? (
-                <div className="bg-slate-50 border border-slate-200 rounded-sm p-8 text-center text-sm text-slate-500">
+                <div className="bg-mo-surface border border-mo-border rounded-[2px] p-8 text-center text-sm text-slate-600">
                   Nincs a keresésnek megfelelő cikk vagy tájékoztató.
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-6">
                   {filteredNews.map((article, idx) => {
                     const isStarter = article.id === 'beginner_guide';
                     return (
                       <article
                         key={article.id || idx}
                         onClick={() => setSelectedNewsArticle(article)}
-                        className="group cursor-pointer flex flex-col bg-white border border-mo-border hover:border-mo-blue"
+                        className="group cursor-pointer flex flex-col bg-white"
                       >
-                        <div className={`h-28 rounded-none overflow-hidden ${article.color} border-b border-mo-border p-3.5 flex flex-col justify-between text-white relative ${
-                          isStarter ? 'border border-mo-green' : ''
+                        <div className={`h-[120px] rounded-none overflow-hidden ${article.color} p-3 flex flex-col justify-between text-white relative ${
+                          isStarter ? 'border-b-4 border-b-mo-lime' : 'border-b border-black/15'
                         }`}>
-                          <span className={`text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-sm self-start inline-flex items-center gap-1 ${
-                            article.featuredBadge ? 'bg-amber-400 text-slate-950  a11y-invert' : 'bg-black/25 text-white'
+                          <span className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-none self-start inline-flex items-center gap-1 ${
+                            article.featuredBadge ? 'bg-mo-amber-bg text-[#2b1e00] border border-mo-amber-border a11y-invert' : 'bg-black/30 text-white'
                           }`}>
                             {article.featuredBadge && <i className="fa-solid fa-star text-[8px]"></i>}
                             <span>{article.featuredBadge || article.category}</span>
                           </span>
                           <i className={`fa-solid ${article.icon} text-4xl opacity-85 self-end`}></i>
                         </div>
-                        <div className="p-2.5 flex-1 flex flex-col">
-                          <h2 className={`text-[13px] font-bold leading-[1.35] ${
-                            isStarter ? 'text-mo-green-dark group-hover:text-mo-green' : 'text-slate-900 group-hover:text-mo-blue'
+                        <div className="pt-2 flex-1 flex flex-col">
+                          <h2 className={`text-[13.5px] font-bold leading-[1.35] ${
+                            isStarter ? 'text-mo-green-dark group-hover:underline' : 'text-[#111111] group-hover:text-mo-blue group-hover:underline'
                           }`}>
                             {article.title}
                           </h2>
-                          <p className="text-[11.5px] text-slate-500 mt-1 line-clamp-2 leading-snug">
+                          <p className="text-[11.5px] text-[#555555] mt-1 line-clamp-2 leading-snug">
                             {article.desc}
                           </p>
                           {isStarter && (
-                            <div className="mt-1.5 text-[11px] font-extrabold text-mo-green inline-flex items-center gap-1">
+                            <div className="mt-1.5 text-[11px] font-bold text-mo-green inline-flex items-center gap-1 group-hover:underline">
                               <span>Kezdd itt • Első lépések</span>
-                              <i className="fa-solid fa-chevron-right text-[9px]"></i>
+                              <i className="fa-solid fa-angles-right text-[9px]"></i>
                             </div>
                           )}
                         </div>
@@ -303,76 +327,86 @@ export default function MenuView({
               )}
             </div>
 
-            {/* JOBB OLDALI KIEMELT SÁV */}
+            {/* JOBB OLDALI KIEMELT SÁV (mo.hu bal oldali színes függőleges csíkok) */}
             <aside className="xl:col-span-1">
-              <h2 className="text-base font-bold uppercase tracking-wide text-mo-blue-dark border-b-2 border-mo-blue pb-1 mb-3">Kiemelt</h2>
-              <div className="space-y-3.5">
-                {PORTAL_HIGHLIGHTS.map((item, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setSelectedNewsArticle(item)}
-                    className="w-full text-left pl-2.5 pr-1 py-0.5 border-l-[3px] border-mo-blue border-b border-mo-border/70 hover:bg-blue-50 flex items-center justify-between gap-2 group"
-                  >
-                    <span className="text-[12px] font-bold text-slate-900 group-hover:text-mo-blue leading-snug">
-                      {item.title}
-                    </span>
-                    <i className="fa-solid fa-chevron-right text-[10px] text-slate-800 shrink-0"></i>
-                  </button>
-                ))}
+              <h2 className="text-[18px] font-bold tracking-normal text-[#1c1c1c] mb-3.5">Kiemelt</h2>
+              <div className="space-y-3">
+                {PORTAL_HIGHLIGHTS.map((item, idx) => {
+                  const accentBorders = [
+                    'border-l-mo-blue',
+                    'border-l-mo-green',
+                    'border-l-mo-amber',
+                    'border-l-mo-red',
+                  ];
+                  const barColor = accentBorders[idx % accentBorders.length];
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => setSelectedNewsArticle(item)}
+                      className={`w-full text-left pl-2.5 pr-1 py-1 bg-white border-l-[3px] ${barColor} hover:bg-mo-surface flex items-center justify-between gap-2 group`}
+                    >
+                      <span className="text-[12px] font-bold text-[#111111] group-hover:text-mo-blue group-hover:underline leading-snug">
+                        {item.title}
+                      </span>
+                      <i className="fa-solid fa-chevron-right text-[10px] text-[#111111] shrink-0"></i>
+                    </button>
+                  );
+                })}
               </div>
             </aside>
           </div>
         </div>
 
-        {/* ALSÓ PORTÁL LÁBLÉC AZ APRÓ ALTERNATÍV CÍMERREL */}
-        <footer className="bg-white border-t border-mo-border px-3 sm:px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0 z-20">
+        {/* ALSÓ PORTÁL LÁBLÉC (mo.hu vonal + középső alternatív címer) */}
+        <footer className="relative bg-white gov-footer-line px-3 sm:px-4 md:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#333333] shrink-0 z-20">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
-            <span className="font-semibold truncate">© Kormányablak Szimulátor</span>
-            <span className="sm:hidden text-slate-300" aria-hidden="true">|</span>
+            <span className="font-normal truncate">© Kormányablak Szimulátor (Paródia)</span>
+            <span className="sm:hidden text-slate-400" aria-hidden="true">|</span>
             <button
               type="button"
               onClick={() => setPrivacyModalOpen(true)}
-              className="sm:hidden font-semibold text-slate-600 hover:text-mo-blue underline truncate"
+              className="sm:hidden font-semibold text-[#333333] hover:text-mo-blue underline truncate"
             >
               Cookie & Adatkezelés
             </button>
-            <span className="sm:hidden text-slate-300" aria-hidden="true">|</span>
+            <span className="sm:hidden text-slate-400" aria-hidden="true">|</span>
             <button
               type="button"
               onClick={openImpresszumModal}
-              className="sm:hidden font-semibold text-slate-600 hover:text-mo-blue underline truncate"
+              className="sm:hidden font-semibold text-[#333333] hover:text-mo-blue underline truncate"
             >
               Impresszum
             </button>
           </div>
-          <div className="hidden sm:flex items-center justify-center">
+          <div className="hidden sm:flex items-center justify-center sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:-top-5 bg-white px-3">
             <AltCoatOfArmsIcon />
           </div>
-          <div className="hidden sm:flex items-center gap-3 font-semibold text-slate-500">
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-mo-blue">Vissza az oldal tetejére</button>
+          <div className="hidden sm:flex items-center gap-4 font-normal text-[#333333]">
+            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-mo-blue hover:underline">Vissza az oldal tetejére</button>
             <button
               type="button"
               onClick={() => setPrivacyModalOpen(true)}
-              className="hover:text-mo-blue"
+              className="hover:text-mo-blue hover:underline"
             >
-              Cookie- és adatkezelési tájékoztató
+              Adatkezelés
             </button>
             <button
               type="button"
               onClick={openImpresszumModal}
-              className="hover:text-mo-blue"
+              className="hover:text-mo-blue hover:underline"
             >
               Impresszum
             </button>
             <button
               type="button"
               onClick={() => setSystemAlert({ title: 'ÁSZF', message: 'A szimulátor ingyenesen, szórakoztató céllal használható; valós hatósági ügyintézésre nem alkalmas.', type: 'info' })}
-              className="hover:text-mo-blue"
+              className="hover:text-mo-blue hover:underline"
             >
               ÁSZF
             </button>
           </div>
         </footer>
+      </div>
       </div>
 
       {renderNewsArticleModal()}

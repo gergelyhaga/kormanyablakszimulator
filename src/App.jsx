@@ -5669,28 +5669,28 @@ function App() {
     };
 
     const greyBtnClass = (isActive) =>
-      `relative w-8 h-8 rounded-sm flex items-center justify-center  border ${
+      `relative w-full h-10 rounded-none flex items-center justify-center transition-colors ${
         isActive
-          ? 'bg-white border-white text-slate-800  a11y-invert'
-          : 'bg-white/[0.06] hover:bg-white/20 active:bg-white/30 border-transparent text-slate-100/90 hover:text-white'
+          ? 'bg-white text-[#222222] a11y-invert'
+          : 'text-white/95 hover:bg-white/15 active:bg-white/25 hover:text-white'
       }`;
 
     return (
-      <div className="hidden md:flex w-11 bg-mo-gray-bar text-white flex-col items-center py-3 justify-between shrink-0 z-30 select-none">
-        <div className="flex flex-col items-center gap-2 text-slate-200/80">
+      <div className="hidden md:flex w-11 bg-mo-gray-bar text-white flex-col items-center py-2 justify-between shrink-0 z-30 select-none border-r border-[#575757]">
+        <div className="flex flex-col items-center w-full gap-0.5 text-white">
           <button
             type="button"
             onClick={() => setAchievementsModalOpen(true)}
             title={`Kitüntetések (${unlockedAchievements.length}/${ACHIEVEMENTS.length})`}
             aria-label="Kitüntetések megnyitása"
-            className={`relative w-8 h-8 rounded-sm flex items-center justify-center  ${
+            className={`relative w-full h-10 rounded-none flex items-center justify-center transition-colors ${
               achievementsModalOpen
-                ? 'bg-amber-400 text-slate-950  a11y-invert'
-                : 'bg-white/10 hover:bg-amber-400/25 text-amber-300'
+                ? 'bg-white text-[#222222] a11y-invert'
+                : 'text-white hover:bg-white/15'
             }`}
           >
-            <i className="fa-solid fa-trophy text-sm"></i>
-            <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-0.5 rounded-full bg-amber-400 text-slate-950 font-mono text-[9px] font-black flex items-center justify-center border border-mo-gray-bar">
+            <i className="fa-solid fa-trophy text-[15px]"></i>
+            <span className="absolute top-1 right-0.5 min-w-[16px] h-[14px] px-0.5 rounded-[2px] bg-mo-red text-white font-mono text-[8.5px] font-bold flex items-center justify-center leading-none">
               {unlockedAchievements.length}
             </span>
           </button>
@@ -5699,19 +5699,19 @@ function App() {
             onClick={() => setPassportModalOpen(true)}
             title={`Állampolgári Útlevél (${Object.keys(citizenPassport.stamps || {}).length}/${TOTAL_CITIZEN_STAMPS} pecsét)`}
             aria-label="Állampolgári Útlevél megnyitása"
-            className={`relative w-8 h-8 rounded-sm flex items-center justify-center  ${
+            className={`relative w-full h-10 rounded-none flex items-center justify-center transition-colors ${
               passportModalOpen
-                ? 'bg-red-600 text-white  a11y-invert'
-                : 'bg-white/10 hover:bg-red-500/35 text-red-200'
+                ? 'bg-white text-[#222222] a11y-invert'
+                : 'text-white hover:bg-white/15'
             }`}
           >
-            <i className="fa-solid fa-passport text-sm"></i>
-            <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-0.5 rounded-full bg-red-600 text-white font-mono text-[9px] font-black flex items-center justify-center border border-mo-gray-bar">
+            <i className="fa-solid fa-passport text-[15px]"></i>
+            <span className="absolute top-1 right-0.5 min-w-[16px] h-[14px] px-0.5 rounded-[2px] bg-mo-red text-white font-mono text-[8.5px] font-bold flex items-center justify-center leading-none">
               {Object.keys(citizenPassport.stamps || {}).length}
             </span>
           </button>
 
-          <div className="w-5 h-px bg-white/20 my-0.5"></div>
+          <div className="w-6 h-px bg-white/25 my-1"></div>
 
           <button
             type="button"
@@ -5720,7 +5720,7 @@ function App() {
             aria-label={gameState === 'menu' ? 'Bejelentkezés és játékmód választása' : 'Vissza a főoldalra'}
             className={greyBtnClass(false)}
           >
-            <i className={`fa-solid ${gameState === 'menu' ? 'fa-right-to-bracket' : 'fa-house'} text-xs`}></i>
+            <i className={`fa-solid ${gameState === 'menu' ? 'fa-right-to-bracket' : 'fa-house'} text-[14px]`}></i>
           </button>
 
           <button
@@ -5730,7 +5730,7 @@ function App() {
             aria-label="Kezdő útmutató megnyitása"
             className={greyBtnClass(Boolean(selectedNewsArticle && selectedNewsArticle.id === 'beginner_guide'))}
           >
-            <i className="fa-solid fa-compass text-xs"></i>
+            <i className="fa-solid fa-compass text-[14px]"></i>
           </button>
 
           <button
@@ -5740,7 +5740,7 @@ function App() {
             aria-label="Teljes Hivatalvezetői Kódex megnyitása"
             className={greyBtnClass(Boolean(selectedNewsArticle && selectedNewsArticle === codexArticle))}
           >
-            <i className="fa-solid fa-book-atlas text-xs"></i>
+            <i className="fa-solid fa-book-atlas text-[14px]"></i>
           </button>
 
           {iconGuideArticle && (
@@ -5751,7 +5751,7 @@ function App() {
               aria-label="Kezelőfelületi ikon- és jelmagyarázat"
               className={greyBtnClass(Boolean(selectedNewsArticle && selectedNewsArticle === iconGuideArticle))}
             >
-              <i className="fa-solid fa-icons text-xs"></i>
+              <i className="fa-solid fa-icons text-[14px]"></i>
             </button>
           )}
 
@@ -5762,9 +5762,9 @@ function App() {
             aria-label="Hivatalvezetői Oklevél"
             className={greyBtnClass(diplomaModalOpen)}
           >
-            <i className="fa-solid fa-scroll text-xs"></i>
+            <i className="fa-solid fa-scroll text-[14px]"></i>
             {hasEarnedDiploma && (
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-green-400 border border-mo-gray-bar"></span>
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-mo-lime border border-[#575757]"></span>
             )}
           </button>
 
@@ -5775,7 +5775,7 @@ function App() {
             aria-label="Mentett állás betöltése (.json)"
             className={greyBtnClass(false)}
           >
-            <i className="fa-solid fa-folder-open text-xs"></i>
+            <i className="fa-solid fa-folder-open text-[14px]"></i>
           </button>
 
           <button
@@ -5785,36 +5785,36 @@ function App() {
             aria-label="Cookie- és adatkezelési tájékoztató"
             className={greyBtnClass(privacyModalOpen)}
           >
-            <i className="fa-solid fa-shield-halved text-xs"></i>
+            <i className="fa-solid fa-shield-halved text-[14px]"></i>
           </button>
         </div>
-        <div className="flex flex-col items-center gap-2.5">
+        <div className="flex flex-col items-center w-full gap-0.5 pt-2 border-t border-white/20">
           <button
             type="button"
             onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
             title={audioEnabled ? "Háttérzene némítása" : "Háttérzene bekapcsolása"}
             aria-label={audioEnabled ? "Háttérzene némítása" : "Háttérzene bekapcsolása"}
-            className="w-8 h-8 rounded-sm flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent"
+            className="w-full h-9 rounded-none flex items-center justify-center hover:bg-white/15 transition-colors"
           >
-            <i className={`fa-solid ${audioEnabled ? 'fa-music text-green-300' : 'fa-volume-xmark text-slate-300'}`}></i>
+            <i className={`fa-solid ${audioEnabled ? 'fa-music text-mo-lime' : 'fa-volume-xmark text-white/60'} text-[14px]`}></i>
           </button>
           <button
             type="button"
             onClick={toggleSfxEnabled}
             title={sfxEnabled ? "Hangeffektek némítása (ding-dong, pecsét, kávé)" : "Hangeffektek bekapcsolása"}
             aria-label={sfxEnabled ? "Hangeffektek némítása" : "Hangeffektek bekapcsolása"}
-            className="w-8 h-8 rounded-sm flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent"
+            className="w-full h-9 rounded-none flex items-center justify-center hover:bg-white/15 transition-colors"
           >
-            <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-blue-200' : 'fa-volume-off text-slate-400'}`}></i>
+            <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-white' : 'fa-volume-off text-white/60'} text-[14px]`}></i>
           </button>
           <button
             type="button"
             onClick={() => setA11yMode(prev => !prev)}
             title={a11yMode ? "Normál nézet visszaállítása" : "Akadálymentesített (nagy kontrasztú, megnövelt betűméretű) nézet"}
             aria-label="Akadálymentesített nézet kapcsolása"
-            className={`w-8 h-8 rounded-sm flex items-center justify-center border ${a11yMode ? 'bg-yellow-400 text-black border-white font-bold ring-2 ring-white a11y-invert' : 'bg-white/[0.06] hover:bg-white/20 border-transparent hover:text-amber-200'}`}
+            className={`w-full h-10 rounded-none flex items-center justify-center transition-colors ${a11yMode ? 'bg-yellow-400 text-black font-bold a11y-invert' : 'text-white hover:bg-white/15'}`}
           >
-            <i className="fa-solid fa-wheelchair text-base"></i>
+            <i className="fa-solid fa-wheelchair text-[17px]"></i>
           </button>
         </div>
       </div>
@@ -6235,27 +6235,45 @@ function App() {
     const hasExtraActions = showCodexShortcut || showLoginCta;
     return (
       <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[55]">
-        <div className={`modal-panel bg-white border-2 border-slate-600 border-t-4 border-t-mo-blue rounded-sm w-full ${selectedNewsArticle.sections ? 'max-w-3xl' : 'max-w-2xl'} max-h-[92dvh] flex flex-col overflow-hidden`}>
-          <div className={`p-4 sm:p-5 ${selectedNewsArticle.color} border-b border-mo-blue-dark text-white flex justify-between items-start gap-4 shrink-0`}>
-            <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider bg-black/25 px-2 py-0.5 rounded-sm inline-flex items-center gap-1.5">
-                {selectedNewsArticle.icon && <i className={`fa-solid ${selectedNewsArticle.icon}`}></i>}
-                <span>{selectedNewsArticle.featuredBadge || selectedNewsArticle.category}</span>
-              </span>
-              <h3 className="text-base sm:text-lg font-extrabold mt-2 leading-snug">{selectedNewsArticle.title}</h3>
+        <div className={`modal-panel bg-white border border-mo-border-strong border-t-4 border-t-mo-blue rounded-[2px] w-full ${selectedNewsArticle.sections ? 'max-w-3xl' : 'max-w-2xl'} max-h-[92dvh] flex flex-col overflow-hidden`}>
+          {/* mo.hu stílusú fehér fejléc morzsamenüvel */}
+          <div className="px-4 sm:px-6 pt-3.5 pb-3 bg-white border-b border-mo-border flex justify-between items-start gap-4 shrink-0">
+            <div className="min-w-0">
+              <div className="text-[11px] text-slate-600 mb-1.5 flex flex-wrap items-center gap-1.5">
+                <button type="button" onClick={() => setSelectedNewsArticle(null)} className="text-mo-blue hover:underline font-semibold">Főoldal</button>
+                <span className="text-slate-400">/</span>
+                <span className="text-slate-700 font-semibold">{selectedNewsArticle.featuredBadge || selectedNewsArticle.category}</span>
+              </div>
+              <h3 className="text-[15px] sm:text-[18px] font-bold uppercase tracking-[0.01em] text-[#111111] leading-snug">
+                {selectedNewsArticle.title}
+              </h3>
+              <div className="text-[10.5px] italic text-slate-500 mt-1">
+                Kormányablak Szimulátor • Tájékoztató (paródia)
+              </div>
             </div>
-            <button onClick={() => setSelectedNewsArticle(null)} className="w-8 h-8 rounded-sm hover:bg-white/15 flex items-center justify-center text-white shrink-0">
+            <button onClick={() => setSelectedNewsArticle(null)} aria-label="Bezárás" className="w-8 h-8 rounded-[2px] border border-mo-border hover:bg-mo-surface flex items-center justify-center text-slate-700 shrink-0">
               <i className="fa-solid fa-xmark"></i>
             </button>
           </div>
-          <div className="p-4 sm:p-5 overflow-y-auto space-y-4 scrollbar-thin">
-            <p className="text-sm text-slate-700 leading-relaxed">
+          <div className="px-4 sm:px-6 py-4 overflow-y-auto space-y-4 scrollbar-thin bg-white">
+            {showLoginCta && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => { setSelectedNewsArticle(null); openKauLogin(); }}
+                  className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs sm:text-[13px] py-2.5 px-6 rounded-[3px] shadow-[0_2px_2px_rgba(0,0,0,0.18)] inline-flex items-center gap-2 a11y-invert"
+                >
+                  <span>{isKauAuthenticated ? 'Ügyintézés / Játékmódok megnyitása »' : 'Bejelentkezés és indítás »'}</span>
+                </button>
+              </div>
+            )}
+            <p className="text-[13px] text-[#222222] leading-relaxed">
               {selectedNewsArticle.body}
             </p>
 
             {selectedNewsArticle.sections && selectedNewsArticle.sections.length >= 6 && (
-              <div className="bg-blue-50/70 border border-blue-200 rounded-sm p-3">
-                <div className="text-[10px] font-extrabold text-mo-blue uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <div className="bg-mo-surface border border-mo-border rounded-[2px] p-3">
+                <div className="text-[10.5px] font-bold text-mo-blue uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <i className="fa-solid fa-list-ul"></i>
                   <span>Tartalomjegyzék ({selectedNewsArticle.sections.length} fejezet)</span>
                 </div>
@@ -6265,7 +6283,7 @@ function App() {
                       key={sIdx}
                       type="button"
                       onClick={() => document.getElementById(`codex-sec-${sIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                      className="inline-flex items-center gap-1.5 bg-white hover:bg-mo-blue hover:text-white text-slate-700 border border-slate-300 rounded-sm px-2 py-1 text-[10px] font-bold"
+                      className="inline-flex items-center gap-1.5 bg-white hover:bg-mo-blue hover:text-white text-[#222] border border-mo-border rounded-[2px] px-2 py-1 text-[10px] font-semibold"
                     >
                       {sec.icon && <i className={`fa-solid ${sec.icon} ${sec.iconColor || 'text-mo-blue'} text-[10px]`}></i>}
                       <span>{sec.heading}</span>
@@ -6281,35 +6299,33 @@ function App() {
                   <div
                     key={sIdx}
                     id={`codex-sec-${sIdx}`}
-                    className={`bg-slate-50 border border-slate-200 border-l-4 ${sec.borderClass || 'border-l-mo-blue'} rounded-sm p-3.5 sm:p-4 scroll-mt-3`}
+                    className={`bg-white border border-mo-border border-l-4 ${sec.borderClass || 'border-l-mo-blue'} rounded-none p-3.5 sm:p-4 scroll-mt-3`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 border-b border-slate-200 pb-1.5">
+                      <div className="flex items-center gap-2 min-w-0">
                         {sec.icon && (
-                          <div className="w-7 h-7 rounded-sm bg-white border border-slate-200 flex items-center justify-center shrink-0">
-                            <i className={`fa-solid ${sec.icon} ${sec.iconColor || 'text-mo-blue'} text-xs`}></i>
-                          </div>
+                          <i className={`fa-solid ${sec.icon} ${sec.iconColor || 'text-mo-blue'} text-xs shrink-0`}></i>
                         )}
-                        <h4 className="text-xs sm:text-[13px] font-extrabold text-slate-900 uppercase tracking-wide leading-snug">
+                        <h4 className="text-[13px] font-bold text-[#111111] leading-snug">
                           {sec.heading}
                         </h4>
                       </div>
                       {sec.badge && (
-                        <span className="text-[9px] font-extrabold uppercase tracking-wider bg-white text-slate-700 border border-slate-300 px-2 py-0.5 rounded-sm shrink-0">
+                        <span className="text-[9px] font-bold uppercase tracking-wider bg-mo-surface text-slate-700 border border-mo-border px-2 py-0.5 rounded-[2px] shrink-0">
                           {sec.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-700 leading-relaxed">
+                    <p className="text-xs text-[#222222] leading-relaxed">
                       {sec.text}
                     </p>
                     {sec.bullets && sec.bullets.length > 0 && (
                       <ul className="space-y-1.5 mt-2.5 pt-2 border-t border-slate-200/80">
                         {sec.bullets.map((b, bIdx) => (
-                          <li key={bIdx} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
+                          <li key={bIdx} className="flex items-start gap-2 text-xs text-[#222222] leading-snug">
                             <i className={`fa-solid ${b.icon || 'fa-angle-right'} ${sec.iconColor || 'text-mo-blue'} text-[11px] mt-0.5 w-3.5 text-center shrink-0`}></i>
                             <div className="min-w-0">
-                              <strong className="text-slate-900 mr-1">{b.label}</strong>
+                              <strong className="text-[#111111] mr-1">{b.label}</strong>
                               <span>{b.detail}</span>
                             </div>
                           </li>
@@ -6317,9 +6333,9 @@ function App() {
                       </ul>
                     )}
                     {sec.tip && (
-                      <div className="mt-2.5 bg-amber-50 border border-amber-200 rounded-sm px-2.5 py-1.5 text-[11px] text-amber-950 flex items-start gap-2 leading-snug">
-                        <i className="fa-solid fa-lightbulb text-amber-600 mt-0.5 shrink-0"></i>
-                        <span><strong>Tipp:</strong> {sec.tip}</span>
+                      <div className="gov-notice mt-2.5 rounded-none px-3 py-2 text-[11px] text-[#3b2800] flex items-start gap-2 leading-snug">
+                        <i className="fa-solid fa-triangle-exclamation text-mo-amber mt-0.5 shrink-0"></i>
+                        <span><strong>Figyelem!</strong> {sec.tip}</span>
                       </div>
                     )}
                   </div>
@@ -6328,54 +6344,43 @@ function App() {
             )}
 
             {selectedNewsArticle.iconGuide && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                 {selectedNewsArticle.iconGuide.map((g, gIdx) => (
-                  <div key={gIdx} className="bg-slate-50 border border-slate-200 rounded-sm p-3 flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-sm bg-white border border-slate-300 flex items-center justify-center shrink-0">
-                      <i className={`fa-solid ${g.icon} ${g.color} text-base`}></i>
+                  <div key={gIdx} className="bg-mo-surface border border-mo-border rounded-[2px] p-3 flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-[2px] bg-white border border-mo-border flex items-center justify-center shrink-0">
+                      <i className={`fa-solid ${g.icon} ${g.color} text-sm`}></i>
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-slate-800">{g.title}</div>
+                      <div className="text-xs font-bold text-[#111111]">{g.title}</div>
                       <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">{g.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             )}
-
-            <div className={`pt-4 border-t border-slate-200 flex flex-wrap items-center gap-2 ${hasExtraActions ? 'justify-between' : 'justify-end'}`}>
-              {hasExtraActions && (
-                <div className="flex flex-wrap items-center gap-2">
-                  {showLoginCta && (
-                    <button
-                      type="button"
-                      onClick={() => { setSelectedNewsArticle(null); openKauLogin(); }}
-                      className="bg-mo-green hover:bg-mo-green-dark text-white font-extrabold text-xs py-2 px-4 rounded-sm flex items-center gap-1.5"
-                    >
-                      <i className="fa-solid fa-right-to-bracket"></i>
-                      <span>{isKauAuthenticated ? 'JÁTÉKMÓDOK MEGNYITÁSA' : 'BEJELENTKEZÉS ÉS INDÍTÁS'}</span>
-                    </button>
-                  )}
-                  {showCodexShortcut && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedNewsArticle(codexItem)}
-                      className="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3.5 rounded-sm flex items-center gap-1.5"
-                    >
-                      <i className="fa-solid fa-book-atlas text-mo-blue"></i>
-                      <span>Teljes Kódex megnyitása</span>
-                    </button>
-                  )}
-                </div>
-              )}
-              <button
-                type="button"
-                onClick={() => setSelectedNewsArticle(null)}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-5 rounded-sm"
-              >
-                Bezárás
-              </button>
-            </div>
+          </div>
+          <div className={`px-4 sm:px-6 py-2.5 bg-mo-surface border-t border-mo-border flex flex-wrap items-center gap-2 shrink-0 ${hasExtraActions ? 'justify-between' : 'justify-end'}`}>
+            {hasExtraActions && (
+              <div className="flex flex-wrap items-center gap-2">
+                {showCodexShortcut && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedNewsArticle(codexItem)}
+                    className="bg-white hover:bg-slate-100 text-[#1c1c1c] border border-mo-border-strong font-bold text-xs py-1.5 px-3.5 rounded-[2px] flex items-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-book-atlas text-mo-blue"></i>
+                    <span>Teljes Kódex megnyitása</span>
+                  </button>
+                )}
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => setSelectedNewsArticle(null)}
+              className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-1.5 px-5 rounded-[2px]"
+            >
+              Bezárás
+            </button>
           </div>
         </div>
       </div>

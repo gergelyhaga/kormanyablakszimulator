@@ -7,12 +7,12 @@ body {
     overflow-x: clip;
 }
 body {
-    font-family: "Segoe UI", Tahoma, Verdana, Arial, "Liberation Sans", sans-serif;
-    background-color: #f2f3f5;
-    color: #1a1f26;
+    font-family: 'Open Sans', Tahoma, Arial, sans-serif;
+    background-color: #efefef;
+    color: #1c1c1c;
 }
 .font-mono {
-    font-family: "Courier New", Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+    font-family: 'Roboto Mono', Consolas, 'Courier New', monospace;
     font-variant-numeric: tabular-nums;
 }
 button:focus-visible,
@@ -353,10 +353,29 @@ html.a11y-mode .ukp-ring-progress {
     stroke: #ffff00 !important;
 }
 .dap-sim-bg {
-    background-color: #eef1f5;
+    background-color: #efefef;
 }
-html.a11y-mode .dap-sim-bg {
+html.a11y-mode .dap-sim-bg,
+html.a11y-mode .gov-notice {
     background-color: #000000 !important;
+    border-color: #ffff00 !important;
+    color: #ffff00 !important;
+}
+.gov-notice {
+    background-color: #fff3c4;
+    border-left: 5px solid #e68a00;
+    border-top: 1px solid #e6d18a;
+    border-right: 1px solid #e6d18a;
+    border-bottom: 1px solid #e6d18a;
+}
+.gov-kia-flag {
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+}
+.gov-serif {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+.gov-footer-line {
+    border-top: 1px solid #444444;
 }
 @keyframes ohSpotlightPulse {
     0%, 49% {

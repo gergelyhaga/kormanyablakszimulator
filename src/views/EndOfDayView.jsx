@@ -155,7 +155,9 @@ export default function EndOfDayView({
     <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
-      <div className="flex-1 p-2.5 sm:p-4 md:p-6 overflow-y-auto overflow-x-hidden pb-36 md:pb-40">
+      <div className="flex-1 flex flex-col min-w-0">
+        <div className="h-2 bg-mo-blue-dark shrink-0"></div>
+        <div className="flex-1 p-2.5 sm:p-4 md:p-6 overflow-y-auto overflow-x-hidden pb-36 md:pb-40">
         {gameMode === 'tutorial' && simState.day === 1 && TUTORIAL_STEPS[tutorialStep] && (
           <div className="max-w-6xl mx-auto mb-3 sm:mb-4 rounded-sm overflow-hidden border border-[#9ec2a5]">
             <OktatasiTutorialPanel
@@ -1323,6 +1325,7 @@ export default function EndOfDayView({
             ? 'Küldetés kiértékelése ✓'
             : 'Következő nap →'}
         </button>
+      </div>
       </div>
     </div>
   );

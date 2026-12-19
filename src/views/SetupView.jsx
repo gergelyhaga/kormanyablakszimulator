@@ -1,5 +1,5 @@
 import { AchievementsModal } from '../components/AchievementsModal';
-import { OktatasiBagolyIcon } from '../components/BrandIcons';
+import { AltCoatOfArmsIcon, OktatasiBagolyIcon } from '../components/BrandIcons';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { OfficeSelectorList } from '../components/OfficeSelectorList';
@@ -10,6 +10,15 @@ import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_WALKIN_PRESET
 import { ALL_REGIONS, REAL_OFFICES } from '../data/offices';
 import { generateBookingPin, getOfficeCareerProfile } from '../engine/simulation';
 import { getSavedOfficeReputation } from '../engine/storage';
+
+const MODE_LABELS = {
+  normal: 'Hivatalvezetői Karrier',
+  tutorial: 'Hivatalvezetői Betanulás',
+  customer: 'Állampolgári Vizit',
+  challenge: 'Küldetések',
+  sandbox: 'Rendkívüli Hatáskör (Sandbox)',
+  clerk: 'Ügyintézői Szolgálat',
+};
 
 export default function SetupView({
   achievementsModalOpen,
@@ -62,37 +71,107 @@ export default function SetupView({
   triggerPassportImportCb,
   unlockedAchievements,
 }) {
+  const modeLabel = MODE_LABELS[gameMode] || 'Kormányablak';
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
+    <div className="min-h-screen flex flex-col md:flex-row bg-white text-[#1c1c1c]">
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
-      <div className="flex-1 p-2 sm:p-4 md:p-8 overflow-y-auto pb-28 sm:pb-36">
-        <div className="max-w-4xl mx-auto bg-white border border-mo-border border-t-4 border-t-mo-blue rounded-sm p-3 sm:p-4 md:p-5 space-y-3.5 sm:space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b-2 border-mo-blue pb-2">
-            <div className="min-w-0">
-              <h2 className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight">Hivatali Helyszín és Működési Rend</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
-              </p>
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* KIA felső kék csík és fehér címsor */}
+        <div className="h-2.5 bg-mo-blue-dark shrink-0"></div>
+        <header className="bg-white border-b border-mo-border px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 shrink-0 relative">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="hidden sm:flex flex-col items-center justify-center bg-white border border-mo-border px-2.5 py-1.5 shadow-[0_2px_4px_rgba(0,0,0,0.08)] shrink-0">
+              <AltCoatOfArmsIcon className="w-4 h-7 inline-block" />
+              <span className="text-[7.5px] font-bold tracking-widest text-slate-700 uppercase mt-0.5 leading-none">
+                Kormányablak
+              </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={() => setGameState('menu')}
-                className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-2 sm:py-1.5 rounded-sm"
-              >
-                ← Vissza a portálra
-              </button>
-              {renderMobileMenuButton()}
+            <div className="min-w-0">
+              <h1 className="gov-serif text-sm sm:text-xl text-mo-blue tracking-wide uppercase font-normal leading-tight">
+                <span className="sm:hidden">Hivatalbeállító</span>
+                <span className="hidden sm:inline">Központi Hivatalbeállító Alkalmazás</span>
+              </h1>
+              <div className="text-[10px] sm:text-[10.5px] text-slate-600 truncate">
+                {REAL_OFFICES.length} valós magyarországi Kormányablak
+              </div>
             </div>
           </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setGameState('menu')}
+              className="text-[11px] font-bold text-mo-blue hover:underline border border-mo-border-strong bg-white hover:bg-mo-surface px-2.5 py-1.5 rounded-[2px] whitespace-nowrap"
+            >
+              ← Vissza
+            </button>
+            {renderMobileMenuButton()}
+          </div>
+        </header>
 
-          {gameMode === 'challenge' && (
-            <div className="bg-amber-50/70 border border-amber-300 rounded-sm p-3 sm:p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
-                  <i className="fa-solid fa-trophy text-amber-600"></i> Válasszon Küldetést
+        {/* KIA fő tartalom: bal oldali lépésjelző + jobb szürke panel */}
+        <div className="flex-1 overflow-y-auto px-2.5 sm:px-5 md:px-7 py-3 sm:py-5 pb-28 sm:pb-36 bg-white">
+          <div className="max-w-5xl mx-auto flex flex-col lg:flex-row gap-4 items-stretch lg:items-start">
+            {/* Bal oldali KIA lépésjelző oszlop (desktop) */}
+            <aside className="hidden lg:flex lg:flex-col w-[228px] shrink-0 gap-2.5 select-none">
+              {/* 1. lépés */}
+              <div className="border border-mo-blue-dark bg-white">
+                <div className="bg-mo-blue-dark text-white flex items-center min-h-[38px] relative">
+                  <span className="gov-kia-flag bg-mo-ribbon-green text-white font-bold text-xs w-7 h-9 -mt-0.5 flex items-start justify-center pt-1.5 shrink-0 ml-1.5 self-start">1</span>
+                  <span className="px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide flex-1 text-center">Bejelentkezés</span>
                 </div>
-                <span className="text-[11px] font-bold text-amber-900 bg-white border border-amber-300 px-2 py-0.5 rounded-sm shrink-0">
+                <div className="px-2.5 py-2 text-[10.5px] flex items-center justify-between text-[#1c1c1c]">
+                  <span>Szimulált ügyfél</span>
+                  <span className="text-mo-blue font-bold">Aktív</span>
+                </div>
+              </div>
+              {/* 2. lépés */}
+              <div className="border border-mo-blue-dark bg-white">
+                <div className="bg-mo-blue-dark text-white flex items-center min-h-[38px] relative">
+                  <span className="gov-kia-flag bg-mo-ribbon-green text-white font-bold text-xs w-7 h-9 -mt-0.5 flex items-start justify-center pt-1.5 shrink-0 ml-1.5 self-start">2</span>
+                  <span className="px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide flex-1 text-center">Ügykör / Mód</span>
+                </div>
+                <div className="px-2.5 py-2 text-[10.5px] flex items-center justify-between gap-2 text-[#1c1c1c]">
+                  <span className="font-semibold truncate">{modeLabel}</span>
+                  <button type="button" onClick={() => setGameState('menu')} className="text-mo-blue font-bold hover:underline shrink-0">Módosít</button>
+                </div>
+              </div>
+              {/* 3. lépés (aktív) */}
+              <div className="bg-[#0054b4] text-white flex items-center min-h-[42px] relative shadow-[0_1px_2px_rgba(0,0,0,0.18)]">
+                <span className="gov-kia-flag bg-mo-ribbon-green text-white font-bold text-xs w-7 h-9 -mt-0.5 flex items-start justify-center pt-1.5 shrink-0 ml-1.5 self-start">3</span>
+                <span className="px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide flex-1 text-center leading-tight">Kormányablak választás</span>
+              </div>
+              {/* 4. lépés (inaktív) */}
+              <div className="bg-[#969696] text-white flex items-center min-h-[38px] relative">
+                <span className="gov-kia-flag bg-[#b3b3b3] text-white font-bold text-xs w-7 h-9 -mt-0.5 flex items-start justify-center pt-1.5 shrink-0 ml-1.5 self-start">4</span>
+                <span className="px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide flex-1 text-center">Műszak indítása</span>
+              </div>
+              <div className="bg-[#969696] text-white flex items-center min-h-[38px] relative opacity-85">
+                <span className="gov-kia-flag bg-[#b3b3b3] text-white font-bold text-xs w-7 h-9 -mt-0.5 flex items-start justify-center pt-1.5 shrink-0 ml-1.5 self-start">5</span>
+                <span className="px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide flex-1 text-center">Visszaigazolás</span>
+              </div>
+            </aside>
+
+            {/* Jobb oldali KIA szürke munkaterület */}
+            <div className="flex-1 min-w-0 bg-mo-bg border border-mo-border p-2.5 sm:p-4 space-y-3.5">
+              {/* KIA fehér kék-keretes címsáv */}
+              <div className="bg-white border border-mo-blue rounded-[2px] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+                <h2 className="gov-serif text-sm sm:text-base text-mo-blue uppercase tracking-wide leading-tight">
+                  Hivatali Helyszín és Működési Rend
+                </h2>
+                <span className="lg:hidden text-[10px] font-bold bg-mo-surface border border-mo-border text-mo-blue px-2 py-0.5 rounded-[2px]">
+                  {modeLabel}
+                </span>
+              </div>
+
+              <div className="bg-white border border-mo-border p-3 sm:p-4 space-y-3.5">
+          {gameMode === 'challenge' && (
+            <div className="bg-mo-surface border border-mo-border rounded-[2px] p-3 sm:p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2 border-b border-mo-blue pb-1.5">
+                <div className="text-xs font-bold text-mo-blue uppercase tracking-wide flex items-center gap-1.5">
+                  <i className="fa-solid fa-trophy text-mo-amber"></i> Válasszon Küldetést
+                </div>
+                <span className="text-[11px] font-bold text-[#1c1c1c] bg-white border border-mo-border-strong px-2 py-0.5 rounded-[2px] font-mono shrink-0">
                   {completedChallenges.length}/{CHALLENGE_SCENARIOS.length} teljesítve
                 </span>
               </div>
@@ -106,35 +185,35 @@ export default function SetupView({
                       type="button"
                       data-challenge-id={sc.id}
                       onClick={() => setSelectedChallengeId(sc.id)}
-                      className={`text-left rounded-sm border-2 p-2.5 sm:p-3  ${
+                      className={`text-left rounded-[2px] p-2.5 sm:p-3 ${
                         selected
-                          ? 'bg-white border-amber-600 '
-                          : 'bg-white/80 border-amber-200 hover:border-amber-400'
+                          ? 'bg-[#e8f2fc] border-2 border-mo-blue'
+                          : 'bg-white border border-mo-blue/70 hover:bg-[#f4f8fc] hover:border-mo-blue'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="font-extrabold text-xs text-slate-900 flex items-center gap-1.5 min-w-0">
-                          <i className={`fa-solid ${sc.icon} text-amber-600 shrink-0`}></i>
-                          <span className="truncate">{sc.title}</span>
+                      <div className="flex flex-wrap items-start justify-between gap-1.5">
+                        <div className="font-bold text-xs text-mo-blue flex items-center gap-1.5 min-w-0 leading-snug">
+                          <i className={`fa-solid ${sc.icon} text-mo-blue shrink-0`}></i>
+                          <span>{sc.title}</span>
                         </div>
-                        <div className="flex flex-wrap items-center justify-end gap-1 shrink-0">
+                        <div className="flex flex-wrap items-center gap-1 shrink-0">
                           {completed && (
-                            <span className="text-[10px] font-extrabold bg-mo-green-bg text-mo-green-dark border border-mo-green-border px-1.5 py-0.5 rounded-sm">
+                            <span className="text-[10px] font-bold bg-mo-green-bg text-mo-green-dark border border-mo-green-border px-1.5 py-0.5 rounded-[2px]">
                               ✓ Kész
                             </span>
                           )}
                           {sc.exclusiveAchievementId && (
-                            <span className="text-[10px] font-extrabold bg-mo-red-bg text-mo-red-dark border border-mo-red-border px-1.5 py-0.5 rounded-sm">
+                            <span className="text-[10px] font-bold bg-mo-red-bg text-mo-red-dark border border-mo-red-border px-1.5 py-0.5 rounded-[2px]">
                               Exkluzív kitüntetés
                             </span>
                           )}
-                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-sm border ${sc.badgeClass}`}>
+                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-[2px] border ${sc.badgeClass}`}>
                             {sc.difficulty}
                           </span>
                         </div>
                       </div>
-                      <div className="text-[11px] text-slate-600 mt-1">{sc.subtitle}</div>
-                      <div className="text-[10.5px] font-bold text-amber-950 bg-amber-100/70 border border-amber-200 rounded-sm px-2 py-1 mt-2 leading-snug">
+                      <div className="text-[11px] text-slate-700 mt-1">{sc.subtitle}</div>
+                      <div className="gov-notice text-[10.5px] font-semibold text-[#3b2800] rounded-none px-2 py-1 mt-2 leading-snug">
                         {sc.goalSummary}
                       </div>
                     </button>
@@ -157,7 +236,7 @@ export default function SetupView({
               <select
                 value={officeRegionFilter}
                 onChange={(e) => setOfficeRegionFilter(e.target.value)}
-                className="w-full border border-slate-300 rounded-sm px-3 py-2 text-xs font-bold bg-white"
+                className="w-full border border-mo-border-strong rounded-[2px] px-3 py-2 text-xs font-semibold bg-white text-[#1c1c1c]"
               >
                 <option value="ALL">Összes vármegye ({REAL_OFFICES.length} Kormányablak)</option>
                 {ALL_REGIONS.map(r => (
@@ -166,13 +245,13 @@ export default function SetupView({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Keresés (település, irányítószám, utca)</label>
+              <label className="block text-[11px] font-bold text-[#1c1c1c] uppercase mb-1">Keresés (település, irányítószám, utca)</label>
               <input
                 type="text"
                 value={officeSearch}
                 onChange={(e) => setOfficeSearch(e.target.value)}
                 placeholder="Pl. Szeged, 1133, Kossuth..."
-                className="w-full border border-slate-300 rounded-sm px-3 py-2 text-xs"
+                className="w-full border border-mo-border-strong rounded-[2px] px-3 py-2 text-xs bg-white text-[#1c1c1c]"
               />
             </div>
           </div>
@@ -430,10 +509,10 @@ export default function SetupView({
             );
           })()}
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex justify-end gap-3 pt-2 border-t border-mo-border">
             <button
               onClick={startGame}
-              className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded-sm"
+              className="w-full sm:w-auto bg-[#0054b4] hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold uppercase tracking-wider text-xs sm:text-[13px] py-2.5 px-7 rounded-[2px] a11y-invert"
             >
               {gameMode === 'customer'
                 ? 'Belépés a Kormányablakba →'
@@ -442,7 +521,19 @@ export default function SetupView({
                 : 'Hivatal Megnyitása →'}
             </button>
           </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        {/* KIA alsó sötétkék lábléc sáv */}
+        <footer className="hidden md:flex bg-mo-blue-dark text-white/90 text-[10px] tracking-wider uppercase py-2 px-4 items-center justify-center gap-3 shrink-0 select-none">
+          <span>Kormányablak Szimulátor</span>
+          <span className="text-white/40">|</span>
+          <span>Nem valódi ügyintézés (Paródia)</span>
+          <span className="text-white/40">|</span>
+          <span>Adatvédelmi tájékoztató</span>
+        </footer>
       </div>
       {renderPassportFileInput()}
       {renderSzechenyiBadge()}

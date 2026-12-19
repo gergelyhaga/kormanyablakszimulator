@@ -444,7 +444,7 @@ export default function PlayingView({
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
 
         {/* FELSŐ PORTÁL FEJLÉC */}
-        <header className="bg-white border-b-2 border-mo-blue px-2.5 md:px-5 py-1.5 md:py-2 flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-1.5 md:gap-2 shrink-0 z-20">
+        <header className="bg-white border-t-[3px] border-t-mo-blue-dark border-b-2 border-mo-blue px-2.5 md:px-5 py-1.5 md:py-2 flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-1.5 md:gap-2 shrink-0 z-20">
 
           {/* 1. SOR: Hivatal neve + Mobil Óra/Menü */}
           <div className="flex items-center justify-between gap-2 w-full md:w-auto">
@@ -944,28 +944,28 @@ export default function PlayingView({
           return (
             <div
               data-challenge-hud="true"
-              className="px-3 md:px-4 py-1.5 bg-amber-50 border-b border-amber-300 flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-1.5 md:gap-2 text-[10px] md:text-[11px] shrink-0"
+              className="gov-notice border-x-0 border-t-0 px-3 md:px-4 py-1.5 flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-1.5 md:gap-2 text-[10px] md:text-[11px] shrink-0"
               title={sc.goalSummary}
             >
               <div className="flex items-center justify-between md:justify-start gap-2 min-w-0 w-full md:w-auto">
-                <span className="font-extrabold text-amber-950 uppercase flex items-center gap-1.5 min-w-0 truncate">
-                  <i className={`fa-solid ${sc.icon} text-amber-600 shrink-0`}></i>
+                <span className="font-bold text-[#3b2800] uppercase flex items-center gap-1.5 min-w-0 truncate">
+                  <i className={`fa-solid ${sc.icon} text-mo-amber shrink-0`}></i>
                   <span className="truncate">Küldetés: {sc.title} ({simState.day}/{sc.targetDays}. nap)</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileChallengeGoalOpen((prev) => !prev)}
-                  className="md:hidden shrink-0 text-[10px] font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2 py-0.5 rounded-sm flex items-center gap-1"
+                  className="md:hidden shrink-0 text-[10px] font-bold text-[#3b2800] bg-white hover:bg-mo-amber-bg border border-mo-amber-border px-2 py-0.5 rounded-[2px] flex items-center gap-1"
                 >
                   <span>{mobileChallengeGoalOpen ? 'Elrejt' : 'Célok'}</span>
                   <i className={`fa-solid ${mobileChallengeGoalOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[9px]`}></i>
                 </button>
-                <span className="hidden lg:inline text-amber-900/90 font-medium truncate">
+                <span className="hidden lg:inline text-[#4d3500] font-medium truncate">
                   — {sc.goalSummary}
                 </span>
               </div>
               {mobileChallengeGoalOpen && (
-                <div className="md:hidden text-[10px] text-amber-900/90 font-medium leading-snug bg-amber-100/60 border border-amber-200 rounded-sm px-2 py-1">
+                <div className="md:hidden text-[10px] text-[#3b2800] font-medium leading-snug bg-white/80 border border-mo-amber-border rounded-[2px] px-2 py-1">
                   {sc.goalSummary}
                 </div>
               )}
@@ -973,12 +973,12 @@ export default function PlayingView({
                 {progress.criteria.map((c) => (
                   <span
                     key={c.id}
-                    className={`shrink-0 px-2 py-0.5 rounded-sm border font-bold whitespace-nowrap ${
+                    className={`shrink-0 px-2 py-0.5 rounded-[2px] border font-bold whitespace-nowrap ${
                       c.failed
-                        ? 'bg-red-100 text-red-900 border-red-300'
+                        ? 'bg-mo-red-bg text-mo-red-dark border-mo-red-border'
                         : c.done
                         ? 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'
-                        : 'bg-white text-amber-950 border-amber-300'
+                        : 'bg-white text-[#3b2800] border-mo-amber-border'
                     }`}
                   >
                     {c.shortLabel || c.label.split(' ')[0]}: {c.status}
