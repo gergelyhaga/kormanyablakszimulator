@@ -83,9 +83,9 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab }) => {
   const hiddenQueueCount = Math.max(0, queue.length - visibleQueue.length);
 
   return (
-    <section className={`tv-panel-perf w-full md:w-1/3 lg:w-1/4 flex-col bg-slate-950 rounded-sm border-2 border-slate-700 overflow-hidden shrink-0 ${activeTab === 'display' ? 'flex h-full' : 'hidden md:flex'}`}>
+    <section className={`tv-panel-perf w-full md:w-1/3 lg:w-1/4 flex-col bg-slate-950 rounded border-2 border-slate-700 shadow-lg overflow-hidden shrink-0 ${activeTab === 'display' ? 'flex h-full' : 'hidden md:flex'}`}>
       <div className="bg-mo-blue text-white text-center py-2 font-extrabold tracking-widest text-xs uppercase border-b border-slate-700 shrink-0 flex items-center justify-center gap-2">
-        <i className="fa-solid fa-tv text-blue-200"></i>
+        <i className="fa-solid fa-tv text-mo-cyan"></i>
         <span>Központi Ügyfélhívó</span>
       </div>
       <div className="flex text-slate-400 font-bold px-3 py-1.5 bg-slate-900 border-b border-slate-800 uppercase text-[10px] tracking-wider shrink-0">
@@ -99,23 +99,23 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab }) => {
           </div>
         )}
         {calledDesks.map(desk => (
-          <div key={desk.id} className={`flex justify-between items-center rounded-sm px-3 py-2.5 border-l-4  ${
+          <div key={desk.id} className={`flex justify-between items-center rounded px-3 py-2.5 border-l-4 shadow ${
             desk.activeCustomer.isPlayerTicket
-              ? 'bg-mo-blue/40 border-mo-green-border'
+              ? 'bg-mo-blue/40 border-emerald-400'
               : desk.activeCustomer.isSpecial
-              ? 'bg-slate-900 border-mo-blue'
+              ? 'bg-purple-950/70 border-purple-400'
               : desk.activeCustomer.hasAppointment
-              ? 'bg-mo-navy border-blue-400'
+              ? 'bg-sky-950/60 border-mo-cyan'
               : 'bg-slate-900 border-amber-400'
           }`}>
             <div className="flex flex-col">
               <span className={`text-2xl lg:text-3xl font-mono font-black tracking-wider ${
                 desk.activeCustomer.isPlayerTicket
-                  ? 'text-green-300'
+                  ? 'text-emerald-300'
                   : desk.activeCustomer.isSpecial
-                  ? 'text-amber-300'
+                  ? 'text-purple-300'
                   : desk.activeCustomer.hasAppointment
-                  ? 'text-blue-200'
+                  ? 'text-sky-300'
                   : 'text-amber-400'
               }`}>
                 {desk.activeCustomer.ticket}
@@ -134,10 +134,10 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab }) => {
       <div className="bg-slate-900 border-t border-slate-800 px-2.5 pt-2.5 pb-16 md:pb-2.5 flex flex-col shrink-0 min-h-[11rem] max-h-56">
         <div className="text-slate-300 text-[10px] font-bold uppercase tracking-wider mb-1.5 flex justify-between items-center">
           <span>Várakozó Ügyfelek</span>
-          <span className="bg-mo-blue text-white px-2 py-0.5 rounded-sm font-mono">{queue.length} fő</span>
+          <span className="bg-mo-blue text-white px-2 py-0.5 rounded font-mono">{queue.length} fő</span>
         </div>
         {grumbler && (
-          <div className="mb-1.5 bg-amber-950/80 border border-amber-500/70 rounded-sm px-2 py-1 text-[10px] text-amber-200 leading-snug flex items-start gap-1.5">
+          <div className="mb-1.5 bg-amber-950/80 border border-amber-500/70 rounded px-2 py-1 text-[10px] text-amber-200 leading-snug flex items-start gap-1.5">
             <i className="fa-solid fa-comment-dots text-amber-400 mt-0.5 shrink-0"></i>
             <span className="min-w-0">
               <strong className="font-mono text-amber-300 mr-1">{grumbler.ticket}:</strong>
@@ -157,30 +157,30 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab }) => {
                 const badgeColor = patienceRatio > 0.75
                   ? 'border-red-500 bg-red-950/75 text-red-200'
                   : customer.isSpecial
-                  ? 'border-mo-blue bg-slate-900 text-amber-300'
+                  ? 'border-purple-400 bg-purple-950/70 text-purple-200'
                   : customer.hasAppointment
-                  ? 'border-blue-400 bg-mo-navy text-blue-200'
+                  ? 'border-mo-cyan bg-sky-950/60 text-sky-200'
                   : 'border-slate-700 bg-slate-800 text-slate-200';
 
                 return (
                   <div
                     key={customer.id}
-                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm border ${badgeColor} flex items-center gap-1`}
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${badgeColor} flex items-center gap-1`}
                     title={`${customer.categoryName}: ${customer.type.name} (Várakozás: ${Math.floor(customer.waitTime / 60)}p)`}
                   >
                     <span>{customer.ticket}</span>
                     {customer.persona === 'senior' && (
-                      <i className="fa-solid fa-person-cane text-[9px] text-green-300" title="Idős ügyfél" />
+                      <i className="fa-solid fa-person-cane text-[9px] text-teal-300" title="Idős ügyfél" />
                     )}
                     {customer.persona === 'complaint_lover' && (
-                      <i className="fa-solid fa-book-open text-[9px] text-red-300" title="Panaszkönyv-kedvelő ügyfél" />
+                      <i className="fa-solid fa-book-open text-[9px] text-rose-300" title="Panaszkönyv-kedvelő ügyfél" />
                     )}
-                    {customer.isPlayerTicket && <span className="w-2 h-2 rounded-full bg-green-400" />}
+                    {customer.isPlayerTicket && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
                   </div>
                 );
               })}
               {hiddenQueueCount > 0 && (
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm border border-slate-700 bg-slate-900 text-slate-400">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-slate-400">
                   +{hiddenQueueCount} további várakozó
                 </span>
               )}

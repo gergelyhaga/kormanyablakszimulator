@@ -95,13 +95,13 @@ export const ClerkWorkstationScreen = memo(({
   return (
     <div
       data-clerk-monitor="true"
-      className="rounded-sm border-2 border-slate-700 bg-slate-900 overflow-hidden"
+      className="rounded-xl border-4 border-slate-800 bg-slate-900 shadow-lg overflow-hidden animate-fade-in"
     >
       {/* Monitor felső káva / állapotsáv */}
       <div className="bg-slate-800 text-slate-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 text-[11px]">
         <div className="flex items-center gap-2 min-w-0">
           <span
-            className={`w-2 h-2 rounded-full shrink-0 ${isClerkPaused ? 'bg-amber-400' : 'bg-green-400'}`}
+            className={`w-2 h-2 rounded-full shrink-0 ${isClerkPaused ? 'bg-amber-400' : 'bg-emerald-400'}`}
             aria-hidden="true"
           ></span>
           <span className="font-extrabold tracking-tight text-white truncate">
@@ -109,10 +109,10 @@ export const ClerkWorkstationScreen = memo(({
           </span>
         </div>
         <div className="flex items-center gap-2 text-[10px] font-mono text-slate-300 shrink-0">
-          <span className="bg-slate-900/90 border border-slate-700 px-1.5 py-0.5 rounded-sm">
+          <span className="bg-slate-900/90 border border-slate-700 px-1.5 py-0.5 rounded">
             Ref: {refDateLabel}
           </span>
-          <span className="hidden sm:inline bg-slate-900/90 border border-slate-700 px-1.5 py-0.5 rounded-sm text-green-300">
+          <span className="hidden sm:inline bg-slate-900/90 border border-slate-700 px-1.5 py-0.5 rounded text-emerald-300">
             Ablak 01 • Online
           </span>
         </div>
@@ -136,7 +136,7 @@ export const ClerkWorkstationScreen = memo(({
                 onUiClickSound?.();
                 setActiveTab(tab.id);
               }}
-              className={`flex-1 sm:flex-none justify-center px-1.5 sm:px-2.5 py-2 sm:py-1.5 rounded-t text-[10.5px] sm:text-[11px] font-extrabold flex items-center gap-1 sm:gap-1.5 shrink-0 border-t border-x  min-w-0 ${
+              className={`flex-1 sm:flex-none justify-center px-1.5 sm:px-2.5 py-2 sm:py-1.5 rounded-t text-[10.5px] sm:text-[11px] font-extrabold flex items-center gap-1 sm:gap-1.5 shrink-0 border-t border-x transition-colors min-w-0 ${
                 isActive
                   ? 'bg-[#f4f7fb] text-mo-blue border-slate-600'
                   : 'bg-slate-900/60 hover:bg-slate-700/80 text-slate-300 border-transparent'
@@ -161,7 +161,7 @@ export const ClerkWorkstationScreen = memo(({
       {/* Monitor fő munkafelület */}
       <div className="bg-[#f4f7fb] text-slate-900 p-3 sm:p-4 space-y-3 min-h-[245px]">
         {isClerkPaused && (
-          <div className="bg-slate-200/80 border border-slate-400 text-slate-900 text-[11px] font-bold px-3 py-2 rounded-sm flex flex-wrap items-center justify-between gap-2">
+          <div className="bg-slate-200/80 border border-slate-400 text-slate-900 text-[11px] font-bold px-3 py-2 rounded flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5">
               <i className="fa-solid fa-pause text-red-600"></i>
               <span>Szünet aktív — megállított idő mellett a munkaállomás és a kávészünet zárolva van.</span>
@@ -169,7 +169,7 @@ export const ClerkWorkstationScreen = memo(({
             <button
               type="button"
               onClick={onResumeSpeed}
-              className="bg-mo-blue hover:bg-mo-blue-dark text-white px-2.5 py-1 rounded-sm text-[10px] font-extrabold shrink-0"
+              className="bg-mo-blue hover:bg-mo-blue-dark text-white px-2.5 py-1 rounded text-[10px] font-extrabold shrink-0"
             >
               Folytatás ▶
             </button>
@@ -177,7 +177,7 @@ export const ClerkWorkstationScreen = memo(({
         )}
 
         {!isClerkPaused && isEnergyDepleted && (
-          <div className="bg-red-50 border-2 border-red-400 text-red-900 text-[11px] font-bold px-3 py-2 rounded-sm flex flex-wrap items-center justify-between gap-2">
+          <div className="bg-red-50 border-2 border-red-400 text-red-900 text-[11px] font-bold px-3 py-2 rounded flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5">
               <i className="fa-solid fa-battery-empty text-red-600"></i>
               <span>Teljes kimerülés (0% energia)! Kényszer-kávészünet szükséges a folytatáshoz (+5 perc)!</span>
@@ -185,7 +185,7 @@ export const ClerkWorkstationScreen = memo(({
             <button
               type="button"
               onClick={onDrinkCoffee}
-              className="bg-amber-700 hover:bg-amber-800 text-white px-2.5 py-1 rounded-sm text-[10px] font-extrabold shrink-0"
+              className="bg-amber-700 hover:bg-amber-800 text-white px-2.5 py-1 rounded text-[10px] font-extrabold shrink-0"
             >
               <i className="fa-solid fa-mug-hot mr-1"></i>Kávészünet (+50%)
             </button>
@@ -193,7 +193,7 @@ export const ClerkWorkstationScreen = memo(({
         )}
 
         {!isClerkPaused && isFatigued && (
-          <div className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1.5 rounded-sm flex items-center gap-1.5">
+          <div className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1.5 rounded flex items-center gap-1.5">
             <i className="fa-solid fa-battery-quarter text-red-600"></i>
             <span>Kimerült (&lt;20% energia): -25% jutalék és lassított iktatás! Igyon termoszkávét!</span>
           </div>
@@ -201,22 +201,22 @@ export const ClerkWorkstationScreen = memo(({
 
         {/* Aktív ügyfél fejlécsáv (ha van pultnál ügyfél) */}
         {activeCust && pTask && activeTab !== 'manual' && (
-          <div className="bg-white border border-mo-blue/30 rounded-sm p-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="bg-white border border-mo-blue/30 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
             <div className="min-w-0 space-y-0.5">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className={`px-2 py-0.5 rounded-sm text-xs font-mono font-black border ${activeCust.hasAppointment ? 'bg-blue-50 text-mo-blue border-mo-blue' : 'bg-amber-100 text-amber-900 border-amber-300'}`}>
+                <span className={`px-2 py-0.5 rounded text-xs font-mono font-black border ${activeCust.hasAppointment ? 'bg-sky-100 text-mo-blue border-mo-cyan' : 'bg-amber-100 text-amber-900 border-amber-300'}`}>
                   {activeCust.ticket}
                 </span>
                 <span className="text-xs font-extrabold text-slate-900 truncate">{pTask.citizenName}</span>
                 {activeCust.hasAppointment && (
-                  <span className="text-[10px] font-bold bg-blue-50 text-mo-blue-dark px-1.5 py-0.5 rounded-sm border border-blue-300">
+                  <span className="text-[10px] font-bold bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded border border-sky-300">
                     E-Időpont (+35%)
                   </span>
                 )}
               </div>
               <div className="text-[11px] font-bold text-mo-blue truncate">{activeCust.type.name}</div>
             </div>
-            <div className="text-[10px] font-extrabold uppercase bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded-sm shrink-0">
+            <div className="text-[10px] font-extrabold uppercase bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shrink-0">
               {pTask.step === 'docCheck'
                 ? '1. Iratellenőrzés & KEK KH'
                 : pTask.step === 'stamp'
@@ -229,11 +229,11 @@ export const ClerkWorkstationScreen = memo(({
         {/* 1. FÜL: SORSZÁMHÍVÓ / KONFLIKTUS */}
         {activeTab === 'queue' && (
           !activeCust || !pTask ? (
-            <div className="py-4 px-3 bg-white border border-dashed border-slate-300 rounded-sm text-center space-y-3">
+            <div className="py-4 px-3 bg-white border border-dashed border-slate-300 rounded-lg text-center space-y-3">
               {nextWaiting ? (
                 <div className="text-xs text-slate-600">
                   Következő sorszám a váróban:{' '}
-                  <strong className={`font-mono px-1.5 py-0.5 rounded-sm border ${nextWaiting.hasAppointment ? 'bg-blue-50 text-mo-blue border-mo-blue' : 'bg-amber-100 text-amber-900 border-amber-300'}`}>
+                  <strong className={`font-mono px-1.5 py-0.5 rounded border ${nextWaiting.hasAppointment ? 'bg-sky-100 text-mo-blue border-mo-cyan' : 'bg-amber-100 text-amber-900 border-amber-300'}`}>
                     {nextWaiting.ticket}
                   </strong>{' '}
                   <span className="font-bold text-slate-800">({nextWaiting.categoryName})</span>
@@ -248,7 +248,7 @@ export const ClerkWorkstationScreen = memo(({
                 data-clerk-call-next="true"
                 onClick={onCallNext}
                 disabled={queueLen === 0 || clerkActionsBlocked}
-                className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-xs sm:text-sm py-2.5 px-6 rounded-sm inline-flex items-center justify-center gap-2"
+                className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-xs sm:text-sm py-2.5 px-6 rounded shadow transition-transform active:scale-95 inline-flex items-center justify-center gap-2"
               >
                 <i className="fa-solid fa-bell"></i>
                 <span>
@@ -259,8 +259,8 @@ export const ClerkWorkstationScreen = memo(({
               </button>
             </div>
           ) : pTask.step === 'conflict' ? (
-            <div className="space-y-3 bg-white border border-slate-200 rounded-sm p-3">
-              <div className="p-3 rounded-sm border-l-4 bg-slate-50 border-mo-blue text-slate-900 text-xs font-semibold italic leading-relaxed">
+            <div className="space-y-3 bg-white border border-slate-200 rounded-lg p-3">
+              <div className="p-3 rounded border-l-4 bg-slate-50 border-mo-blue text-slate-900 text-xs font-semibold italic leading-relaxed">
                 <i className="fa-solid fa-comment-dots text-mo-blue mr-1.5 not-italic"></i>
                 „{pTask.quote}”
               </div>
@@ -269,7 +269,7 @@ export const ClerkWorkstationScreen = memo(({
                   type="button"
                   onClick={() => onClerkAction('guard')}
                   disabled={clerkActionsBlocked}
-                  className="bg-red-600 hover:bg-red-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded-sm flex items-center justify-center gap-1.5"
+                  className="bg-red-600 hover:bg-red-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
                 >
                   <i className="fa-solid fa-shield-halved"></i> Hivatali Őr hívása!
                 </button>
@@ -277,21 +277,21 @@ export const ClerkWorkstationScreen = memo(({
                   type="button"
                   onClick={() => onClerkAction('calm')}
                   disabled={clerkActionsBlocked}
-                  className="bg-mo-green hover:bg-mo-green-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded-sm flex items-center justify-center gap-1.5"
+                  className="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
                 >
                   <i className="fa-solid fa-handshake"></i> Higgadt megnyugtatás (+1 500 Ft)
                 </button>
               </div>
             </div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-sm p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="bg-white border border-slate-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-slate-600 font-medium">
                 Ügyfél jelenleg a pultnál tartózkodik ({pTask.step === 'docCheck' ? 'iratok ellenőrzés alatt' : 'iktatásra vár'}).
               </span>
               <button
                 type="button"
                 onClick={() => setActiveTab(pTask.step === 'stamp' ? 'filing' : 'registry')}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3 py-1.5 rounded-sm text-[11px]"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3 py-1.5 rounded text-[11px]"
               >
                 {pTask.step === 'stamp' ? 'Ugrás az E-Iktatóra →' : 'Ugrás a KEK KH-ba →'}
               </button>
@@ -302,23 +302,23 @@ export const ClerkWorkstationScreen = memo(({
         {/* 2. FÜL: KEK KH NYILVÁNTARTÓ */}
         {activeTab === 'registry' && (
           !activeCust || !pTask ? (
-            <div className="py-5 px-3 bg-white border border-dashed border-slate-300 rounded-sm text-center space-y-2 text-xs text-slate-600">
+            <div className="py-5 px-3 bg-white border border-dashed border-slate-300 rounded-lg text-center space-y-2 text-xs text-slate-600">
               <div>Nincs aktív ügyfél a pultnál. Hívjon be egy sorszámot a nyilvántartási lekérdezéshez!</div>
               <button
                 type="button"
                 onClick={() => setActiveTab('queue')}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded-sm text-[11px]"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded text-[11px]"
               >
                 Sorszámhívó megnyitása
               </button>
             </div>
           ) : pTask.step === 'conflict' ? (
-            <div className="py-4 px-3 bg-white border border-amber-300 rounded-sm text-center space-y-2 text-xs text-amber-900 font-semibold">
+            <div className="py-4 px-3 bg-white border border-amber-300 rounded-lg text-center space-y-2 text-xs text-amber-900 font-semibold">
               <div>Konfliktuskezelés aktív! Döntsön a Sorszámhívó / Ügyfélkezelés fülön.</div>
               <button
                 type="button"
                 onClick={() => setActiveTab('queue')}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded-sm text-[11px]"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded text-[11px]"
               >
                 Vissza a konfliktuskezelésre
               </button>
@@ -326,16 +326,16 @@ export const ClerkWorkstationScreen = memo(({
           ) : (
             <div className="space-y-3">
               {/* Lekérdező gomb vagy központi nyilvántartási adatlap */}
-              <div className="bg-white border border-slate-300 rounded-sm p-3 space-y-2.5">
+              <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-2.5 shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
                   <div className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
                     <i className="fa-solid fa-server text-mo-blue"></i>
                     <span>KEK KH Központi Személyi és Okmány-nyilvántartás</span>
                   </div>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-sm border ${
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
                       registryQueried || pTask.step === 'stamp'
-                        ? 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                         : 'bg-amber-50 text-amber-800 border-amber-300'
                     }`}
                   >
@@ -356,7 +356,7 @@ export const ClerkWorkstationScreen = memo(({
                         setRegistryQueried(true);
                       }}
                       disabled={clerkActionsBlocked}
-                      className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold px-4 py-2 rounded-sm inline-flex items-center gap-2"
+                      className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold px-4 py-2 rounded shadow-sm inline-flex items-center gap-2"
                     >
                       <i className="fa-solid fa-magnifying-glass"></i>
                       <span>KEK KH Lekérdezés indítása ({pTask.citizenName})</span>
@@ -364,14 +364,14 @@ export const ClerkWorkstationScreen = memo(({
                   </div>
                 ) : reg ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                    <div className="bg-slate-50 border border-slate-200 rounded-sm p-2 space-y-1">
+                    <div className="bg-slate-50 border border-slate-200 rounded p-2 space-y-1">
                       <div className="text-[9.5px] uppercase font-extrabold text-slate-500">Személyi adatok</div>
                       <div><span className="text-slate-500">Név:</span> <strong className="uppercase">{reg.fullName}</strong></div>
                       <div><span className="text-slate-500">Szül. név:</span> <strong className="uppercase">{reg.birthName}</strong></div>
                       <div><span className="text-slate-500">Született:</span> <strong className="font-mono">{reg.dob}</strong> ({reg.birthPlace})</div>
                       <div><span className="text-slate-500">Személyi azonosító:</span> <strong className="font-mono text-mo-blue">{reg.personalId}</strong></div>
                     </div>
-                    <div className="bg-slate-50 border border-slate-200 rounded-sm p-2 space-y-1">
+                    <div className="bg-slate-50 border border-slate-200 rounded p-2 space-y-1">
                       <div className="text-[9.5px] uppercase font-extrabold text-slate-500">Okmány és Lakcím rekord</div>
                       <div><span className="text-slate-500">Nyilv. okmány:</span> <strong>{reg.expectedDocKind}</strong></div>
                       <div><span className="text-slate-500">Nyilv. okmányszám:</span> <strong className="font-mono text-mo-blue">{reg.expectedDocNumber}</strong></div>
@@ -381,13 +381,13 @@ export const ClerkWorkstationScreen = memo(({
                     <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200 text-[10.5px]">
                       <div className="flex items-center gap-1.5">
                         <span className="font-bold text-slate-500">Okmánystátusz:</span>
-                        <span className={`px-2 py-0.5 rounded-sm font-extrabold border ${isRegStatusBad ? 'bg-red-100 text-red-900 border-red-300' : 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'}`}>
+                        <span className={`px-2 py-0.5 rounded font-extrabold border ${isRegStatusBad ? 'bg-red-100 text-red-900 border-red-300' : 'bg-emerald-100 text-emerald-900 border-emerald-300'}`}>
                           {reg.docStatus}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="font-bold text-slate-500">Lakcímstátusz:</span>
-                        <span className={`px-2 py-0.5 rounded-sm font-extrabold border ${isAddrStatusBad ? 'bg-red-100 text-red-900 border-red-300' : 'bg-mo-green-bg text-mo-green-dark border-mo-green-border'}`}>
+                        <span className={`px-2 py-0.5 rounded font-extrabold border ${isAddrStatusBad ? 'bg-red-100 text-red-900 border-red-300' : 'bg-emerald-100 text-emerald-900 border-emerald-300'}`}>
                           {reg.addressStatus}
                         </span>
                       </div>
@@ -399,7 +399,7 @@ export const ClerkWorkstationScreen = memo(({
               {pTask.step === 'docCheck' && (
                 <>
                   {/* Ellenőrzőlista (vizuális segédlet a döntés előtt) */}
-                  <div className="bg-white border border-slate-200 rounded-sm p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                  <div className="bg-white border border-slate-200 rounded-lg p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
                     <label className="flex items-center gap-2 cursor-pointer select-none">
                       <input
                         type="checkbox"
@@ -408,7 +408,7 @@ export const ClerkWorkstationScreen = memo(({
                           onUiClickSound?.();
                           setChecks(prev => ({ ...prev, photoName: e.target.checked }));
                         }}
-                        className="rounded-sm border-slate-300 text-mo-blue"
+                        className="rounded border-slate-300 text-mo-blue"
                       />
                       <span className="font-semibold text-slate-700">Név &amp; okmányszám egyezik</span>
                     </label>
@@ -420,7 +420,7 @@ export const ClerkWorkstationScreen = memo(({
                           onUiClickSound?.();
                           setChecks(prev => ({ ...prev, validity: e.target.checked }));
                         }}
-                        className="rounded-sm border-slate-300 text-mo-blue"
+                        className="rounded border-slate-300 text-mo-blue"
                       />
                       <span className="font-semibold text-slate-700">Érvényesség ({refDateLabel}) rendben</span>
                     </label>
@@ -432,7 +432,7 @@ export const ClerkWorkstationScreen = memo(({
                           onUiClickSound?.();
                           setChecks(prev => ({ ...prev, annex: e.target.checked }));
                         }}
-                        className="rounded-sm border-slate-300 text-mo-blue"
+                        className="rounded border-slate-300 text-mo-blue"
                       />
                       <span className="font-semibold text-slate-700">Kéremlap &amp; aláírás átnézve</span>
                     </label>
@@ -445,7 +445,7 @@ export const ClerkWorkstationScreen = memo(({
                       data-clerk-decision="approve"
                       onClick={() => onClerkAction('approve')}
                       disabled={!registryQueried || clerkActionsBlocked}
-                      className="bg-mo-green hover:bg-mo-green-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded-sm flex items-center justify-center gap-1.5"
+                      className="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
                     >
                       <i className="fa-solid fa-check"></i>
                       <span>Adatok rendben → E-Iktató</span>
@@ -455,7 +455,7 @@ export const ClerkWorkstationScreen = memo(({
                       data-clerk-decision="assist"
                       onClick={() => onClerkAction('assist')}
                       disabled={!registryQueried || clerkActionsBlocked}
-                      className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded-sm flex items-center justify-center gap-1.5"
+                      className="bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
                     >
                       <i className="fa-solid fa-pen-to-square"></i>
                       <span>Hiánypótlási végzés (+1 500 Ft)</span>
@@ -468,7 +468,7 @@ export const ClerkWorkstationScreen = memo(({
                         setRejectPanelOpen(prev => !prev);
                       }}
                       disabled={!registryQueried || clerkActionsBlocked}
-                      className="bg-red-600 hover:bg-red-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded-sm flex items-center justify-center gap-1.5"
+                      className="bg-red-600 hover:bg-red-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold py-2.5 px-3 rounded shadow-sm flex items-center justify-center gap-1.5"
                     >
                       <i className="fa-solid fa-ban"></i>
                       <span>Elutasító határozat</span>
@@ -482,7 +482,7 @@ export const ClerkWorkstationScreen = memo(({
                   )}
 
                   {rejectPanelOpen && registryQueried && (
-                    <div className="bg-red-50 border-2 border-red-300 rounded-sm p-3 space-y-2">
+                    <div className="bg-red-50 border-2 border-red-300 rounded-lg p-3 space-y-2 animate-fade-in">
                       <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-red-900">
                         <span>Válassza ki az elutasítás jogcímét (+500 Ft pontos jogcím bónusz):</span>
                         <button
@@ -501,7 +501,7 @@ export const ClerkWorkstationScreen = memo(({
                             data-clerk-reject-reason={g.code}
                             disabled={clerkActionsBlocked}
                             onClick={() => onClerkAction('reject', { defectCode: g.code })}
-                            className="bg-white hover:bg-red-100 disabled:opacity-60 border border-red-300 hover:border-red-500 rounded-sm p-2.5 text-left space-y-1"
+                            className="bg-white hover:bg-red-100 disabled:opacity-60 border border-red-300 hover:border-red-500 rounded p-2.5 text-left space-y-1 shadow-2xs"
                           >
                             <div className="text-[11px] font-extrabold text-red-900 flex items-center gap-1.5">
                               <i className={`fa-solid ${g.icon} text-red-600`}></i>
@@ -517,14 +517,14 @@ export const ClerkWorkstationScreen = memo(({
               )}
 
               {pTask.step === 'stamp' && (
-                <div className="bg-mo-green-bg border border-mo-green-border rounded-sm p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-bold text-mo-green-dark">
+                <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-emerald-900">
                     Az adategyeztetés jóváhagyva — fejezze be az ügyiratot az E-Iktató &amp; Pecsét fülön!
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('filing')}
-                    className="bg-mo-green-dark hover:bg-mo-green-dark text-white font-extrabold px-3 py-1.5 rounded-sm text-[11px]"
+                    className="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold px-3 py-1.5 rounded text-[11px]"
                   >
                     Tovább az E-Iktatóra →
                   </button>
@@ -537,42 +537,42 @@ export const ClerkWorkstationScreen = memo(({
         {/* 3. FÜL: E-IKTATÓ & PECSÉT */}
         {activeTab === 'filing' && (
           !activeCust || !pTask ? (
-            <div className="py-5 px-3 bg-white border border-dashed border-slate-300 rounded-sm text-center space-y-2 text-xs text-slate-600">
+            <div className="py-5 px-3 bg-white border border-dashed border-slate-300 rounded-lg text-center space-y-2 text-xs text-slate-600">
               <div>Nincs iktatásra váró ügyfél. Hívjon be egy ügyfelet a Sorszámhívó fülön!</div>
               <button
                 type="button"
                 onClick={() => setActiveTab('queue')}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded-sm text-[11px]"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded text-[11px]"
               >
                 Sorszámhívó megnyitása
               </button>
             </div>
           ) : pTask.step === 'conflict' ? (
-            <div className="py-4 px-3 bg-white border border-amber-300 rounded-sm text-center space-y-2 text-xs text-amber-900 font-semibold">
+            <div className="py-4 px-3 bg-white border border-amber-300 rounded-lg text-center space-y-2 text-xs text-amber-900 font-semibold">
               <div>Veszélyhelyzet / konfliktuskezelés aktív a Sorszámhívó fülön!</div>
               <button
                 type="button"
                 onClick={() => setActiveTab('queue')}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded-sm text-[11px]"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded text-[11px]"
               >
                 Vissza a Sorszámhívó fülre
               </button>
             </div>
           ) : pTask.step === 'docCheck' ? (
-            <div className="py-4 px-3 bg-white border border-amber-300 rounded-sm text-center space-y-2 text-xs text-amber-950">
+            <div className="py-4 px-3 bg-white border border-amber-300 rounded-lg text-center space-y-2 text-xs text-amber-950">
               <div className="font-bold">
                 Először futtassa a KEK KH lekérdezést és hozza meg a határozatot a KEK KH Nyilvántartó fülön!
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('registry')}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded-sm text-[11px]"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold px-3.5 py-1.5 rounded text-[11px]"
               >
                 Ugrás a KEK KH Nyilvántartóra
               </button>
             </div>
           ) : (
-            <div className="bg-white border border-slate-300 rounded-sm p-3 space-y-3">
+            <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-3 shadow-2xs">
               <div>
                 <div className="text-xs font-extrabold text-slate-800 mb-1.5 flex items-center gap-1.5">
                   <span className="bg-mo-blue text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px]">1</span>
@@ -591,13 +591,13 @@ export const ClerkWorkstationScreen = memo(({
                           onUiClickSound?.();
                           setSelectedCatId(choice.id);
                         }}
-                        className={`border-2 rounded-sm p-2.5 text-left   flex items-center gap-2 ${
+                        className={`border-2 rounded p-2.5 text-left transition-colors shadow-2xs flex items-center gap-2 ${
                           selected
                             ? 'bg-blue-50 border-mo-blue text-mo-blue'
                             : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800'
                         }`}
                       >
-                        <div className={`w-7 h-7 rounded-sm border flex items-center justify-center shrink-0 ${selected ? 'bg-mo-blue text-white border-mo-blue' : 'bg-blue-50 text-mo-blue border-blue-200'}`}>
+                        <div className={`w-7 h-7 rounded border flex items-center justify-center shrink-0 ${selected ? 'bg-mo-blue text-white border-mo-blue' : 'bg-blue-50 text-mo-blue border-blue-200'}`}>
                           <i className="fa-solid fa-stamp text-xs"></i>
                         </div>
                         <div className="min-w-0">
@@ -628,9 +628,9 @@ export const ClerkWorkstationScreen = memo(({
                           onUiClickSound?.();
                           setSelectedFormCode(code);
                         }}
-                        className={`border-2 rounded-sm px-3 py-2 font-mono text-xs font-extrabold text-center  ${
+                        className={`border-2 rounded px-3 py-2 font-mono text-xs font-extrabold text-center transition-colors ${
                           selected
-                            ? 'bg-mo-green-bg border-mo-green text-mo-green-dark'
+                            ? 'bg-emerald-50 border-emerald-600 text-emerald-900'
                             : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800'
                         }`}
                       >
@@ -647,7 +647,7 @@ export const ClerkWorkstationScreen = memo(({
                   data-clerk-file-submit="true"
                   disabled={clerkActionsBlocked || !selectedCatId || !selectedFormCode}
                   onClick={() => onClerkAction('stamp', { categoryId: selectedCatId, formCode: selectedFormCode })}
-                  className="w-full sm:w-auto bg-mo-green hover:bg-mo-green-dark disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold px-5 py-2.5 rounded-sm inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs font-extrabold px-5 py-2.5 rounded shadow-sm inline-flex items-center justify-center gap-2"
                 >
                   <i className="fa-solid fa-file-circle-check"></i>
                   <span>E-Iktató &amp; Pecsét véglegesítése</span>
@@ -659,25 +659,25 @@ export const ClerkWorkstationScreen = memo(({
 
         {/* 4. FÜL: KÉZIKÖNYV */}
         {activeTab === 'manual' && (
-          <div className="bg-white border border-slate-300 rounded-sm p-3.5 space-y-2.5 text-[11px] text-slate-700 leading-relaxed">
+          <div className="bg-white border border-slate-300 rounded-lg p-3.5 space-y-2.5 text-[11px] text-slate-700 leading-relaxed">
             <div className="font-extrabold text-xs text-mo-blue flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
               <i className="fa-solid fa-book-open"></i>
               <span>Ügyintézői Szolgálati Útmutató (IÜR 2026)</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="bg-slate-50 border border-slate-200 rounded-sm p-2.5 space-y-1">
+              <div className="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-1">
                 <div className="font-extrabold text-slate-900">1. KEK KH Adategyeztetés</div>
                 <p>Minden ügyfélnél kattintson a <strong>KEK KH Lekérdezés</strong> gombra! Hasonlítsa össze a pulton lévő okmányok nevét, okmányszámát, lejáratát (<strong>{refDateLabel}</strong>) és a lakcímkártya személyi azonosítóját a nyilvántartással.</p>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-sm p-2.5 space-y-1">
+              <div className="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-1">
                 <div className="font-extrabold text-slate-900">2. Határozat &amp; Elutasítási jogcím</div>
                 <p>Lejárt, hibás okmányszámú vagy a KEK KH-ban visszavont okmány esetén válassza az <strong>Elutasító határozatot</strong> és a pontos indokot (<strong>+500 Ft</strong> bónusz). Hiányzó aláírás/mellékletnél <strong>Hiánypótlás (+1 500 Ft)</strong> jár.</p>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-sm p-2.5 space-y-1">
+              <div className="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-1">
                 <div className="font-extrabold text-slate-900">3. E-Iktató &amp; Űrlapkód</div>
                 <p>A jóváhagyás vagy hiánypótlás után válassza ki a megfelelő ügykört ÉS a papírlap jobb felső sarkában látható űrlapkódot a <strong>+500 Ft E-Iktató</strong> prémiumért!</p>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-sm p-2.5 space-y-1">
+              <div className="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-1">
                 <div className="font-extrabold text-slate-900">4. Energia &amp; Tempó</div>
                 <p>20% alatt fáradtság (-25% jutalék), 0%-nál kényszer-kávészünet lép életbe. Az <strong>1, 2, 3</strong> gyorsbillentyűkkel szabályozhatja a szimuláció sebességét.</p>
               </div>
@@ -691,7 +691,7 @@ export const ClerkWorkstationScreen = memo(({
         <div className="flex items-center gap-2">
           <span className="font-mono text-slate-400">IÜR-2026 • E-Iktató</span>
           {cStats.streak >= 2 && (
-            <span className="bg-amber-900/60 text-amber-200 border border-amber-700/60 px-1.5 py-0.5 rounded-sm font-bold">
+            <span className="bg-amber-900/60 text-amber-200 border border-amber-700/60 px-1.5 py-0.5 rounded font-bold">
               Széria: {cStats.streak}
             </span>
           )}
@@ -708,7 +708,7 @@ export const ClerkWorkstationScreen = memo(({
             type="button"
             onClick={onDrinkCoffee}
             disabled={cStats.energy >= 95 || isClerkPaused}
-            className="bg-amber-700 hover:bg-amber-600 disabled:bg-slate-700 disabled:text-slate-500 text-white font-bold px-2 py-0.5 rounded-sm inline-flex items-center gap-1"
+            className="bg-amber-700 hover:bg-amber-600 disabled:bg-slate-700 disabled:text-slate-500 text-white font-bold px-2 py-0.5 rounded inline-flex items-center gap-1"
           >
             <i className="fa-solid fa-mug-hot text-[9px]"></i>
             <span>Kávé</span>

@@ -41,11 +41,11 @@ export const CitizenPassportModal = memo(({ isOpen, passport, onClose, onChangeH
   const stampEntries = Object.keys(stamps).length;
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/80 flex items-center justify-center p-2.5 sm:p-4 z-[60]">
-      <div className="modal-panel bg-white border-t-4 border-[#7f1d1d] rounded-sm w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden">
-        <div className="p-3 sm:p-4 bg-[#7a1622] text-white flex justify-between items-start gap-3 shrink-0 border-b-2 border-amber-400">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/80 flex items-center justify-center p-2.5 sm:p-4 z-[60] animate-fade-in">
+      <div className="modal-panel bg-white border-t-4 border-[#7f1d1d] rounded-lg w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+        <div className="p-3 sm:p-4 bg-gradient-to-r from-[#5c0f1d] via-[#7f1d1d] to-[#991b1b] text-amber-100 flex justify-between items-start gap-3 shrink-0 border-b-2 border-amber-400">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center shrink-0 shadow">
               <AltCoatOfArmsIcon className="w-5 h-8" />
             </div>
             <div className="min-w-0">
@@ -61,7 +61,7 @@ export const CitizenPassportModal = memo(({ isOpen, passport, onClose, onChangeH
           </div>
           <button
             onClick={() => { flushNameSave(); onClose(); }}
-            className="w-8 h-8 rounded-sm hover:bg-white/15 flex items-center justify-center text-amber-100 shrink-0"
+            className="w-8 h-8 rounded hover:bg-white/15 flex items-center justify-center text-amber-100 shrink-0"
           >
             <i className="fa-solid fa-xmark"></i>
           </button>
@@ -89,7 +89,7 @@ export const CitizenPassportModal = memo(({ isOpen, passport, onClose, onChangeH
                 }, 180);
               }}
               onBlur={flushNameSave}
-              className="bg-white border border-slate-300 rounded-sm px-2.5 py-1.5 sm:py-1 text-xs font-extrabold text-slate-800 w-full sm:flex-1 min-w-0 sm:max-w-[220px]"
+              className="bg-white border border-slate-300 rounded px-2.5 py-1.5 sm:py-1 text-xs font-extrabold text-slate-800 w-full sm:flex-1 min-w-0 sm:max-w-[220px]"
             />
           </div>
           <div className="flex items-center gap-3 text-[11px] font-mono text-slate-600">
@@ -108,16 +108,16 @@ export const CitizenPassportModal = memo(({ isOpen, passport, onClose, onChangeH
               {CITIZEN_STAMP_META.map(meta => {
                 const rec = stamps[meta.key];
                 const colorMap = {
-                  blue: 'border-mo-blue text-mo-blue bg-blue-50',
-                  green: 'border-mo-green text-mo-green-dark bg-mo-green-bg',
-                  navy: 'border-mo-navy text-mo-navy bg-slate-100'
+                  blue: 'border-mo-blue text-mo-blue bg-blue-50/80',
+                  emerald: 'border-emerald-700 text-emerald-800 bg-emerald-50/80',
+                  indigo: 'border-indigo-700 text-indigo-800 bg-indigo-50/80'
                 };
                 return (
                   <div
                     key={meta.key}
-                    className={`rounded-sm border p-2.5 flex flex-col items-center justify-center text-center min-h-[104px]  ${
+                    className={`rounded-lg border p-2.5 flex flex-col items-center justify-center text-center min-h-[104px] transition-colors ${
                       rec
-                        ? 'bg-white border-amber-400 '
+                        ? 'bg-white border-amber-400 shadow-sm'
                         : 'bg-slate-100/80 border-dashed border-slate-300 opacity-65'
                     }`}
                   >
@@ -153,13 +153,13 @@ export const CitizenPassportModal = memo(({ isOpen, passport, onClose, onChangeH
                 return (
                   <div
                     key={tr.id}
-                    className={`p-2.5 rounded-sm border flex items-start gap-2.5 ${
+                    className={`p-2.5 rounded-lg border flex items-start gap-2.5 ${
                       hasIt
-                        ? 'bg-mo-amber-bg border-mo-amber-border '
+                        ? 'bg-gradient-to-br from-amber-50 to-emerald-50 border-amber-400 shadow-sm'
                         : 'bg-white border-slate-200 opacity-70'
                     }`}
                   >
-                    <div className={`w-9 h-9 rounded-sm flex items-center justify-center shrink-0 border ${
+                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
                       hasIt ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-slate-100 text-slate-400 border-slate-300'
                     }`}>
                       <i className={`fa-solid ${hasIt ? tr.icon : 'fa-lock'} text-sm`}></i>
@@ -167,7 +167,7 @@ export const CitizenPassportModal = memo(({ isOpen, passport, onClose, onChangeH
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-xs font-extrabold text-slate-900 truncate">{tr.title}</span>
-                        <span className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded-sm shrink-0 ${hasIt ? 'bg-mo-green-bg text-mo-green-dark' : 'bg-slate-100 text-slate-500'}`}>
+                        <span className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${hasIt ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
                           {hasIt ? '✓ Megvan' : 'Zárolt'}
                         </span>
                       </div>
@@ -184,20 +184,20 @@ export const CitizenPassportModal = memo(({ isOpen, passport, onClose, onChangeH
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => { flushNameSave(); onExportJson(); }}
-              className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-3 rounded-sm flex items-center gap-1.5"
+              className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-3 rounded flex items-center gap-1.5"
             >
               <i className="fa-solid fa-download"></i> Útlevél mentése (.json)
             </button>
             <button
               onClick={onTriggerImport}
-              className="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs py-1.5 px-3 rounded-sm flex items-center gap-1.5"
+              className="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs py-1.5 px-3 rounded flex items-center gap-1.5"
             >
               <i className="fa-solid fa-upload"></i> Betöltés (.json)
             </button>
           </div>
           <button
             onClick={() => { flushNameSave(); onClose(); }}
-            className="bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs py-1.5 px-4 rounded-sm"
+            className="bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs py-1.5 px-4 rounded"
           >
             Bezárás
           </button>

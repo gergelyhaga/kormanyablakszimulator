@@ -63,12 +63,12 @@ export const CareerFinaleModal = memo(({
   const serial = diploma?.serial || 'KA-MH-ARANY';
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="career-finale-title" className="fixed inset-0 bg-slate-950/90 flex items-center justify-center p-0 sm:p-4 z-[65]">
-      <div className="modal-panel bg-white border-t-4 border-amber-500 rounded-none sm:rounded-sm w-full max-w-3xl h-[100dvh] sm:h-auto sm:max-h-[95dvh] flex flex-col overflow-hidden">
+    <div role="dialog" aria-modal="true" aria-labelledby="career-finale-title" className="fixed inset-0 bg-slate-950/90 flex items-center justify-center p-0 sm:p-4 z-[65] animate-fade-in">
+      <div className="modal-panel bg-white border-t-4 border-amber-500 rounded-none sm:rounded-xl w-full max-w-3xl h-[100dvh] sm:h-auto sm:max-h-[95dvh] flex flex-col overflow-hidden shadow-2xl">
         {/* ÜNNEPÉLYES FELSŐ GÁLA-FEJLÉC */}
-        <div className="px-3 py-2 sm:px-5 sm:py-3 bg-mo-navy border-b-2 border-mo-amber-border text-white flex flex-nowrap items-center justify-between gap-2 shrink-0 border-b border-amber-400/40">
+        <div className="px-3 py-2 sm:px-5 sm:py-3 bg-gradient-to-r from-[#002855] via-mo-blue to-[#003a75] text-white flex flex-nowrap items-center justify-between gap-2 shrink-0 border-b border-amber-400/40">
           <div className="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
-            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 a11y-invert">
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow shrink-0 a11y-invert">
               <i className="fa-solid fa-crown text-xs sm:text-base"></i>
             </div>
             <div className="min-w-0">
@@ -86,7 +86,7 @@ export const CareerFinaleModal = memo(({
               <button
                 type="button"
                 onClick={onToggleAudio}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-sm bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-amber-200 shrink-0"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-amber-200 transition-colors shrink-0"
                 title={audioEnabled ? 'Díjátadó zene némítása' : 'Díjátadó zene bekapcsolása'}
                 aria-label={audioEnabled ? 'Díjátadó zene némítása' : 'Díjátadó zene bekapcsolása'}
               >
@@ -98,7 +98,7 @@ export const CareerFinaleModal = memo(({
               <button
                 type="button"
                 onClick={onReplayFanfare}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-sm bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/40 flex items-center justify-center text-amber-200 shrink-0"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/40 flex items-center justify-center text-amber-200 transition-colors shrink-0"
                 title="Díszfanfár újrajátszása"
                 aria-label="Díszfanfár újrajátszása"
               >
@@ -109,7 +109,7 @@ export const CareerFinaleModal = memo(({
             <button
               type="button"
               onClick={onClose}
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-sm hover:bg-white/15 flex items-center justify-center text-white shrink-0"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg hover:bg-white/15 flex items-center justify-center text-white shrink-0"
               title="Bezárás"
               aria-label="Díjátadó bezárása"
             >
@@ -121,7 +121,7 @@ export const CareerFinaleModal = memo(({
         {/* 1. FELVONÁS: ANIMÁLT DÍJÁTADÓ CEREMÓNIA SZÍNPAD */}
         {act === 'ceremony' && (
           <>
-            <div className="flex-1 overflow-y-auto bg-mo-navy text-white relative overflow-x-hidden scrollbar-thin">
+            <div className="flex-1 overflow-y-auto bg-gradient-to-b from-[#07152e] via-[#0b234d] to-[#081734] text-white relative overflow-x-hidden scrollbar-thin">
               {/* Fénysugarak + Bársony függönyök + Konfetti (GPU-animált, CSS contain) */}
               <div className="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
                 <div className="ceremony-beam ceremony-beam-left"></div>
@@ -149,8 +149,8 @@ export const CareerFinaleModal = memo(({
               </div>
 
               <div className="relative z-10 p-3 sm:p-7 flex flex-col items-center text-center space-y-3 sm:space-y-5 min-h-full justify-start sm:justify-center">
-                <div className="space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/60 text-amber-200 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-sm text-[9px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest">
+                <div className="space-y-1.5 animate-fade-in">
+                  <span className="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/60 text-amber-200 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest">
                     <i className="fa-solid fa-sparkles"></i>
                     <span>Magyarország Kormányablakai • Ünnepélyes Gála</span>
                   </span>
@@ -164,12 +164,12 @@ export const CareerFinaleModal = memo(({
                     <>
                       <div className="ceremony-ring-burst" aria-hidden="true"></div>
                       <div className="ceremony-medal-drop relative flex flex-col items-center">
-                        <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-amber-600 p-1 sm:p-1.5 flex items-center justify-center border-2 border-white/80">
+                        <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 p-1 sm:p-1.5 shadow-[0_0_32px_rgba(251,191,36,0.55)] flex items-center justify-center border-2 border-white/80">
                           <div className="w-full h-full rounded-full bg-white flex flex-col items-center justify-center p-1.5 sm:p-2">
                             <AltCoatOfArmsIcon className="w-8 h-12 sm:w-12 sm:h-[72px] shrink-0" />
                           </div>
                         </div>
-                        <div className="-mt-2.5 sm:-mt-3 bg-mo-amber-bg border-mo-amber-border text-slate-950 font-black text-[9px] sm:text-[11px] uppercase tracking-widest px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-sm border-2 border-slate-900 flex items-center gap-1.5 a11y-invert">
+                        <div className="-mt-2.5 sm:-mt-3 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-black text-[9px] sm:text-[11px] uppercase tracking-widest px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full border-2 border-slate-900 shadow-lg flex items-center gap-1.5 a11y-invert">
                           <i className="fa-solid fa-crown"></i>
                           <span>Év Kormányablaka</span>
                         </div>
@@ -178,8 +178,8 @@ export const CareerFinaleModal = memo(({
                   )}
                 </div>
 
-                <div className={`space-y-2.5 sm:space-y-3 max-w-2xl w-full ${ceremonyStage >= 2 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-                  <div className="bg-slate-900/80 border-2 border-amber-400/70 rounded-sm p-3 sm:p-5 space-y-1.5 sm:space-y-2">
+                <div className={`space-y-2.5 sm:space-y-3 max-w-2xl w-full transition-opacity duration-500 ${ceremonyStage >= 2 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+                  <div className="bg-slate-900/80 border-2 border-amber-400/70 rounded-xl p-3 sm:p-5 space-y-1.5 sm:space-y-2 shadow-xl">
                     <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-amber-300">
                       Kormányablak Hivatalvezetői Testület • Főigazgatói Kinevezés
                     </div>
@@ -192,27 +192,27 @@ export const CareerFinaleModal = memo(({
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2 text-center">
-                    <div className="bg-white/10 border border-white/20 rounded-sm p-2 sm:p-2.5">
+                    <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                       <div className="text-[9px] uppercase font-bold text-blue-200">Munkanapok</div>
                       <div className="text-sm sm:text-lg font-black font-mono text-amber-300 break-words">{daysCompleted}. nap</div>
                     </div>
-                    <div className="bg-white/10 border border-white/20 rounded-sm p-2 sm:p-2.5">
+                    <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                       <div className="text-[9px] uppercase font-bold text-blue-200">Lezárt ügyiratok</div>
-                      <div className="text-sm sm:text-lg font-black font-mono text-green-300 break-words">{totalServed.toLocaleString('hu-HU')} db</div>
+                      <div className="text-sm sm:text-lg font-black font-mono text-emerald-300 break-words">{totalServed.toLocaleString('hu-HU')} db</div>
                     </div>
-                    <div className="bg-white/10 border border-white/20 rounded-sm p-2 sm:p-2.5">
+                    <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                       <div className="text-[9px] uppercase font-bold text-blue-200">Elégedettség</div>
                       <div className="text-sm sm:text-lg font-black font-mono text-amber-300 break-words">{reputation}%</div>
                     </div>
-                    <div className="bg-white/10 border border-white/20 rounded-sm p-2 sm:p-2.5">
+                    <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                       <div className="text-[9px] uppercase font-bold text-blue-200">Tartalék</div>
                       <div className="text-xs sm:text-base font-black font-mono text-white break-words">{reserveMoney.toLocaleString('hu-HU')} Ft</div>
                     </div>
-                    <div className="bg-white/10 border border-white/20 rounded-sm p-2 sm:p-2.5">
+                    <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                       <div className="text-[9px] uppercase font-bold text-blue-200">Ablakok száma</div>
                       <div className="text-xs sm:text-base font-black font-mono text-white break-words">{desksCount} ablak</div>
                     </div>
-                    <div className="bg-white/10 border border-white/20 rounded-sm p-2 sm:p-2.5">
+                    <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                       <div className="text-[9px] uppercase font-bold text-blue-200">Kitüntetések</div>
                       <div className="text-xs sm:text-base font-black font-mono text-amber-200 break-words">{unlockedCount} / {totalAchievements}</div>
                     </div>
@@ -227,7 +227,7 @@ export const CareerFinaleModal = memo(({
                   <button
                     type="button"
                     onClick={onContinueEndless}
-                    className="w-full sm:w-auto justify-center px-3.5 py-2.5 sm:py-2 rounded-sm border border-blue-400/60 text-blue-100 hover:bg-white/10 font-bold text-xs flex items-center gap-1.5"
+                    className="w-full sm:w-auto justify-center px-3.5 py-2.5 sm:py-2 rounded-lg border border-blue-400/60 text-blue-100 hover:bg-white/10 font-bold text-xs flex items-center gap-1.5 transition-colors"
                   >
                     <i className="fa-solid fa-infinity"></i>
                     <span>Folytatás Végtelen Üzemmódban</span>
@@ -238,7 +238,7 @@ export const CareerFinaleModal = memo(({
                 type="button"
                 disabled={ceremonyStage < 3}
                 onClick={() => setAct('diploma')}
-                className={`w-full sm:w-auto sm:ml-auto justify-center px-4 sm:px-5 py-2.5 rounded-sm font-black text-xs sm:text-sm uppercase tracking-wider  flex items-center gap-2  a11y-invert ${
+                className={`w-full sm:w-auto sm:ml-auto justify-center px-4 sm:px-5 py-2.5 rounded-lg font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-2 transition-colors a11y-invert ${
                   ceremonyStage < 3
                     ? 'bg-amber-400/50 text-slate-900/70 cursor-not-allowed'
                     : 'bg-amber-400 hover:bg-amber-300 text-slate-950'
@@ -255,7 +255,7 @@ export const CareerFinaleModal = memo(({
         {act === 'diploma' && (
           <>
             <div className="flex-1 overflow-y-auto p-2 sm:p-5 bg-slate-200 scrollbar-thin">
-              <div className="relative overflow-hidden bg-[#fffdf6] border-2 sm:border-4 border-double border-mo-blue ring-2 ring-amber-400/70 rounded-sm p-3 sm:p-6 text-slate-900">
+              <div className="relative overflow-hidden bg-[#fffdf6] border-2 sm:border-4 border-double border-mo-blue ring-2 ring-amber-400/70 rounded-lg p-3 sm:p-6 shadow-inner text-slate-900">
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0" aria-hidden="true">
                   <AltCoatOfArmsIcon outlineOnly={true} className="w-44 h-[21rem] sm:w-64 sm:h-[31rem] opacity-[0.14] sm:opacity-[0.20] diploma-watermark" />
                 </div>
@@ -310,25 +310,25 @@ export const CareerFinaleModal = memo(({
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-center text-[10px] sm:text-[11px]">
-                    <div className="bg-blue-50/90 border border-mo-blue/30 rounded-sm p-1.5 sm:p-2">
+                    <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-1.5 sm:p-2">
                       <div className="text-[9px] uppercase font-bold text-mo-blue">Kitüntetett hivatal</div>
                       <div className="font-extrabold text-slate-900 truncate mt-0.5" title={officeName}>{officeName}</div>
                     </div>
-                    <div className="bg-blue-50/90 border border-mo-blue/30 rounded-sm p-1.5 sm:p-2">
+                    <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-1.5 sm:p-2">
                       <div className="text-[9px] uppercase font-bold text-mo-blue">Teljesítés • Kiállítás</div>
                       <div className="font-mono font-extrabold text-slate-900 mt-0.5 break-words">{daysCompleted}. nap • {issuedAt}</div>
                     </div>
-                    <div className="bg-blue-50/90 border border-mo-blue/30 rounded-sm p-1.5 sm:p-2">
+                    <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-1.5 sm:p-2">
                       <div className="text-[9px] uppercase font-bold text-mo-blue">Lezárt ügyiratok</div>
                       <div className="font-mono font-extrabold text-slate-900 mt-0.5 break-words">{totalServed.toLocaleString('hu-HU')} db</div>
                     </div>
-                    <div className="bg-blue-50/90 border border-mo-blue/30 rounded-sm p-1.5 sm:p-2">
+                    <div className="bg-blue-50/90 border border-mo-blue/30 rounded p-1.5 sm:p-2">
                       <div className="text-[9px] uppercase font-bold text-mo-blue">Elégedettség • Tartalék</div>
                       <div className="font-mono font-extrabold text-slate-900 mt-0.5 break-words">{reputation}% • {reserveMoney.toLocaleString('hu-HU')} Ft</div>
                     </div>
                   </div>
 
-                  <div className="bg-amber-100/80 border-2 border-amber-400 rounded-sm p-2 sm:p-2.5 flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs text-center leading-snug">
+                  <div className="bg-amber-100/80 border-2 border-amber-400 rounded p-2 sm:p-2.5 flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs text-center leading-snug">
                     <i className="fa-solid fa-crown text-amber-600 text-sm"></i>
                     <span className="font-black text-amber-950 uppercase tracking-wide">
                       Elnyert Főkitüntetés: Országos Mintahivatal — Az Év Kormányablaka
@@ -365,7 +365,7 @@ export const CareerFinaleModal = memo(({
                 <button
                   type="button"
                   onClick={onDownloadPng}
-                  className="bg-white hover:bg-blue-50 text-slate-800 border border-mo-blue font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-1.5"
+                  className="bg-white hover:bg-blue-50 text-slate-800 border border-mo-blue font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <i className="fa-solid fa-image text-mo-blue"></i>
                   <span>PNG letöltése</span>
@@ -373,7 +373,7 @@ export const CareerFinaleModal = memo(({
                 <button
                   type="button"
                   onClick={onDownloadPdf}
-                  className="bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs py-2 px-3 rounded-sm flex items-center justify-center gap-1.5"
+                  className="bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <i className="fa-solid fa-file-pdf text-[#cc1635]"></i>
                   <span>PDF letöltése</span>
@@ -385,7 +385,7 @@ export const CareerFinaleModal = memo(({
                   <button
                     type="button"
                     onClick={onContinueEndless}
-                    className="px-3.5 py-2.5 sm:py-2 rounded-sm border-2 border-mo-blue text-mo-blue hover:bg-blue-50 font-extrabold text-xs flex items-center justify-center gap-1.5"
+                    className="px-3.5 py-2.5 sm:py-2 rounded border-2 border-mo-blue text-mo-blue hover:bg-blue-50 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <i className="fa-solid fa-infinity"></i>
                     <span>Folytatás Végtelen Üzemmódban</span>
@@ -394,7 +394,7 @@ export const CareerFinaleModal = memo(({
                 <button
                   type="button"
                   onClick={() => setAct('credits')}
-                  className="px-4 py-2.5 sm:py-2 rounded-sm bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 a11y-invert"
+                  className="px-4 py-2.5 sm:py-2 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-1.5 transition-colors a11y-invert"
                 >
                   <i className="fa-solid fa-award"></i>
                   <span>{isReplayOnly ? 'Fejlesztői üzenet megtekintése →' : 'Díj átvétele és Befejezés →'}</span>
@@ -407,11 +407,11 @@ export const CareerFinaleModal = memo(({
         {/* 3. FELVONÁS: FEJLESZTŐI KÖSZÖNŐÜZENET (HAGA GERGELY) + GITHUB + FŐMENÜ */}
         {act === 'credits' && (
           <>
-            <div className="flex-1 overflow-y-auto p-3 sm:p-7 bg-mo-bg scrollbar-thin flex flex-col">
-              <div className="bg-white border-2 border-slate-200 border-t-4 border-t-mo-blue rounded-sm p-4 sm:p-7 space-y-3.5 sm:space-y-5 max-w-xl mx-auto my-auto w-full text-center">
+            <div className="flex-1 overflow-y-auto p-3 sm:p-7 bg-gradient-to-b from-slate-50 to-blue-50/60 scrollbar-thin flex flex-col">
+              <div className="bg-white border-2 border-slate-200 border-t-4 border-t-mo-blue rounded-xl p-4 sm:p-7 shadow-md space-y-3.5 sm:space-y-5 max-w-xl mx-auto my-auto w-full text-center">
                 <div className="flex flex-col items-center space-y-2">
                   <AltCoatOfArmsIcon className="w-9 h-14 sm:w-12 sm:h-20 shrink-0" />
-                  <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-300 px-3 py-0.5 rounded-sm text-[10px] font-black uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-300 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">
                     <i className="fa-solid fa-feather-pointed text-amber-600"></i>
                     <span>Üzenet az alkotótól</span>
                   </span>
@@ -420,7 +420,7 @@ export const CareerFinaleModal = memo(({
                   </h4>
                 </div>
 
-                <div className="bg-slate-50 border border-slate-200 rounded-sm p-3 sm:p-4 text-[12px] sm:text-sm text-slate-700 leading-relaxed space-y-2.5 sm:space-y-3 text-left">
+                <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 sm:p-4 text-[12px] sm:text-sm text-slate-700 leading-relaxed space-y-2.5 sm:space-y-3 text-left">
                   <p>
                     Tisztelt Főigazgató Úr! Kedves Játékos!
                   </p>
@@ -460,7 +460,7 @@ export const CareerFinaleModal = memo(({
                   href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-sm bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 a11y-invert"
+                  className="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-colors a11y-invert"
                 >
                   <i className="fa-brands fa-github text-base"></i>
                   <span>GitHub projekt megnyitása</span>
@@ -468,7 +468,7 @@ export const CareerFinaleModal = memo(({
                 <button
                   type="button"
                   onClick={onFinishToMenu}
-                  className="px-5 py-2.5 rounded-sm bg-mo-blue hover:bg-mo-blue-dark text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 a11y-invert"
+                  className="px-5 py-2.5 rounded-lg bg-mo-blue hover:bg-mo-blue-dark text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-colors a11y-invert"
                 >
                   <i className="fa-solid fa-house"></i>
                   <span>Vissza a főmenübe</span>

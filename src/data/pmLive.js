@@ -42,8 +42,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, a csúcsidő miatt torlódás alakult ki, de mind a 4 ablak teljes kapacitással dolgozik, és már hívjuk a várakozókat.',
         delta: 8,
         reply:
@@ -52,8 +52,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Igaza van, Miniszterelnök úr, az örökölt tempó kevés volt — azonnal főzzük a friss presszót és felpörgetjük a kiszolgálást!',
         delta: 5,
         reply:
@@ -62,8 +62,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Éles',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Ha a stáb nem állna a sorszámhúzó előtt, talán gyorsabban haladna a munka, Miniszterelnök úr.',
         delta: -11,
         reply:
@@ -81,8 +81,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, már indítjuk a központi KEK KH újraindítást és a tartalék rendszert — perceken belül újra teljes gőzzel halad a sor.',
         delta: 9,
         reply:
@@ -91,8 +91,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Teljesen igaza van, Miniszterelnök úr, sürgős korszerűsítés kell — addig kézzel egyeztetjük az iratokat, senkit nem küldünk el!',
         delta: 4,
         reply:
@@ -101,8 +101,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Támadó',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'A központi szerverhez nekünk semmi közünk, Miniszterelnök úr, tessék az üzemeltetőnél reklamálni!',
         delta: -12,
         reply:
@@ -120,8 +120,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, helyben biztosítjuk a pótló adatlapot és segítünk kitölteni, így az ügyfél még ma elintézheti az okmányát.',
         delta: 8,
         reply:
@@ -130,8 +130,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Miniszterelnök úr, évek óta küzdünk ezzel a felesleges papírheggyel — alig várjuk, hogy egyetlen digitális kattintássá egyszerűsödjön!',
         delta: 5,
         reply:
@@ -140,8 +140,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Rideg',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Aki nem olvassa el a hirdetményt otthon, az sajnos húzzon holnap új sorszámot, Miniszterelnök úr.',
         delta: -10,
         reply:
@@ -159,8 +159,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, egy alapokmány gyorsan lezárható, de egy összetett tulajdoni vagy hatósági eljárás alapos ellenőrzést igényel.',
         delta: 7,
         reply:
@@ -169,8 +169,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Hazug plakátok helyett nálunk valódi eredmények vannak, Miniszterelnök úr — nézzék a kijelzőt, sorra dőlnek a mai ügyek!',
         delta: 8,
         reply:
@@ -179,8 +179,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Kitérő',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Én nem nyilatkozom kamerának, Miniszterelnök úr, csak a hivatalvezetői utasítást hajtom végre.',
         delta: -9,
         reply:
@@ -198,8 +198,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Pörgős',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Köszönjük a nézők biztatását, Miniszterelnök úr! Ha kell, dupla presszóval is pörgetjük mind a négy ablakot zárásig!',
         delta: 8,
         reply:
@@ -208,8 +208,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, szervezett műszakokkal és szakvizsgázott ügyintézőkkel tartjuk az ütemet, a minőség rovására nem kapkodunk.',
         delta: 6,
         reply:
@@ -218,8 +218,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Feszült',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Túl sokan vannak a váróban, a kamerák meg csak felesleges feszültséget okoznak, Miniszterelnök úr!',
         delta: -8,
         reply:
@@ -237,8 +237,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, ballonos vízautomatát, kényelmes székeket, gyereksarkot és önkiszolgáló terminált telepítünk a váróba.',
         delta: 8,
         reply:
@@ -247,8 +247,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Igaza van, Miniszterelnök úr, itt nemcsak pecsét jár az állampolgárnak, hanem tisztelet és méltó körülmény minden családnak!',
         delta: 5,
         reply:
@@ -257,8 +257,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Elutasító',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Ez egy hivatal, nem kávéház, Miniszterelnök úr — mindenki bírja ki állva azt a húsz percet!',
         delta: -10,
         reply:
@@ -276,8 +276,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, a DÁP és az Ügyfélkapu+ már sok ügyet kivált, aki pedig személyesen jön, annak biztos segítséget adunk a pultnál.',
         delta: 8,
         reply:
@@ -286,8 +286,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Támogató',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Nagyon várjuk a valódi egykattintásos rendszert, Miniszterelnök úr — addig is minden belépő állampolgárt tisztelettel segítünk!',
         delta: 6,
         reply:
@@ -296,8 +296,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Bizonytalan',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'A papírpecsét a biztos, Miniszterelnök úr, én amúgy sem bízom az elektronikus rendszerekben.',
         delta: -9,
         reply:
@@ -315,8 +315,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, összeszokott csapat, folyamatos szakmai képzés és higgadt ügyfélkezelés — ez minden hivatalban megvalósítható.',
         delta: 7,
         reply:
@@ -325,8 +325,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Csapatépítő',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Szívvel-lélekkel dolgozunk a magyar emberekért, Miniszterelnök úr — köszönjük, hogy élőben is megmutatják a csapatunk munkáját!',
         delta: 9,
         reply:
@@ -335,8 +335,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Kishitű / Fanyar',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Ne kiabáljuk el, Miniszterelnök úr, bármelyik pillanatban befuthat egy újabb távolsági busz vagy szerverleállás.',
         delta: -8,
         reply:
@@ -354,8 +354,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Tárgyilagos',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, folyamatosan karbantartjuk a terminálokat és tartalék nyomtatót állítottunk munkába, így egy irat sem késik.',
         delta: 6,
         reply:
@@ -364,8 +364,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Határozott',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Bármilyen öreg a vas, nálunk csattan a pecsét, Miniszterelnök úr — ha jönnek a tiszta beszerzésű gépek, duplázzuk a tempót!',
         delta: 8,
         reply:
@@ -374,8 +374,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Búsongó',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Örülünk, hogy egyáltalán papír van a tálcában, Miniszterelnök úr, ne tőlünk várjanak csodát!',
         delta: -9,
         reply:
@@ -393,8 +393,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, az E-Időpont tervezhetővé teszi a napot, de minden két időpontos ügyfél után automatikusan helyszíni sorszámot hívunk.',
         delta: 9,
         reply:
@@ -403,8 +403,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Modernizáló',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Bátorítunk mindenkit az online foglalásra, Miniszterelnök úr, így egyszerre rövidül a várótermi sor is!',
         delta: 5,
         reply:
@@ -413,8 +413,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Védekező / Karcos',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Aki nem foglalt előre interneten, az ne méltatlankodjon a sorszámhúzónál, Miniszterelnök úr.',
         delta: -11,
         reply:
@@ -432,8 +432,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Emberséges',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, az idős ügyfeleknél sosem siettetünk senkit: segítünk eligazodni az iratok között, még ha két perccel tovább is tart.',
         delta: 9,
         reply:
@@ -442,8 +442,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Szívélyes',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Egy mosoly és egy pohár víz mindig belefér, Miniszterelnök úr — nálunk a nagyszüleink generációja kiemelt tiszteletet kap!',
         delta: 7,
         reply:
@@ -452,8 +452,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Hideg / Bürokratikus',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'A pultnál haladni kell, Miniszterelnök úr, különben csúszik az átlagidő és minket vesznek elő!',
         delta: -12,
         reply:
@@ -471,8 +471,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Határozott',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, udvariasan az információs pulthoz és a sorszámhúzóhoz irányítjuk, így az eligazítást is megkapja és a sor sem áll le.',
         delta: 8,
         reply:
@@ -481,8 +481,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Ötletes',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Pont ezért aranyat ér az előtéri infópult és a biztonsági őr, Miniszterelnök úr — másodpercek alatt segítenek és szabaddá válik az ablak!',
         delta: 6,
         reply:
@@ -491,8 +491,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Ideges / Kiabálós',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Mit lehet tenni, Miniszterelnök úr, ha az emberek képtelenek kivárni a sorukat?!',
         delta: -10,
         reply:
@@ -510,8 +510,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Őszinte / Bátor',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Tisztességes bérre, gyors rendszerekre és kevesebb felesleges adminisztrációra, Miniszterelnök úr — akkor öröm lesz a pult mögött ülni!',
         delta: 8,
         reply:
@@ -520,8 +520,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, stabil informatikai háttérre, kiszámítható műszakra és támogató hivatali vezetésre van szükség a csúcsteljesítményhez.',
         delta: 7,
         reply:
@@ -530,8 +530,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Közömbös / Elhárító',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Felesleges bármit kérni, Miniszterelnök úr, úgysem változik itt semmi.',
         delta: -9,
         reply:
@@ -549,8 +549,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Kríziskezelő',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, azonnal újraindítjuk a hibás ablakokat, kávéval gyorsítjuk a műszakot és minden erőt a sor felszámolására fordítunk!',
         delta: 11,
         reply:
@@ -559,8 +559,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Hajrázó',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Ne írjanak le minket, kedves nézők és Miniszterelnök úr — most kapcsolunk csúcsfokozatba, perceken belül látszani fog az eredmény!',
         delta: 7,
         reply:
@@ -569,8 +569,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Pánikoló / Vádaskodó',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'A kommentelők otthonról könnyen kritizálnak, jöjjenek be ők ide a pult mögé, Miniszterelnök úr!',
         delta: -14,
         reply:
@@ -588,8 +588,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szakmai',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, egyetlen elütött szám is hónapokra megakaszthatja egy család ügyét, ezért egyeztetjük pontosan az okmány adatait.',
         delta: 8,
         reply:
@@ -598,8 +598,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Figyelmes',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Köszönjük, hogy figyel az adatvédelemre, Miniszterelnök úr! Nálunk minden ügyfél biztos lehet benne, hogy adatai jó kezekben vannak.',
         delta: 6,
         reply:
@@ -608,8 +608,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Flegma / Hanyag',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Hát ha nem tetszik a szabályzat, legközelebb elnézzük a hibás iratokat is, Miniszterelnök úr.',
         delta: -10,
         reply:
@@ -627,8 +627,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Szervezett',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, az egyszerű ügyeket az önkiszolgálóra tereljük, a négy nyitott ablak pedig folyamatosan hívja a vidékieket.',
         delta: 8,
         reply:
@@ -637,8 +637,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Befogadó',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Minden vidékről érkezőt kiemelt figyelemmel fogadunk, Miniszterelnök úr — senki nem mehet haza elintézetlen üggyel a délutáni buszhoz!',
         delta: 7,
         reply:
@@ -647,8 +647,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Fáradt / Elutasító',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Miért nem osztották be jobban, mikor jönnek, Miniszterelnök úr? Egyszerre lehetetlen mindenkit kiszolgálni!',
         delta: -9,
         reply:
@@ -666,8 +666,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'enthusiastic',
         toneLabel: 'Lelkes / Inspiráló',
-        toneClass: 'bg-mo-green-bg hover:bg-[#dfeee2] border-mo-green text-mo-green-dark',
-        badgeClass: 'bg-mo-green text-white',
+        toneClass: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950',
+        badgeClass: 'bg-emerald-700 text-white',
         text: 'Azt üzenjük, hogy az utolsó sorszámig teljes erővel dolgozunk, Miniszterelnök úr — lépésről lépésre, tégláról téglára építjük a tisztességes Magyarországot!',
         delta: 9,
         reply:
@@ -676,8 +676,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'calm',
         toneLabel: 'Higgadt / Becsületes',
-        toneClass: 'bg-blue-50 hover:bg-blue-100 border-mo-blue text-mo-blue-dark',
-        badgeClass: 'bg-mo-blue text-white',
+        toneClass: 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950',
+        badgeClass: 'bg-sky-700 text-white',
         text: 'Miniszterelnök úr, köszönjük a magyar emberek türelmét — záróráig minden benn lévő állampolgár ügyét maradéktalanul lezárjuk.',
         delta: 7,
         reply:
@@ -686,8 +686,8 @@ export const PM_LIVE_SCENARIOS = [
       {
         id: 'defensive',
         toneLabel: 'Türelmetlen / Óránéző',
-        toneClass: 'bg-mo-red-bg hover:bg-[#f7dde0] border-mo-red text-mo-red-dark',
-        badgeClass: 'bg-mo-red text-white',
+        toneClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        badgeClass: 'bg-rose-700 text-white',
         text: 'Már csak azt üzenem, hogy négykor pontban lejár a munkaidő, Miniszterelnök úr!',
         delta: -10,
         reply:

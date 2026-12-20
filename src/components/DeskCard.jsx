@@ -34,41 +34,41 @@ export const DeskCard = memo(({
   const cardBorder = desk.condition === 0
     ? 'border-t-red-600 bg-red-50/60'
     : desk.clerk?.sickToday && !desk.clerk.substituteActive
-    ? 'border-t-mo-red bg-mo-red-bg'
+    ? 'border-t-rose-500 bg-rose-50/40'
     : desk.interruption
-    ? 'border-t-orange-500 bg-orange-50/40 border-orange-500'
+    ? 'border-t-orange-500 bg-orange-50/40 ring-1 ring-orange-300'
     : (!isHired || (!isClerkOnShift && !desk.activeCustomer))
     ? 'border-t-slate-400 bg-slate-100/70 opacity-85'
     : desk.activeCustomer?.docPending
-    ? 'border-t-amber-500 bg-amber-50/40 border-amber-600'
+    ? 'border-t-amber-500 bg-amber-50/40 ring-2 ring-amber-400'
     : desk.activeCustomer?.isSpecial
-    ? 'border-t-mo-navy bg-slate-100  border-mo-blue'
+    ? 'border-t-purple-600 bg-purple-50/30 shadow-md ring-1 ring-purple-300'
     : desk.activeCustomer
-    ? 'border-t-mo-blue bg-white '
-    : 'border-t-mo-green bg-white';
+    ? 'border-t-mo-blue bg-white shadow-md'
+    : 'border-t-emerald-500 bg-white';
 
   const progressFrac = desk.activeCustomer
     ? Math.min(1, Math.max(0, 1 - (desk.activeCustomer.timeNeeded / Math.max(1, desk.activeCustomer.originalTimeNeeded))))
     : 0;
 
   return (
-    <div className={`desk-card-perf rounded-[2px] border border-[#b8c0ca] border-t-[3px] p-3 flex flex-col min-h-[155px] ${cardBorder}`}>
-      <div className="flex justify-between items-center -mx-3 -mt-3 mb-2 px-3 py-1.5 bg-mo-surface border-b border-[#d4d8de] shrink-0">
-        <div className="flex items-center gap-1.5 font-bold text-xs text-[#1c1c1c]">
-          <span className="bg-mo-blue text-white w-5 h-5 rounded-[2px] flex items-center justify-center text-[11px] font-mono">
+    <div className={`desk-card-perf rounded border border-slate-300 border-t-4 p-3 flex flex-col min-h-[155px] ${cardBorder}`}>
+      <div className="flex justify-between items-center mb-1 pb-1 border-b border-slate-200 shrink-0">
+        <div className="flex items-center gap-1.5 font-extrabold text-xs text-slate-800">
+          <span className="bg-mo-blue text-white w-5 h-5 rounded flex items-center justify-center text-[11px] font-mono">
             {desk.id}
           </span>
           <span>Ablak</span>
           {(desk.level || 1) > 1 && (
             <span
-              className="text-[9px] bg-blue-50 text-mo-blue px-1 rounded-sm font-bold select-none"
+              className="text-[9px] bg-sky-100 text-mo-blue px-1 rounded font-bold select-none"
               title={`Ablak szint: ${desk.level}/3 (+${(desk.level - 1) * 20}% ügyintézési sebesség)`}
             >
               Szint {desk.level}
             </span>
           )}
           {deskTrainings.length > 0 && (
-            <span className="text-[9px] bg-slate-100 text-mo-navy px-1 rounded-sm font-bold" title={`Különleges szakképesítések: ${deskTrainings.length} db`}>
+            <span className="text-[9px] bg-purple-100 text-purple-800 px-1 rounded font-bold" title={`Különleges szakképesítések: ${deskTrainings.length} db`}>
               <i className="fa-solid fa-star text-[8px] mr-0.5"></i>{deskTrainings.length}
             </span>
           )}
@@ -80,7 +80,7 @@ export const DeskCard = memo(({
                 {deskTrainings.length < SPECIAL_CASES.length && (
                   <button
                     onClick={() => SPECIAL_CASES.forEach(s => onTrainClerkSpecial(desk.id, s.id))}
-                    className="text-mo-blue-dark hover:underline"
+                    className="text-purple-700 hover:underline"
                     title="Összes különleges szakképesítés megadása"
                   >
                     Képez
@@ -89,7 +89,7 @@ export const DeskCard = memo(({
                 <button onClick={() => onFireClerk(desk.id)} className="text-red-600 hover:underline">Felment</button>
               </>
             ) : (
-              <button onClick={() => onHireClerk(desk.id)} className="text-mo-green hover:underline">Kinevez</button>
+              <button onClick={() => onHireClerk(desk.id)} className="text-emerald-700 hover:underline">Kinevez</button>
             )
           )}
           <span
@@ -107,14 +107,14 @@ export const DeskCard = memo(({
               {desk.clerk.substituteActive ? (desk.clerk.substituteName || desk.clerk.name) : desk.clerk.name}
             </span>
             {desk.clerk.substituteActive && (
-              <span className="text-[8.5px] font-extrabold px-1 py-0.2 rounded-sm bg-amber-100 text-amber-900 border border-amber-300 shrink-0">
+              <span className="text-[8.5px] font-extrabold px-1 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 shrink-0">
                 Beugró
               </span>
             )}
           </div>
           {clerkTrait && (
             <span
-              className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded-sm border shrink-0 select-none underline decoration-dotted decoration-current/40 underline-offset-2 md:no-underline ${clerkTrait.badge}`}
+              className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded border shrink-0 select-none underline decoration-dotted decoration-current/40 underline-offset-2 md:no-underline ${clerkTrait.badge}`}
               title={`${clerkTrait.name}: ${clerkTrait.shortDesc}`}
             >
               <i className={`fa-solid ${clerkTrait.icon} mr-0.5`}></i>{clerkTrait.name}
@@ -129,7 +129,7 @@ export const DeskCard = memo(({
             <i className="fa-solid fa-triangle-exclamation text-xl mb-1"></i>
             <span className="font-extrabold text-xs">TERMINÁL HIBA</span>
             {gameMode === 'sandbox' && (
-              <button onClick={() => onRepairDesk(desk.id)} className="mt-1 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-sm font-bold">Azonnali javítás</button>
+              <button onClick={() => onRepairDesk(desk.id)} className="mt-1 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded font-bold">Azonnali javítás</button>
             )}
           </div>
         ) : !isHired ? (
@@ -138,13 +138,13 @@ export const DeskCard = memo(({
             <span className="text-[11px] font-semibold">Betöltetlen álláshely</span>
           </div>
         ) : desk.clerk?.sickToday && !desk.clerk.substituteActive ? (
-          <div className="w-full bg-mo-red-bg border border-mo-red-border rounded-sm p-2 flex flex-col justify-between gap-2 text-left">
+          <div className="w-full bg-rose-50 border border-rose-300 rounded-lg p-2 flex flex-col justify-between gap-2 text-left">
             <div className="space-y-1">
-              <div className="text-[11px] font-extrabold text-mo-red-dark flex items-center gap-1.5">
-                <i className="fa-solid fa-bed-pulse text-mo-red"></i>
+              <div className="text-[11px] font-extrabold text-rose-900 flex items-center gap-1.5">
+                <i className="fa-solid fa-bed-pulse text-rose-600"></i>
                 <span>Betegszabadság</span>
               </div>
-              <p className="text-[10.5px] text-mo-red-dark leading-snug">
+              <p className="text-[10.5px] text-rose-800 leading-snug">
                 <strong>{desk.clerk.name}</strong> ma nem dolgozik (nincs bérköltség).
               </p>
             </div>
@@ -154,7 +154,7 @@ export const DeskCard = memo(({
                 data-hire-substitute={desk.id}
                 onClick={() => onHireSubstitute?.(desk.id)}
                 disabled={!canAffordSubstitute}
-                className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-[10.5px] font-extrabold py-2 md:py-1.5 px-2 rounded-sm flex items-center justify-center gap-1"
+                className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 disabled:text-slate-500 text-white text-[10.5px] font-extrabold py-2 md:py-1.5 px-2 rounded shadow-xs flex items-center justify-center gap-1"
               >
                 <i className="fa-solid fa-user-plus"></i>
                 <span>Beugró hívása ({COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft)</span>
@@ -162,13 +162,13 @@ export const DeskCard = memo(({
             )}
           </div>
         ) : desk.interruption ? (
-          <div className="w-full bg-orange-50 border-2 border-orange-300 rounded-sm p-2 flex flex-col justify-between gap-1.5 text-left">
+          <div className="w-full bg-orange-50 border-2 border-orange-300 rounded-lg p-2 flex flex-col justify-between gap-1.5 text-left">
             <div className="flex items-center justify-between gap-1">
               <span className="text-[10.5px] font-extrabold text-orange-950 flex items-center gap-1">
                 <i className="fa-solid fa-circle-question text-orange-600"></i>
                 <span>„Csak kérdezni jöttem!”</span>
               </span>
-              <span className="text-[9.5px] font-mono font-bold bg-white border border-orange-300 text-orange-800 px-1.5 py-0.5 rounded-sm shrink-0">
+              <span className="text-[9.5px] font-mono font-bold bg-white border border-orange-300 text-orange-800 px-1.5 py-0.5 rounded shrink-0">
                 {Math.floor((desk.interruption.remainingSec || 0) / 60)}:{String(Math.floor((desk.interruption.remainingSec || 0) % 60)).padStart(2, '0')}
               </span>
             </div>
@@ -180,7 +180,7 @@ export const DeskCard = memo(({
                 type="button"
                 data-dismiss-interruption={desk.id}
                 onClick={() => onDismissInterruption?.(desk.id)}
-                className="w-full bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-extrabold py-2 md:py-1 px-2.5 md:px-2 rounded-sm"
+                className="w-full bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-extrabold py-2 md:py-1 px-2.5 md:px-2 rounded shadow-2xs"
               >
                 Elküldés a sorszámhúzóhoz
               </button>
@@ -189,40 +189,40 @@ export const DeskCard = memo(({
         ) : desk.activeCustomer ? (
           <div className="w-full flex flex-col items-center">
             <div className="flex items-center gap-1.5 mb-1 flex-wrap justify-center">
-              <span className={`px-2.5 py-0.5 rounded-sm text-sm font-mono font-black border ${
+              <span className={`px-2.5 py-0.5 rounded text-sm font-mono font-black border ${
                 desk.activeCustomer.isPlayerTicket
                   ? 'bg-mo-blue text-white border-mo-blue'
                   : desk.activeCustomer.isSpecial
-                  ? 'bg-slate-100 text-mo-navy border-mo-blue'
+                  ? 'bg-purple-100 text-purple-900 border-purple-400'
                   : desk.activeCustomer.hasAppointment
-                  ? 'bg-blue-50 text-mo-blue border-mo-blue'
+                  ? 'bg-sky-100 text-mo-blue border-mo-cyan'
                   : 'bg-amber-100 text-amber-900 border-amber-300'
               }`}>
                 {desk.activeCustomer.ticket} {desk.activeCustomer.isPlayerTicket && "(ÖN)"}
               </span>
               {desk.activeCustomer.isSpecial && (
-                <span className="bg-mo-navy text-white text-[9px] font-bold px-1.5 py-0.5 rounded-sm" title="Különleges hatósági eljárás">
+                <span className="bg-purple-700 text-white text-[9px] font-bold px-1.5 py-0.5 rounded" title="Különleges hatósági eljárás">
                   <i className="fa-solid fa-star"></i>
                 </span>
               )}
               {desk.activeCustomer.isProblematic && (
-                <span className="bg-red-100 text-red-700 text-[9px] font-bold px-1.5 py-0.5 rounded-sm border border-red-300" title="Agresszív ügyfél!">
+                <span className="bg-red-100 text-red-700 text-[9px] font-bold px-1.5 py-0.5 rounded border border-red-300" title="Agresszív ügyfél!">
                   <i className="fa-solid fa-bolt"></i>
                 </span>
               )}
               {desk.activeCustomer.persona === 'senior' && (
-                <span className="bg-mo-green-bg text-mo-green-dark text-[9px] font-bold px-1.5 py-0.5 rounded-sm border border-mo-green-border" title="Kedves idős ügyfél (türelmesebb, hosszabb ügyintézés)">
+                <span className="bg-teal-100 text-teal-800 text-[9px] font-bold px-1.5 py-0.5 rounded border border-teal-300" title="Kedves idős ügyfél (türelmesebb, hosszabb ügyintézés)">
                   <i className="fa-solid fa-person-cane"></i>
                 </span>
               )}
               {desk.activeCustomer.persona === 'complaint_lover' && (
-                <span className="bg-mo-red-bg text-mo-red-dark text-[9px] font-bold px-1.5 py-0.5 rounded-sm border border-mo-red-border" title="Panaszkönyv-kedvelő ügyfél (2× hírnévvesztés!)">
+                <span className="bg-rose-100 text-rose-800 text-[9px] font-bold px-1.5 py-0.5 rounded border border-rose-300" title="Panaszkönyv-kedvelő ügyfél (2× hírnévvesztés!)">
                   <i className="fa-solid fa-book-open"></i>
                 </span>
               )}
             </div>
 
-            <div className={`text-[9px] uppercase font-extrabold mb-0.5 text-center truncate w-full ${desk.activeCustomer.isSpecial ? 'text-mo-navy' : 'text-mo-blue'}`}>
+            <div className={`text-[9px] uppercase font-extrabold mb-0.5 text-center truncate w-full ${desk.activeCustomer.isSpecial ? 'text-purple-800' : 'text-mo-blue'}`}>
               {desk.activeCustomer.categoryName}
             </div>
             <div className="text-[11px] text-center text-slate-600 line-clamp-1 mb-1.5 px-1 w-full truncate font-semibold">
@@ -230,9 +230,9 @@ export const DeskCard = memo(({
             </div>
 
             {activeSpec && gameMode !== 'customer' && (
-              <div className={`w-full text-[9px] font-bold px-1.5 py-1 rounded-sm border mb-1.5 text-center leading-tight ${
+              <div className={`w-full text-[9px] font-bold px-1.5 py-1 rounded border mb-1.5 text-center leading-tight ${
                 specHasDev && specHasTraining
-                  ? 'bg-mo-green-bg border-mo-green-border text-mo-green-dark'
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                   : 'bg-red-50 border-red-300 text-red-800'
               }`}>
                 {specHasDev && specHasTraining ? (
@@ -251,9 +251,9 @@ export const DeskCard = memo(({
             )}
 
             {desk.activeCustomer.docPending && gameMode !== 'customer' ? (
-              <div className={`tutorial-missing-doc-box w-full bg-amber-100 border border-amber-400 rounded-sm p-1.5 mb-1 text-center ${highlightMissingDoc ? 'tutorial-spotlight' : ''}`}>
+              <div className={`tutorial-missing-doc-box w-full bg-amber-100 border border-amber-400 rounded p-1.5 mb-1 text-center ${highlightMissingDoc ? 'tutorial-spotlight' : ''}`}>
                 {highlightMissingDoc && (
-                  <div className="text-[10px] font-black uppercase bg-[#236b32] text-white rounded-sm px-1.5 py-0.5 mb-1">
+                  <div className="text-[10px] font-black uppercase bg-[#00995d] text-white rounded px-1.5 py-0.5 mb-1">
                     👆 AKTUÁLIS FELADAT — Válassz a két gomb közül!
                   </div>
                 )}
@@ -263,23 +263,23 @@ export const DeskCard = memo(({
                 <div className="flex gap-1.5">
                   <button
                     onClick={() => onResolveMissingDoc(desk.id, 'assist')}
-                    className="flex-1 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] md:text-[9px] font-bold py-2 md:py-1 rounded-sm"
+                    className="flex-1 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] md:text-[9px] font-bold py-2 md:py-1 rounded shadow-sm"
                   >
                     Segítség (+{assistReward.toLocaleString()} Ft)
                   </button>
                   <button
                     onClick={() => onResolveMissingDoc(desk.id, 'reject')}
-                    className="flex-1 bg-white hover:bg-red-50 text-red-700 border border-red-300 text-[10px] md:text-[9px] font-bold py-2 md:py-1 rounded-sm"
+                    className="flex-1 bg-white hover:bg-red-50 text-red-700 border border-red-300 text-[10px] md:text-[9px] font-bold py-2 md:py-1 rounded shadow-sm"
                   >
                     Elküldés
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="w-full bg-slate-200 rounded-none h-1.5 mb-1 overflow-hidden a11y-progress-track">
+              <div className="w-full bg-slate-200 rounded-full h-1.5 mb-1 overflow-hidden a11y-progress-track">
                 <div
                   key={desk.activeCustomer.id}
-                  className={`h-full w-full origin-left a11y-progress-fill ${desk.activeCustomer.isSpecial ? 'bg-mo-navy' : desk.activeCustomer.isProblematic ? 'bg-red-500' : 'bg-mo-blue'}`}
+                  className={`h-full w-full origin-left a11y-progress-fill ${desk.activeCustomer.isSpecial ? 'bg-purple-600' : desk.activeCustomer.isProblematic ? 'bg-red-500' : 'bg-mo-blue'}`}
                   style={{
                     transform: `scaleX(${progressFrac})`,
                     transition: progressTransitionMs > 0 ? `transform ${progressTransitionMs}ms linear` : 'none',
@@ -300,7 +300,7 @@ export const DeskCard = memo(({
             <span className="text-[10px] font-bold uppercase">Műszakon kívül ({desk.clerk.shiftStart}:00–{desk.clerk.shiftEnd}:00)</span>
           </div>
         ) : (
-          <div className="text-mo-green flex flex-col items-center">
+          <div className="text-emerald-600 flex flex-col items-center">
             <i className="fa-regular fa-circle-check text-lg mb-1 opacity-70"></i>
             <span className="text-[11px] font-bold">Ügyfélhívásra kész</span>
           </div>

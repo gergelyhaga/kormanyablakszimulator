@@ -7,26 +7,17 @@ body {
     overflow-x: clip;
 }
 body {
-    font-family: 'Open Sans', Tahoma, Arial, sans-serif;
-    background-color: #efefef;
-    color: #1c1c1c;
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f4f6f8;
+    color: #1e293b;
 }
 .font-mono {
-    font-family: 'Roboto Mono', Consolas, 'Courier New', monospace;
-    font-variant-numeric: tabular-nums;
+    font-family: 'Roboto Mono', monospace;
 }
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid #004b93;
-    outline-offset: 1px;
-}
-.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
-.scrollbar-thin::-webkit-scrollbar-track { background: #e4e7eb; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background: #9aa2ac; border-radius: 0; border: 1px solid #c8cdd4; }
-.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #6e7174; }
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: #e2e8f0; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #64748b; }
 
 /* Akadálymentesített (nagy kontrasztú + nagyobb betűméretű) nézet */
 html.a11y-mode {
@@ -67,7 +58,7 @@ html.a11y-mode .a11y-invert {
 }
 html.a11y-mode .menu-desktop-logo {
     background-color: #ffffff !important;
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 6px 8px;
 }
 html.a11y-mode .a11y-invert,
@@ -89,39 +80,40 @@ html.a11y-mode button.a11y-invert {
 
 /* Kormányablak Kioszk, Hőpapír nyomtatás, Állampolgári Útlevél és Értékelő terminál */
 .kiosk-bezel {
-    background: #1f2933;
-    border: 3px solid #4a5562;
-    box-shadow: none;
+    background: linear-gradient(145deg, #334155 0%, #1e293b 48%, #0f172a 100%);
+    border: 3px solid #475569;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.12);
     contain: layout paint;
 }
 .kiosk-lcd {
-    background: #eef2f6;
-    box-shadow: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 35%), linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+    box-shadow: inset 0 1px 4px rgba(0, 53, 107, 0.16);
 }
 .kiosk-printer-slot {
-    background: #0f172a;
-    border: 1px solid #4a5562;
-    box-shadow: none;
+    background: linear-gradient(180deg, #020617 0%, #1e293b 100%);
+    border: 1px solid #475569;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.85);
 }
 @keyframes ticketPrint {
-    0% { transform: translateY(-14px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
+    0% { transform: translateY(-28px) scaleY(0.7); opacity: 0; }
+    60% { transform: translateY(3px) scaleY(1.02); opacity: 1; }
+    100% { transform: translateY(0) scaleY(1); opacity: 1; }
 }
 .ticket-dispense {
     transform-origin: top center;
-    animation: ticketPrint 0.2s linear forwards;
+    animation: ticketPrint 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .passport-stamp {
     transform: rotate(-7deg);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
 }
 .rating-dome-btn {
-    box-shadow: none;
-    transition: none;
+    box-shadow: 0 5px 0 rgba(15, 23, 42, 0.25), 0 8px 16px rgba(15, 23, 42, 0.18);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .rating-dome-btn:active {
-    transform: translateY(1px);
-    box-shadow: none;
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25);
 }
 .modal-panel {
     contain: layout paint;
@@ -135,13 +127,13 @@ html.a11y-mode button.a11y-invert {
     contain: layout style paint;
 }
 
-/* DÁP QR-kód kéz-beolvasó gyorsított animációk */
+/* DÁP QR-kód kéz-beolvasó GPU-gyorsított animációk */
 .dap-hand-rig {
-    transition: transform 0.22s linear, opacity 0.16s linear;
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     will-change: transform, opacity;
 }
 .dap-hand-stage-0 {
-    transform: translate(110px, 155px) rotate(18deg) scale(0.92);
+    transform: translate(110px, 155px) rotate(18deg) scale(0.86);
     opacity: 0;
 }
 .dap-hand-stage-1 {
@@ -149,7 +141,7 @@ html.a11y-mode button.a11y-invert {
     opacity: 1;
 }
 .dap-hand-stage-2 {
-    transform: translate(10px, 10px) rotate(-1.5deg) scale(1);
+    transform: translate(10px, 10px) rotate(-1.5deg) scale(1.01);
     opacity: 1;
 }
 .dap-hand-stage-3 {
@@ -157,7 +149,7 @@ html.a11y-mode button.a11y-invert {
     opacity: 1;
 }
 .dap-hand-stage-4 {
-    transform: translate(105px, 165px) rotate(16deg) scale(0.92);
+    transform: translate(105px, 165px) rotate(16deg) scale(0.86);
     opacity: 0;
 }
 @keyframes dapScanBeam {
@@ -166,39 +158,40 @@ html.a11y-mode button.a11y-invert {
     100% { transform: translateY(0); }
 }
 .dap-scan-beam {
-    animation: dapScanBeam 0.8s linear infinite;
+    animation: dapScanBeam 1.05s ease-in-out infinite;
     will-change: transform;
 }
 @keyframes dapThumbTap {
-    0%, 100% { transform: translate(0, 0); }
-    45% { transform: translate(-4px, -5px); }
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    45% { transform: translate(-5px, -6px) scale(0.95); }
 }
 .dap-thumb-tap {
     transform-origin: 155px 124px;
-    animation: dapThumbTap 0.2s steps(2, end) 1;
+    animation: dapThumbTap 0.42s ease-in-out 1;
 }
 @keyframes dapCheckPop {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
+    0% { transform: scale(0.65); opacity: 0; }
+    70% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
 }
 .dap-check-pop {
-    animation: dapCheckPop 0.12s linear forwards;
-    will-change: opacity;
+    animation: dapCheckPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
 }
 @keyframes ukpPhoneRise {
-    0% { transform: translate3d(0, 24px, 0); opacity: 0; }
-    100% { transform: translate3d(0, 0, 0); opacity: 1; }
+    0% { transform: translate3d(0, 110%, 0) scale(0.96); opacity: 0; }
+    100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
 }
 .ukp-phone-rise {
-    animation: ukpPhoneRise 0.18s linear forwards;
+    animation: ukpPhoneRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     will-change: transform, opacity;
 }
 @keyframes ukpRingDrain {
-    0% { stroke-dashoffset: 0; stroke: #004b93; }
-    55% { stroke: #004b93; }
-    72% { stroke: #b4690e; }
-    90% { stroke: #b71c2b; }
-    100% { stroke-dashoffset: 100.53; stroke: #b71c2b; }
+    0% { stroke-dashoffset: 0; stroke: #4f46e5; }
+    55% { stroke: #4f46e5; }
+    72% { stroke: #f59e0b; }
+    90% { stroke: #dc2626; }
+    100% { stroke-dashoffset: 100.53; stroke: #dc2626; }
 }
 .ukp-ring-progress {
     stroke-dasharray: 100.53;
@@ -207,15 +200,16 @@ html.a11y-mode button.a11y-invert {
     will-change: stroke-dashoffset, stroke;
 }
 @keyframes ukpCodeSwap {
-    0% { opacity: 0.4; }
-    100% { opacity: 1; }
+    0% { transform: scale(0.92); opacity: 0.35; }
+    60% { transform: scale(1.04); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
 }
 .ukp-code-swap {
-    animation: ukpCodeSwap 0.12s linear forwards;
-    will-change: opacity;
+    animation: ukpCodeSwap 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
 }
 
-/* Ünnepélyes Országos Díjátadó Gála animációk */
+/* Ünnepélyes Országos Díjátadó Gála GPU-gyorsított animációk */
 @keyframes ceremonyCurtainLeft {
     0% { transform: translate3d(0, 0, 0); opacity: 1; }
     72% { transform: translate3d(-102%, 0, 0); opacity: 0.92; }
@@ -238,22 +232,22 @@ html.a11y-mode button.a11y-invert {
 .ceremony-curtain-left {
     left: 0;
     background: repeating-linear-gradient(90deg, #5c0a1b 0px, #7f1228 18px, #470715 34px);
-    border-right: 4px solid #d8a328;
-    animation: ceremonyCurtainLeft 0.9s linear forwards;
+    border-right: 4px solid #facc15;
+    animation: ceremonyCurtainLeft 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .ceremony-curtain-right {
     right: 0;
     background: repeating-linear-gradient(90deg, #470715 0px, #7f1228 18px, #5c0a1b 34px);
-    border-left: 4px solid #d8a328;
-    animation: ceremonyCurtainRight 0.9s linear forwards;
+    border-left: 4px solid #facc15;
+    animation: ceremonyCurtainRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes ceremonyBeamSweepLeft {
-    0%, 100% { transform: rotate(-16deg) scaleY(1.05); opacity: 0.16; }
-    50% { transform: rotate(10deg) scaleY(1.1); opacity: 0.28; }
+    0%, 100% { transform: rotate(-16deg) scaleY(1.05); opacity: 0.22; }
+    50% { transform: rotate(10deg) scaleY(1.1); opacity: 0.36; }
 }
 @keyframes ceremonyBeamSweepRight {
-    0%, 100% { transform: rotate(16deg) scaleY(1.05); opacity: 0.16; }
-    50% { transform: rotate(-10deg) scaleY(1.1); opacity: 0.28; }
+    0%, 100% { transform: rotate(16deg) scaleY(1.05); opacity: 0.22; }
+    50% { transform: rotate(-10deg) scaleY(1.1); opacity: 0.36; }
 }
 .ceremony-beam {
     position: absolute;
@@ -265,36 +259,37 @@ html.a11y-mode button.a11y-invert {
 }
 .ceremony-beam-left {
     left: 6%;
-    background: linear-gradient(180deg, rgba(216, 163, 40, 0.35) 0%, rgba(216, 163, 40, 0.05) 55%, rgba(216, 163, 40, 0) 100%);
+    background: linear-gradient(180deg, rgba(250, 204, 21, 0.42) 0%, rgba(250, 204, 21, 0.08) 55%, rgba(250, 204, 21, 0) 100%);
     clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
-    animation: ceremonyBeamSweepLeft 5.4s linear infinite;
+    animation: ceremonyBeamSweepLeft 5.4s ease-in-out infinite;
 }
 .ceremony-beam-right {
     right: 6%;
-    background: linear-gradient(180deg, rgba(0, 102, 179, 0.35) 0%, rgba(0, 102, 179, 0.05) 55%, rgba(0, 102, 179, 0) 100%);
+    background: linear-gradient(180deg, rgba(0, 159, 227, 0.4) 0%, rgba(0, 159, 227, 0.08) 55%, rgba(0, 159, 227, 0) 100%);
     clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
-    animation: ceremonyBeamSweepRight 5.4s linear infinite;
+    animation: ceremonyBeamSweepRight 5.4s ease-in-out infinite;
 }
 @keyframes ceremonyMedalDrop {
-    0% { transform: translate3d(0, -18px, 0); opacity: 0; }
-    100% { transform: translate3d(0, 0, 0); opacity: 1; }
+    0% { transform: translate3d(0, -48px, 0) scale(0.72); opacity: 0; }
+    68% { transform: translate3d(0, 5px, 0) scale(1.05); opacity: 1; }
+    100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
 }
 .ceremony-medal-drop {
-    animation: ceremonyMedalDrop 0.25s linear forwards;
+    animation: ceremonyMedalDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     will-change: transform, opacity;
 }
 @keyframes ceremonyRingBurst {
-    0% { transform: scale(0.75); opacity: 0.7; }
-    100% { transform: scale(1.65); opacity: 0; }
+    0% { transform: scale(0.55); opacity: 0.85; }
+    100% { transform: scale(1.95); opacity: 0; }
 }
 .ceremony-ring-burst {
     position: absolute;
     width: 140px;
     height: 140px;
     border-radius: 9999px;
-    border: 2px solid rgba(216, 163, 40, 0.75);
+    border: 3px solid rgba(250, 204, 21, 0.78);
     pointer-events: none;
-    animation: ceremonyRingBurst 1.4s linear infinite;
+    animation: ceremonyRingBurst 1.6s ease-out infinite;
     will-change: transform, opacity;
 }
 @media (max-width: 639px) {
@@ -305,14 +300,14 @@ html.a11y-mode button.a11y-invert {
 }
 @keyframes ceremonyConfettiFall {
     0% { transform: translate3d(0, -18px, 0) rotate(0deg); opacity: 0; }
-    12% { opacity: 0.9; }
-    85% { opacity: 0.85; }
+    12% { opacity: 0.92; }
+    85% { opacity: 0.88; }
     100% { transform: translate3d(var(--confetti-drift, 16px), 440px, 0) rotate(var(--confetti-rot, 280deg)); opacity: 0; }
 }
 .ceremony-confetti-piece {
     position: absolute;
     top: -18px;
-    border-radius: 0;
+    border-radius: 2px;
     opacity: 0;
     pointer-events: none;
     animation-name: ceremonyConfettiFall;
@@ -321,14 +316,14 @@ html.a11y-mode button.a11y-invert {
     will-change: transform, opacity;
 }
 @keyframes pmLiveReactionFloat {
-    0% { transform: translate3d(0, 0, 0); opacity: 0; }
-    15% { opacity: 1; }
-    100% { transform: translate3d(var(--rx-drift, 8px), -60px, 0); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+    18% { opacity: 1; }
+    100% { transform: translate3d(var(--rx-drift, 8px), -68px, 0) scale(1.15); opacity: 0; }
 }
 .pm-live-reaction-float {
     position: absolute;
     pointer-events: none;
-    animation: pmLiveReactionFloat 1.4s linear forwards;
+    animation: pmLiveReactionFloat 1.65s ease-out forwards;
     will-change: transform, opacity;
 }
 html.a11y-mode .ceremony-beam,
@@ -353,46 +348,27 @@ html.a11y-mode .ukp-ring-progress {
     stroke: #ffff00 !important;
 }
 .dap-sim-bg {
-    background-color: #efefef;
+    background-color: #eef2ff;
 }
-html.a11y-mode .dap-sim-bg,
-html.a11y-mode .gov-notice {
+html.a11y-mode .dap-sim-bg {
     background-color: #000000 !important;
-    border-color: #ffff00 !important;
-    color: #ffff00 !important;
-}
-.gov-notice {
-    background-color: #fff3c4;
-    border-left: 5px solid #e68a00;
-    border-top: 1px solid #e6d18a;
-    border-right: 1px solid #e6d18a;
-    border-bottom: 1px solid #e6d18a;
-}
-.gov-kia-flag {
-    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
-}
-.gov-serif {
-    font-family: Georgia, 'Times New Roman', serif;
-}
-.gov-footer-line {
-    border-top: 1px solid #444444;
 }
 @keyframes ohSpotlightPulse {
-    0%, 49% {
-        outline: 3px solid #b4690e;
+    0%, 100% {
+        outline: 3.5px solid #facc15;
         outline-offset: 2px;
-        box-shadow: none;
+        box-shadow: 0 0 0 3px rgba(0, 153, 93, 0.7), 0 0 0 6px rgba(250, 204, 21, 0.35);
     }
-    50%, 100% {
-        outline: 3px solid #236b32;
-        outline-offset: 2px;
-        box-shadow: none;
+    50% {
+        outline: 4px solid #00995d;
+        outline-offset: 4px;
+        box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.65), 0 0 12px 4px rgba(0, 153, 93, 0.45);
     }
 }
 .tutorial-spotlight {
     position: relative;
     z-index: 25;
-    animation: ohSpotlightPulse 1s steps(2, end) infinite;
+    animation: ohSpotlightPulse 1.2s ease-in-out infinite;
 }
 html.a11y-mode .tutorial-spotlight {
     outline: 3px dashed #ffff00 !important;
@@ -404,18 +380,18 @@ html.a11y-mode .oh-owl-stroke { stroke: #ffff00 !important; }
 html.a11y-mode .oh-owl-fill { fill: #ffff00 !important; }
 html.a11y-mode .diploma-watermark { opacity: 0.12 !important; }
 
-/* Széchenyi 3000 sarokív - lapos, határozott szegélyes hivatali megjelenés */
+/* Széchenyi 3000 sarokív - mobilon és gépen is megjelenik, de leküldhető */
 .szechenyi-corner {
     position: fixed;
     bottom: 0;
     right: 0;
     width: 310px;
     height: 175px;
-    background: #ffffff;
+    background: white;
     border-top-left-radius: 185px;
-    border-top: 2px solid #004b93;
-    border-left: 2px solid #004b93;
-    box-shadow: none;
+    border-top: 2.5px solid #0077c8;
+    border-left: 2.5px solid #0077c8;
+    box-shadow: -3px -3px 16px rgba(0, 0, 0, 0.08);
     z-index: 30;
     pointer-events: auto;
     display: flex;
@@ -423,7 +399,7 @@ html.a11y-mode .diploma-watermark { opacity: 0.12 !important; }
     justify-content: flex-end;
     align-items: flex-end;
     padding: 14px 18px;
-    transition: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 @media (max-width: 640px) {
     .szechenyi-corner {
