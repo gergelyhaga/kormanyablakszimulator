@@ -104,7 +104,7 @@ export const PORTAL_NEWS = [
     desc: "Kezdő útmutató 2 percben: mi ez a játékélmény, hogyan működik a belépés, és miért érdemes a Hivatalvezetői Betanulással kezdened.",
     body: "Üdvözlünk a Kormányablak Szimulátorban! Ez egy humoros, mégis részletgazdag magyar közigazgatási ügyintézős webes szimulátor, amelyben az ország 322 valódi Kormányablakának bármelyikében próbálhatod ki magad hivatalvezetőként, pult mögötti ügyintézőként vagy épp sorszámot húzó állampolgárként — ingyen, sütimentesen, közvetlenül a böngészőből.",
     icon: "fa-compass",
-    color: "bg-mo-green",
+    color: "bg-mo-blue",
     sections: [
       {
         heading: "1. Mi ez a játékélmény?",

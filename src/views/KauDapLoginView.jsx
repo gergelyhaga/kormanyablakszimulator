@@ -271,17 +271,17 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
 
   if (phase === 'choose_method') {
     return (
-      <div className="min-h-screen flex flex-col dap-sim-bg max-md:bg-paper text-ink">
-        <div className="h-2 bg-[#1e221d] border-b border-mo-red shrink-0"></div>
+      <div className="min-h-screen flex flex-col dap-sim-bg max-md:bg-white text-[#1c1c1c]">
+        <div className="h-2.5 bg-mo-blue-dark shrink-0"></div>
         <main className="flex-1 flex items-center justify-center p-2 sm:p-4 md:p-6">
-          <div className="modal-panel paper-sheet rounded-none border-0 md:border-[1.5px] md:border-ink w-full max-w-[880px] p-3 sm:p-5 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+          <div className="modal-panel bg-white rounded-none border-0 md:rounded-[2px] md:border md:border-mo-border-strong w-full max-w-[880px] p-3 sm:p-5 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
             {/* BAL OSZLOP: DÁP + ÜGYFÉLKAPU+ LENYÍLÓ ALTERNATÍVA */}
             <div className="md:col-span-6 flex flex-col justify-between py-1 sm:px-3">
               <div>
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#4a4235] hover:text-mo-red"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-mo-blue"
                 >
                   <i className="fa-solid fa-arrow-left text-[11px]"></i>
                   <span>Azonosítás megszakítása</span>
@@ -291,13 +291,10 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
               <div className="my-7 sm:my-10 space-y-5">
                 <DapIdBadge size="lg" />
                 <div className="space-y-1.5">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#5c5343]">
-                    KAÜ-SIM • Szolgálati beléptetés
-                  </div>
-                  <h1 className="font-display text-2xl sm:text-[32px] font-extrabold text-ink tracking-tight leading-tight">
+                  <h1 className="text-2xl sm:text-[32px] font-extrabold text-slate-900 tracking-tight leading-tight">
                     Bejelentkezés
                   </h1>
-                  <p className="text-sm text-[#4a4235] font-medium">
+                  <p className="text-sm text-slate-600 font-medium">
                     Válasszon szimulált azonosítási módot!
                   </p>
                 </div>
@@ -306,7 +303,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                   <button
                     type="button"
                     onClick={() => { setAuthMethod('dap'); setPhase('qr_scan'); }}
-                    className="tactile-btn w-full bg-mo-red hover:bg-mo-red-dark text-white font-mono font-bold text-sm uppercase tracking-wide py-3.5 px-6 a11y-invert flex items-center justify-center gap-2"
+                    className="w-full rounded-sm bg-mo-blue hover:bg-mo-blue-dark active:translate-y-[1px] text-white border border-mo-border-strong font-extrabold text-sm py-3.5 px-6 a11y-invert flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-qrcode text-xs"></i>
                     <span>DÁP mobilalkalmazás</span>
@@ -317,7 +314,7 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                       type="button"
                       onClick={() => setUkpExpanded(prev => !prev)}
                       aria-expanded={ukpExpanded}
-                      className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-mo-blue hover:text-mo-red px-3 py-1"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-mo-blue hover:text-mo-blue-dark px-3 py-1 rounded-sm"
                     >
                       <span>Ügyfélkapu+</span>
                       <i className={`fa-solid ${ukpExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-[11px]`}></i>
@@ -328,9 +325,9 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                         <button
                           type="button"
                           onClick={startUkpChallenge}
-                          className="tactile-btn w-full bg-paper-warm hover:bg-paper-manila text-ink font-mono font-bold text-xs sm:text-sm py-2.5 px-5 flex items-center justify-center gap-2"
+                          className="w-full rounded-sm bg-white hover:bg-blue-50 text-mo-blue border border-mo-border-strong font-bold text-sm py-2.5 px-5 flex items-center justify-center gap-2"
                         >
-                          <i className="fa-solid fa-shield-halved text-xs text-mo-blue"></i>
+                          <i className="fa-solid fa-shield-halved text-xs"></i>
                           <span>Ügyfélkapu+ hitelesítő alkalmazással</span>
                         </button>
                       </div>
@@ -343,24 +340,24 @@ export const KauDapLoginView = memo(({ onCancel, onAuthComplete, onShowInfo, onO
                 <button
                   type="button"
                   onClick={() => onShowInfo('Azonosítási súgó', 'Választhatja a „DÁP mobilalkalmazás” QR-kódos bejelentkezést, vagy lenyithatja az „Ügyfélkapu+” opciót a telefonos kódgenerátoros minijátékhoz!')}
-                  className="font-mono text-xs font-bold text-[#4a4235] hover:text-mo-red underline"
+                  className="text-xs font-bold text-slate-600 hover:text-mo-blue underline"
                 >
                   Súgó
                 </button>
               </div>
             </div>
 
-            {/* JOBB OSZLOP: HUMOROS PECSÉT-APP MEMÓRIAVÉDŐ VINTAGE PLAKÁT */}
+            {/* JOBB OSZLOP: HUMOROS PECSÉT-APP MEMÓRIAVÉDŐ PARÓDIA KÁRTYA */}
             <div className="md:col-span-6">
-              <div className="bg-[#1e221d] border-2 border-ink shadow-[3px_3px_0_rgba(30,27,22,0.22)] text-[#f5eedc] pt-5 sm:pt-6 px-5 sm:px-6 pb-0 flex flex-col justify-between overflow-hidden h-full min-h-[360px] sm:min-h-[430px]">
+              <div className="rounded-sm bg-mo-blue border border-mo-blue-dark text-white pt-5 sm:pt-6 px-5 sm:px-6 pb-0 flex flex-col justify-between overflow-hidden h-full min-h-[360px] sm:min-h-[430px]">
                 <div className="space-y-3 relative z-10">
-                  <span className="rubber-stamp bg-[#e6c36e] text-[#1e1b16] border-[#1e1b16] px-2.5 py-0.5 text-[9.5px] inline-block w-fit">
-                    MEMÓRIAVÉDŐ KAMPÁNY • NE TÖLTSE LE!
+                  <span className="bg-amber-300 text-slate-900 border border-slate-900 rounded-sm px-2.5 py-0.5 text-[10px] font-black uppercase inline-block w-fit">
+                    🧠 MEMÓRIAVÉDŐ KAMPÁNY • NE TÖLTSE LE!
                   </span>
-                  <h2 className="font-display text-lg sm:text-[21px] font-extrabold leading-snug tracking-tight text-[#faf6ec]">
+                  <h2 className="text-lg sm:text-[21px] font-extrabold leading-snug tracking-tight">
                     Ne töltse le a Pecsét-App mobilalkalmazást!
                   </h2>
-                  <p className="text-xs sm:text-[13px] text-[#d6cdb8] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-blue-200 leading-relaxed">
                     Miért fosztaná meg az agyát a mindennapi tornától? Egy halom teljesen felesleges azonosító, 18 karakteres, speciális jelszó és rég elfeledett PIN-kód fejben tartása igazi kincs a memóriának! Az alkalmazás letöltői nem szeretik megdolgoztatni az elméjüket: szellemi edzés helyett csak lustán, buta QR-kódokat olvasgatnak be.
                   </p>
                   <div>
