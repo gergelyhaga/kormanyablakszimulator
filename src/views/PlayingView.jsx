@@ -248,22 +248,22 @@ export default function PlayingView({
 
       {/* HIVATALI MENÜ MODAL */}
       {gameMenuOpen && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50 animate-fade-in">
-          <div className="modal-panel bg-white border-t-4 border-mo-blue rounded w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="p-4 bg-mo-blue text-white flex justify-between items-center shrink-0">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50">
+          <div className="modal-panel bg-white border-2 border-slate-500 border-t-4 border-t-mo-blue rounded-[2px] w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden">
+            <div className="px-4 py-3 bg-mo-blue text-white border-b border-mo-blue-dark flex justify-between items-center shrink-0">
               <div className="flex items-center gap-2.5">
-                <i className="fa-solid fa-bars text-mo-cyan"></i>
-                <h3 className="text-sm font-extrabold uppercase tracking-wide">
+                <i className="fa-solid fa-bars text-blue-200"></i>
+                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wide">
                   {inGameGuideOpen ? 'Ikon- és Jelmagyarázat' : 'Hivatali Menü és Beállítások'}
                 </h3>
               </div>
-              <button onClick={() => { setGameMenuOpen(false); setInGameGuideOpen(false); }} className="w-7 h-7 rounded hover:bg-white/10 flex items-center justify-center text-white">
+              <button onClick={() => { setGameMenuOpen(false); setInGameGuideOpen(false); }} className="w-7 h-7 rounded-[2px] border border-white/30 hover:bg-mo-blue-dark flex items-center justify-center text-white">
                 <i className="fa-solid fa-xmark"></i>
               </button>
             </div>
 
             {inGameGuideOpen ? (
-              <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-mo-bg scrollbar-thin">
+              <div className="flex-1 overflow-y-auto p-3.5 space-y-2 bg-[#eef1f5] scrollbar-thin">
                 <button
                   onClick={() => setInGameGuideOpen(false)}
                   className="text-xs font-bold text-mo-blue hover:underline flex items-center gap-1 mb-1"
@@ -271,114 +271,123 @@ export default function PlayingView({
                   <i className="fa-solid fa-arrow-left"></i> Vissza a menübe
                 </button>
                 {ICON_GUIDE_ITEMS.map((g, idx) => (
-                  <div key={idx} className="bg-white border border-slate-200 rounded p-2.5 flex items-start gap-2.5">
-                    <div className="w-8 h-8 rounded bg-slate-50 border border-slate-300 flex items-center justify-center shrink-0">
+                  <div key={idx} className="bg-white border border-slate-300 rounded-[2px] p-2.5 flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-[2px] bg-[#f4f6f8] border border-slate-300 flex items-center justify-center shrink-0">
                       <i className={`fa-solid ${g.icon} ${g.color} text-sm`}></i>
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-slate-800">{g.title}</div>
+                      <div className="text-xs font-bold text-slate-800">{g.title}</div>
                       <p className="text-[11px] text-slate-600 leading-snug">{g.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="p-4 space-y-3 bg-mo-bg overflow-y-auto">
-                <div className="bg-white border border-slate-200 rounded p-3 space-y-2">
-                  <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Megjelenítés és Hang</div>
+              <div className="p-3.5 space-y-2.5 bg-[#eef1f5] overflow-y-auto">
+                <div className="bg-white border border-slate-300 rounded-[2px] p-2.5 space-y-1.5">
+                  <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 pb-1">
+                    Megjelenítés és Hang
+                  </div>
                   <button
                     onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
+                    className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
                   >
                     <span className="flex items-center gap-2">
-                      <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-600' : 'fa-volume-xmark text-slate-500'}`}></i>
-                      Háttérzene
+                      <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-700' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
+                      <span>Háttérzene</span>
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] ${audioEnabled ? 'bg-emerald-100 text-emerald-800 a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                    <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${audioEnabled ? 'bg-emerald-700 text-white border-emerald-800 a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
                       {audioEnabled ? 'BE' : 'KI'}
                     </span>
                   </button>
 
                   <button
                     onClick={toggleSfxEnabled}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
+                    className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
                   >
                     <span className="flex items-center gap-2">
-                      <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-xmark text-slate-500'}`}></i>
-                      Hangeffektek (ding-dong, pecsét)
+                      <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
+                      <span>Hangeffektek (ding-dong, pecsét)</span>
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] ${sfxEnabled ? 'bg-sky-100 text-mo-blue a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                    <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${sfxEnabled ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
                       {sfxEnabled ? 'BE' : 'KI'}
                     </span>
                   </button>
 
                   <button
                     onClick={() => setA11yMode(prev => !prev)}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
+                    className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
                   >
                     <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-wheelchair text-mo-blue"></i>
-                      Akadálymentesített (nagy kontrasztú) nézet
+                      <i className="fa-solid fa-wheelchair text-mo-blue w-4 text-center"></i>
+                      <span>Akadálymentesített (nagy kontrasztú) nézet</span>
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] ${a11yMode ? 'bg-yellow-400 text-black font-extrabold a11y-invert' : 'bg-slate-200 text-slate-600'}`}>
+                    <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${a11yMode ? 'bg-yellow-400 text-black border-yellow-600 a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
                       {a11yMode ? 'AKTÍV' : 'KI'}
                     </span>
                   </button>
 
                   <button
                     onClick={() => setSzechenyiDismissed(prev => !prev)}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded border border-slate-200 hover:bg-slate-50 text-xs font-bold"
+                    className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
                   >
                     <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-award text-mo-cyan"></i>
-                      Széchenyi 3000 sarokív
+                      <i className="fa-solid fa-award text-mo-blue w-4 text-center"></i>
+                      <span>Széchenyi 3000 sarokív</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] bg-slate-200 text-slate-700">
+                    <span className="px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300">
                       {szechenyiDismissed ? 'Rejtett' : 'Látható'}
                     </span>
                   </button>
                 </div>
 
                 {gameMode !== 'customer' && gameMode !== 'clerk' && (
-                  <div className="bg-white border border-slate-200 rounded p-3 space-y-2">
-                    <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Adatkezelés</div>
+                  <div className="bg-white border border-slate-300 rounded-[2px] p-2.5 space-y-1.5">
+                    <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 pb-1">
+                      Adatkezelés
+                    </div>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={() => { handleSaveGameToFile(); setGameMenuOpen(false); }}
-                        className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                        className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-2 px-3 rounded-[2px] flex items-center justify-center gap-1.5"
                       >
                         <i className="fa-solid fa-floppy-disk"></i> Mentés (.json)
                       </button>
                       <button
                         onClick={() => { triggerFileLoadDialog(); setGameMenuOpen(false); }}
-                        className="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                        className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded-[2px] flex items-center justify-center gap-1.5"
                       >
-                        <i className="fa-solid fa-folder-open"></i> Betöltés
+                        <i className="fa-solid fa-folder-open text-mo-blue"></i> Betöltés
                       </button>
                     </div>
                   </div>
                 )}
 
-                <div className="bg-white border border-slate-200 rounded p-3 space-y-2">
+                <div className="bg-white border border-slate-300 rounded-[2px] p-2.5 space-y-1.5">
+                  <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 pb-1">
+                    Hivatali Irattár és Kilépés
+                  </div>
                   <button
                     onClick={() => { setGameMenuOpen(false); setAchievementsModalOpen(true); }}
-                    className="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2"
+                    className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
                   >
                     <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-trophy text-amber-600"></i> Hivatali Kitüntetések
+                      <i className="fa-solid fa-trophy text-amber-600 w-4 text-center"></i>
+                      <span>Hivatali Kitüntetések</span>
                     </span>
-                    <span className="font-mono text-[11px] bg-amber-200/70 text-amber-950 px-2 py-0.5 rounded font-extrabold">
+                    <span className="font-mono text-[10.5px] bg-amber-50 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded-[2px] font-bold">
                       {unlockedAchievements.length}/{ACHIEVEMENTS.length}
                     </span>
                   </button>
                   <button
                     onClick={() => { setGameMenuOpen(false); setPassportModalOpen(true); }}
-                    className="w-full bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2"
+                    className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
                   >
                     <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-passport text-red-700"></i> Állampolgári Útlevél
+                      <i className="fa-solid fa-passport text-red-700 w-4 text-center"></i>
+                      <span>Állampolgári Útlevél</span>
                     </span>
-                    <span className="font-mono text-[11px] bg-red-200/70 text-red-950 px-2 py-0.5 rounded font-extrabold">
+                    <span className="font-mono text-[10.5px] bg-red-50 text-red-900 border border-red-300 px-1.5 py-0.5 rounded-[2px] font-bold">
                       {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
                     </span>
                   </button>
@@ -388,9 +397,10 @@ export default function PlayingView({
                       setGameMenuOpen(false);
                       setSelectedNewsArticle(codexItem);
                     }}
-                    className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                    className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center gap-2"
                   >
-                    <i className="fa-solid fa-book-atlas"></i> Teljes Hivatalvezetői Kódex (12 fejezet)
+                    <i className="fa-solid fa-book-atlas text-mo-blue w-4 text-center"></i>
+                    <span>Teljes Hivatalvezetői Kódex (12 fejezet)</span>
                   </button>
                   <button
                     onClick={() => {
@@ -406,32 +416,36 @@ export default function PlayingView({
                         });
                       }
                     }}
-                    className="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-between gap-2"
+                    className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
                   >
                     <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-scroll text-emerald-700"></i> Hivatalvezetői Oklevél
+                      <i className="fa-solid fa-scroll text-emerald-700 w-4 text-center"></i>
+                      <span>Hivatalvezetői Oklevél</span>
                     </span>
                     {(unlockedAchievements.includes('tutorial_graduate') || Boolean(managerDiploma)) && (
-                      <span className="font-mono text-[10px] bg-emerald-200/80 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">PNG/PDF</span>
+                      <span className="font-mono text-[10px] bg-emerald-700 text-white border border-emerald-800 px-1.5 py-0.5 rounded-[2px] font-bold">PNG/PDF</span>
                     )}
                   </button>
                   <button
                     onClick={() => setInGameGuideOpen(true)}
-                    className="w-full bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                    className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center gap-2"
                   >
-                    <i className="fa-solid fa-icons"></i> Ikon- és Jelmagyarázat Megnyitása
+                    <i className="fa-solid fa-icons text-mo-blue w-4 text-center"></i>
+                    <span>Ikon- és Jelmagyarázat Megnyitása</span>
                   </button>
                   <button
                     onClick={() => { setGameMenuOpen(false); setPrivacyModalOpen(true); }}
-                    className="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                    className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center gap-2"
                   >
-                    <i className="fa-solid fa-shield-halved text-mo-blue"></i> Cookie- és adatkezelési tájékoztató
+                    <i className="fa-solid fa-shield-halved text-mo-blue w-4 text-center"></i>
+                    <span>Cookie- és adatkezelési tájékoztató</span>
                   </button>
                   <button
                     onClick={() => { setGameMenuOpen(false); setExitModalOpen(true); }}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-2"
+                    className="w-full bg-red-700 hover:bg-red-800 text-white border border-red-900 font-bold text-xs py-2 px-3 rounded-[2px] flex items-center justify-center gap-2"
                   >
-                    <i className="fa-solid fa-right-from-bracket"></i> Kilépés a főmenübe
+                    <i className="fa-solid fa-right-from-bracket"></i>
+                    <span>Kilépés a főmenübe</span>
                   </button>
                 </div>
               </div>
