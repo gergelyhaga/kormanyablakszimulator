@@ -53,84 +53,93 @@ export default function ClerkEndView({
     verdict: 'A Járási Hivatalvezető elismerő kézfogással és egy meleg kávéval nyugtázta a szolgálatát.'
   };
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
+    <div className="min-h-screen flex flex-col md:flex-row desk-wood-bg text-ink">
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
       <div className="flex-1 p-3 sm:p-4 md:p-8 overflow-y-auto overflow-x-hidden pb-44 md:pb-40">
-        <div className="max-w-2xl mx-auto bg-white border-2 border-slate-600 border-t-4 border-t-mo-blue rounded-sm p-4 sm:p-5 md:p-7 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-            <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-mo-blue-dark border border-blue-300 px-2 py-0.5 rounded-sm">
+        <div className="max-w-2xl mx-auto paper-sheet rounded-[3px] overflow-hidden">
+          {/* Fejléc */}
+          <div className="bg-[#1e221d] text-[#faf6ec] border-b-2 border-mo-red px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <span className="text-[9.5px] font-mono font-bold uppercase tracking-[0.14em] text-[#f5c84c]">
                 Ügyintézői Szolgálat • Műszak Lezárva
               </span>
-              <h2 className="text-xl font-extrabold text-mo-blue mt-1.5">
+              <h2 className="gov-serif text-lg sm:text-xl font-extrabold text-[#faf6ec] mt-0.5 leading-tight">
                 Járási Hivatalvezetői Értékelőlap
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-[11px] font-mono text-[#bfb49d] mt-0.5 truncate">
                 {setupConfig.selectedOffice?.name || 'Kormányablak'} • 1. sz. Ügyfélszolgálati Ablak
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               {renderMobileMenuButton()}
-              <div className="w-12 h-12 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center shrink-0">
-                <i className="fa-solid fa-award text-amber-600 text-2xl"></i>
+              <div className="w-11 h-11 rounded-[2px] bg-[#2a2f28] border-[1.5px] border-[#f5c84c] flex items-center justify-center shrink-0">
+                <i className="fa-solid fa-award text-[#f5c84c] text-xl"></i>
               </div>
             </div>
           </div>
 
-          <div className="bg-mo-blue border border-mo-blue-dark text-white rounded-sm p-4">
-            <div className="text-[10px] uppercase font-bold text-blue-100">Hivatalos Minősítés</div>
-            <div className="text-lg sm:text-xl font-extrabold mt-0.5">{ev.rankTitle}</div>
-            <p className="text-xs text-blue-100 mt-1 leading-relaxed">{ev.verdict}</p>
-          </div>
+          <div className="p-4 sm:p-6 space-y-5">
+            <div className="bg-[#1e221d] text-[#faf6ec] border-l-4 border-l-mo-red rounded-[2px] p-4">
+              <div className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-[#f5c84c] font-bold">
+                Hivatalos Minősítés
+              </div>
+              <div className="gov-serif text-lg sm:text-xl font-extrabold mt-0.5">{ev.rankTitle}</div>
+              <p className="text-xs text-[#ded4be] mt-1 leading-relaxed">{ev.verdict}</p>
+            </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
-            <div className="bg-slate-50 border border-slate-200 rounded-sm p-3">
-              <div className="text-[10px] font-bold uppercase text-slate-500">Elintézett ügy</div>
-              <div className="text-2xl font-mono font-black text-mo-blue mt-0.5">{ev.served} db</div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 text-center">
+              <div className="paper-card p-3">
+                <div className="text-[9.5px] font-mono font-bold uppercase text-[#6d624d]">Elintézett ügy</div>
+                <div className="text-2xl font-mono font-black text-mo-blue mt-0.5">{ev.served} db</div>
+              </div>
+              <div className="bg-mo-green-bg border-[1.5px] border-mo-green-border rounded-[2px] p-3">
+                <div className="text-[9.5px] font-mono font-bold uppercase text-mo-green-dark">Hibátlan ügy</div>
+                <div className="text-2xl font-mono font-black text-mo-green mt-0.5">{ev.perfect} db</div>
+              </div>
+              <div className="bg-mo-red-bg border-[1.5px] border-mo-red-border rounded-[2px] p-3">
+                <div className="text-[9.5px] font-mono font-bold uppercase text-mo-red-dark">Alaki hiba</div>
+                <div className="text-2xl font-mono font-black text-mo-red mt-0.5">{ev.mistakes} db</div>
+              </div>
+              <div className="paper-card p-3">
+                <div className="text-[9.5px] font-mono font-bold uppercase text-[#6d624d]">Pontosság</div>
+                <div className="text-2xl font-mono font-black text-ink mt-0.5">{ev.accuracy}%</div>
+              </div>
+              <div className="bg-mo-amber-bg border-[1.5px] border-mo-amber-border rounded-[2px] p-3">
+                <div className="text-[9.5px] font-mono font-bold uppercase text-mo-amber">Hibátlan széria</div>
+                <div className="text-2xl font-mono font-black text-mo-amber mt-0.5">{ev.bestStreak} db</div>
+              </div>
+              <div className="bg-mo-green-bg border-[1.5px] border-mo-green-border rounded-[2px] p-3">
+                <div className="text-[9.5px] font-mono font-bold uppercase text-mo-green-dark">Összes jutalék</div>
+                <div className="text-xl font-mono font-black text-mo-green mt-1">+{ev.commission.toLocaleString()} Ft</div>
+              </div>
             </div>
-            <div className="bg-mo-green-bg border border-mo-green-border rounded-sm p-3">
-              <div className="text-[10px] font-bold uppercase text-mo-green">Hibátlan ügy</div>
-              <div className="text-2xl font-mono font-black text-mo-green mt-0.5">{ev.perfect} db</div>
-            </div>
-            <div className="bg-red-50 border border-red-200 rounded-sm p-3">
-              <div className="text-[10px] font-bold uppercase text-red-700">Alaki hiba</div>
-              <div className="text-2xl font-mono font-black text-red-700 mt-0.5">{ev.mistakes} db</div>
-            </div>
-            <div className="bg-blue-50 border border-blue-300 rounded-sm p-3">
-              <div className="text-[10px] font-bold uppercase text-mo-blue-dark">Pontosság</div>
-              <div className="text-2xl font-mono font-black text-mo-blue-dark mt-0.5">{ev.accuracy}%</div>
-            </div>
-            <div className="bg-amber-50 border border-amber-200 rounded-sm p-3">
-              <div className="text-[10px] font-bold uppercase text-amber-800">Hibátlan széria</div>
-              <div className="text-2xl font-mono font-black text-amber-800 mt-0.5">{ev.bestStreak} db</div>
-            </div>
-            <div className="bg-mo-green-bg border border-mo-green-border rounded-sm p-3">
-              <div className="text-[10px] font-bold uppercase text-mo-green-dark">Összes jutalék</div>
-              <div className="text-xl font-mono font-black text-mo-green mt-1">+{ev.commission.toLocaleString()} Ft</div>
-            </div>
-          </div>
 
-          <div className="flex flex-wrap justify-between items-center gap-3 pt-2 border-t border-slate-200">
-            <button
-              onClick={() => setAchievementsModalOpen(true)}
-              className="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs py-2 px-4 rounded-sm flex items-center gap-1.5"
-            >
-              <i className="fa-solid fa-trophy text-amber-600"></i> Kitüntetések ({unlockedAchievements.length}/{ACHIEVEMENTS.length})
-            </button>
-            <div className="flex flex-wrap gap-2 ml-auto">
+            <div className="perforated-rule"></div>
+
+            <div className="flex flex-wrap justify-between items-center gap-3">
               <button
-                onClick={confirmExitToMenu}
-                className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2.5 px-4 rounded-sm"
+                onClick={() => setAchievementsModalOpen(true)}
+                className="tactile-btn bg-mo-amber-bg hover:bg-[#ecd7a8] text-ink border-[1.5px] border-ink font-mono font-bold text-xs py-2 px-3.5 rounded-[2px] flex items-center gap-1.5"
               >
-                Vissza a főmenübe
+                <i className="fa-solid fa-trophy text-mo-amber"></i>
+                <span>Kitüntetések ({unlockedAchievements.length}/{ACHIEVEMENTS.length})</span>
               </button>
-              <button
-                onClick={startGame}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-5 rounded-sm"
-              >
-                Új Ügyintézői Műszak Indítása →
-              </button>
+              <div className="flex flex-wrap gap-2 ml-auto">
+                <button
+                  onClick={confirmExitToMenu}
+                  className="tactile-btn bg-paper-warm hover:bg-paper-manila text-ink border-[1.5px] border-ink font-mono font-bold text-xs py-2.5 px-4 rounded-[2px]"
+                >
+                  Vissza a főmenübe
+                </button>
+                <button
+                  onClick={startGame}
+                  className="tactile-btn bg-mo-red hover:bg-mo-red-dark text-[#faf6ec] border-[1.5px] border-ink font-mono font-extrabold text-xs py-2.5 px-5 rounded-[2px] flex items-center gap-1.5"
+                >
+                  <i className="fa-solid fa-stamp text-[11px]"></i>
+                  <span>Új Ügyintézői Műszak Indítása →</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

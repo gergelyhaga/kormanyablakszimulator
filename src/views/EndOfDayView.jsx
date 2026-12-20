@@ -152,11 +152,11 @@ export default function EndOfDayView({
   const tutEodDone = eodPendingCount === 0;
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
+    <div className="min-h-screen flex flex-col md:flex-row desk-wood-bg text-ink">
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
       <div className="flex-1 flex flex-col min-w-0">
-        <div className="h-2 bg-mo-blue-dark shrink-0"></div>
+        <div className="h-2 bg-[#1e221d] border-b border-mo-red shrink-0"></div>
         <div className="flex-1 p-2.5 sm:p-4 md:p-6 overflow-y-auto overflow-x-hidden pb-36 md:pb-40">
         {gameMode === 'tutorial' && simState.day === 1 && TUTORIAL_STEPS[tutorialStep] && (
           <div className="max-w-6xl mx-auto mb-3 sm:mb-4 rounded-sm overflow-hidden border border-[#9ec2a5]">
@@ -350,9 +350,9 @@ export default function EndOfDayView({
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-3.5 sm:gap-5">
           {/* BAL OSZLOP: MÉRLEG, SZEMÉLYZET, NYITVATARTÁS */}
           <div className="space-y-4 min-w-0">
-            <div className="bg-white border-t-4 border-mo-blue rounded-sm p-3 sm:p-4">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <h2 className="text-base font-extrabold text-mo-blue uppercase">
+            <div className="paper-sheet border-t-4 border-t-[#1e221d] rounded-[2px] p-3 sm:p-4">
+              <div className="flex items-center justify-between gap-2 mb-3 border-b-[1.5px] border-ink pb-2">
+                <h2 className="gov-serif text-base font-extrabold text-ink uppercase">
                   {simState.day}. Munkanap Zárása
                 </h2>
                 {renderMobileMenuButton()}
@@ -1227,13 +1227,17 @@ export default function EndOfDayView({
 
       {/* KILÉPÉS MEGERŐSÍTŐ MODAL */}
       {exitModalOpen && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-4 z-50">
-          <div className="modal-panel bg-white border-t-4 border-red-600 rounded-sm w-full max-w-md p-5 space-y-4">
-            <h3 className="text-base font-extrabold text-red-600">Kilépés a főmenübe</h3>
-            <p className="text-xs text-slate-600">Biztosan vissza kíván lépni a főmenübe? Ha szeretné folytatni később, előbb mentse le a játékállást (.json)!</p>
-            <div className="flex justify-end gap-2">
-              <button onClick={() => setExitModalOpen(false)} className="bg-slate-200 px-3 py-1.5 rounded-sm text-xs font-bold">Mégse</button>
-              <button onClick={confirmExitToMenu} className="bg-red-600 text-white px-4 py-1.5 rounded-sm text-xs font-bold">Kilépés</button>
+        <div role="dialog" aria-modal="true" className="fixed inset-0 bg-[#121411]/80 flex items-center justify-center p-4 z-50">
+          <div className="modal-panel paper-sheet rounded-[3px] w-full max-w-md overflow-hidden">
+            <div className="px-4 py-3 bg-[#1e221d] text-[#faf6ec] border-b-2 border-mo-red">
+              <h3 className="gov-serif text-base font-extrabold">Kilépés a főmenübe</h3>
+            </div>
+            <div className="p-4 sm:p-5 space-y-4">
+              <p className="text-xs text-[#453d30] leading-relaxed">Biztosan vissza kíván lépni a főmenübe? Ha szeretné folytatni később, előbb mentse le a játékállást (.json)!</p>
+              <div className="flex justify-end gap-2">
+                <button onClick={() => setExitModalOpen(false)} className="tactile-btn bg-paper-warm hover:bg-paper-manila text-ink border-[1.5px] border-ink px-3 py-1.5 rounded-[2px] text-xs font-mono font-bold">Mégse</button>
+                <button onClick={confirmExitToMenu} className="tactile-btn bg-mo-red hover:bg-mo-red-dark text-[#faf6ec] border-[1.5px] border-ink px-4 py-1.5 rounded-[2px] text-xs font-mono font-bold">Kilépés</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1294,16 +1298,16 @@ export default function EndOfDayView({
       {/* MOBIL ALSÓ LEBEGŐ NAPINDÍTÓ ÉS EGYENLEG SÁV */}
       <div
         data-eod-mobile-bar="true"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t-2 border-mo-border-strong px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-2.5"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-paper border-t-2 border-ink px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-2.5"
       >
         <div className="min-w-0">
-          <div className="text-[9.5px] uppercase font-bold text-slate-500 leading-tight truncate">
+          <div className="text-[9.5px] font-mono uppercase font-bold text-[#6d624d] leading-tight truncate">
             {gameMode === 'sandbox' ? 'Tőke (Sandbox)' : 'Várható egyenleg'}
           </div>
           <div className={`font-mono font-extrabold text-sm tabular-nums truncate ${
             (gameMode === 'normal' || gameMode === 'challenge') && projectedAfterWages < 0
-              ? 'text-red-700'
-              : 'text-mo-blue'
+              ? 'text-mo-red-dark'
+              : 'text-ink'
           }`}>
             {gameMode === 'sandbox' ? '∞ Ft' : `${projectedAfterWages.toLocaleString()} Ft`}
           </div>
@@ -1311,10 +1315,10 @@ export default function EndOfDayView({
         <button
           type="button"
           onClick={handleNextDay}
-          className={`shrink-0 font-extrabold text-xs py-2.5 px-4 rounded-sm   ${
+          className={`tactile-btn shrink-0 font-mono font-extrabold text-xs py-2.5 px-4 rounded-[2px] border-[1.5px] border-ink ${
             gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
-              ? 'bg-slate-300 hover:bg-slate-400 text-slate-700'
-              : 'bg-mo-green hover:bg-mo-green-dark text-white a11y-invert'
+              ? 'bg-paper-manila hover:bg-[#d1c3a3] text-[#4d4436]'
+              : 'bg-mo-red hover:bg-mo-red-dark text-[#faf6ec] a11y-invert'
           }`}
         >
           {gameMode === 'tutorial' && simState.day >= 2

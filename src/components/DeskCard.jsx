@@ -52,10 +52,10 @@ export const DeskCard = memo(({
     : 0;
 
   return (
-    <div className={`desk-card-perf rounded-[2px] border border-[#b8c0ca] border-t-[3px] p-3 flex flex-col min-h-[155px] ${cardBorder}`}>
-      <div className="flex justify-between items-center -mx-3 -mt-3 mb-2 px-3 py-1.5 bg-mo-surface border-b border-[#d4d8de] shrink-0">
-        <div className="flex items-center gap-1.5 font-bold text-xs text-[#1c1c1c]">
-          <span className="bg-mo-blue text-white w-5 h-5 rounded-[2px] flex items-center justify-center text-[11px] font-mono">
+    <div className={`desk-card-perf bg-paper border-[1.5px] border-[#3a3328] border-t-[4px] shadow-[3px_3px_0_rgba(30,27,22,0.16)] p-3 flex flex-col min-h-[155px] ${cardBorder}`}>
+      <div className="flex justify-between items-center -mx-3 -mt-3 mb-2 px-3 py-1.5 bg-paper-manila/65 border-b border-[#bfb196] shrink-0">
+        <div className="flex items-center gap-1.5 font-display font-bold text-xs text-ink">
+          <span className="bg-[#1e221d] text-[#f5c84c] border border-ink w-5 h-5 flex items-center justify-center text-[11px] font-mono font-bold">
             {desk.id}
           </span>
           <span>Ablak</span>

@@ -63,10 +63,10 @@ export const PmLiveMobileBottomSlot = memo(({ pmLive, isOpen = false, onToggle }
       type="button"
       data-pm-live-widget="mobile"
       onClick={onToggle}
-      className={`shrink-0 min-w-[114px] max-w-[134px] px-2 py-1.5 border-l border-slate-200 flex items-center gap-1.5 select-none  ${
+      className={`shrink-0 min-w-[114px] max-w-[134px] px-2 py-1.5 border-l border-mo-border flex items-center gap-1.5 select-none ${
         isOpen
           ? 'bg-mo-red-bg border-t-2 border-t-mo-red text-mo-red-dark'
-          : 'bg-white hover:bg-mo-red-bg text-slate-800'
+          : 'bg-paper hover:bg-mo-red-bg text-ink'
       }`}
       title="Miniszterelnök úr élő adás megnyitása"
     >
