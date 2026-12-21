@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
-import { PM_LIVE_PORTRAIT_URL, PM_LIVE_REACTIONS, PM_LIVE_SCENE_URL } from '../data/pmLive';
+import { PM_LIVE_PORTRAIT_URL, PM_LIVE_REACTIONS } from '../data/pmLive';
+import { PmLiveAnimatedScene } from './PmLiveAnimatedScene';
 
 function usePmLiveFloatingReactions(pmLive) {
   const [floatingReactions, setFloatingReactions] = useState([]);
@@ -105,6 +106,7 @@ export const PmLiveMobilePopover = memo(({ pmLive, isOpen = false, onClose }) =>
   const viewers = Math.max(100, Math.round(pmLive.viewers ?? 14800));
   const barColor = sat >= 55 ? 'bg-emerald-500' : sat >= 25 ? 'bg-amber-400' : 'bg-rose-500';
   const satTextColor = sat >= 55 ? 'text-emerald-300' : sat >= 25 ? 'text-amber-300' : 'text-rose-300';
+  const sceneMood = sat >= 70 ? 'proud' : sat <= 30 ? 'intense' : 'speaking';
 
   return (
     <>
@@ -118,11 +120,7 @@ export const PmLiveMobilePopover = memo(({ pmLive, isOpen = false, onClose }) =>
         className="md:hidden fixed bottom-[calc(3.6rem+env(safe-area-inset-bottom))] right-2 left-2 z-[55] max-w-[356px] ml-auto rounded-xl overflow-hidden bg-slate-950 text-white border border-rose-500/80 shadow-2xl animate-fade-in select-none"
       >
         <div className="relative h-40 w-full bg-slate-900 overflow-hidden">
-          <img
-            src={PM_LIVE_SCENE_URL}
-            alt="Miniszterelnök úr és a közvetítő stáb élő adásban a kormányablak pultja előtt"
-            className="w-full h-full object-cover object-top"
-          />
+          <PmLiveAnimatedScene mood={sceneMood} isSpeaking={true} className="w-full h-full" />
           <div className="absolute inset-x-0 top-0 p-2 bg-gradient-to-b from-slate-950/85 via-slate-950/35 to-transparent flex items-center justify-between gap-1.5">
             <div className="flex items-center gap-1.5 min-w-0">
               <span className="inline-flex items-center gap-1 bg-rose-600 text-white px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shrink-0 shadow">
@@ -205,6 +203,7 @@ export const PmLiveBroadcastWidget = memo(({ pmLive }) => {
   const viewers = Math.max(100, Math.round(pmLive.viewers ?? 14800));
   const barColor = sat >= 55 ? 'bg-emerald-500' : sat >= 25 ? 'bg-amber-400' : 'bg-rose-500';
   const satTextColor = sat >= 55 ? 'text-emerald-300' : sat >= 25 ? 'text-amber-300' : 'text-rose-300';
+  const sceneMood = sat >= 70 ? 'proud' : sat <= 30 ? 'intense' : 'speaking';
 
   return (
     <div className="hidden md:block fixed bottom-3 right-3 z-40 select-none">
@@ -232,11 +231,7 @@ export const PmLiveBroadcastWidget = memo(({ pmLive }) => {
           className="w-[304px] lg:w-[324px] rounded-xl overflow-hidden bg-slate-950 text-white border border-rose-500/70 shadow-2xl"
         >
           <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
-            <img
-              src={PM_LIVE_SCENE_URL}
-              alt="Miniszterelnök úr és a közvetítő stáb élő adásban a kormányablak pultja előtt"
-              className="w-full h-full object-cover object-top"
-            />
+            <PmLiveAnimatedScene mood={sceneMood} isSpeaking={true} className="w-full h-full" />
             <div className="absolute inset-x-0 top-0 p-2 bg-gradient-to-b from-slate-950/85 via-slate-950/35 to-transparent flex items-center justify-between gap-1.5">
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className="inline-flex items-center gap-1 bg-rose-600 text-white px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shrink-0 shadow">

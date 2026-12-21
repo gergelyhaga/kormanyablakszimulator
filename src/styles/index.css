@@ -393,6 +393,107 @@ html.a11y-mode button.a11y-invert {
 .vn-cursor-blink {
     animation: vnCursorBlink 0.75s steps(1, end) infinite;
 }
+/* Élőben a hivatal — Miniszterelnök úr animált jelenet */
+@keyframes pmBreathe {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -2.5px, 0); }
+}
+.pm-breathe {
+    animation: pmBreathe 3.4s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes pmCrewBreathe {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -1.8px, 0); }
+}
+.pm-crew-breathe {
+    animation: pmCrewBreathe 4.2s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes pmBlink {
+    0%, 91%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+.pm-blink {
+    animation: pmBlink 4.8s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes pmMouthTalk {
+    0%, 100% { transform: scaleY(0.45); }
+    35% { transform: scaleY(1.1); }
+    70% { transform: scaleY(0.75); }
+}
+.pm-mouth-talk {
+    transform-origin: 0px 22.8px;
+    animation: pmMouthTalk 0.24s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes pmGestureHand {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(-5.5deg); }
+    65% { transform: rotate(2.5deg); }
+}
+.pm-gesture-hand {
+    animation: pmGestureHand 2.6s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes pmGimbalSway {
+    0%, 100% { transform: rotate(-2deg) translate3d(0, 0, 0); }
+    50% { transform: rotate(2.2deg) translate3d(0, -1.5px, 0); }
+}
+.pm-gimbal-sway {
+    transform-origin: 0px 36px;
+    animation: pmGimbalSway 3.8s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes pmAssistantNod {
+    0%, 72%, 100% { transform: translate3d(0, 0, 0); }
+    82% { transform: translate3d(0, 1.8px, 0); }
+    92% { transform: translate3d(0, -0.5px, 0); }
+}
+.pm-assistant-nod {
+    animation: pmAssistantNod 5.2s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes pmRecBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.25; }
+}
+.pm-rec-blink {
+    animation: pmRecBlink 1.1s steps(1, end) infinite;
+}
+@keyframes pmScreenPulse {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+}
+.pm-screen-pulse {
+    animation: pmScreenPulse 3s ease-in-out infinite;
+}
+@keyframes pmEqPulse1 {
+    0%, 100% { transform: scaleY(0.45); }
+    50% { transform: scaleY(1); }
+}
+@keyframes pmEqPulse2 {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.35); }
+}
+@keyframes pmEqPulse3 {
+    0%, 100% { transform: scaleY(0.6); }
+    40% { transform: scaleY(1.05); }
+    80% { transform: scaleY(0.4); }
+}
+.pm-eq-bar-1 {
+    transform-origin: 1.75px 12px;
+    animation: pmEqPulse1 0.55s ease-in-out infinite;
+}
+.pm-eq-bar-2 {
+    transform-origin: 7.25px 12px;
+    animation: pmEqPulse2 0.42s ease-in-out infinite;
+}
+.pm-eq-bar-3 {
+    transform-origin: 12.75px 12px;
+    animation: pmEqPulse3 0.62s ease-in-out infinite;
+}
 html.a11y-mode .ceremony-beam,
 html.a11y-mode .ceremony-confetti-piece,
 html.a11y-mode .ceremony-ring-burst {
@@ -412,7 +513,19 @@ html.a11y-mode .ceremony-ring-burst {
     .vn-steam,
     .vn-sweat,
     .vn-glint,
-    .vn-cursor-blink {
+    .vn-cursor-blink,
+    .pm-breathe,
+    .pm-crew-breathe,
+    .pm-blink,
+    .pm-mouth-talk,
+    .pm-gesture-hand,
+    .pm-gimbal-sway,
+    .pm-assistant-nod,
+    .pm-rec-blink,
+    .pm-screen-pulse,
+    .pm-eq-bar-1,
+    .pm-eq-bar-2,
+    .pm-eq-bar-3 {
         animation: none !important;
     }
     .ceremony-curtain {
