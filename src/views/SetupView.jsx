@@ -1,13 +1,14 @@
 import { AchievementsModal } from '../components/AchievementsModal';
-import { OktatasiBagolyIcon } from '../components/BrandIcons';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { OfficeSelectorList } from '../components/OfficeSelectorList';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
+import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { CATEGORIES } from '../data/categories';
 import { CHALLENGE_SCENARIOS } from '../data/challenges';
 import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from '../data/citizenMode';
 import { ALL_REGIONS, REAL_OFFICES } from '../data/offices';
+import { TUTORIAL_STEPS } from '../data/tutorial';
 import { generateBookingPin, getOfficeCareerProfile } from '../engine/simulation';
 import { getSavedOfficeReputation } from '../engine/storage';
 
@@ -22,6 +23,7 @@ export default function SetupView({
   closeDiplomaModalCb,
   closePassportModalCb,
   closePrivacyModalCb,
+  closeTutorialBriefingCb,
   completedChallenges = [],
   diplomaModalOpen,
   downloadDiplomaPdfCb,
@@ -37,6 +39,7 @@ export default function SetupView({
   openAchievementsFromDiplomaCb,
   openCareerDiplomaFromAchievementsCb,
   openDiplomaFromAchievementsCb,
+  openTutorialBriefingCb,
   passportModalOpen,
   privacyModalOpen,
   renderCareerFinaleModal,
@@ -49,6 +52,7 @@ export default function SetupView({
   renderPassportFileInput,
   renderSystemAlertModal,
   renderSzechenyiBadge,
+  scrollToTutorialAnchor,
   selectOfficeCb,
   selectedChallengeId,
   setCitizenSetupConfig,
@@ -57,24 +61,42 @@ export default function SetupView({
   setOfficeSearch,
   setPassportModalOpen,
   setSelectedChallengeId,
+  setTutorialCollapsed,
   setupConfig,
   startGame,
   triggerPassportImportCb,
+  tutorialBriefingOpen = false,
+  tutorialCollapsed = false,
+  tutorialStep = 0,
   unlockedAchievements,
 }) {
+  const isTutorialSetup = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.phase === 'setup';
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
-      <div className="flex-1 p-2 sm:p-4 md:p-8 overflow-y-auto pb-28 sm:pb-36">
-        <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6 animate-fade-in">
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
-            <div className="min-w-0">
-              <h2 className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight">Hivatali Helyszín és Működési Rend</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
-              </p>
-            </div>
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto pb-28 sm:pb-36">
+        {isTutorialSetup && (
+          <OktatasiTutorialPanel
+            step={TUTORIAL_STEPS[tutorialStep]}
+            day={0}
+            speed={0}
+            serverOffline={false}
+            collapsed={tutorialCollapsed}
+            onToggleCollapse={() => setTutorialCollapsed?.((prev) => !prev)}
+            onOpenBriefing={openTutorialBriefingCb}
+            onScrollToTarget={scrollToTutorialAnchor}
+          />
+        )}
+        <div className="p-2 sm:p-4 md:p-8">
+          <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6 animate-fade-in">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
+              <div className="min-w-0">
+                <h2 className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight">Hivatali Helyszín és Működési Rend</h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
+                </p>
+              </div>
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => setGameState('menu')}
@@ -240,30 +262,6 @@ export default function SetupView({
               </div>
             );
           })()}
-
-          {gameMode === 'tutorial' && (
-            <div className="border-2 border-[#00995d] rounded overflow-hidden shadow-sm">
-              <div className="bg-white px-3 py-2 flex items-center justify-between gap-2 border-b border-[#c5d7cd]">
-                <div className="flex items-center gap-2.5">
-                  <OktatasiBagolyIcon className="w-9 h-9 shrink-0" />
-                  <div>
-                    <div className="text-xs font-black text-slate-900 uppercase tracking-tight leading-none">
-                      OKTATÁSI KÖZPONT
-                    </div>
-                    <div className="text-[10px] font-bold text-[#007c4b] uppercase tracking-wider mt-0.5">
-                      Hivatalvezetői Betanulás • Képzési Program
-                    </div>
-                  </div>
-                </div>
-                <span className="bg-[#00995d] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-sm uppercase a11y-invert">
-                  Gyakorlati mód
-                </span>
-              </div>
-              <div className="bg-[#d6e4dc] p-3 text-xs text-slate-800 leading-relaxed">
-                <strong className="text-[#006d42]">Nincs üresjárat — próbáljon ki minden funkciót élesben!</strong> Két pörgős <strong>gyakorló műszak</strong> során kötelezően kipróbálja a Hivatali Menüt, a <strong>3 sebességfokozatot</strong>, a presszókávét, a hiánypótlást, a nap végi beruházásokat (<strong>ügykör, szakvizsga, háttérszolgálat</strong>), valamint a szerverhiba-elhárítást.
-              </div>
-            </div>
-          )}
 
           {gameMode === 'clerk' && (
             <div className="bg-indigo-50 border border-indigo-300 rounded p-3.5 text-xs text-indigo-950">
@@ -432,8 +430,11 @@ export default function SetupView({
 
           <div className="flex justify-end gap-3 pt-2">
             <button
+              id="tutorial-setup-start"
               onClick={startGame}
-              className="w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95"
+              className={`w-full sm:w-auto bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-sm py-3 px-7 rounded shadow-md transition-transform active:scale-95 ${
+                isTutorialSetup ? 'tutorial-spotlight' : ''
+              }`}
             >
               {gameMode === 'customer'
                 ? 'Belépés a Kormányablakba →'
@@ -441,6 +442,7 @@ export default function SetupView({
                 ? 'Küldetés Indítása →'
                 : 'Hivatal Megnyitása →'}
             </button>
+          </div>
           </div>
         </div>
       </div>
@@ -480,6 +482,12 @@ export default function SetupView({
         onChangeHolderName={changePassportHolderNameCb}
         onExportJson={handleExportPassportJsonCb}
         onTriggerImport={triggerPassportImportCb}
+      />
+      <TutorialBriefingModal
+        isOpen={isTutorialSetup && tutorialBriefingOpen}
+        step={TUTORIAL_STEPS[tutorialStep]}
+        day={0}
+        onClose={closeTutorialBriefingCb}
       />
       {renderEnglishEasterEggModal()}
     </div>

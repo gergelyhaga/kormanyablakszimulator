@@ -543,3 +543,42 @@ export const buildClerkEvaluation = (cStats) => {
 
   return { served, perfect, mistakes, commission, bestStreak, accuracy, rankTitle, verdict };
 };
+
+export const getUncoveredOfficeIntervals = (desks = [], openHour = 8, closeHour = 16) => {
+  const safeOpen = Number.isFinite(openHour) ? Math.floor(openHour) : 8;
+  const safeClose = Number.isFinite(closeHour) ? Math.floor(closeHour) : 16;
+  if (safeClose <= safeOpen) {
+    return { uncoveredHours: [], intervals: [], formatted: '' };
+  }
+
+  const desksList = Array.isArray(desks) ? desks : [];
+  const uncoveredHours = [];
+
+  for (let h = safeOpen; h < safeClose; h++) {
+    const covered = desksList.some((d) => {
+      if (!d || !d.clerk) return false;
+      const cond = d.condition ?? 100;
+      if (cond <= 0) return false;
+      const effStart = Math.max(safeOpen, Math.min(d.clerk.shiftStart, safeClose - 1));
+      const effEnd = Math.min(safeClose, Math.max(d.clerk.shiftEnd, safeOpen + 1));
+      return effStart < effEnd && effStart <= h && effEnd > h;
+    });
+    if (!covered) uncoveredHours.push(h);
+  }
+
+  const intervals = [];
+  for (const h of uncoveredHours) {
+    const last = intervals[intervals.length - 1];
+    if (last && last.end === h) {
+      last.end = h + 1;
+    } else {
+      intervals.push({ start: h, end: h + 1 });
+    }
+  }
+
+  const padHour = (hr) => `${String(hr).padStart(2, '0')}:00`;
+  const formatted = intervals.map((iv) => `${padHour(iv.start)}–${padHour(iv.end)}`).join(', ');
+
+  return { uncoveredHours, intervals, formatted };
+};
+

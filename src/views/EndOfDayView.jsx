@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AchievementsModal } from '../components/AchievementsModal';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
@@ -10,7 +10,7 @@ import { evaluateChallengeProgress, getChallengeById } from '../data/challenges'
 import { CLERK_TRAITS, COSTS, MAX_DESKS, WAITING_ROOM_UPGRADES } from '../data/gameplay';
 import { CAREER_FINALE_CONFIG } from '../data/offices';
 import { TUTORIAL_STEPS } from '../data/tutorial';
-import { getOfficeCareerProfile } from '../engine/simulation';
+import { getOfficeCareerProfile, getUncoveredOfficeIntervals } from '../engine/simulation';
 import { isStoryMilestoneDay } from '../engine/storyCard';
 
 export default function EndOfDayView({
@@ -143,10 +143,21 @@ export default function EndOfDayView({
   const challengeProgress = currentChallengeScenario
     ? evaluateChallengeProgress(currentChallengeScenario, simState, projectedAfterWages)
     : null;
+  const currentTutId = (gameMode === 'tutorial' && simState.day === 1) ? TUTORIAL_STEPS[tutorialStep]?.id : null;
+  useEffect(() => {
+    if (currentTutId === 'eod_waiting_room') {
+      setWaitingRoomCollapsed(false);
+    }
+  }, [currentTutId]);
+  const coverageCheck = gameMode !== 'tutorial'
+    ? getUncoveredOfficeIntervals(simState.desks, setupConfig.openHour, setupConfig.closeHour)
+    : { uncoveredHours: [], intervals: [], formatted: '' };
+  const showCoverageGapHint = coverageCheck.intervals.length > 0 && !(gameMode === 'challenge' && currentChallengeScenario && simState.day >= currentChallengeScenario.targetDays);
   const eodTutorialChecklist = gameMode === 'tutorial' && simState.day === 1 ? [
-    { id: 'cat', label: 'Ügykör-engedély (TULAJDON, LAKCÍM)', done: (simState.unlockedCategories || [1]).length >= 2, active: tutorialStep === 7, scrollTarget: 'tutorial-eod-categories' },
-    { id: 'desk', label: 'Ablak Szakvizsga (+20% sebesség)', done: simState.desks.some(d => (d.level || 1) >= 2), active: tutorialStep === 8, scrollTarget: 'tutorial-eod-desks' },
-    { id: 'support', label: 'Háttérszolgálat (Őrség vagy IT +)', done: (simState.guards || 0) + (simState.itAdmins || 0) >= 1, active: tutorialStep === 9, scrollTarget: 'tutorial-eod-support' }
+    { id: 'cat', label: 'Ügykör-engedély (TULAJDON, LAKCÍM)', done: (simState.unlockedCategories || [1]).length >= 2, active: currentTutId === 'eod_unlock_cat', scrollTarget: 'tutorial-eod-categories' },
+    { id: 'waitingRoom', label: 'Várótermi fejlesztés (komfort)', done: (simState.waitingRoomUpgrades || []).length >= 1, active: currentTutId === 'eod_waiting_room', scrollTarget: 'tutorial-eod-waiting-room' },
+    { id: 'desk', label: 'Ablak Szakvizsga (+20% sebesség)', done: simState.desks.some(d => (d.level || 1) >= 2), active: currentTutId === 'eod_upgrade_desk', scrollTarget: 'tutorial-eod-desks' },
+    { id: 'support', label: 'Háttérszolgálat (Őrség vagy IT +)', done: (simState.guards || 0) + (simState.itAdmins || 0) >= 1, active: currentTutId === 'eod_hire_support', scrollTarget: 'tutorial-eod-support' }
   ] : null;
   const eodPendingCount = eodTutorialChecklist ? eodTutorialChecklist.filter(c => !c.done).length : 0;
   const tutEodDone = eodPendingCount === 0;
@@ -582,11 +593,11 @@ export default function EndOfDayView({
             })()}
 
             {/* ŐRSÉG, IT ÉS HIVATALI GYAKORNOK */}
-            <div id="tutorial-eod-support" className={`bg-white border rounded shadow p-4 space-y-3 text-xs ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
-              {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 && (
-                <div className="bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
+            <div id="tutorial-eod-support" className={`bg-white border rounded shadow p-4 space-y-3 text-xs ${currentTutId === 'eod_hire_support' ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
+              {currentTutId === 'eod_hire_support' && (
+                <div className="bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded-[2px] px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
                   <i className="fa-solid fa-hand-point-down text-[#00995d]"></i>
-                  <span>AKTUÁLIS FELADAT (9/11): Kattints az egyik zöld „+ Felvesz” gombra (Őrség vagy IT)!</span>
+                  <span>AKTUÁLIS FELADAT (12/13): Kattints az egyik zöld „+ Felvesz” gombra (Őrség vagy IT)!</span>
                 </div>
               )}
               <h3 className="font-extrabold text-slate-800 uppercase">Hivatali Háttérszolgálat</h3>
@@ -601,11 +612,11 @@ export default function EndOfDayView({
                     <span className="font-mono font-bold w-6 text-center">{simState.guards}</span>
                     <button
                       onClick={hireGuard}
-                      className={gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9
+                      className={currentTutId === 'eod_hire_support'
                         ? 'px-2.5 h-8 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] whitespace-nowrap tutorial-spotlight'
                         : 'w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold'}
                     >
-                      {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? '+ Felvesz' : '+'}
+                      {currentTutId === 'eod_hire_support' ? '+ Felvesz' : '+'}
                     </button>
                   </div>
                 </div>
@@ -624,11 +635,11 @@ export default function EndOfDayView({
                     <span className="font-mono font-bold w-6 text-center">{simState.itAdmins}</span>
                     <button
                       onClick={hireItAdmin}
-                      className={gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9
+                      className={currentTutId === 'eod_hire_support'
                         ? 'px-2.5 h-8 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] whitespace-nowrap tutorial-spotlight'
                         : 'w-7 h-7 rounded bg-emerald-100 text-emerald-700 font-bold'}
                     >
-                      {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 9 ? '+ Felvesz' : '+'}
+                      {currentTutId === 'eod_hire_support' ? '+ Felvesz' : '+'}
                     </button>
                   </div>
                 </div>
@@ -678,11 +689,26 @@ export default function EndOfDayView({
                     <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-6 h-6 bg-slate-200 rounded font-bold">+</button>
                   </div>
                 </div>
+                {showCoverageGapHint && (
+                  <div
+                    data-coverage-inline-warning="true"
+                    className="bg-amber-50 border border-amber-400 border-l-4 border-l-amber-600 text-amber-950 text-[10.5px] font-bold px-2.5 py-1.5 rounded-[2px] leading-snug flex items-start gap-1.5"
+                  >
+                    <i className="fa-solid fa-triangle-exclamation text-amber-700 mt-0.5 shrink-0"></i>
+                    <span>Figyelem: {coverageCheck.formatted} között egyetlen működő ablak sincs nyitva!</span>
+                  </div>
+                )}
               </div>
             )}
 
             {/* TOVÁBBLÉPÉS ÉS MENTÉS */}
             <div className="space-y-2">
+              {showCoverageGapHint && (
+                <div className="bg-amber-50 border border-amber-400 border-l-4 border-l-amber-600 text-amber-950 text-[10.5px] font-bold px-2.5 py-1.5 rounded-[2px] leading-snug flex items-start gap-1.5">
+                  <i className="fa-solid fa-triangle-exclamation text-amber-700 mt-0.5 shrink-0"></i>
+                  <span>Figyelem: {coverageCheck.formatted} között egyetlen működő ablak sincs nyitva!</span>
+                </div>
+              )}
               {(gameMode === 'normal' || gameMode === 'challenge') && projectedAfterWages < 0 && (
                 <div className="bg-red-50 border border-red-300 text-red-800 text-[10px] font-bold px-2.5 py-1.5 rounded text-center">
                   Figyelem: A napi levonások után {projectedAfterWages.toLocaleString()} Ft egyenleggel indul a holnapi nap!
@@ -695,7 +721,7 @@ export default function EndOfDayView({
                   gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
                     ? 'bg-slate-300 hover:bg-slate-400 text-slate-700'
                     : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                } ${gameMode === 'tutorial' && ((simState.day === 1 && tutorialStep === 10) || simState.day >= 2) ? 'tutorial-spotlight' : ''}`}
+                } ${gameMode === 'tutorial' && ((simState.day === 1 && currentTutId === 'eod_start_day2') || simState.day >= 2) ? 'tutorial-spotlight' : ''}`}
               >
                 {gameMode === 'tutorial' && simState.day >= 2
                   ? 'Betanulás Befejezése ✓'
@@ -721,11 +747,11 @@ export default function EndOfDayView({
 
           {/* JOBB OSZLOP: MUNKAÁLLOMÁSOK, HATÁSKÖR-BŐVÍTÉS ÉS KÜLÖNLEGES SZAKRENDSZEREK */}
           <div className="lg:col-span-2 space-y-4 min-w-0">
-            <div id="tutorial-eod-desks" className={`bg-white border rounded shadow p-3 sm:p-4 flex flex-col ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 8 ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
-              {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 8 && (
-                <div className="mb-2.5 bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
+            <div id="tutorial-eod-desks" className={`bg-white border rounded shadow p-3 sm:p-4 flex flex-col ${currentTutId === 'eod_upgrade_desk' ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
+              {currentTutId === 'eod_upgrade_desk' && (
+                <div className="mb-2.5 bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded-[2px] px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
                   <i className="fa-solid fa-hand-point-down text-[#00995d]"></i>
-                  <span>AKTUÁLIS FELADAT (8/11): Kattints bármelyik ablak alján a kék „Szakvizsga” gombra!</span>
+                  <span>AKTUÁLIS FELADAT (11/13): Kattints bármelyik ablak alján a kék „Szakvizsga” gombra!</span>
                 </div>
               )}
               <div className={`flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 ${simState.desks.length > 5 && eodDesksCollapsed ? 'pb-2.5 mb-2.5' : 'pb-3 mb-3'}`}>
@@ -914,7 +940,7 @@ export default function EndOfDayView({
                                 onClick={() => upgradeDeskLevel(desk.id)}
                                 disabled={gameMode !== 'sandbox' && simState.money < upgradeCost}
                                 title="Várható eredmény: +20% ügyintézési sebesség ezen az ablakon, csökkenő várakozási idő és kevesebb távozó ügyfél."
-                                className={`bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-bold px-2 py-1 rounded ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 8 ? 'tutorial-spotlight' : ''}`}
+                                className={`bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-bold px-2 py-1 rounded ${currentTutId === 'eod_upgrade_desk' ? 'tutorial-spotlight' : ''}`}
                               >
                                 Szakvizsga ({upgradeCost.toLocaleString()} Ft)
                               </button>
@@ -988,81 +1014,89 @@ export default function EndOfDayView({
               )}
             </div>
 
-            {gameMode !== 'tutorial' && (
-              <div className="bg-white border border-slate-300 rounded shadow p-3 sm:p-4 space-y-2.5">
-                <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
-                      <i className="fa-solid fa-couch text-mo-cyan shrink-0"></i>
-                      <span>Várótermi Fejlesztések &amp; Ügyfélkomfort</span>
-                    </h3>
-                    <p className="text-[11px] text-slate-500">
-                      Várótermi komfortnövelés, önkiszolgáló terminál és előszűrő infópult ({(simState.waitingRoomUpgrades || []).length}/{WAITING_ROOM_UPGRADES.length} aktív).
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    data-toggle-waiting-room="true"
-                    onClick={() => setWaitingRoomCollapsed((prev) => !prev)}
-                    className="shrink-0 text-[11px] font-bold text-mo-blue bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded flex items-center gap-1"
-                  >
-                    <span>{waitingRoomCollapsed ? 'Mutat' : 'Elrejt'}</span>
-                    <i className={`fa-solid ${waitingRoomCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-[10px]`}></i>
-                  </button>
+            <div
+              id="tutorial-eod-waiting-room"
+              className={`bg-white border rounded shadow p-3 sm:p-4 space-y-2.5 ${currentTutId === 'eod_waiting_room' ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}
+            >
+              {currentTutId === 'eod_waiting_room' && (
+                <div className="bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded-[2px] px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
+                  <i className="fa-solid fa-hand-point-down text-[#00995d]"></i>
+                  <span>AKTUÁLIS FELADAT (10/13): Vásárolj meg egy elérhető várótermi fejlesztést (pl. Ballonos vízautomata)!</span>
                 </div>
-                {!waitingRoomCollapsed && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {WAITING_ROOM_UPGRADES.map((upg) => {
-                      const owned = (simState.waitingRoomUpgrades || []).includes(upg.id);
-                      const dayLocked = gameMode === 'normal' && simState.day < (upg.unlockDay || 1);
-                      const canAfford = gameMode === 'sandbox' || simState.money >= upg.cost;
-                      return (
-                        <div
-                          key={upg.id}
-                          className={`p-2.5 sm:p-3 rounded border flex flex-col justify-between gap-2 ${
-                            owned ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'
-                          }`}
-                        >
-                          <div>
-                            <div className="flex items-center justify-between gap-1.5">
-                              <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 min-w-0">
-                                <i className={`fa-solid ${upg.icon} ${owned ? 'text-emerald-600' : 'text-mo-blue'} shrink-0`}></i>
-                                <span className="truncate">{upg.name}</span>
-                              </span>
-                              {owned ? (
-                                <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
-                                  ✓ Aktív
-                                </span>
-                              ) : dayLocked ? (
-                                <span className="text-[10px] font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded shrink-0">
-                                  {upg.unlockDay}. naptól
-                                </span>
-                              ) : (
-                                <span className="text-[10px] font-bold text-slate-500 shrink-0">Elérhető</span>
-                              )}
-                            </div>
-                            <div className="text-[10.5px] text-slate-600 mt-1 leading-snug">{upg.desc}</div>
-                          </div>
-                          {!owned && (
-                            <button
-                              type="button"
-                              data-buy-waiting-room={upg.id}
-                              onClick={() => buyWaitingRoomUpgrade?.(upg.id)}
-                              disabled={!canAfford || dayLocked}
-                              className="w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-2 md:py-1.5 px-3 rounded transition-colors"
-                            >
-                              {dayLocked
-                                ? `Elérhető a ${upg.unlockDay}. nap végétől`
-                                : `Beszerzés (${gameMode === 'sandbox' ? '0' : upg.cost.toLocaleString()} Ft)`}
-                            </button>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
+              )}
+              <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
+                    <i className="fa-solid fa-couch text-mo-cyan shrink-0"></i>
+                    <span>Várótermi Fejlesztések &amp; Ügyfélkomfort</span>
+                  </h3>
+                  <p className="text-[11px] text-slate-500">
+                    Várótermi komfortnövelés, önkiszolgáló terminál és előszűrő infópult ({(simState.waitingRoomUpgrades || []).length}/{WAITING_ROOM_UPGRADES.length} aktív).
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-toggle-waiting-room="true"
+                  onClick={() => setWaitingRoomCollapsed((prev) => !prev)}
+                  className="shrink-0 text-[11px] font-bold text-mo-blue bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded flex items-center gap-1"
+                >
+                  <span>{waitingRoomCollapsed ? 'Mutat' : 'Elrejt'}</span>
+                  <i className={`fa-solid ${waitingRoomCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-[10px]`}></i>
+                </button>
               </div>
-            )}
+              {!waitingRoomCollapsed && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {WAITING_ROOM_UPGRADES.map((upg) => {
+                    const owned = (simState.waitingRoomUpgrades || []).includes(upg.id);
+                    const dayLocked = (gameMode === 'normal' || gameMode === 'tutorial') && simState.day < (upg.unlockDay || 1);
+                    const canAfford = gameMode === 'sandbox' || simState.money >= upg.cost;
+                    const highlightBuy = currentTutId === 'eod_waiting_room' && !owned && !dayLocked && canAfford;
+                    return (
+                      <div
+                        key={upg.id}
+                        className={`p-2.5 sm:p-3 rounded border flex flex-col justify-between gap-2 ${
+                          owned ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50 border-slate-200'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-1.5">
+                            <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 min-w-0">
+                              <i className={`fa-solid ${upg.icon} ${owned ? 'text-emerald-600' : 'text-mo-blue'} shrink-0`}></i>
+                              <span className="truncate">{upg.name}</span>
+                            </span>
+                            {owned ? (
+                              <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
+                                ✓ Aktív
+                              </span>
+                            ) : dayLocked ? (
+                              <span className="text-[10px] font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded shrink-0">
+                                {upg.unlockDay}. naptól
+                              </span>
+                            ) : (
+                              <span className="text-[10px] font-bold text-slate-500 shrink-0">Elérhető</span>
+                            )}
+                          </div>
+                          <div className="text-[10.5px] text-slate-600 mt-1 leading-snug">{upg.desc}</div>
+                        </div>
+                        {!owned && (
+                          <button
+                            type="button"
+                            data-buy-waiting-room={upg.id}
+                            onClick={() => buyWaitingRoomUpgrade?.(upg.id)}
+                            disabled={!canAfford || dayLocked}
+                            className={`w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-2 md:py-1.5 px-3 rounded transition-colors ${highlightBuy ? 'tutorial-spotlight' : ''}`}
+                          >
+                            {dayLocked
+                              ? `Elérhető a ${upg.unlockDay}. nap végétől`
+                              : `Beszerzés (${gameMode === 'sandbox' ? '0' : upg.cost.toLocaleString()} Ft)`}
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
             {/* ÁLLAMI ÜGYKÖR-ENGEDÉLYEK (HATÁSKÖR-BŐVÍTÉS) */}
             {(() => {
@@ -1074,11 +1108,11 @@ export default function EndOfDayView({
               const unpurchasedCoffee = (simState.autoCoffeeRevealed && !simState.autoCoffeeUnlocked) ? 1 : 0;
               const totalUnpurchasedVisible = unpurchasedVisibleCats + unpurchasedCoffee;
               return (
-                <div id="tutorial-eod-categories" className={`bg-white border rounded shadow p-3 sm:p-4 ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 7 ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
-                  {gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 7 && (
-                    <div className="mb-2.5 bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
+                <div id="tutorial-eod-categories" className={`bg-white border rounded shadow p-3 sm:p-4 ${currentTutId === 'eod_unlock_cat' ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
+                  {currentTutId === 'eod_unlock_cat' && (
+                    <div className="mb-2.5 bg-[#edf5f0] border border-[#00995d] text-[#006d42] rounded-[2px] px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
                       <i className="fa-solid fa-hand-point-down text-[#00995d]"></i>
-                      <span>AKTUÁLIS FELADAT (7/11): Kattints lent a kék „Engedély kiváltása” gombra!</span>
+                      <span>AKTUÁLIS FELADAT (9/13): Kattints lent a kék „Engedély kiváltása” gombra!</span>
                     </div>
                   )}
                   <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
@@ -1125,7 +1159,7 @@ export default function EndOfDayView({
                             <button
                               onClick={() => unlockCategory(cat.id)}
                               disabled={gameMode !== 'sandbox' && simState.money < cat.unlockCost}
-                              className={`w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-3 rounded transition-colors ${gameMode === 'tutorial' && simState.day === 1 && tutorialStep === 7 ? 'tutorial-spotlight' : ''}`}
+                              className={`w-full bg-mo-blue hover:bg-mo-blue-dark disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold py-1.5 px-3 rounded transition-colors ${currentTutId === 'eod_unlock_cat' ? 'tutorial-spotlight' : ''}`}
                             >
                               Engedély kiváltása ({cat.unlockCost.toLocaleString()} Ft)
                             </button>

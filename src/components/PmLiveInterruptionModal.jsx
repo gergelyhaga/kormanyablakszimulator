@@ -1,5 +1,6 @@
 import { memo } from 'react';
-import { PM_LIVE_PORTRAIT_URL, PM_LIVE_REACTIONS, PM_LIVE_SCENE_URL } from '../data/pmLive';
+import { PM_LIVE_PORTRAIT_URL, PM_LIVE_REACTIONS } from '../data/pmLive';
+import { PmLiveAnimatedScene } from './PmLiveAnimatedScene';
 
 export const PmLiveInterruptionModal = memo(({
   promptData,
@@ -33,10 +34,10 @@ export const PmLiveInterruptionModal = memo(({
 
           <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3.5">
             <div className="relative rounded-lg overflow-hidden border border-slate-300 bg-slate-900">
-              <img
-                src={PM_LIVE_SCENE_URL}
-                alt="Miniszterelnök úr és a közvetítő stáb"
-                className="w-full h-32 sm:h-40 object-cover object-top opacity-80"
+              <PmLiveAnimatedScene
+                mood="gameover"
+                isSpeaking={false}
+                className="w-full h-36 sm:h-44"
               />
               <div className="p-3 bg-rose-50 border-t border-rose-200 flex items-center gap-3">
                 <img
@@ -110,6 +111,9 @@ export const PmLiveInterruptionModal = memo(({
   )));
   const viewers = Math.max(100, Math.round(pmLive?.viewers ?? 14800));
   const barColor = sat >= 55 ? 'bg-emerald-500' : sat >= 25 ? 'bg-amber-400' : 'bg-rose-500';
+  const modalMood = selectedOption
+    ? (selectedOption.delta >= 0 ? 'proud' : 'intense')
+    : (sat <= 35 ? 'intense' : 'speaking');
 
   return (
     <div
@@ -144,11 +148,7 @@ export const PmLiveInterruptionModal = memo(({
 
         <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 space-y-2.5 sm:space-y-3">
           <div className="relative rounded-lg overflow-hidden border border-slate-300 bg-slate-900">
-            <img
-              src={PM_LIVE_SCENE_URL}
-              alt="Miniszterelnök úr és stábja a kormányablakban"
-              className="w-full h-24 sm:h-36 object-cover object-top"
-            />
+            <PmLiveAnimatedScene mood={modalMood} isSpeaking={true} className="w-full h-32 sm:h-44" />
             <div className="bg-slate-900 px-3 py-2 flex items-center gap-2.5 border-t border-slate-700">
               <img
                 src={PM_LIVE_PORTRAIT_URL}

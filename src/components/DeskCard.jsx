@@ -18,6 +18,7 @@ export const DeskCard = memo(({
   onRepairDesk,
   onTrainClerkSpecial,
   highlightMissingDoc = false,
+  highlightInterruption = false,
   progressTransitionMs = 0,
   assistReward = 1500
 }) => {
@@ -162,13 +163,18 @@ export const DeskCard = memo(({
             )}
           </div>
         ) : desk.interruption ? (
-          <div className="w-full bg-orange-50 border-2 border-orange-300 rounded-lg p-2 flex flex-col justify-between gap-1.5 text-left">
+          <div className={`tutorial-interruption-box w-full bg-orange-50 border-2 border-orange-300 rounded-[2px] p-2 flex flex-col justify-between gap-1.5 text-left ${highlightInterruption ? 'tutorial-spotlight' : ''}`}>
+            {highlightInterruption && (
+              <div className="text-[10px] font-black uppercase bg-[#00995d] text-white rounded-[2px] px-1.5 py-0.5 text-center">
+                👆 AKTUÁLIS FELADAT — Küldd el a sorszámhúzóhoz!
+              </div>
+            )}
             <div className="flex items-center justify-between gap-1">
               <span className="text-[10.5px] font-extrabold text-orange-950 flex items-center gap-1">
                 <i className="fa-solid fa-circle-question text-orange-600"></i>
                 <span>„Csak kérdezni jöttem!”</span>
               </span>
-              <span className="text-[9.5px] font-mono font-bold bg-white border border-orange-300 text-orange-800 px-1.5 py-0.5 rounded shrink-0">
+              <span className="text-[9.5px] font-mono font-bold bg-white border border-orange-300 text-orange-800 px-1.5 py-0.5 rounded-[2px] shrink-0">
                 {Math.floor((desk.interruption.remainingSec || 0) / 60)}:{String(Math.floor((desk.interruption.remainingSec || 0) % 60)).padStart(2, '0')}
               </span>
             </div>
@@ -180,7 +186,7 @@ export const DeskCard = memo(({
                 type="button"
                 data-dismiss-interruption={desk.id}
                 onClick={() => onDismissInterruption?.(desk.id)}
-                className="w-full bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-extrabold py-2 md:py-1 px-2.5 md:px-2 rounded shadow-2xs"
+                className="w-full bg-orange-600 hover:bg-orange-700 text-white border border-orange-800 text-[10px] font-extrabold py-2 md:py-1 px-2.5 md:px-2 rounded-[2px]"
               >
                 Elküldés a sorszámhúzóhoz
               </button>

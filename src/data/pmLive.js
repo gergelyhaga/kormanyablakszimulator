@@ -1,7 +1,5 @@
-import pmLiveSceneUrl from '../../assets/images/pm_live_scene.jpg';
 import pmLivePortraitUrl from '../../assets/images/pm_live_portrait.jpg';
 
-export const PM_LIVE_SCENE_URL = pmLiveSceneUrl;
 export const PM_LIVE_PORTRAIT_URL = pmLivePortraitUrl;
 
 export const PM_LIVE_REACTIONS = {
