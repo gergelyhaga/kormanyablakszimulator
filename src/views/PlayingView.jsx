@@ -187,12 +187,15 @@ export default function PlayingView({
   }, [latestNoticeId, latestNoticeType]);
 
   const isTutorialPlaying = gameMode === 'tutorial';
-  const tutSpotMenu = isTutorialPlaying && tutorialStep === 0;
-  const tutSpotPause = isTutorialPlaying && tutorialStep === 1;
-  const tutSpotPlay = isTutorialPlaying && tutorialStep === 2;
-  const tutSpotCoffee = isTutorialPlaying && tutorialStep === 3;
-  const tutSpotFast = isTutorialPlaying && (tutorialStep === 5 || tutorialStep === 12 || ((tutorialStep === 6 || tutorialStep === 13) && speed !== 60));
-  const tutSpotServer = isTutorialPlaying && tutorialStep === 11 && simState.serverStatus !== 'online';
+  const currentTutId = isTutorialPlaying ? TUTORIAL_STEPS[tutorialStep]?.id : null;
+  const tutSpotMenu = currentTutId === 'open_menu';
+  const tutSpotPause = currentTutId === 'pause_sim';
+  const tutSpotPlay = currentTutId === 'resume_sim';
+  const tutSpotCoffee = currentTutId === 'coffee_boost';
+  const tutSpotMissingDoc = currentTutId === 'missing_doc';
+  const tutSpotInterruption = currentTutId === 'just_asking';
+  const tutSpotFast = isTutorialPlaying && (currentTutId === 'fast_forward_day1' || currentTutId === 'fast_forward_day2' || ((currentTutId === 'day1_wrapping_up' || currentTutId === 'day2_wrapping_up') && speed !== 60));
+  const tutSpotServer = currentTutId === 'server_outage' && simState.serverStatus !== 'online';
 
   return (
     <div className="min-h-[100dvh] h-[100dvh] bg-mo-bg flex overflow-hidden">
@@ -1081,11 +1084,12 @@ export default function PlayingView({
             onToggleCollapse={() => setTutorialCollapsed(prev => !prev)}
             onOpenGuide={() => { setInGameGuideOpen(true); setGameMenuOpen(true); }}
             onOpenBriefing={openTutorialBriefingCb}
-            mobileNeedsDesksTab={tutorialStep === 4 && activeTab !== 'desks'}
+            mobileNeedsDesksTab={(tutSpotMissingDoc || tutSpotInterruption) && activeTab !== 'desks'}
             onJumpToDesksTab={() => {
               setActiveTab('desks');
+              const selector = tutSpotInterruption ? '.tutorial-interruption-box' : '.tutorial-missing-doc-box';
               setTimeout(() => {
-                const el = document.querySelector('.tutorial-missing-doc-box');
+                const el = document.querySelector(selector);
                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
               }, 60);
             }}
@@ -1379,7 +1383,8 @@ export default function PlayingView({
                     canAffordSubstitute={gameMode === 'sandbox' || simState.money >= COSTS.SUBSTITUTE_CLERK_DAILY}
                     onRepairDesk={repairDeskCb}
                     onTrainClerkSpecial={trainClerkSpecialCb}
-                    highlightMissingDoc={gameMode === 'tutorial' && tutorialStep === 4}
+                    highlightMissingDoc={tutSpotMissingDoc}
+                    highlightInterruption={tutSpotInterruption}
                     progressTransitionMs={speed === 0 ? 0 : (gameMode === 'clerk' ? 950 : 333)}
                     assistReward={simState.dailyEvent?.id === 'PAPER_SHORTAGE' ? 2500 : 1500}
                   />
@@ -1642,12 +1647,12 @@ export default function PlayingView({
                 className={`relative flex-1 min-w-0 flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] sm:text-xs font-bold ${
                   activeTab === 'desks'
                     ? 'text-mo-blue border-t-2 border-mo-blue bg-blue-50/70 a11y-invert'
-                    : (gameMode === 'tutorial' && tutorialStep === 4 ? 'tutorial-spotlight bg-amber-50 text-amber-900' : 'text-slate-500')
+                    : ((tutSpotMissingDoc || tutSpotInterruption) ? 'tutorial-spotlight bg-amber-50 text-amber-900' : 'text-slate-500')
                 }`}
               >
                 <i className={`fa-solid ${gameMode === 'clerk' ? 'fa-stamp' : 'fa-desktop'} shrink-0`}></i>
                 <span className="truncate">{gameMode === 'clerk' ? 'Pultom' : 'Ablakok'}</span>
-                {gameMode === 'tutorial' && tutorialStep === 4 && activeTab !== 'desks' ? (
+                {(tutSpotMissingDoc || tutSpotInterruption) && activeTab !== 'desks' ? (
                   <span className="w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-black flex items-center justify-center animate-pulse shrink-0">!</span>
                 ) : activeTab !== 'desks' && hasUrgentDeskAlert ? (
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500 border border-white animate-pulse shrink-0" aria-label="Figyelmet igénylő ablak"></span>

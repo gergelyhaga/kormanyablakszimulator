@@ -11,10 +11,10 @@ import { ACHIEVEMENTS, BGM_URL, COMPLAINT_QUOTES, COSTS, DAILY_EVENTS, IMPATIENT
 import { CAREER_FINALE_CONFIG, REAL_OFFICES } from './data/offices';
 import { PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
 import { createInitialPmLiveState, pickPmLiveScenario, PM_LIVE_REACTIONS } from './data/pmLive';
-import { TUTORIAL_STEPS } from './data/tutorial';
+import { getTutorialStepIndex, TUTORIAL_STEPS } from './data/tutorial';
 import { playCoffeeSteam, playDingDong, playKeyClick, playServerAlarm, playServerOk, playStampThud, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
-import { buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, samplePoisson } from './engine/simulation';
+import { buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, getUncoveredOfficeIntervals, samplePoisson } from './engine/simulation';
 import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, loadCareerAutosave, loadCareerDiploma, loadCompletedChallenges, loadKauSession, mergeCompletedChallenges, mergeOfficeRatings, saveCareerAutosave, saveCareerDiploma, saveCompletedChallenge, saveKauSession, saveOfficeReputation } from './engine/storage';
 import { buildStoryCardSvgString, isStoryMilestoneDay, renderStoryCardToCanvas } from './engine/storyCard';
 import { KauDapLoginView } from './views/KauDapLoginView';
@@ -311,10 +311,11 @@ function App() {
   };
 
   const computeTutorialEodStep = (st) => {
-    if ((st.unlockedCategories || [1]).length < 2) return 7;
-    if (!st.desks.some(d => (d.level || 1) >= 2)) return 8;
-    if ((st.guards || 0) + (st.itAdmins || 0) < 1) return 9;
-    return 10;
+    if ((st.unlockedCategories || [1]).length < 2) return getTutorialStepIndex('eod_unlock_cat');
+    if ((st.waitingRoomUpgrades || []).length < 1) return getTutorialStepIndex('eod_waiting_room');
+    if (!st.desks.some(d => (d.level || 1) >= 2)) return getTutorialStepIndex('eod_upgrade_desk');
+    if ((st.guards || 0) + (st.itAdmins || 0) < 1) return getTutorialStepIndex('eod_hire_support');
+    return getTutorialStepIndex('eod_start_day2');
   };
 
   const scrollToTutorialAnchor = (elementId) => {
@@ -339,6 +340,13 @@ function App() {
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 80);
     }
+    if (step.id === 'just_asking') {
+      setActiveTab('desks');
+      setTimeout(() => {
+        const el = document.querySelector('.tutorial-interruption-box');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
+    }
     if (step.id === 'server_outage') {
       if (simStateRef.current.serverStatus === 'online') {
         setSimState(prev => prev.serverStatus === 'online'
@@ -353,13 +361,14 @@ function App() {
 
   useEffect(() => {
     if (gameMode !== 'tutorial') return;
-    if (gameState !== 'playing' && !(gameState === 'endOfDay' && simState.day === 1)) return;
+    const allowedState = gameState === 'setup' || gameState === 'playing' || (gameState === 'endOfDay' && simState.day === 1);
+    if (!allowedState) return;
     const step = TUTORIAL_STEPS[tutorialStep];
     if (!step || !step.showBriefing) return;
     if (step.phase !== gameState) return;
-    if (step.day && step.day !== simState.day) return;
+    if (step.phase !== 'setup' && step.day && step.day !== simState.day) return;
     if (gameMenuOpen || inGameGuideOpen || diplomaModalOpen || achievementsModalOpen || exitModalOpen || privacyModalOpen || systemAlert) return;
-    const key = `${simState.day}:${step.id}`;
+    const key = `${step.phase}:${step.phase === 'setup' ? 0 : simState.day}:${step.id}`;
     if (tutorialBriefingShownKeyRef.current !== key) {
       tutorialBriefingShownKeyRef.current = key;
       setTutorialBriefingOpen(true);
@@ -375,13 +384,15 @@ function App() {
       const nextStep = computeTutorialEodStep(simState);
       if (tutorialStep !== nextStep) setTutorialStep(nextStep);
     }
-  }, [gameMode, gameState, simState.day, simState.unlockedCategories, simState.desks, simState.guards, simState.itAdmins, tutorialStep]);
+  }, [gameMode, gameState, simState.day, simState.unlockedCategories, simState.waitingRoomUpgrades, simState.desks, simState.guards, simState.itAdmins, tutorialStep]);
 
   useEffect(() => {
     if (gameMode !== 'tutorial' || gameState !== 'playing') return;
-    if (tutorialStep === 1 && speed === 0 && !tutorialBriefingOpen && !gameMenuOpen) {
-      setTutorialStep(2);
-    } else if (tutorialStep === 4 && !simState.desks.some(d => d.activeCustomer?.docPending)) {
+    const currentId = TUTORIAL_STEPS[tutorialStep]?.id;
+    if (currentId === 'pause_sim' && speed === 0 && !tutorialBriefingOpen && !gameMenuOpen) {
+      const resumeIdx = getTutorialStepIndex('resume_sim');
+      if (resumeIdx >= 0) setTutorialStep(resumeIdx);
+    } else if (currentId === 'missing_doc' && !simState.desks.some(d => d.activeCustomer?.docPending)) {
       setSimState(prev => {
         if (prev.desks.some(d => d.activeCustomer?.docPending)) return prev;
         const desks = prev.desks.map(d => ({ ...d }));
@@ -392,6 +403,20 @@ function App() {
           const docCust = generateCustomer({ forceMissingDoc: true, currentDay: prev.day, unlockedCategories: prev.unlockedCategories });
           desks[0].activeCustomer = { ...docCust, hasMissingDoc: true, docPending: true, docTriggered: true, calledAt: prev.time };
         }
+        return { ...prev, desks };
+      });
+    } else if (currentId === 'just_asking' && !simState.desks.some(d => Boolean(d.interruption))) {
+      setSimState(prev => {
+        if (prev.desks.some(d => Boolean(d.interruption))) return prev;
+        const desks = prev.desks.map(d => ({ ...d }));
+        const targetDesk = desks.find(d => d.clerk && !d.activeCustomer?.docPending) || desks[0];
+        if (!targetDesk) return prev;
+        const dur = 360;
+        targetDesk.interruption = {
+          remainingSec: dur,
+          totalSec: dur,
+          quote: JUST_ASKING_QUOTES[0]
+        };
         return { ...prev, desks };
       });
     }
@@ -427,9 +452,11 @@ function App() {
       if (document.querySelector('[data-clerk-doc-modal="true"]')) return;
       if (st.pmLivePrompt || st.pmLiveGameOver) return;
       if (st.systemAlert) {
-        const cb = st.systemAlert.onConfirm;
+        const cancelCb = st.systemAlert.onCancel;
+        const confirmCb = st.systemAlert.cancelLabel ? null : st.systemAlert.onConfirm;
         setSystemAlert(null);
-        if (typeof cb === 'function') cb();
+        if (typeof cancelCb === 'function') cancelCb();
+        else if (typeof confirmCb === 'function') confirmCb();
         return;
       }
       if (st.englishModalOpen) { setEnglishModalOpen(false); return; }
@@ -1823,7 +1850,10 @@ function App() {
     setGameMode(mode);
     setLoginModalOpen(false);
     if (mode === 'tutorial') {
-      setSetupConfig(prev => ({ ...prev, openHour: 12, closeHour: 16 }));
+      setSetupConfig(prev => ({ ...prev, openHour: 13, closeHour: 14 }));
+      setTutorialStep(getTutorialStepIndex('setup_welcome'));
+      setTutorialCollapsed(false);
+      tutorialBriefingShownKeyRef.current = null;
     } else if (mode === 'customer') {
       setSetupConfig(prev => ({ ...prev, openHour: 8, closeHour: 16 }));
     } else if (mode === 'clerk') {
@@ -2136,7 +2166,7 @@ function App() {
       : (challengeScenario ? (challengeScenario.closeHour || 16) : setupConfig.closeHour);
     if (gameMode === 'tutorial') {
       setSetupConfig(prev => ({ ...prev, openHour: 13, closeHour: 14 }));
-      setTutorialStep(0);
+      setTutorialStep(getTutorialStepIndex('open_menu'));
       setTutorialCollapsed(false);
     } else if (challengeScenario) {
       setSetupConfig(prev => ({ ...prev, openHour: effectiveOpen, closeHour: effectiveClose }));
@@ -2189,7 +2219,7 @@ function App() {
 
     const officeProfile = getOfficeCareerProfile(office);
     let startMoney = gameMode === 'normal' ? officeProfile.startMoney : 65000;
-    if (gameMode === 'tutorial') startMoney = 180000;
+    if (gameMode === 'tutorial') startMoney = 240000;
     if (gameMode === 'sandbox') startMoney = 999999999;
     if (challengeScenario) startMoney = challengeScenario.startMoney;
     const startRep = challengeScenario
@@ -3120,7 +3150,7 @@ function App() {
 
   const handleManualServerReboot = () => {
     if (simState.serverStatus === 'online') return;
-    const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 11;
+    const advanceTutorial = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.id === 'server_outage';
     setSimState(prev => {
       let nextQueue = prev.queue;
       if (advanceTutorial) {
@@ -3145,8 +3175,8 @@ function App() {
     playSfx('serverOk');
     addNotification("KEK KH Központi Szerver sikeresen újraindítva!", "success");
     if (advanceTutorial) {
-      setTutorialStep(12);
-      addNotification("Kiváló! Megérkezett egy E-Időpontos elsőbbségi ügyfél (+35% illeték). Kattintson a ⏩ (60x) gombra!", "info");
+      setTutorialStep(getTutorialStepIndex('fast_forward_day2'));
+      addNotification("Kiváló! Megérkezett egy E-Időpontos elsőbbségi ügyfél (+35% illeték). Kattintson a ⏩ (60×) gombra!", "info");
     }
   };
 
@@ -3157,7 +3187,7 @@ function App() {
       addNotification(`Nincs elég fedezet a hivatali kávészünethez (${brewCost.toLocaleString()} Ft).`, "error");
       return;
     }
-    const advanceTutorial = gameMode === 'tutorial' && tutorialStep === 3;
+    const advanceTutorial = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.id === 'coffee_boost';
     const nextDailyCoffee = (simState.stats?.dailyCoffeesBrewed || 0) + 1;
     setSimState(prev => {
       let desks = prev.desks;
@@ -3198,7 +3228,7 @@ function App() {
     );
     if (advanceTutorial) {
       setActiveTab('desks');
-      setTutorialStep(4);
+      setTutorialStep(getTutorialStepIndex('missing_doc'));
     }
   };
 
@@ -3269,9 +3299,10 @@ function App() {
       addNotification("Ügyfél hiánypótlásra elküldve, ablak felszabadítva (-4% elégedettség).", "info");
     }
 
-    if (gameMode === 'tutorial' && tutorialStep === 4) {
+    if (gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.id === 'missing_doc') {
       if (speed === 60) setSpeed(15);
-      setTutorialStep(5);
+      setActiveTab('desks');
+      setTutorialStep(getTutorialStepIndex('just_asking'));
     }
   };
 
@@ -3279,22 +3310,23 @@ function App() {
 
   const handleOpenGameMenu = () => {
     setGameMenuOpen(true);
-    if (gameMode === 'tutorial' && gameState === 'playing' && tutorialStep === 0) {
+    if (gameMode === 'tutorial' && gameState === 'playing' && TUTORIAL_STEPS[tutorialStep]?.id === 'open_menu') {
       if (speedRef.current === 0) setSpeed(15);
-      setTutorialStep(1);
+      setTutorialStep(getTutorialStepIndex('pause_sim'));
     }
   };
 
   const handleSetSpeed = (newSpeed) => {
     setSpeed(newSpeed);
     if (gameMode !== 'tutorial' || gameState !== 'playing') return;
-    if (tutorialStep === 1) {
+    const currentId = TUTORIAL_STEPS[tutorialStep]?.id;
+    if (currentId === 'pause_sim') {
       if (newSpeed === 0) {
-        setTutorialStep(2);
+        setTutorialStep(getTutorialStepIndex('resume_sim'));
       } else {
         addNotification("Most a Szünet (⏸) gombot próbáljuk ki — kattints a bal szélső ⏸ Szünet gombra!", "info");
       }
-    } else if (tutorialStep === 2) {
+    } else if (currentId === 'resume_sim') {
       if (newSpeed === 15) {
         if (simState.coffeeBoostLeft > 0) {
           setSimState(prev => {
@@ -3309,19 +3341,19 @@ function App() {
             return { ...prev, desks };
           });
           setActiveTab('desks');
-          setTutorialStep(4);
+          setTutorialStep(getTutorialStepIndex('missing_doc'));
         } else {
-          setTutorialStep(3);
+          setTutorialStep(getTutorialStepIndex('coffee_boost'));
         }
       } else if (newSpeed === 60) {
         addNotification("Ez a 60× fő tempó! Most kattints a középső ▶ 15× (Lassított) gombra a gyakorlathoz!", "info");
       } else if (newSpeed === 0) {
         addNotification("Az idő jelenleg áll — kattints a középső ▶ 15× gombra az elindításhoz!", "info");
       }
-    } else if (tutorialStep === 5 || tutorialStep === 12) {
+    } else if (currentId === 'fast_forward_day1' || currentId === 'fast_forward_day2') {
       if (newSpeed === 60) {
-        const isDay2 = tutorialStep === 12;
-        setTutorialStep(isDay2 ? 13 : 6);
+        const isDay2 = currentId === 'fast_forward_day2';
+        setTutorialStep(getTutorialStepIndex(isDay2 ? 'day2_wrapping_up' : 'day1_wrapping_up'));
         addNotification(
           isDay2
             ? "60× fő tempó aktív! Pillanatokon belül zárul a 2. műszak!"
@@ -3669,6 +3701,10 @@ function App() {
     }));
     playSfx('keyClick');
     addNotification(`${deskId}. ablak: „Csak kérdezni jöttem!” látogató a sorszámhúzóhoz irányítva.`, "info");
+    if (gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.id === 'just_asking') {
+      if (speedRef.current === 60) setSpeed(15);
+      setTutorialStep(getTutorialStepIndex('fast_forward_day1'));
+    }
   };
 
   const handleSelectPmLiveOption = (option) => {
@@ -3739,8 +3775,12 @@ function App() {
     const up = WAITING_ROOM_UPGRADES.find(u => u.id === upgradeId);
     if (!up) return;
     if ((simState.waitingRoomUpgrades || []).includes(upgradeId)) return;
-    if (gameMode === 'normal' && simState.day < up.unlockDay) {
+    if ((gameMode === 'normal' || gameMode === 'tutorial') && simState.day < up.unlockDay) {
       addNotification(`A(z) ${up.name} a(z) ${up.unlockDay}. munkanap végétől váltható ki!`, "info");
+      return;
+    }
+    if (gameMode === 'tutorial' && simState.day === 1 && (simState.waitingRoomUpgrades || []).length >= 1 && computeTutorialEodStep(simState) < getTutorialStepIndex('eod_start_day2') && simState.money - up.cost < 85000) {
+      addNotification("Előbb végezze el a többi kötelező betanulási fejlesztést (Szakvizsga, Háttérszolgálat), hogy maradjon rájuk fedezet!", "info");
       return;
     }
     if (gameMode !== 'sandbox' && simState.money < up.cost) {
@@ -3778,8 +3818,8 @@ function App() {
       addNotification(`Elérte a maximális munkaállomás-kapacitást (${MAX_DESKS} db)!`, "error");
       return;
     }
-    if (gameMode === 'tutorial' && simState.day === 1 && computeTutorialEodStep(simState) < 9 && simState.money - COSTS.NEW_DESK < 85000) {
-      addNotification("Előbb végezze el a kötelező betanulási fejlesztéseket (Ügykör-engedély és Szakvizsga), hogy maradjon rájuk fedezet!", "info");
+    if (gameMode === 'tutorial' && simState.day === 1 && computeTutorialEodStep(simState) < getTutorialStepIndex('eod_start_day2') && simState.money - COSTS.NEW_DESK < 115000) {
+      addNotification("Előbb végezze el a kötelező betanulási fejlesztéseket (Ügykör-engedély, Váróterem, Szakvizsga, Háttérszolgálat), hogy maradjon rájuk fedezet!", "info");
       return;
     }
     if (simState.money >= COSTS.NEW_DESK || gameMode === 'sandbox') {
@@ -3905,11 +3945,14 @@ function App() {
         const closingTime = cfg.closeHour * 3600;
         const officeProfile = (gameMode === 'normal' || gameMode === 'challenge') ? getOfficeCareerProfile(cfg.selectedOffice) : null;
         const activeChallengeSpec = gameMode === 'challenge' ? getChallengeById(state.challengeId || selectedChallengeId) : null;
-        const isTutorialFastWrap = gameMode === 'tutorial' && speed === 60 && (tutorialStepRef.current === 6 || tutorialStepRef.current === 13);
+        const isTutorialFastWrap = gameMode === 'tutorial' && speed === 60 && (
+          TUTORIAL_STEPS[tutorialStepRef.current]?.id === 'day1_wrapping_up' ||
+          TUTORIAL_STEPS[tutorialStepRef.current]?.id === 'day2_wrapping_up'
+        );
         const stepSeconds = isTutorialFastWrap ? 60 : gameSecondsPerTick;
         const tutorialStepBlockingClose = gameMode === 'tutorial' && (
-          (state.day === 1 && tutorialStepRef.current < 6) ||
-          (state.day === 2 && tutorialStepRef.current < 13)
+          (state.day === 1 && tutorialStepRef.current < getTutorialStepIndex('day1_wrapping_up')) ||
+          (state.day === 2 && tutorialStepRef.current < getTutorialStepIndex('day2_wrapping_up'))
         );
 
         const isAfterClose = state.time >= closingTime && !tutorialStepBlockingClose;
@@ -4201,7 +4244,7 @@ function App() {
         // KEK KH Szerverleállások
         if (gameMode !== 'customer' && gameMode !== 'clerk') {
           if (newState.serverStatus === 'online' && !isAfterClose) {
-            if (gameMode === 'tutorial' && newState.day === 2 && tutorialStepRef.current === 11 && newState.time >= cfg.openHour * 3600 + 4) {
+            if (gameMode === 'tutorial' && newState.day === 2 && TUTORIAL_STEPS[tutorialStepRef.current]?.id === 'server_outage' && newState.time >= cfg.openHour * 3600 + 4) {
               newState.serverStatus = 'offline';
               newState.serverFixTimer = 9999;
               tickEventsRef.current.push({ type: 'setSpeed', value: 15 });
@@ -4244,7 +4287,7 @@ function App() {
               }
             }
           } else if (newState.serverStatus === 'offline') {
-            const isTutorialOutage = gameMode === 'tutorial' && tutorialStepRef.current === 11;
+            const isTutorialOutage = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStepRef.current]?.id === 'server_outage';
             if (!isTutorialOutage && (newState.itAdmins > 0 || gameMode !== 'tutorial')) {
               newState.serverFixTimer -= stepSeconds;
               if (newState.serverFixTimer <= 0) {
@@ -5081,12 +5124,13 @@ function App() {
     setGameState('setup');
   };
 
-  const handleNextDay = () => {
+  const handleNextDay = (opts = null) => {
+    const ignoreCoverageWarning = Boolean(opts && typeof opts === 'object' && opts.ignoreCoverageWarning === true);
     if (gameMode === 'tutorial' && simState.day === 1) {
       const pendingStepIdx = computeTutorialEodStep(simState);
-      if (pendingStepIdx < 10) {
+      if (pendingStepIdx < getTutorialStepIndex('eod_start_day2')) {
         if (tutorialStep !== pendingStepIdx) setTutorialStep(pendingStepIdx);
-        addNotification("A 2. munkanap indítása előtt végezze el mindhárom kötelező betanulási fejlesztést (Ügykör-engedély, Szakvizsga, Háttérszolgálat)!", "info");
+        addNotification("A 2. munkanap indítása előtt végezze el mind a négy kötelező betanulási fejlesztést (Ügykör-engedély, Várótermi fejlesztés, Szakvizsga, Háttérszolgálat)!", "info");
         const pendingStep = TUTORIAL_STEPS[pendingStepIdx];
         if (pendingStep?.scrollTarget) scrollToTutorialAnchor(pendingStep.scrollTarget);
         return;
@@ -5115,6 +5159,26 @@ function App() {
       }
       if (hiredDesks.every(d => d.condition <= 0)) {
         addNotification("Minden személyzettel ellátott munkaállomás meghibásodott! Javítson meg legalább egyet a nyitás előtt.", "error");
+        return;
+      }
+    }
+
+    const activeChallengeForCoverage = gameMode === 'challenge'
+      ? getChallengeById(simState.challengeId || selectedChallengeId)
+      : null;
+    const isFinalChallengeEval = gameMode === 'challenge' && Boolean(activeChallengeForCoverage) && simState.day >= activeChallengeForCoverage.targetDays;
+    if (gameMode !== 'tutorial' && !ignoreCoverageWarning && !isFinalChallengeEval) {
+      const coverageCheck = getUncoveredOfficeIntervals(simState.desks, setupConfig.openHour, setupConfig.closeHour);
+      if (coverageCheck.intervals.length > 0) {
+        setSystemAlert({
+          title: 'Figyelmeztetés — Nincs nyitva ablak!',
+          message: `A következő nyitvatartási időszak(ok)ban egyetlen működő, személyzettel ellátott ablak sincs beosztva: ${coverageCheck.formatted}. Ilyenkor az érkező ügyfelek kiszolgálás nélkül várakoznak, ami súlyos elégedettségvesztést okozhat. Biztosan elindítja így a következő munkanapot?`,
+          type: 'warning',
+          dataAttr: 'coverage-warning',
+          cancelLabel: 'Vissza a beosztáshoz',
+          confirmLabel: 'Így is elindítom a napot →',
+          onConfirm: () => handleNextDay({ ignoreCoverageWarning: true })
+        });
         return;
       }
     }
@@ -5267,7 +5331,7 @@ function App() {
 
     if (gameMode === 'tutorial' && nextDay === 2) {
       setTutorialBriefingOpen(false);
-      setTutorialStep(11);
+      setTutorialStep(getTutorialStepIndex('server_outage'));
       setTutorialCollapsed(false);
     }
 
@@ -6204,9 +6268,17 @@ function App() {
       setSystemAlert(null);
       if (typeof cb === 'function') cb();
     };
+    const handleCancel = () => {
+      const cb = systemAlert.onCancel;
+      setSystemAlert(null);
+      if (typeof cb === 'function') cb();
+    };
     return (
       <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50">
-        <div className={`modal-panel bg-white border-2 border-slate-500 border-t-4 ${isErr ? 'border-t-red-700' : isWarn ? 'border-t-amber-600' : isOk ? 'border-t-emerald-700' : 'border-t-mo-blue'} rounded-[2px] w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden`}>
+        <div
+          data-coverage-warning={systemAlert.dataAttr === 'coverage-warning' ? 'true' : undefined}
+          className={`modal-panel bg-white border-2 border-slate-500 border-t-4 ${isErr ? 'border-t-red-700' : isWarn ? 'border-t-amber-600' : isOk ? 'border-t-emerald-700' : 'border-t-mo-blue'} rounded-[2px] w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden`}
+        >
           <div className={`px-3.5 py-2.5 ${isErr ? 'bg-red-50 text-red-800 border-red-200' : isWarn ? 'bg-amber-50 text-amber-950 border-amber-200' : isOk ? 'bg-emerald-50 text-emerald-900 border-emerald-200' : 'bg-[#eef2f6] text-mo-blue-dark border-slate-300'} border-b flex items-center gap-2 font-bold text-xs sm:text-sm uppercase tracking-wide shrink-0`}>
             <i className={`fa-solid ${(isErr || isWarn) ? 'fa-triangle-exclamation' : isOk ? 'fa-circle-check' : 'fa-circle-info'}`}></i>
             <span>{systemAlert.title}</span>
@@ -6214,7 +6286,15 @@ function App() {
           <div className="p-4 sm:p-5 text-xs text-slate-700 leading-relaxed overflow-y-auto">
             {systemAlert.message}
           </div>
-          <div className="px-3.5 py-2.5 bg-[#f4f6f8] border-t border-slate-300 flex justify-end shrink-0">
+          <div className="px-3.5 py-2.5 bg-[#f4f6f8] border-t border-slate-300 flex flex-wrap justify-end gap-2 shrink-0">
+            {systemAlert.cancelLabel && (
+              <button
+                onClick={handleCancel}
+                className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-400 font-bold text-xs py-1.5 px-4 rounded-[2px]"
+              >
+                {systemAlert.cancelLabel}
+              </button>
+            )}
             <button
               onClick={handleConfirm}
               className={`${isErr ? 'bg-red-700 hover:bg-red-800 border-red-900' : isWarn ? 'bg-amber-700 hover:bg-amber-800 border-amber-900' : 'bg-mo-blue hover:bg-mo-blue-dark border-mo-blue-dark'} text-white border font-bold text-xs py-1.5 px-5 rounded-[2px]`}
@@ -6508,6 +6588,7 @@ function App() {
         closeDiplomaModalCb={closeDiplomaModalCb}
         closePassportModalCb={closePassportModalCb}
         closePrivacyModalCb={closePrivacyModalCb}
+        closeTutorialBriefingCb={closeTutorialBriefingCb}
         diplomaModalOpen={diplomaModalOpen}
         downloadDiplomaPdfCb={downloadDiplomaPdfCb}
         downloadDiplomaPngCb={downloadDiplomaPngCb}
@@ -6522,6 +6603,7 @@ function App() {
         openAchievementsFromDiplomaCb={openAchievementsFromDiplomaCb}
         openCareerDiplomaFromAchievementsCb={openCareerDiplomaFromAchievementsCb}
         openDiplomaFromAchievementsCb={openDiplomaFromAchievementsCb}
+        openTutorialBriefingCb={openTutorialBriefingCb}
         passportModalOpen={passportModalOpen}
         privacyModalOpen={privacyModalOpen}
         renderCareerFinaleModal={renderCareerFinaleModal}
@@ -6534,6 +6616,7 @@ function App() {
         renderPassportFileInput={renderPassportFileInput}
         renderSystemAlertModal={renderSystemAlertModal}
         renderSzechenyiBadge={renderSzechenyiBadge}
+        scrollToTutorialAnchor={scrollToTutorialAnchor}
         selectOfficeCb={selectOfficeCb}
         selectedChallengeId={selectedChallengeId}
         setCitizenSetupConfig={setCitizenSetupConfig}
@@ -6542,10 +6625,14 @@ function App() {
         setOfficeSearch={setOfficeSearch}
         setPassportModalOpen={setPassportModalOpen}
         setSelectedChallengeId={setSelectedChallengeId}
+        setTutorialCollapsed={setTutorialCollapsed}
         setupConfig={setupConfig}
         completedChallenges={completedChallenges}
         startGame={startGame}
         triggerPassportImportCb={triggerPassportImportCb}
+        tutorialBriefingOpen={tutorialBriefingOpen}
+        tutorialCollapsed={tutorialCollapsed}
+        tutorialStep={tutorialStep}
         unlockedAchievements={unlockedAchievements}
       />
     );
