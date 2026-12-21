@@ -15,13 +15,38 @@ export const PmLiveAnimatedScene = memo(({
   const isGameOver = mood === 'gameover';
   const talkActive = isSpeaking && !isGameOver;
 
-  // Mood-driven brow configuration (local head coordinates centered near x=0, y=0)
+  // Mood-driven brow configuration: low-set, straight, medium ash-brown brows (matching reference)
   const brows = {
-    speaking: { lPath: 'M-20 -16 Q-12 -20 -5 -16.5', rPath: 'M5 -16.5 Q12 -20 20 -16', lRot: -3, rRot: 3 },
-    proud: { lPath: 'M-20 -19 Q-12 -23.5 -5 -18.5', rPath: 'M5 -18.5 Q12 -23.5 20 -19', lRot: -6, rRot: 6 },
-    intense: { lPath: 'M-20 -16 Q-12 -18 -5 -13', rPath: 'M5 -13 Q12 -18 20 -16', lRot: 10, rRot: -10 },
-    gameover: { lPath: 'M-20 -15 Q-12 -16.5 -4.5 -11.5', rPath: 'M4.5 -11.5 Q12 -16.5 20 -15', lRot: 14, rRot: -14 }
-  }[mood] || { lPath: 'M-20 -16 Q-12 -20 -5 -16.5', rPath: 'M5 -16.5 Q12 -20 20 -16', lRot: -3, rRot: 3 };
+    speaking: {
+      lPath: 'M-21 -12.8 L-10.5 -14.2 Q-7.2 -14.2 -4.8 -12.6',
+      rPath: 'M4.8 -12.6 Q7.2 -14.2 10.5 -14.2 L21 -12.8',
+      lRot: -1.5,
+      rRot: 1.5
+    },
+    proud: {
+      lPath: 'M-21 -15.5 L-10.5 -17.4 Q-7.2 -17.2 -4.8 -15.2',
+      rPath: 'M4.8 -15.2 Q7.2 -17.2 10.5 -17.4 L21 -15.5',
+      lRot: -4,
+      rRot: 4
+    },
+    intense: {
+      lPath: 'M-21 -13 L-10.5 -13.2 Q-7 -12.8 -4.4 -10',
+      rPath: 'M4.4 -10 Q7 -12.8 10.5 -13.2 L21 -13',
+      lRot: 8,
+      rRot: -8
+    },
+    gameover: {
+      lPath: 'M-21 -12.6 L-10.5 -12.2 Q-6.8 -11.4 -4.2 -9.4',
+      rPath: 'M4.2 -9.4 Q6.8 -11.4 10.5 -12.2 L21 -12.6',
+      lRot: 10,
+      rRot: -10
+    }
+  }[mood] || {
+    lPath: 'M-21 -12.8 L-10.5 -14.2 Q-7.2 -14.2 -4.8 -12.6',
+    rPath: 'M4.8 -12.6 Q7.2 -14.2 10.5 -14.2 L21 -12.8',
+    lRot: -1.5,
+    rRot: 1.5
+  };
 
   const renderMouth = () => {
     if (talkActive) {
@@ -29,20 +54,25 @@ export const PmLiveAnimatedScene = memo(({
         <g className="pm-mouth-talk">
           {mood === 'intense' ? (
             <>
-              <path d="M-11 22.5 Q0 19 11 23 Q0 28 -11 22.5 Z" fill="#6b2b27" stroke="#47201c" strokeWidth="1.2" />
-              <path d="M-7.5 22 Q0 20.6 7.5 22.2 L6.5 23.6 Q0 22.6 -6.5 23.4 Z" fill="#f8fafc" />
+              <path d="M-10.5 21.8 Q-4.5 19.3 0 20 Q4.5 19.3 10.5 21.8 Q5 26 0 26.2 Q-5 26 -10.5 21.8 Z" fill="#6d302a" stroke="#4c231f" strokeWidth="1" />
+              <path d="M-7.2 21.2 Q0 20.1 7.2 21.2 L6.2 22.6 Q0 21.8 -6.2 22.6 Z" fill="#f3f4f6" />
+              <path d="M-9.5 20.6 Q-3.5 18.6 0 19.3 Q3.5 18.6 9.5 20.6" fill="none" stroke="#c27a6b" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M-7.5 25.8 Q0 27.6 7.5 25.8" fill="none" stroke="#cf8c7d" strokeWidth="1.3" strokeLinecap="round" opacity="0.88" />
             </>
           ) : mood === 'proud' ? (
             <>
-              <path d="M-12 20 Q0 22 12 19.5 Q0 30 -12 20 Z" fill="#6d2d28" stroke="#4b221e" strokeWidth="1.1" />
-              <path d="M-9 21 Q0 22.8 9 20.8 L7.5 23.2 Q0 24.4 -7.5 23.2 Z" fill="#f8fafc" />
-              <path d="M-11.5 20 Q0 18.6 11.5 19.5" fill="none" stroke="#b97762" strokeWidth="1.3" strokeLinecap="round" />
+              <path d="M-10.8 20.6 Q-4 19.2 0 19.8 Q4 19.2 10.8 20.6 Q4.8 26.4 0 26.7 Q-4.8 26.4 -10.8 20.6 Z" fill="#6f332c" stroke="#4e2520" strokeWidth="1" />
+              <path d="M-7.8 21.1 Q0 21.8 7.8 21.1 L6.6 22.9 Q0 23.6 -6.6 22.9 Z" fill="#f5f5f4" />
+              <path d="M-10 19.8 Q-3.6 18.4 0 19.1 Q3.6 18.4 10 19.8" fill="none" stroke="#c47c6d" strokeWidth="1.2" strokeLinecap="round" />
+              <path d="M-7.5 26.1 Q0 27.9 7.5 26.1" fill="none" stroke="#d18e7f" strokeWidth="1.3" strokeLinecap="round" opacity="0.88" />
             </>
           ) : (
             <>
-              <ellipse cx="0" cy="22.8" rx="9.5" ry="4.4" fill="#682a25" stroke="#471f1b" strokeWidth="1.1" />
-              <path d="M-7.2 21.1 Q0 20.2 7.2 21.1 L6.4 22.6 Q0 22.1 -6.4 22.6 Z" fill="#f8fafc" />
-              <path d="M-8.5 25.5 Q0 28 8.5 25.5" fill="none" stroke="#c07f6a" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+              {/* Proportionate natural speaking mouth with sculpted upper/lower lips */}
+              <path d="M-10 21.2 Q-3.8 19.2 0 19.8 Q3.8 19.2 10 21.2 Q4.5 25.6 0 25.9 Q-4.5 25.6 -10 21.2 Z" fill="#6c312b" stroke="#4c231e" strokeWidth="0.95" />
+              <path d="M-6.8 21.1 Q0 20.2 6.8 21.1 L5.8 22.4 Q0 21.9 -5.8 22.4 Z" fill="#f1f5f9" />
+              <path d="M-9.4 20.3 Q-3.2 18.4 0 19.2 Q3.2 18.4 9.4 20.3" fill="none" stroke="#c27a6b" strokeWidth="1.25" strokeLinecap="round" />
+              <path d="M-7 25.4 Q0 27.2 7 25.4" fill="none" stroke="#d18e7f" strokeWidth="1.45" strokeLinecap="round" opacity="0.9" />
             </>
           )}
         </g>
@@ -52,30 +82,45 @@ export const PmLiveAnimatedScene = memo(({
     if (isGameOver) {
       return (
         <g>
-          <path d="M-11 25 Q0 18.5 11 25" fill="none" stroke="#51241f" strokeWidth="2.3" strokeLinecap="round" />
-          <path d="M-6 27 Q0 25.2 6 27" fill="none" stroke="#b07663" strokeWidth="1.2" strokeLinecap="round" opacity="0.65" />
+          <path d="M-10.2 22.8 Q-3.5 19.4 0 20 Q3.5 19.4 10.2 22.8 Q4.5 21.5 0 21.5 Q-4.5 21.5 -10.2 22.8 Z" fill="#bd7869" opacity="0.88" />
+          <path d="M-10.8 23.2 Q0 20.2 10.8 23.2" fill="none" stroke="#4b2420" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M-7.2 24.4 Q0 23.8 7.2 24.4" fill="none" stroke="#d18e7f" strokeWidth="1.4" strokeLinecap="round" opacity="0.72" />
         </g>
       );
     }
     if (mood === 'proud') {
       return (
         <g>
-          <path d="M-11.5 20.5 Q0 27.5 11.5 20" fill="none" stroke="#5b2c25" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M-8 21.4 Q0 24.4 8 21" fill="none" stroke="#f8fafc" strokeWidth="1.8" strokeLinecap="round" opacity="0.9" />
+          <path d="M-10.5 20.6 Q-3.5 18.8 0 19.5 Q3.5 18.8 10.5 20.6 Q4.8 23.8 0 24 Q-4.8 23.8 -10.5 20.6 Z" fill="#c77f70" opacity="0.75" />
+          <path d="M-10.8 20.8 Q0 25.2 10.8 20.4" fill="none" stroke="#532823" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M-7 21.5 Q0 23.2 7 21.2" fill="none" stroke="#f8fafc" strokeWidth="1.3" strokeLinecap="round" opacity="0.75" />
         </g>
       );
     }
     if (mood === 'intense') {
-      return <path d="M-10.5 23.5 Q0 20.2 10.5 23.5" fill="none" stroke="#51241f" strokeWidth="2.2" strokeLinecap="round" />;
+      return (
+        <g>
+          <path d="M-10 21.5 Q-3.2 19.5 0 20.1 Q3.2 19.5 10 21.5 Z" fill="#be7768" opacity="0.85" />
+          <path d="M-7.4 22.6 Q0 24.2 7.4 22.6 Z" fill="#cf8c7d" opacity="0.82" />
+          <path d="M-10.5 22 Q0 20.4 10.5 22" fill="none" stroke="#4d2420" strokeWidth="1.9" strokeLinecap="round" />
+        </g>
+      );
     }
-    return <path d="M-10 21.5 Q0 24.8 10 21.2" fill="none" stroke="#5b2b24" strokeWidth="2.1" strokeLinecap="round" />;
+    // Rest expression matching reference photos: firm horizontal rosy-neutral lips
+    return (
+      <g>
+        <path d="M-10.2 21.4 Q-3.4 19 0 19.8 Q3.4 19 10.2 21.4 L0 21.7 Z" fill="#c27a6b" opacity="0.88" />
+        <path d="M-7.8 22.1 Q0 24.8 7.8 22.1 Q0 22.4 -7.8 22.1 Z" fill="#d18e7f" opacity="0.88" />
+        <path d="M-10.5 21.5 Q0 21.1 10.5 21.4" fill="none" stroke="#542b25" strokeWidth="1.7" strokeLinecap="round" />
+      </g>
+    );
   };
 
   return (
     <div
       data-pm-live-scene="animated"
       data-pm-live-mood={mood}
-      className={`relative overflow-hidden bg-slate-900 select-none ${className}`}
+      className={`relative z-0 overflow-hidden bg-slate-900 select-none ${className}`}
       aria-hidden="true"
     >
       <svg
@@ -117,33 +162,34 @@ export const PmLiveAnimatedScene = memo(({
             <stop offset="0%" stopColor="#264366" />
             <stop offset="100%" stopColor="#436e98" />
           </linearGradient>
-          {/* Main character gradients */}
+          {/* Main character gradients (matched to reference photos) */}
           <linearGradient id={id('suitMain')} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#314660" />
-            <stop offset="48%" stopColor="#223246" />
-            <stop offset="100%" stopColor="#16212f" />
+            <stop offset="0%" stopColor="#233349" />
+            <stop offset="52%" stopColor="#192638" />
+            <stop offset="100%" stopColor="#101926" />
           </linearGradient>
           <linearGradient id={id('suitLapel')} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2a3d55" />
-            <stop offset="100%" stopColor="#172231" />
+            <stop offset="0%" stopColor="#283a53" />
+            <stop offset="100%" stopColor="#152133" />
           </linearGradient>
           <linearGradient id={id('tie')} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#273e5f" />
-            <stop offset="100%" stopColor="#132136" />
+            <stop offset="0%" stopColor="#233857" />
+            <stop offset="100%" stopColor="#122036" />
           </linearGradient>
-          <linearGradient id={id('skin')} x1="0.15" y1="0" x2="0.85" y2="1">
-            <stop offset="0%" stopColor="#f3cfb2" />
-            <stop offset="60%" stopColor="#e7b997" />
-            <stop offset="100%" stopColor="#d39e7a" />
+          <linearGradient id={id('skin')} x1="0.18" y1="0" x2="0.82" y2="1">
+            <stop offset="0%" stopColor="#f4d2ba" />
+            <stop offset="58%" stopColor="#e8be9e" />
+            <stop offset="100%" stopColor="#d4a07e" />
           </linearGradient>
           <linearGradient id={id('hairCrown')} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#856f59" />
-            <stop offset="55%" stopColor="#6b5948" />
-            <stop offset="100%" stopColor="#52463a" />
+            <stop offset="0%" stopColor="#6e6256" />
+            <stop offset="55%" stopColor="#564d44" />
+            <stop offset="100%" stopColor="#3f3831" />
           </linearGradient>
           <linearGradient id={id('hairFade')} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8d8a84" />
-            <stop offset="100%" stopColor="#b9b8b4" />
+            <stop offset="0%" stopColor="#9a9791" />
+            <stop offset="58%" stopColor="#c9c7c3" />
+            <stop offset="100%" stopColor="#e4c3a8" />
           </linearGradient>
           <linearGradient id={id('denim')} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#465e79" />
@@ -426,215 +472,266 @@ export const PmLiveAnimatedScene = memo(({
         {/* ==================== 3. MAIN CHARACTER: MINISZTERELNÖK ÚR ==================== */}
         <g transform="translate(226, 200)">
           <g className="pm-breathe">
-          {/* Torso & tailored athletic dark navy suit jacket (3/4 turn slightly right) */}
+          {/* Lean sculpted neck painted behind jacket & shirt collar so collar wraps naturally */}
+          <g>
+            <path d="M-16 -46 L16 -46 L19 -14 L-19 -14 Z" fill={`url(#${id('skin')})`} stroke="#8c5e42" strokeWidth="1.5" />
+            {/* Jaw shadow on neck */}
+            <path d="M-16 -44 Q0 -28 16 -44 L15.5 -34 Q0 -18 -15.5 -34 Z" fill="#b88464" opacity="0.46" />
+            {/* Subtle neck tendon shading */}
+            <path d="M-10 -34 Q-5.5 -27 -2 -20" fill="none" stroke="#c39172" strokeWidth="1.3" strokeLinecap="round" opacity="0.38" />
+            <path d="M10 -34 Q5.5 -27 2 -20" fill="none" stroke="#c39172" strokeWidth="1.3" strokeLinecap="round" opacity="0.38" />
+          </g>
+
+          {/* Torso & tailored athletic midnight-navy suit jacket (crisper squared shoulders) */}
           <path
-            d="M-50 162 L-47 104 L-55 42 Q-56 -2 -36 -18 L-16 -28 L16 -28 L38 -16 Q56 0 55 44 L48 104 L51 162 Z"
+            d="M-47 162 L-45 102 L-53 40 Q-54 -4 -44 -16 L-18 -29 L18 -29 L44 -16 Q54 -4 53 40 L46 102 L48 162 Z"
             fill={`url(#${id('suitMain')})`}
-            stroke="#0f172a"
-            strokeWidth="2.4"
+            stroke="#0b121c"
+            strokeWidth="2.2"
             strokeLinejoin="round"
           />
 
-          {/* White spread-collar shirt V-front */}
-          <polygon points="-20,-29 22,-29 3,76 -7,76" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
-          <polygon points="-20,-33 -1,-9 -16,3" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
-          <polygon points="22,-33 3,-9 18,3" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
+          {/* Subtle shoulder structure seams */}
+          <path d="M-46 -13 Q-36 -21 -21 -28" fill="none" stroke="#314663" strokeWidth="1.2" opacity="0.55" />
+          <path d="M46 -13 Q36 -21 21 -28" fill="none" stroke="#314663" strokeWidth="1.2" opacity="0.55" />
 
-          {/* Dark navy textured tie */}
-          <polygon points="-5,-16 7,-16 9,-7 1,0 -7,-7" fill={`url(#${id('tie')})`} stroke="#0f172a" strokeWidth="1.2" />
-          <polygon points="-6,-6 8,-6 11,82 1,96 -9,82" fill={`url(#${id('tie')})`} stroke="#0f172a" strokeWidth="1.3" />
-          <line x1="-1" y1="-2" x2="-3" y2="80" stroke="#476c98" strokeWidth="1.4" opacity="0.35" />
+          {/* Crisp white spread-collar shirt V-front */}
+          <polygon points="-17,-31 19,-31 2,74 -6,74" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
+          {/* Tight spread collar wings wrapping cleanly around the neck */}
+          <polygon points="-17,-36 -1,-13 -16,0 -21,-22" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.1" strokeLinejoin="round" />
+          <polygon points="19,-36 3,-13 18,0 23,-22" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.1" strokeLinejoin="round" />
 
-          {/* Structured slim suit lapels */}
-          <path d="M-22 -29 L-6 76 L-30 38 L-21 22 L-36 8 L-26 -18 Z" fill={`url(#${id('suitLapel')})`} stroke="#0f172a" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M24 -29 L8 76 L32 38 L23 22 L38 8 L28 -18 Z" fill={`url(#${id('suitLapel')})`} stroke="#0f172a" strokeWidth="2" strokeLinejoin="round" />
-          {/* Subtle button, front seam & breast pocket */}
-          <line x1="1" y1="80" x2="1" y2="162" stroke="#0f172a" strokeWidth="1.8" />
-          <circle cx="-5" cy="108" r="3.5" fill="#1e293b" stroke="#0f172a" strokeWidth="1" />
-          <rect x="20" y="60" width="22" height="3.5" rx="1" fill="#111827" />
+          {/* Compact dark navy knit tie with subtle knot dimple */}
+          <polygon points="-5,-18 7,-18 8.5,-9 1,-2 -6.5,-9" fill={`url(#${id('tie')})`} stroke="#0a121d" strokeWidth="1.1" />
+          <path d="M-1 -7.5 L1 -2 L3 -7.5" fill="none" stroke="#0b1524" strokeWidth="1.4" opacity="0.85" />
+          <polygon points="-5.5,-8 7.5,-8 10.5,80 1,92 -8.5,80" fill={`url(#${id('tie')})`} stroke="#0a121d" strokeWidth="1.2" />
+          <line x1="-0.5" y1="-2" x2="-2.5" y2="78" stroke="#3e5e87" strokeWidth="1.2" opacity="0.32" />
 
-          {/* Signature clip-on black lavalier mic on viewer-right lapel */}
-          <g transform="translate(21, 24)">
-            <path d="M0 0 Q5 13 2 31 Q0 42 5 52" fill="none" stroke="#0f172a" strokeWidth="1.6" />
-            <rect x="-4" y="-8" width="9" height="12" rx="3" fill="#1f2937" stroke="#020617" strokeWidth="1.2" />
-            <ellipse cx="0.5" cy="-7" rx="4.5" ry="3" fill="#334155" stroke="#020617" strokeWidth="1" />
-            <rect x="-2" y="4" width="5" height="5" fill="#475569" />
+          {/* Narrow crisp notched suit lapels */}
+          <path d="M-20 -31 L-5 74 L-26 36 L-19 20 L-32 6 L-24 -18 Z" fill={`url(#${id('suitLapel')})`} stroke="#0b121c" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M22 -31 L7 74 L28 36 L21 20 L34 6 L26 -18 Z" fill={`url(#${id('suitLapel')})`} stroke="#0b121c" strokeWidth="1.8" strokeLinejoin="round" />
+
+          {/* Subtle front seam, fastened top button, lower button & tailored pockets */}
+          <line x1="1" y1="78" x2="1" y2="162" stroke="#0a121d" strokeWidth="1.6" />
+          <circle cx="-4" cy="98" r="3.4" fill="#172334" stroke="#070d16" strokeWidth="1" />
+          <circle cx="-3.5" cy="124" r="3" fill="#172334" stroke="#070d16" strokeWidth="0.9" opacity="0.85" />
+          {/* Viewer-right breast welt pocket */}
+          <rect x="20" y="54" width="21" height="3.2" rx="1" fill="#0d1521" stroke="#324763" strokeWidth="0.6" />
+          {/* Viewer-left double/ticket + flap pocket detail (matching reference) */}
+          <rect x="-40" y="108" width="21" height="3" rx="0.8" fill="#0d1521" stroke="#2c4059" strokeWidth="0.6" opacity="0.85" />
+          <rect x="-40" y="121" width="23" height="4.5" rx="0.8" fill="#0d1521" stroke="#2c4059" strokeWidth="0.6" opacity="0.85" />
+
+          {/* Sleek black clip-on lavalier mic clipped to inner edge of viewer-right lapel */}
+          <g transform="translate(16, 22)">
+            <path d="M0 0 Q4 12 1.5 28 Q0 38 3 46" fill="none" stroke="#0a1019" strokeWidth="1.3" />
+            <rect x="-3.4" y="-6.5" width="7.2" height="10" rx="2.4" fill="#18212e" stroke="#020617" strokeWidth="1.1" />
+            <ellipse cx="0.2" cy="-5.8" rx="3.4" ry="2.4" fill="#2f3d4f" stroke="#020617" strokeWidth="0.9" />
+            <rect x="-1.6" y="3.5" width="4" height="4.2" fill="#475569" />
           </g>
 
           {/* Viewer-right arm raised in rhetorical open-palm gesture */}
           <g className={isGameOver ? '' : 'pm-gesture-hand'} style={{ transformOrigin: '45px 6px' }}>
             {/* Upper/forearm navy sleeve */}
             <path
-              d="M42 -10 Q64 14 68 50 Q80 54 104 38 L112 55 Q86 76 58 70 Q44 66 42 46 Z"
+              d="M42 -10 Q62 14 66 50 Q78 54 102 38 L110 55 Q84 76 56 70 Q42 66 41 46 Z"
               fill={`url(#${id('suitMain')})`}
-              stroke="#0f172a"
-              strokeWidth="2.2"
+              stroke="#0b121c"
+              strokeWidth="2.1"
               strokeLinejoin="round"
             />
             {/* Crisp white shirt cuff */}
-            <polygon points="102,36 113,53 119,49 108,33" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
+            <polygon points="100,36 111,53 117,49 106,33" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.1" />
             {/* Open gesturing hand */}
-            <g transform="translate(117, 40) rotate(-20)">
+            <g transform="translate(115, 40) rotate(-20)">
               <path
                 d="M-6 2 Q2 -8 14 -6 L24 -12 Q29 -13 28 -8 L19 0 L31 -3 Q35 -2 33 2 L20 6 L30 7 Q33 9 30 12 L17 11 L24 15 Q26 18 22 19 L10 15 Q0 16 -6 10 Z"
                 fill={`url(#${id('skin')})`}
-                stroke="#8c5b3e"
-                strokeWidth="1.5"
+                stroke="#8e5e43"
+                strokeWidth="1.4"
                 strokeLinejoin="round"
               />
               {/* Thumb up-pointing */}
-              <path d="M-2 -1 Q-4 -14 3 -19 Q8 -20 8 -14 L6 -4" fill={`url(#${id('skin')})`} stroke="#8c5b3e" strokeWidth="1.4" strokeLinecap="round" />
+              <path d="M-2 -1 Q-4 -14 3 -19 Q8 -20 8 -14 L6 -4" fill={`url(#${id('skin')})`} stroke="#8e5e43" strokeWidth="1.35" strokeLinecap="round" />
             </g>
           </g>
 
           {/* Viewer-left arm bent across waist */}
           <g>
             <path
-              d="M-49 -8 Q-70 30 -66 72 Q-62 96 -34 96 L-12 94 L-12 76 L-38 74 Q-46 70 -44 52 L-38 14 Z"
+              d="M-47 -8 Q-68 30 -64 72 Q-60 96 -32 96 L-11 94 L-11 76 L-36 74 Q-44 70 -42 52 L-37 14 Z"
               fill={`url(#${id('suitMain')})`}
-              stroke="#0f172a"
-              strokeWidth="2.2"
+              stroke="#0b121c"
+              strokeWidth="2.1"
               strokeLinejoin="round"
             />
             {/* White shirt cuff peeking */}
-            <polygon points="-18,76 -10,77 -10,94 -18,94" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
+            <polygon points="-17,76 -9,77 -9,94 -17,94" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.1" />
             {/* Resting hand with articulated fingers */}
             <path
-              d="M-12 78 Q4 76 14 82 L21 86 Q22 90 17 90 L7 87 L16 93 Q17 97 12 97 L-3 92 L-12 95 Z"
+              d="M-11 78 Q5 76 15 82 L22 86 Q23 90 18 90 L8 87 L17 93 Q18 97 13 97 L-2 92 L-11 95 Z"
               fill={`url(#${id('skin')})`}
-              stroke="#8c5b3e"
-              strokeWidth="1.5"
+              stroke="#8e5e43"
+              strokeWidth="1.4"
               strokeLinejoin="round"
             />
           </g>
 
-          {/* Neck (natural athletic proportion) */}
-          <path d="M-19 -44 L19 -44 L24 -18 Q0 -12 -24 -18 Z" fill={`url(#${id('skin')})`} stroke="#8c5b3e" strokeWidth="1.7" />
-          {/* Jaw shadow on neck */}
-          <path d="M-19 -42 Q0 -26 19 -42 L18 -34 Q0 -18 -18 -34 Z" fill="#b88463" opacity="0.5" />
+          {/* ==================== HEAD (High-likeness portrait matching reference photos) ==================== */}
+          <g transform="translate(1, -76) rotate(-0.6)">
+            {/* Sleeker prominent ears with warm reddish-peach contour */}
+            <path d="M-28.5 -9 C-36.5 -11.5 -38 2 -32.8 10.5 C-30.5 14 -27.5 13.2 -26.2 9" fill="#e5af93" stroke="#8a5a3f" strokeWidth="1.5" />
+            <path d="M-32.8 -5.5 C-35 -2 -34.2 5.5 -31 9.2" fill="none" stroke="#b9785d" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M-30.5 -2 Q-28.6 1.5 -30.2 5.5" fill="none" stroke="#a6684f" strokeWidth="1" strokeLinecap="round" />
 
-          {/* ==================== HEAD (High-likeness portrait matching reference) ==================== */}
-          <g transform="translate(2, -78) rotate(-1)">
-            {/* Ears (prominent, well-defined) */}
-            <path d="M-31 -8 C-39 -12 -40 4 -34 12 C-31 15 -28 14 -27 10" fill="#e6b796" stroke="#85563b" strokeWidth="1.7" />
-            <path d="M-33 -4 Q-30 2 -33 7" fill="none" stroke="#aa7657" strokeWidth="1.2" />
-            <path d="M31 -8 C39 -12 40 4 34 12 C31 15 28 14 27 10" fill="#e6b796" stroke="#85563b" strokeWidth="1.7" />
-            <path d="M33 -4 Q30 2 33 7" fill="none" stroke="#aa7657" strokeWidth="1.2" />
+            <path d="M28.5 -9 C36.5 -11.5 38 2 32.8 10.5 C30.5 14 27.5 13.2 26.2 9" fill="#e5af93" stroke="#8a5a3f" strokeWidth="1.5" />
+            <path d="M32.8 -5.5 C35 -2 34.2 5.5 31 9.2" fill="none" stroke="#b9785d" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M30.5 -2 Q28.6 1.5 30.2 5.5" fill="none" stroke="#a6684f" strokeWidth="1" strokeLinecap="round" />
 
-            {/* Lean angular face shape & defined jawline */}
+            {/* Lean rectangular / square-oval face with strong jaw & slightly squared chin */}
             <path
-              d="M-30 -24 C-30 -44 -18 -51 0 -51 C18 -51 30 -44 30 -24 L29 2 C28 20 20 34 11 39.5 C6 42.5 3 43.5 0 43.5 C-3 43.5 -6 42.5 -11 39.5 C-20 34 -28 20 -29 2 Z"
+              d="M-29 -24 C-29 -41 -18 -48 0 -48 C18 -48 29 -41 29 -24 L29.5 1 C29 10 26.5 17 24 22 C20 30 15.2 36 10.4 38.5 C6.5 40.3 3.4 40.8 0 40.8 C-3.4 40.8 -6.5 40.3 -10.4 38.5 C-15.2 36 -20 30 -24 22 C-26.5 17 -29 10 -29.5 1 Z"
               fill={`url(#${id('skin')})`}
-              stroke="#845539"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-
-            {/* Cheekbone contour shading */}
-            <path d="M-24 2 Q-18 14 -12 20" fill="none" stroke="#c89270" strokeWidth="2.2" strokeLinecap="round" opacity="0.32" />
-            <path d="M24 2 Q18 14 12 20" fill="none" stroke="#c89270" strokeWidth="2.2" strokeLinecap="round" opacity="0.32" />
-
-            {/* Subtle 2-day jaw stubble & soul-patch shadow */}
-            <path
-              d="M-24 16 C-21 30 -11 40 0 41.5 C11 40 21 30 24 16 L18 18 C15 29 8 35.5 0 36.5 C-8 35.5 -15 29 -18 18 Z"
-              fill="#7c6352"
-              opacity="0.18"
-            />
-            <ellipse cx="0" cy="29" rx="5.2" ry="2.6" fill="#6f5747" opacity="0.24" />
-
-            {/* Forehead lines (stronger when intense/gameover) */}
-            <path
-              d="M-15 -30 Q0 -32.5 15 -30"
-              fill="none"
-              stroke="#b7805e"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              opacity={mood === 'intense' || isGameOver ? 0.65 : 0.35}
-            />
-            <path
-              d="M-11 -24.5 Q0 -26.5 11 -24.5"
-              fill="none"
-              stroke="#b7805e"
-              strokeWidth="1.1"
-              strokeLinecap="round"
-              opacity={mood === 'intense' || isGameOver ? 0.6 : 0.25}
-            />
-
-            {/* Hair: short faded sides with silver-gray temple fade */}
-            <path
-              d="M-31 -7 L-31 -25 C-31 -39 -26 -47 -18 -51 L-24 -23 L-26 -6 Z"
-              fill={`url(#${id('hairFade')})`}
-              stroke="#474643"
-              strokeWidth="1.4"
-            />
-            <path
-              d="M31 -7 L31 -25 C31 -39 26 -47 18 -51 L24 -23 L26 -6 Z"
-              fill={`url(#${id('hairFade')})`}
-              stroke="#474643"
-              strokeWidth="1.4"
-            />
-
-            {/* Hair: fuller swept-up textured crown matching reference silhouette */}
-            <path
-              d="M-29 -24 C-31 -40 -23 -53 -10 -56 C-4 -59 5 -62 12 -59 C19 -56 27 -48 29 -36 C30 -30 30 -25 29 -22 C24 -35 16 -40 1 -40 C-14 -40 -23 -35 -29 -24 Z"
-              fill={`url(#${id('hairCrown')})`}
-              stroke="#3b3026"
+              stroke="#84563b"
               strokeWidth="1.8"
               strokeLinejoin="round"
             />
-            {/* Textured swept-up hair strands & warm crown highlights */}
-            <path d="M-16 -43 C-8 -51 4 -55 15 -49" fill="none" stroke="#b69d81" strokeWidth="2.1" strokeLinecap="round" opacity="0.72" />
-            <path d="M-8 -47 C1 -55 12 -58 21 -49" fill="none" stroke="#cdb69a" strokeWidth="1.6" strokeLinecap="round" opacity="0.65" />
-            <path d="M-23 -37 C-17 -44 -10 -46 -2 -44" fill="none" stroke="#9e876e" strokeWidth="1.8" strokeLinecap="round" opacity="0.72" />
-            <path d="M4 -58 Q10 -61 15 -56" fill="none" stroke="#5a4b3d" strokeWidth="2.4" strokeLinecap="round" />
-            {/* Side temple silver accents */}
-            <line x1="-29" y1="-16" x2="-27" y2="-26" stroke="#dedfda" strokeWidth="2" strokeLinecap="round" opacity="0.88" />
-            <line x1="29" y1="-16" x2="27" y2="-26" stroke="#dedfda" strokeWidth="2" strokeLinecap="round" opacity="0.88" />
 
-            {/* Expressive slightly angled eyebrows */}
+            {/* Soft cheekbone hollows & jaw contour shading */}
+            <path d="M-24.2 2 Q-19 12.5 -13 18" fill="none" stroke="#c79272" strokeWidth="1.9" strokeLinecap="round" opacity="0.26" />
+            <path d="M24.2 2 Q19 12.5 13 18" fill="none" stroke="#c79272" strokeWidth="1.9" strokeLinecap="round" opacity="0.26" />
+            <path d="M-25.5 8 Q-23.5 20 -13.5 32.5" fill="none" stroke="#d09e7e" strokeWidth="1.4" strokeLinecap="round" opacity="0.25" />
+            <path d="M25.5 8 Q23.5 20 13.5 32.5" fill="none" stroke="#d09e7e" strokeWidth="1.4" strokeLinecap="round" opacity="0.25" />
+
+            {/* Light salt-and-pepper 2-day stubble wash (upper lip, cheeks, jaw, chin edge) */}
+            <path
+              d="M-23.8 14 C-22.2 26.8 -13.8 38 0 39.2 C13.8 38 22.2 26.8 23.8 14 L18.5 16 C16.5 27 10 34.2 0 35.2 C-10 34.2 -16.5 27 -18.5 16 Z"
+              fill="#72685f"
+              opacity="0.16"
+            />
+            <path d="M-10.5 13 Q0 10.8 10.5 13 Q9.2 17.8 0 18.2 Q-9.2 17.8 -10.5 13 Z" fill="#786d64" opacity="0.1" />
+            {/* Signature dark soul-patch tuft under lower lip */}
+            <path d="M-4.3 25.8 Q0 24.8 4.3 25.8 Q3.4 30.8 0 31.3 Q-3.4 30.8 -4.3 25.8 Z" fill="#5c4d42" opacity="0.56" />
+            {/* Subtle chin stipple ticks (taupe & silver-gray) */}
+            <g strokeWidth="0.85" strokeLinecap="round">
+              <path d="M-8.8 33.8 L-8.4 35.2 M-4.8 35.5 L-4.6 37 M-0.8 36.2 L-0.8 37.8 M3 36 L3.2 37.6 M7 35 L7.4 36.5 M10.2 33.4 L10.6 34.8" stroke="#6d6258" opacity="0.4" />
+              <path d="M-15 28 L-14.2 29.3 M-17.8 23 L-16.8 24.3 M15 28 L14.2 29.3 M17.8 23 L16.8 24.3" stroke="#6d6258" opacity="0.3" />
+              <path d="M-6.8 36.8 L-6.4 38 M1 34 L1.2 35.2 M5 37.2 L5.4 38.2 M-3 33.6 L-2.8 34.8" stroke="#c8c3bd" opacity="0.42" />
+            </g>
+
+            {/* Subtle horizontal forehead lines */}
+            <path
+              d="M-15 -28.5 Q0 -30.5 15 -28.5"
+              fill="none"
+              stroke="#be8c6e"
+              strokeWidth="0.95"
+              strokeLinecap="round"
+              opacity={mood === 'intense' || isGameOver ? 0.52 : 0.24}
+            />
+            <path
+              d="M-11 -23.5 Q0 -25 11 -23.5"
+              fill="none"
+              stroke="#be8c6e"
+              strokeWidth="0.9"
+              strokeLinecap="round"
+              opacity={mood === 'intense' || isGameOver ? 0.45 : 0.18}
+            />
+
+            {/* Hair: tight high silver-gray temple fade (smooth skin transition) */}
+            <path
+              d="M-29.8 -9 L-29.8 -25.5 C-29.8 -36 -27.2 -43 -22.5 -47 L-23.2 -34.5 L-26.2 -19.5 L-27.6 -9 Z"
+              fill={`url(#${id('hairFade')})`}
+            />
+            <path
+              d="M29.8 -9 L29.8 -25.5 C29.8 -36 27.2 -43 22.5 -47 L23.2 -34.5 L26.2 -19.5 L27.6 -9 Z"
+              fill={`url(#${id('hairFade')})`}
+            />
+            <path d="M-29.8 -11 L-29.8 -25.5 C-29.8 -36 -27.2 -43 -22.5 -47" fill="none" stroke="#64615c" strokeWidth="1.1" opacity="0.65" />
+            <path d="M29.8 -11 L29.8 -25.5 C29.8 -36 27.2 -43 22.5 -47" fill="none" stroke="#64615c" strokeWidth="1.1" opacity="0.65" />
+
+            {/* Hair: naturally rounded/tapered short textured ash-brown crown matching reference */}
+            <path
+              d="M-28.5 -27.5 C-29.2 -39 -23.5 -50.5 -13.5 -54.5 C-6.5 -58 2 -59 9 -56.5 C17.5 -53.8 24.5 -47 27.5 -38.5 C28.6 -34.5 28.8 -30.5 28.5 -27.5 C24.5 -33.5 19.5 -37.2 12.5 -37.5 C6.5 -37.8 2.8 -37.4 0 -37.4 C-2.8 -37.4 -6.5 -37.8 -12.5 -37.5 C-19.5 -37.2 -24.5 -33.5 -28.5 -27.5 Z"
+              fill={`url(#${id('hairCrown')})`}
+              stroke="#3a332d"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+            {/* Textured swept-up-right ash-blonde / silver highlight strands */}
+            <path d="M-20.5 -38 C-14.5 -45 -6 -51.5 2.5 -53.5" fill="none" stroke="#b0a79d" strokeWidth="1.6" strokeLinecap="round" opacity="0.72" />
+            <path d="M-12.5 -41 C-5.5 -49 4 -54.2 13.5 -50.5" fill="none" stroke="#ccc6be" strokeWidth="1.35" strokeLinecap="round" opacity="0.66" />
+            <path d="M-3 -39.8 C4.5 -47.5 14 -51 21 -43.5" fill="none" stroke="#a69d92" strokeWidth="1.5" strokeLinecap="round" opacity="0.68" />
+            <path d="M-16.5 -49.5 C-12 -54 -6 -56.8 -1 -57.2 C4 -58 9 -56 14 -52.5" fill="none" stroke="#857b70" strokeWidth="1.3" strokeLinecap="round" opacity="0.65" />
+            <path d="M-13.5 -54 L-9.5 -57 L-4.5 -55.2 L0.5 -58.2 L5.8 -55.6 L10.8 -56.2 L15 -52.5" fill="none" stroke="#4f463e" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.82" />
+            {/* Short temple silver-gray feather strokes */}
+            <line x1="-28.6" y1="-18.5" x2="-27.2" y2="-27" stroke="#dbd8d3" strokeWidth="1.5" strokeLinecap="round" opacity="0.82" />
+            <line x1="28.6" y1="-18.5" x2="27.2" y2="-27" stroke="#dbd8d3" strokeWidth="1.5" strokeLinecap="round" opacity="0.82" />
+            <line x1="-26.2" y1="-24.5" x2="-25.2" y2="-32.5" stroke="#9e9a94" strokeWidth="1.2" strokeLinecap="round" opacity="0.58" />
+            <line x1="26.2" y1="-24.5" x2="25.2" y2="-32.5" stroke="#9e9a94" strokeWidth="1.2" strokeLinecap="round" opacity="0.58" />
+
+            {/* Subtle vertical glabella furrow lines between brows */}
+            <path d="M-2.6 -14.2 L-2.3 -9.4" fill="none" stroke="#b68061" strokeWidth="0.9" strokeLinecap="round" opacity={mood === 'intense' || isGameOver ? 0.62 : 0.3} />
+            <path d="M2.6 -14.2 L2.3 -9.4" fill="none" stroke="#b68061" strokeWidth="0.9" strokeLinecap="round" opacity={mood === 'intense' || isGameOver ? 0.62 : 0.3} />
+
+            {/* Low-set, straight, medium ash-brown eyebrows (thicker inner brow) */}
             <path
               d={brows.lPath}
               fill="none"
-              stroke="#5b4634"
-              strokeWidth="3.2"
+              stroke="#675648"
+              strokeWidth="2.6"
               strokeLinecap="round"
-              transform={`rotate(${brows.lRot} -12.5 -16.5)`}
+              transform={`rotate(${brows.lRot} -12.8 -13.4)`}
             />
             <path
               d={brows.rPath}
               fill="none"
-              stroke="#5b4634"
-              strokeWidth="3.2"
+              stroke="#675648"
+              strokeWidth="2.6"
               strokeLinecap="round"
-              transform={`rotate(${brows.rRot} 12.5 -16.5)`}
+              transform={`rotate(${brows.rRot} 12.8 -13.4)`}
             />
 
-            {/* Sharp blue-gray eyes with blink animation */}
-            <g className="pm-blink" style={{ transformOrigin: '0px -8px' }}>
-              <ellipse cx="-12.5" cy="-8" rx="6.2" ry={mood === 'intense' ? 3.1 : 3.6} fill="#f8fafc" stroke="#5b3b29" strokeWidth="1.2" />
-              <ellipse cx="12.5" cy="-8" rx="6.2" ry={mood === 'intense' ? 3.1 : 3.6} fill="#f8fafc" stroke="#5b3b29" strokeWidth="1.2" />
-              {/* Blue-gray irises */}
-              <circle cx="-11.6" cy="-7.8" r="2.75" fill="#52768f" />
-              <circle cx="13.4" cy="-7.8" r="2.75" fill="#52768f" />
-              <circle cx="-11.6" cy="-7.8" r="1.35" fill="#18232e" />
-              <circle cx="13.4" cy="-7.8" r="1.35" fill="#18232e" />
-              {/* Specular highlights */}
-              <circle cx="-10.6" cy="-8.8" r="0.9" fill="#ffffff" />
-              <circle cx="14.4" cy="-8.8" r="0.9" fill="#ffffff" />
-              {/* Upper eyelid crease */}
-              <path d="M-18.8 -9.5 Q-12.5 -13.1 -6.2 -9.5" fill="none" stroke="#6f4730" strokeWidth="1.4" strokeLinecap="round" />
-              <path d="M6.2 -9.5 Q12.5 -13.1 18.8 -9.5" fill="none" stroke="#6f4730" strokeWidth="1.4" strokeLinecap="round" />
+            {/* Narrow, deep-set, hooded horizontal eyes with cool slate-gray-blue irises */}
+            <g className="pm-blink" style={{ transformOrigin: '0px -7.2px' }}>
+              <ellipse cx="-12.5" cy="-7.2" rx="5.8" ry={mood === 'intense' ? 2.0 : 2.3} fill="#f4f6f8" stroke="#5b3d2c" strokeWidth="0.95" />
+              <ellipse cx="12.5" cy="-7.2" rx="5.8" ry={mood === 'intense' ? 2.0 : 2.3} fill="#f4f6f8" stroke="#5b3d2c" strokeWidth="0.95" />
+              {/* Slate-gray-blue irises */}
+              <circle cx="-11.7" cy="-7.2" r="2.2" fill="#5a727c" />
+              <circle cx="13.3" cy="-7.2" r="2.2" fill="#5a727c" />
+              <circle cx="-11.7" cy="-7.2" r="1.05" fill="#18222a" />
+              <circle cx="13.3" cy="-7.2" r="1.05" fill="#18222a" />
+              {/* Subtle specular highlights */}
+              <circle cx="-10.9" cy="-8" r="0.65" fill="#ffffff" />
+              <circle cx="14.1" cy="-8" r="0.65" fill="#ffffff" />
+              {/* Pronounced hooded upper eyelid fold */}
+              <path d="M-18.8 -9 Q-12.5 -11.6 -6.2 -8.8" fill="none" stroke="#6f4833" strokeWidth="1.4" strokeLinecap="round" />
+              <path d="M6.2 -8.8 Q12.5 -11.6 18.8 -9" fill="none" stroke="#6f4833" strokeWidth="1.4" strokeLinecap="round" />
+              {/* Subtle overhanging lid shading */}
+              <path d="M-18 -10.2 Q-12.5 -12.2 -7 -10" fill="none" stroke="#ba8768" strokeWidth="1.25" strokeLinecap="round" opacity="0.4" />
+              <path d="M7 -10 Q12.5 -12.2 18 -10.2" fill="none" stroke="#ba8768" strokeWidth="1.25" strokeLinecap="round" opacity="0.4" />
+              {/* Light under-eye crease lines */}
+              <path d="M-17 -3.8 Q-12.5 -2.6 -8.2 -4" fill="none" stroke="#bd896b" strokeWidth="0.85" strokeLinecap="round" opacity="0.45" />
+              <path d="M8.2 -4 Q12.5 -2.6 17 -3.8" fill="none" stroke="#bd896b" strokeWidth="0.85" strokeLinecap="round" opacity="0.45" />
             </g>
 
-            {/* Straight sculpted nose */}
-            <path d="M-1 -7 L-3.6 7.5 Q0 11 5 7.6" fill="#e1b18f" stroke="#8d5c3f" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M0.8 -5 L2.4 5" fill="none" stroke="#f7dcc5" strokeWidth="1.4" strokeLinecap="round" opacity="0.65" />
-            <circle cx="-2.3" cy="8.6" r="0.95" fill="#8b5b40" opacity="0.6" />
-            <circle cx="3.1" cy="8.6" r="0.95" fill="#8b5b40" opacity="0.6" />
+            {/* Straight sculpted nose with soft bridge shading & clear subtle nostrils */}
+            <path d="M-2.8 -6 L-3.6 4.8" fill="none" stroke="#c59272" strokeWidth="1.3" strokeLinecap="round" opacity="0.42" />
+            <path d="M2.8 -6 L3.6 4.8" fill="none" stroke="#c59272" strokeWidth="1.3" strokeLinecap="round" opacity="0.42" />
+            {/* Soft nasal wing contour & tip shadow (no boxy side borders) */}
+            <path
+              d="M-5.2 6.8 C-5.8 8.8 -4.2 10.6 -1.8 10.8 Q0 11.4 1.8 10.8 C4.2 10.6 5.8 8.8 5.2 6.8"
+              fill="#e4b392"
+              stroke="#9b6a4d"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+            />
+            <path d="M0.3 -5.2 L0.6 6.2" fill="none" stroke="#f7e0cb" strokeWidth="1.7" strokeLinecap="round" opacity="0.72" />
+            {/* Clearly visible soft dark oval nostrils */}
+            <ellipse cx="-2.6" cy="8.7" rx="1.55" ry="0.9" transform="rotate(-14 -2.6 8.7)" fill="#4d2b1f" opacity="0.72" />
+            <ellipse cx="2.7" cy="8.7" rx="1.55" ry="0.9" transform="rotate(14 2.7 8.7)" fill="#4d2b1f" opacity="0.72" />
 
             {/* Subtle nasolabial folds */}
-            <path d="M-10 11.5 Q-14 18 -13 23" fill="none" stroke="#ba8463" strokeWidth="1.1" strokeLinecap="round" opacity="0.45" />
-            <path d="M11 11.5 Q15 18 14 23" fill="none" stroke="#ba8463" strokeWidth="1.1" strokeLinecap="round" opacity="0.45" />
+            <path d="M-9.6 10.4 Q-13.8 17 -13.2 23.8" fill="none" stroke="#b98364" strokeWidth="1.05" strokeLinecap="round" opacity="0.42" />
+            <path d="M9.6 10.4 Q13.8 17 13.2 23.8" fill="none" stroke="#b98364" strokeWidth="1.05" strokeLinecap="round" opacity="0.42" />
 
             {/* Mood- & speaking-reactive mouth */}
             {renderMouth()}

@@ -39,11 +39,11 @@ export const PmLiveInterruptionModal = memo(({
                 isSpeaking={false}
                 className="w-full h-36 sm:h-44"
               />
-              <div className="p-3 bg-rose-50 border-t border-rose-200 flex items-center gap-3">
+              <div className="relative z-10 p-3 bg-rose-50 border-t border-rose-200 flex items-center gap-3">
                 <img
                   src={PM_LIVE_PORTRAIT_URL}
                   alt="Miniszterelnök úr"
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover ring-2 ring-rose-600 shrink-0 bg-slate-800"
+                  className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover object-top ring-2 ring-rose-600 shrink-0 bg-slate-800"
                 />
                 <div className="min-w-0">
                   <div className="text-[11px] font-extrabold uppercase text-rose-900 tracking-wide">
@@ -149,11 +149,11 @@ export const PmLiveInterruptionModal = memo(({
         <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 space-y-2.5 sm:space-y-3">
           <div className="relative rounded-lg overflow-hidden border border-slate-300 bg-slate-900">
             <PmLiveAnimatedScene mood={modalMood} isSpeaking={true} className="w-full h-32 sm:h-44" />
-            <div className="bg-slate-900 px-3 py-2 flex items-center gap-2.5 border-t border-slate-700">
+            <div className="relative z-10 bg-slate-900 px-3 py-2 flex items-center gap-2.5 border-t border-slate-700">
               <img
                 src={PM_LIVE_PORTRAIT_URL}
                 alt="Miniszterelnök úr"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-rose-500 shrink-0 bg-slate-800 -mt-5 shadow-md"
+                className="relative z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover object-top ring-2 ring-rose-500 shrink-0 bg-slate-800 -mt-5 shadow-md"
               />
               <div className="min-w-0 flex-1 flex flex-wrap items-center justify-between gap-1.5">
                 <span className="text-xs font-extrabold text-white">Miniszterelnök úr</span>
