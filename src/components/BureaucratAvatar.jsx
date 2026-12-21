@@ -11,6 +11,8 @@ export const BureaucratAvatar = memo(({
   className = '',
 }) => {
   const isLg = size === 'lg';
+  const isMobileStage = size === 'mobileStage';
+  const isFullStage = isLg || isMobileStage;
   const isMd = size === 'md';
   const isSm = size === 'sm';
 
@@ -18,9 +20,11 @@ export const BureaucratAvatar = memo(({
     ? 'w-10 h-10 sm:w-11 sm:h-11 rounded-[2px] border border-[#00995d]'
     : isMd
     ? 'w-16 h-16 rounded-[2px] border-2 border-[#00995d]'
+    : isMobileStage
+    ? 'w-36 h-44 rounded-[2px] border border-[#006d42]'
     : 'w-40 h-52 sm:w-44 sm:h-60 rounded-[2px] border border-[#006d42]';
 
-  const viewBox = isSm || isMd ? '40 16 120 120' : '0 0 200 245';
+  const viewBox = isFullStage ? '0 0 200 245' : '40 16 120 120';
 
   // Mood-driven brow offsets & rotations
   const browConfig = {
@@ -67,7 +71,7 @@ export const BureaucratAvatar = memo(({
     >
       <svg
         viewBox={viewBox}
-        className={`w-full h-full block ${isLg ? 'vn-char-enter' : ''}`}
+        className={`w-full h-full block ${isFullStage ? 'vn-char-enter' : ''}`}
         role="presentation"
       >
         <defs>
@@ -84,7 +88,7 @@ export const BureaucratAvatar = memo(({
 
         {/* Office background for full portrait stage */}
         <rect x="0" y="0" width="200" height="245" fill="url(#vn-bg-grad)" />
-        {isLg && (
+        {isFullStage && (
           <g className="vn-office-bg">
             {/* Filing cabinet silhouettes */}
             <rect x="8" y="28" width="44" height="190" fill="#b7ccbf" stroke="#93b09f" strokeWidth="1.5" />
@@ -267,7 +271,7 @@ export const BureaucratAvatar = memo(({
           )}
 
           {/* Props for full-stage portrait */}
-          {isLg && mood === 'coffee' && (
+          {isFullStage && mood === 'coffee' && (
             <g transform="translate(118, 174)">
               {/* Steam wisps */}
               <path className="vn-steam" d="M14 -4 Q10 -14 16 -22" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" />
@@ -282,7 +286,7 @@ export const BureaucratAvatar = memo(({
             </g>
           )}
 
-          {isLg && mood === 'celebrate' && (
+          {isFullStage && mood === 'celebrate' && (
             <g transform="translate(114, 172) rotate(-14)">
               <rect x="0" y="0" width="54" height="36" rx="2" fill="#fef9c3" stroke="#92400e" strokeWidth="2.2" />
               <line x1="8" y1="9" x2="46" y2="9" stroke="#00995d" strokeWidth="3" />
@@ -292,7 +296,7 @@ export const BureaucratAvatar = memo(({
             </g>
           )}
 
-          {isLg && mood !== 'coffee' && mood !== 'celebrate' && (
+          {isFullStage && mood !== 'coffee' && mood !== 'celebrate' && (
             <g transform="translate(122, 180) rotate(-6)">
               {/* Official clipboard */}
               <rect x="0" y="0" width="46" height="58" rx="2" fill="#7c4a21" stroke="#3b1f09" strokeWidth="2" />

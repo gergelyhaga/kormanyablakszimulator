@@ -57,8 +57,8 @@ export const TUTORIAL_STEPS = [
     target: 'menu',
     mood: 'explaining',
     title: '2. LECKE — A KÉPERNYŐ ÉS A HIVATALI MENÜ',
-    shortTask: 'Nyissa meg a jobb felső sarokban a kék „Menü” (☰) gombot!',
-    task: 'Nyissa meg a Hivatali Menüt (☰) a jobb felső sarokban (PC-n az „Esc” billentyűvel is nyitható)!',
+    shortTask: 'Nyissa meg a jobb felső „Menü” (☰) gombot, nézzen körül, majd zárja be a folytatáshoz!',
+    task: 'Nyissa meg a Hivatali Menüt (☰) a jobb felső sarokban (PC-n „Esc”), nézzen körül, majd zárja be a „✕” gombbal vagy „Esc”-cel!',
     detail: 'A Menüben mentheti (.json) az állást, külön némíthatja a háttérzenét és a hangeffekteket, nagy kontrasztú nézetre válthat, és itt találja a Kitüntetéseket is.',
     whereMobile: 'A képernyő legfelső sávjának jobb szélén találja a „Menü” (☰) gombot.',
     whereDesktop: 'A jobb felső sarokban, a sebességválasztó mellett találja a „Menü” (☰) gombot (vagy nyomja meg az „Esc” billentyűt).',
@@ -81,7 +81,7 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'smug',
         speakerTag: 'Vezérlőközpont',
-        text: 'Első gyakorlatként nyissa meg a <strong>Hivatali Menüt (☰)</strong> — ott lakik a .json mentés, a külön zene/SFX kapcsoló (ding-dong, pecsétcsattanás!), az akadálymentes nézet és a Kitüntetések. PC-n az <strong>Esc</strong> billentyű is azonnal nyitja!'
+        text: 'Első gyakorlatként nyissa meg a <strong>Hivatali Menüt (☰)</strong> — ott lakik a .json mentés, a külön zene/SFX kapcsoló (ding-dong, pecsétcsattanás!), az akadálymentes nézet és a Kitüntetések. PC-n az <strong>Esc</strong> billentyű is azonnal nyitja! Ha körülnézett, <strong>zárja is be a „✕” gombbal (vagy Esc-cel)</strong>, és már ugrunk is a következő leckére!'
       }
     ]
   },

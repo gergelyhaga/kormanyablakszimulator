@@ -426,9 +426,9 @@ export const PmLiveAnimatedScene = memo(({
         {/* ==================== 3. MAIN CHARACTER: MINISZTERELNÖK ÚR ==================== */}
         <g transform="translate(226, 200)">
           <g className="pm-breathe">
-          {/* Torso & tailored dark navy suit jacket (3/4 turn slightly right) */}
+          {/* Torso & tailored athletic dark navy suit jacket (3/4 turn slightly right) */}
           <path
-            d="M-68 162 L-72 56 Q-74 -2 -44 -20 L-18 -30 L18 -30 L50 -16 Q72 2 76 58 L78 162 Z"
+            d="M-50 162 L-47 104 L-55 42 Q-56 -2 -36 -18 L-16 -28 L16 -28 L38 -16 Q56 0 55 44 L48 104 L51 162 Z"
             fill={`url(#${id('suitMain')})`}
             stroke="#0f172a"
             strokeWidth="2.4"
@@ -436,45 +436,45 @@ export const PmLiveAnimatedScene = memo(({
           />
 
           {/* White spread-collar shirt V-front */}
-          <polygon points="-26,-32 28,-32 4,84 -10,84" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
-          <polygon points="-26,-36 -2,-10 -20,4" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
-          <polygon points="28,-36 4,-10 22,4" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
+          <polygon points="-20,-29 22,-29 3,76 -7,76" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
+          <polygon points="-20,-33 -1,-9 -16,3" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
+          <polygon points="22,-33 3,-9 18,3" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
 
           {/* Dark navy textured tie */}
-          <polygon points="-6,-18 8,-18 11,-8 1,0 -9,-8" fill={`url(#${id('tie')})`} stroke="#0f172a" strokeWidth="1.2" />
-          <polygon points="-7,-6 9,-6 14,92 1,108 -12,92" fill={`url(#${id('tie')})`} stroke="#0f172a" strokeWidth="1.3" />
-          <line x1="-2" y1="-2" x2="-4" y2="88" stroke="#476c98" strokeWidth="1.4" opacity="0.35" />
+          <polygon points="-5,-16 7,-16 9,-7 1,0 -7,-7" fill={`url(#${id('tie')})`} stroke="#0f172a" strokeWidth="1.2" />
+          <polygon points="-6,-6 8,-6 11,82 1,96 -9,82" fill={`url(#${id('tie')})`} stroke="#0f172a" strokeWidth="1.3" />
+          <line x1="-1" y1="-2" x2="-3" y2="80" stroke="#476c98" strokeWidth="1.4" opacity="0.35" />
 
-          {/* Structured suit lapels */}
-          <path d="M-28 -32 L-8 84 L-40 42 L-28 24 L-48 8 L-34 -22 Z" fill={`url(#${id('suitLapel')})`} stroke="#0f172a" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M30 -32 L10 84 L44 40 L32 22 L52 6 L36 -22 Z" fill={`url(#${id('suitLapel')})`} stroke="#0f172a" strokeWidth="2" strokeLinejoin="round" />
-          {/* Subtle button & jacket crease */}
-          <line x1="2" y1="88" x2="2" y2="162" stroke="#0f172a" strokeWidth="1.8" />
-          <circle cx="-6" cy="116" r="4" fill="#1e293b" stroke="#0f172a" strokeWidth="1" />
-          <rect x="30" y="66" width="28" height="4" rx="1" fill="#111827" />
+          {/* Structured slim suit lapels */}
+          <path d="M-22 -29 L-6 76 L-30 38 L-21 22 L-36 8 L-26 -18 Z" fill={`url(#${id('suitLapel')})`} stroke="#0f172a" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M24 -29 L8 76 L32 38 L23 22 L38 8 L28 -18 Z" fill={`url(#${id('suitLapel')})`} stroke="#0f172a" strokeWidth="2" strokeLinejoin="round" />
+          {/* Subtle button, front seam & breast pocket */}
+          <line x1="1" y1="80" x2="1" y2="162" stroke="#0f172a" strokeWidth="1.8" />
+          <circle cx="-5" cy="108" r="3.5" fill="#1e293b" stroke="#0f172a" strokeWidth="1" />
+          <rect x="20" y="60" width="22" height="3.5" rx="1" fill="#111827" />
 
           {/* Signature clip-on black lavalier mic on viewer-right lapel */}
-          <g transform="translate(27, 26)">
-            <path d="M0 0 Q6 14 2 34 Q0 46 6 56" fill="none" stroke="#0f172a" strokeWidth="1.6" />
+          <g transform="translate(21, 24)">
+            <path d="M0 0 Q5 13 2 31 Q0 42 5 52" fill="none" stroke="#0f172a" strokeWidth="1.6" />
             <rect x="-4" y="-8" width="9" height="12" rx="3" fill="#1f2937" stroke="#020617" strokeWidth="1.2" />
             <ellipse cx="0.5" cy="-7" rx="4.5" ry="3" fill="#334155" stroke="#020617" strokeWidth="1" />
             <rect x="-2" y="4" width="5" height="5" fill="#475569" />
           </g>
 
           {/* Viewer-right arm raised in rhetorical open-palm gesture */}
-          <g className={isGameOver ? '' : 'pm-gesture-hand'} style={{ transformOrigin: '60px 6px' }}>
+          <g className={isGameOver ? '' : 'pm-gesture-hand'} style={{ transformOrigin: '45px 6px' }}>
             {/* Upper/forearm navy sleeve */}
             <path
-              d="M52 -12 Q78 14 82 54 Q94 58 118 40 L126 60 Q98 84 68 78 Q54 74 52 50 Z"
+              d="M42 -10 Q64 14 68 50 Q80 54 104 38 L112 55 Q86 76 58 70 Q44 66 42 46 Z"
               fill={`url(#${id('suitMain')})`}
               stroke="#0f172a"
               strokeWidth="2.2"
               strokeLinejoin="round"
             />
             {/* Crisp white shirt cuff */}
-            <polygon points="116,38 128,58 134,54 122,34" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
+            <polygon points="102,36 113,53 119,49 108,33" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
             {/* Open gesturing hand */}
-            <g transform="translate(132, 42) rotate(-22)">
+            <g transform="translate(117, 40) rotate(-20)">
               <path
                 d="M-6 2 Q2 -8 14 -6 L24 -12 Q29 -13 28 -8 L19 0 L31 -3 Q35 -2 33 2 L20 6 L30 7 Q33 9 30 12 L17 11 L24 15 Q26 18 22 19 L10 15 Q0 16 -6 10 Z"
                 fill={`url(#${id('skin')})`}
@@ -490,17 +490,17 @@ export const PmLiveAnimatedScene = memo(({
           {/* Viewer-left arm bent across waist */}
           <g>
             <path
-              d="M-66 -4 Q-92 38 -84 82 Q-78 106 -44 106 L-18 104 L-18 82 L-48 80 Q-58 76 -54 58 L-48 16 Z"
+              d="M-49 -8 Q-70 30 -66 72 Q-62 96 -34 96 L-12 94 L-12 76 L-38 74 Q-46 70 -44 52 L-38 14 Z"
               fill={`url(#${id('suitMain')})`}
               stroke="#0f172a"
               strokeWidth="2.2"
               strokeLinejoin="round"
             />
             {/* White shirt cuff peeking */}
-            <polygon points="-24,81 -15,82 -14,104 -24,104" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
+            <polygon points="-18,76 -10,77 -10,94 -18,94" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
             {/* Resting hand with articulated fingers */}
             <path
-              d="M-16 84 Q2 82 14 88 L22 93 Q23 97 18 97 L6 94 L16 100 Q17 104 12 104 L-4 99 L-16 102 Z"
+              d="M-12 78 Q4 76 14 82 L21 86 Q22 90 17 90 L7 87 L16 93 Q17 97 12 97 L-3 92 L-12 95 Z"
               fill={`url(#${id('skin')})`}
               stroke="#8c5b3e"
               strokeWidth="1.5"

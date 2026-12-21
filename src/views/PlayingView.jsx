@@ -250,7 +250,9 @@ export default function PlayingView({
 
 
       {/* HIVATALI MENÜ MODAL */}
-      {gameMenuOpen && (
+      {gameMenuOpen && (() => {
+        const isTutorialMenuClosePrompt = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.id === 'pause_sim';
+        return (
         <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50">
           <div className="modal-panel bg-white border-2 border-slate-500 border-t-4 border-t-mo-blue rounded-[2px] w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden">
             <div className="px-4 py-3 bg-mo-blue text-white border-b border-mo-blue-dark flex justify-between items-center shrink-0">
@@ -260,10 +262,27 @@ export default function PlayingView({
                   {inGameGuideOpen ? 'Ikon- és Jelmagyarázat' : 'Hivatali Menü és Beállítások'}
                 </h3>
               </div>
-              <button onClick={() => { setGameMenuOpen(false); setInGameGuideOpen(false); }} className="w-7 h-7 rounded-[2px] border border-white/30 hover:bg-mo-blue-dark flex items-center justify-center text-white">
+              <button
+                onClick={() => { setGameMenuOpen(false); setInGameGuideOpen(false); }}
+                aria-label="Hivatali Menü bezárása"
+                className={`w-7 h-7 rounded-[2px] border flex items-center justify-center text-white ${
+                  isTutorialMenuClosePrompt
+                    ? 'bg-emerald-600 border-white tutorial-spotlight'
+                    : 'border-white/30 hover:bg-mo-blue-dark'
+                }`}
+              >
                 <i className="fa-solid fa-xmark"></i>
               </button>
             </div>
+            {isTutorialMenuClosePrompt && (
+              <div
+                data-tutorial-menu-banner="true"
+                className="px-3.5 py-2 bg-[#edf5f0] border-b border-[#00995d] text-[#006d42] text-[11px] font-extrabold flex items-center gap-2 shrink-0 leading-snug"
+              >
+                <i className="fa-solid fa-circle-check text-[#00995d] shrink-0"></i>
+                <span>Kész! Ha körülnézett a menüben, zárja be a fenti „✕” gombbal, az alsó gombbal vagy az Esc billentyűvel a folytatáshoz!</span>
+              </div>
+            )}
 
             {inGameGuideOpen ? (
               <div className="flex-1 overflow-y-auto p-3.5 space-y-2 bg-[#eef1f5] scrollbar-thin">
@@ -453,9 +472,22 @@ export default function PlayingView({
                 </div>
               </div>
             )}
+            {isTutorialMenuClosePrompt && (
+              <div className="px-3.5 py-2.5 bg-white border-t border-slate-300 shrink-0">
+                <button
+                  type="button"
+                  data-tutorial-menu-close="true"
+                  onClick={() => { setGameMenuOpen(false); setInGameGuideOpen(false); }}
+                  className="w-full bg-[#00995d] hover:bg-[#007c4b] text-white border border-[#00643d] font-extrabold text-xs py-2 px-4 rounded-[2px] tutorial-spotlight a11y-invert"
+                >
+                  Menü bezárása és tovább a következő leckére →
+                </button>
+              </div>
+            )}
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* FŐ OLDALI TARTALOM KERET */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">

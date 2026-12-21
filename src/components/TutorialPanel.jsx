@@ -442,7 +442,6 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
   const isLastBeat = beatIndex >= beats.length - 1;
   const totalLessons = step.totalLessons || 13;
   const progressPct = Math.min(100, Math.round(((step.lessonNum || 1) / totalLessons) * 100));
-  const previews = Array.isArray(step.buttonPreviews) ? step.buttonPreviews : [];
   const activeMood = currentBeat.mood || step.mood || 'explaining';
 
   const handleAdvance = () => {
@@ -475,49 +474,15 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
     handleAdvance();
   };
 
-  const getPreviewClass = (variant) => {
-    switch (variant) {
-      case 'blue':
-        return 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert';
-      case 'pause':
-        return 'bg-white text-slate-800 border-2 border-slate-400';
-      case 'cyan':
-        return 'bg-mo-cyan text-white border border-sky-700 a11y-invert';
-      case 'coffee':
-        return 'bg-amber-600 text-white border border-amber-800 a11y-invert';
-      case 'orange':
-        return 'bg-orange-600 text-white border border-orange-800 a11y-invert';
-      case 'sky':
-        return 'bg-sky-600 text-white border border-sky-800 a11y-invert';
-      case 'emerald':
-        return 'bg-emerald-700 text-white border border-emerald-900 a11y-invert';
-      case 'redPulse':
-        return 'bg-red-700 text-white border-2 border-red-900 animate-pulse a11y-invert';
-      case 'redOutline':
-        return 'bg-white text-red-700 border-2 border-red-400';
-      default:
-        return 'bg-mo-blue text-white border border-mo-blue-dark a11y-invert';
-    }
-  };
-
-  const renderBtnPreview = (btn, idx) => (
-    <React.Fragment key={idx}>
-      {idx > 0 && (
-        <span className="text-[10px] font-black uppercase text-amber-900 px-1">vagy</span>
-      )}
-      <span
-        aria-hidden="true"
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] text-[11px] font-extrabold tutorial-spotlight pointer-events-none select-none ${getPreviewClass(btn.variant)}`}
-      >
-        {btn.icon && <i className={`fa-solid ${btn.icon}`}></i>}
-        <span>{btn.label}</span>
-      </span>
-    </React.Fragment>
-  );
-
   const shiftBadge = step.phase === 'setup'
     ? 'Hivatalválasztás'
     : `${day}/2. műszak`;
+
+  const footerNote = step.phase === 'playing'
+    ? 'Az idő áll, amíg Dr. Pecséthy beszél.'
+    : (step.phase === 'endOfDay' && step.scrollTarget)
+    ? 'Bezáráskor a megfelelő feladathoz görgetünk.'
+    : null;
 
   return (
     <div
@@ -530,7 +495,7 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
       onKeyDown={handleKeyDown}
       className="fixed inset-0 bg-slate-900/75 z-[72] flex items-center justify-center p-2 sm:p-4 focus:outline-none"
     >
-      <div className="modal-panel bg-white rounded-[2px] border-2 border-[#00995d] w-full max-w-2xl max-h-[94dvh] flex flex-col overflow-hidden text-slate-800 shadow-2xl">
+      <div className="modal-panel bg-white rounded-[2px] border-2 border-[#00995d] w-full max-w-2xl max-h-[96dvh] flex flex-col overflow-hidden text-slate-800 shadow-2xl">
         {/* TOP HEADER */}
         <div className="bg-[#00995d] text-white px-3 sm:px-4 py-2.5 border-b border-[#006d42] flex items-center justify-between gap-2.5 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
@@ -563,17 +528,12 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
         {/* VISUAL NOVEL STAGE */}
         <div className="flex-1 overflow-y-auto bg-[#e8f0eb] p-2.5 sm:p-4 scrollbar-thin">
           <div className="flex flex-col sm:flex-row gap-3 items-stretch">
-            {/* MOBILE COMPACT PORTRAIT HEADER */}
-            <div className="flex sm:hidden items-center gap-2.5 bg-white border border-[#b5cbbd] rounded-[2px] p-2">
-              <BureaucratAvatar mood={activeMood} isSpeaking={isTyping} size="md" />
-              <div className="min-w-0 flex-1">
-                <div className="text-xs font-black text-slate-900 truncate">{TUTORIAL_CHARACTER.name}</div>
-                <div className="text-[10px] font-bold text-[#007c4b] uppercase tracking-wide truncate">{TUTORIAL_CHARACTER.role}</div>
-                {currentBeat.speakerTag && (
-                  <span className="inline-block mt-1 text-[9.5px] font-mono font-bold bg-[#edf5f0] border border-[#00995d]/40 text-[#006d42] px-1.5 py-0.5 rounded-[2px]">
-                    {currentBeat.speakerTag}
-                  </span>
-                )}
+            {/* MOBILE FULL ANIMATED PORTRAIT STAGE */}
+            <div className="flex sm:hidden flex-col items-center">
+              <BureaucratAvatar mood={activeMood} isSpeaking={isTyping} size="mobileStage" />
+              <div className="w-full max-w-[220px] mt-1.5 bg-[#1e2926] text-white border border-[#006d42] rounded-[2px] px-2.5 py-1 text-center">
+                <div className="text-[11px] font-black tracking-wide leading-tight">{TUTORIAL_CHARACTER.name}</div>
+                <div className="text-[8.5px] font-mono uppercase text-emerald-300 mt-0.5">{TUTORIAL_CHARACTER.role}</div>
               </div>
             </div>
 
@@ -595,10 +555,10 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
                 tabIndex={0}
                 onKeyDown={handleKeyDown}
                 title={isTyping ? 'Kattintson a teljes szöveghez' : (isLastBeat ? 'Kattintson a folytatáshoz' : 'Kattintson a következő mondathoz')}
-                className="flex-1 bg-white border-2 border-[#00995d] rounded-[2px] p-3 sm:p-4 cursor-pointer flex flex-col justify-between min-h-[128px] sm:min-h-[146px] hover:border-[#006d42]"
+                className="flex-1 bg-white border-2 border-[#00995d] rounded-[2px] p-3 sm:p-4 cursor-pointer flex flex-col justify-between min-h-[124px] sm:min-h-[168px] hover:border-[#006d42]"
               >
                 <div>
-                  <div className="hidden sm:flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-slate-200">
+                  <div className="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-slate-200">
                     <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#007c4b]">
                       {currentBeat.speakerTag || TUTORIAL_CHARACTER.name}
                     </span>
@@ -635,29 +595,6 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
                   </span>
                 </div>
               </div>
-
-              {/* Action Box on final beat */}
-              {isLastBeat && (
-                <div className="bg-amber-50 border-2 border-amber-400 rounded-[2px] p-2.5 sm:p-3 space-y-2">
-                  <div className="text-[10px] font-black uppercase tracking-wide text-amber-950 flex items-center justify-between gap-2">
-                    <span><i className="fa-solid fa-hand-pointer mr-1"></i>Ezt a gombot keresse most:</span>
-                    <span className="text-[9.5px] font-mono text-amber-800 font-bold">Lépés célja</span>
-                  </div>
-                  {previews.length > 0 && (
-                    <div className="bg-white border border-amber-200 rounded-[2px] py-2 px-2 flex flex-wrap items-center justify-center gap-2">
-                      {previews.map((btn, idx) => renderBtnPreview(btn, idx))}
-                    </div>
-                  )}
-                  <div className="md:hidden text-[11px] text-slate-800 leading-snug bg-white/80 border border-amber-200 rounded-[2px] px-2 py-1.5">
-                    <strong className="text-amber-900 mr-1"><i className="fa-solid fa-mobile-screen-button mr-1"></i>Mobilon:</strong>
-                    {step.whereMobile}
-                  </div>
-                  <div className="hidden md:block text-[11px] text-slate-800 leading-snug bg-white/80 border border-amber-200 rounded-[2px] px-2 py-1.5">
-                    <strong className="text-amber-900 mr-1"><i className="fa-solid fa-desktop mr-1"></i>Gépen:</strong>
-                    {step.whereDesktop}
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>
@@ -673,13 +610,11 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
             ← Előző
           </button>
 
-          <span className="hidden sm:inline text-[10.5px] font-semibold text-slate-500 text-center truncate">
-            {step.phase === 'playing'
-              ? 'Az idő áll, amíg Dr. Pecséthy beszél.'
-              : step.phase === 'setup'
-              ? 'Még a hivatalválasztás előtt is fogjuk a kezét!'
-              : 'A végén automatikusan a megfelelő feladathoz görgetünk.'}
-          </span>
+          {footerNote && (
+            <span className="hidden sm:inline text-[10.5px] font-semibold text-slate-500 text-center truncate">
+              {footerNote}
+            </span>
+          )}
 
           <button
             type="button"
