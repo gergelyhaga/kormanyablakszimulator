@@ -59,7 +59,7 @@ export const TUTORIAL_STEPS = [
     title: '2. LECKE — A KÉPERNYŐ ÉS A HIVATALI MENÜ',
     shortTask: 'Nyissa meg a jobb felső „Menü” (☰) gombot, nézzen körül, majd zárja be a folytatáshoz!',
     task: 'Nyissa meg a Hivatali Menüt (☰) a jobb felső sarokban (PC-n „Esc”), nézzen körül, majd zárja be a „✕” gombbal vagy „Esc”-cel!',
-    detail: 'A Menüben mentheti (.json) az állást, külön némíthatja a háttérzenét és a hangeffekteket, nagy kontrasztú nézetre válthat, és itt találja a Kitüntetéseket is.',
+    detail: 'Tipp: PC-n vigye az egeret bármelyik ikonra vagy gombra (telefonon nyomjon rá hosszan), és megjelenik a részletes magyarázat! A Menüben mentheti (.json) az állást, külön némíthatja a zenét/hangeffekteket, és itt találja a Dísztermet is.',
     whereMobile: 'A képernyő legfelső sávjának jobb szélén találja a „Menü” (☰) gombot.',
     whereDesktop: 'A jobb felső sarokban, a sebességválasztó mellett találja a „Menü” (☰) gombot (vagy nyomja meg az „Esc” billentyűt).',
     ctaLabel: 'Értem, megnyitom a menüt! →',
@@ -76,12 +76,17 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'explaining',
         speakerTag: 'Felső műszerfal',
-        text: 'Felül figyelje a költségvetést, a forgalmi hullámot és az elégedettséget: ha <strong>85% felett</strong> tartja, minden lezárt ügy után <strong>+15% állami jutalék</strong> üti a markát! Mobilon hosszú nyomással bármelyik ikon magyarázatát megnézheti.'
+        text: 'Felül figyelje a költségvetést, a forgalmi hullámot és az elégedettséget: ha <strong>85% felett</strong> tartja, minden lezárt ügy után <strong>+15% állami jutalék</strong> üti a markát!'
+      },
+      {
+        mood: 'explaining',
+        speakerTag: 'Extra infók (Egér / Hosszú nyomás)',
+        text: 'Hasznos hivatali trükk: ha bármelyik ikonra, gombra vagy jelvényre <strong>ráviszi az egeret PC-n</strong> — vagy <strong>telefonon hosszan rajta tartja az ujját</strong> —, rögtön felugrik a részletes magyarázat! Próbálja ki bátran bárhol a játékban.'
       },
       {
         mood: 'smug',
         speakerTag: 'Vezérlőközpont',
-        text: 'Első gyakorlatként nyissa meg a <strong>Hivatali Menüt (☰)</strong> — ott lakik a .json mentés, a külön zene/SFX kapcsoló (ding-dong, pecsétcsattanás!), az akadálymentes nézet és a Kitüntetések. PC-n az <strong>Esc</strong> billentyű is azonnal nyitja! Ha körülnézett, <strong>zárja is be a „✕” gombbal (vagy Esc-cel)</strong>, és már ugrunk is a következő leckére!'
+        text: 'Első gyakorlatként nyissa meg a <strong>Hivatali Menüt (☰)</strong> — ott lakik a .json mentés, a külön zene/SFX kapcsoló (ding-dong, pecsétcsattanás!), az akadálymentes nézet és a <strong>Díszterem</strong> (kitüntetések, oklevelek, útlevél). PC-n az <strong>Esc</strong> billentyű is azonnal nyitja! Ha körülnézett, <strong>zárja is be a „✕” gombbal (vagy Esc-cel)</strong>, és már ugrunk is a következő leckére!'
       }
     ]
   },
@@ -160,9 +165,9 @@ export const TUTORIAL_STEPS = [
     showBriefing: true,
     target: 'coffee',
     mood: 'coffee',
-    title: '5. LECKE — HIVATALI KÁVÉSZÜNET (+40%)',
+    title: '5. LECKE — FRISS KÁVÉ AZ ASZTALOKHOZ (+40%)',
     shortTask: 'Főzzön presszókávét a barna „☕ Kávé (12e Ft)” gombbal!',
-    task: 'Rendeljen kávészünetet az ügyintézőknek a „☕ Kávé (12e Ft)” gombra kattintva!',
+    task: 'Vigyen friss presszókávét az ügyintézők asztalához a „☕ Kávé (12e Ft)” gombra kattintva!',
     detail: 'A 4. naptól a nap végén Hivatali Gyakornokot is felvehet, aki roham esetén magától, mindössze 4 500 Ft-ért főzi le ugyanezt a csodaitalt.',
     whereMobile: 'A felső fejléc 2. sorának jobb oldalán találja a barna „☕ Kávé” gombot.',
     whereDesktop: 'A felső fejlécben az óra bal oldalán találja a bögrés „☕ Kávé (12e Ft)” gombot.',

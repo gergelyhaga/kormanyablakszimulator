@@ -77,7 +77,7 @@ export const ICON_GUIDE_ITEMS = [
   { icon: "fa-face-smile", color: "text-emerald-600", title: "Elégedettségi Index (%)", desc: "Az állampolgárok elégedettsége. 85% felett +15% állami jutalék jár minden lezárt ügyirat után!" },
   { icon: "fa-people-group", color: "text-amber-600", title: "Forgalmi Hullám Jelző", desc: "Mutatja a váróterem aktuális terhelését (Csendes, Átlagos, Torlódási hullám, vagy Beérkezett a távolsági busz)." },
   { icon: "fa-server", color: "text-mo-blue", title: "KEK KH Központi Szerver", desc: "Zölden online. Ha pirosan villog (HIBA!), kattintson rá a szerver azonnali újraindításához!" },
-  { icon: "fa-mug-hot", color: "text-amber-700", title: "Hivatali Kávészünet és Gyakornok", desc: "12 000 Ft-ért 30 játékpercre +40%-kal gyorsítja minden ablak munkáját. A 4. naptól a munkanap végén feloldható Hivatali Gyakornok roham esetén magától, mindössze 4 500 Ft-ért főzi le." },
+  { icon: "fa-mug-hot", color: "text-amber-700", title: "Kávészerviz az asztalokhoz és Gyakornok", desc: "12 000 Ft-ért friss presszókávét viszünk minden ablakhoz, ami 30 játékpercre +40%-kal gyorsítja a munkát. A 4. naptól feloldható Hivatali Gyakornok roham esetén magától, mindössze 4 500 Ft-ért viszi ki." },
   { icon: "fa-bars", color: "text-slate-700", title: "Hivatali Menü (Esc)", desc: "Innen érhető el a mentés/betöltés (.json), a hang, az akadálymentesített nézet, a kitüntetések, az ikon-segédlet és a kilépés (PC-n az Esc billentyűvel is nyitható)." },
   { icon: "fa-keyboard", color: "text-slate-800", title: "Billentyűparancsok (PC)", desc: "Játék közben az 1 (Szünet), 2 (Lassított tempó) és 3 (60× fő tempó) billentyűk állítják a sebességet, az Esc pedig a Hivatali Menüt nyitja meg vagy csukja be." },
   { icon: "fa-shield-halved", color: "text-mo-blue", title: "Hivatali Őrszolgálat", desc: "Megvédi a munkaállomásokat a randalírozó, türelmetlen ügyfelek okozta rongálástól." },
@@ -114,7 +114,7 @@ export const PORTAL_NEWS = [
         badge: "Áttekintés",
         text: "A portál mögött egy teljes körű közigazgatási menedzsment- és életkép-szimuláció fut, tele ismerős helyzetekkel és valós rendszerelemekkel:",
         bullets: [
-          { icon: "fa-briefcase", label: "Vezess valódi hivatalt:", detail: "Nyiss meg ablakokat, oszd be a különböző tulajdonságú (pl. Gyorsgépelő, Kávéfüggő) tisztviselők műszakját, bővítsd a várótermet (vízautomata, önkiszolgáló, infópult), indíts kávészünetet, és indítsd újra a túlterhelt KEK KH szervert (PC-n az 1 / 2 / 3 gombokkal a tempót, az Esc-el a Menüt is vezérelheted)." },
+          { icon: "fa-briefcase", label: "Vezess valódi hivatalt:", detail: "Nyiss meg ablakokat, oszd be a különböző tulajdonságú (pl. Gyorsgépelő, Kávéfüggő) tisztviselők műszakját, bővítsd a várótermet (vízautomata, önkiszolgáló, infópult), vigyél friss kávét az ablakokhoz, és indítsd újra a túlterhelt KEK KH szervert (PC-n az 1 / 2 / 3 gombokkal a tempót, az Esc-el a Menüt is vezérelheted)." },
           { icon: "fa-people-group", label: "Kezeld a váratlan rohamokat:", detail: "Élj túl torlódási hullámokat, távolsági buszokat, E-xxx időpontos ügyfeleket, kérdezősködőket, 9 féle váratlan eseményt (köztük Helyi TV-stábot) és 4 kemény küldetést." },
           { icon: "fa-trophy", label: "Gyűjts mérföldköveket:", detail: "Zsebelj be hivatali kitüntetéseket (minden újdonság felugró sávval is megünnepelhető), névre szóló PNG/PDF Oklevelet, valamint Állampolgári Útlevél-pecséteket és trófeákat." }
         ]
@@ -242,8 +242,8 @@ export const PORTAL_NEWS = [
         text: "Karrier módban 78%-ról indul az Elégedettségi Index: minden 2 gyorsan (<75% várakozási idő alatt) kiszolgált ügyfél ad +1%-ot, míg a ≥92%-ig várakoztatottak -1%-ot, a távozók pedig -2%-ot (-4% időpontos) vonnak le. 85% felett komoly állami jutalék jár!",
         bullets: [
           { icon: "fa-face-smile", label: "85% feletti elégedettségi jutalék:", detail: "Ha az Elégedettségi Index eléri vagy meghaladja a 85%-ot, minden lezárt ügyirat után +15% extra állami jutalék jár." },
-          { icon: "fa-mug-saucer", label: "Hivatali Kávészünet (12 000 Ft):", detail: "30 játékpercre +40%-kal felpörgeti valamennyi nyitott munkaállomás sebességét." },
-          { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "Karrier módban a 4. naptól, a munkanap végén váltható ki (napközben nem vehető fel): torlódásnál vagy buszrohamnál magától, kézi indításkor is 62,5% kedvezménnyel, 4 500 Ft-ért főz kávét!" },
+          { icon: "fa-mug-saucer", label: "Kávészerviz az asztalokhoz (12 000 Ft):", detail: "Friss presszókávé minden ablakhoz, ami 30 játékpercre +40%-kal felpörgeti valamennyi nyitott munkaállomás sebességét." },
+          { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "Karrier módban a 4. naptól, a munkanap végén váltható ki (napközben nem vehető fel): torlódásnál vagy buszrohamnál magától, kézi indításkor is 62,5% kedvezménnyel, 4 500 Ft-ért visz kávét az ablakokhoz!" },
           { icon: "fa-server", label: "KEK KH Központi Szerver:", detail: "A 2. naptól váratlanul túlterhelődhet (30%-os sebességre esnek az ablakok). A piros SZERVER HIBA! gombbal kézzel azonnal újraindítható, vagy az IT Rendszergazda (26 000 Ft/nap) magától elhárítja." }
         ],
         tip: "Az első napokban érdemes tartalékolni, majd a 4. munkanap végén felvenni a Hivatali Gyakornokot — onnantól 4 500 Ft-ért olcsón kezeli a csúcsokat."
@@ -261,7 +261,7 @@ export const PORTAL_NEWS = [
           { icon: "fa-bed-pulse", label: "Reggeli betegszabadság és Beugró (36 000 Ft):", detail: "Ritkán előfordulhat, hogy valamelyik ügyintéző reggel lebetegszik — ilyenkor nem kerül bérbe, az ablaka zárva marad, vagy aznapra drágább Beugrót hívhatsz az ablak kártyájáról!" },
           { icon: "fa-screwdriver-wrench", label: "Terminál állapot és Hivatali Őrség:", detail: "A használattól kopó gépek 0%-nál leállnak (javítás 5 000 Ft-tól; 5 ablak felett a munkanap végén – Sandboxban napközben is – elérhető az Összes javítása 15 000 Ft alapdíjjal). A Hivatali Őrség (22 000 Ft/nap) megelőzi a randalírozást és kiszűri a „Csak kérdezni jöttem!” kérdezősködőket." },
           { icon: "fa-keyboard", label: "Gyorsgépelő:", detail: "+10% állandó ügyintézési sebesség minden ügynél." },
-          { icon: "fa-mug-hot", label: "Kávéfüggő:", detail: "Kávészünet alatt +60% extra sebesség, kávé nélkül viszont -5% tempó." },
+          { icon: "fa-mug-hot", label: "Kávéfüggő:", detail: "Friss kávéhatás alatt +60% extra sebesség, kávé nélkül viszont -5% tempó." },
           { icon: "fa-dove", label: "Nyugodt természet:", detail: "Lassítja a várótermi türelemvesztést, 50% eséllyel konfliktus nélkül lecsendesíti a hőbörgőket, kedves idős ügyfelektől pedig +3% extra hírnevet és dicséretet szerez!" },
           { icon: "fa-stamp", label: "Bürokrata:", detail: "+500 Ft extra illeték minden lezárt ügynél, cserébe +10% esély a hiányzó mellékletre." },
           { icon: "fa-medal", label: "A Nap Dolgozója:", detail: "Munkanap zárásakor a legtöbb hibátlan ügyiratot elintéző munkatárs külön hivatali elismerést kap." }
@@ -594,15 +594,15 @@ export const PORTAL_NEWS = [
     color: "from-emerald-700 to-teal-900",
     sections: [
       {
-        heading: "1. Kávészünet vagy Hivatali Gyakornok (4. naptól, nap végén)?",
+        heading: "1. Kávészerviz az asztalokhoz vagy Hivatali Gyakornok (4. naptól, nap végén)?",
         icon: "fa-mug-hot",
         iconColor: "text-amber-700",
         borderClass: "border-l-amber-600",
         badge: "4 500 vs. 12 000 Ft",
-        text: "A Hivatali Kávészünet 30 játékpercre +40% sebességet ad valamennyi ablaknak — de nem mindegy, mennyiért főzöd le:",
+        text: "A friss presszókávé az ablakokhoz 30 játékpercre +40% sebességet ad valamennyi asztalnak — de nem mindegy, mennyiért főzöd le:",
         bullets: [
           { icon: "fa-mug-saucer", label: "Hagyományos kávé (12 000 Ft):", detail: "Az első napokban csak vészhelyzetben érdemes benyomni, különben elviszi a hasznot." },
-          { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "A 4. naptól váltható ki a nap végi záráskor: torlódásnál vagy buszrohamnál magától, és kézi indításkor is 62,5% kedvezménnyel, mindössze 4 500 Ft-ért főzi le a kávét!" }
+          { icon: "fa-user-graduate", label: "Hivatali Gyakornok (85 000 Ft betanítás):", detail: "A 4. naptól váltható ki a nap végi záráskor: torlódásnál vagy buszrohamnál magától, és kézi indításkor is 62,5% kedvezménnyel, mindössze 4 500 Ft-ért visz kávét az ablakokhoz!" }
         ]
       },
       {
@@ -685,7 +685,7 @@ export const PORTAL_NEWS = [
         text: "Nap végén minden ablak nyitási/zárási órája csúszkával finomhangolható, az esti eredmények alapján pedig kiosztásra kerül A Nap Dolgozója cím. A négy tulajdonság pontos hatása:",
         bullets: [
           { icon: "fa-keyboard", label: "Gyorsgépelő:", detail: "+10% állandó sebesség minden ügynél." },
-          { icon: "fa-mug-hot", label: "Kávéfüggő:", detail: "Kávészünet alatt +60% extra turbó, kávé nélkül viszont -5% tempó." },
+          { icon: "fa-mug-hot", label: "Kávéfüggő:", detail: "Friss kávéhatás alatt +60% extra turbó, kávé nélkül viszont -5% tempó." },
           { icon: "fa-dove", label: "Nyugodt természet:", detail: "Lassítja a sorban állók türelemvesztését, és 50% eséllyel konfliktus nélkül csillapítja a morgolódókat." },
           { icon: "fa-stamp", label: "Bürokrata:", detail: "+500 Ft extra díj minden lezárt ügynél, cserébe +10% esély hiányzó mellékletre." }
         ]

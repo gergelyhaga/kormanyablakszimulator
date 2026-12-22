@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AchievementsModal } from './components/AchievementsModal';
 import { AchievementUnlockToast } from './components/AchievementUnlockToast';
 import { AltCoatOfArmsIcon } from './components/BrandIcons';
 import { CareerFinaleModal } from './components/CareerFinaleModal';
@@ -59,8 +58,6 @@ function App() {
   const [tutorialStep, setTutorialStep] = useState(0);
   const [tutorialCollapsed, setTutorialCollapsed] = useState(false);
   const [tutorialBriefingOpen, setTutorialBriefingOpen] = useState(false);
-  const [eodDesksCollapsed, setEodDesksCollapsed] = useState(false);
-  const [eodDesksCollapseTipDismissed, setEodDesksCollapseTipDismissed] = useState(false);
   const [eodNoticesCollapsed, setEodNoticesCollapsed] = useState(false);
   const [szechenyiDismissed, setSzechenyiDismissed] = useState(false);
   const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
@@ -69,14 +66,12 @@ function App() {
   const [inGameGuideOpen, setInGameGuideOpen] = useState(false);
   const [ticketModalOpen, setTicketModalOpen] = useState(false);
   const [exitModalOpen, setExitModalOpen] = useState(false);
-  const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
   const [officeProfileOpen, setOfficeProfileOpen] = useState(false);
   const [officeProfileTab, setOfficeProfileTab] = useState('overview');
   const [diplomaModalOpen, setDiplomaModalOpen] = useState(false);
   const [careerFinaleModalOpen, setCareerFinaleModalOpen] = useState(false);
   const [careerFinaleInitialAct, setCareerFinaleInitialAct] = useState('ceremony');
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
-  const [passportModalOpen, setPassportModalOpen] = useState(false);
   const [careerAutosave, setCareerAutosave] = useState(() => loadCareerAutosave());
   const [clerkRecord, setClerkRecord] = useState(() => loadClerkRecord());
   const [clerkActionLock, setClerkActionLock] = useState(false);
@@ -298,10 +293,8 @@ function App() {
     storyCardModalData,
     tutorialBriefingOpen,
     ratingTerminalData,
-    passportModalOpen,
     careerFinaleModalOpen,
     diplomaModalOpen,
-    achievementsModalOpen,
     officeProfileOpen,
     privacyModalOpen,
     selectedNewsArticle,
@@ -372,13 +365,13 @@ function App() {
     if (!step || !step.showBriefing) return;
     if (step.phase !== gameState) return;
     if (step.phase !== 'setup' && step.day && step.day !== simState.day) return;
-    if (gameMenuOpen || inGameGuideOpen || diplomaModalOpen || achievementsModalOpen || exitModalOpen || privacyModalOpen || systemAlert) return;
+    if (gameMenuOpen || inGameGuideOpen || diplomaModalOpen || officeProfileOpen || exitModalOpen || privacyModalOpen || systemAlert) return;
     const key = `${step.phase}:${step.phase === 'setup' ? 0 : simState.day}:${step.id}`;
     if (tutorialBriefingShownKeyRef.current !== key) {
       tutorialBriefingShownKeyRef.current = key;
       setTutorialBriefingOpen(true);
     }
-  }, [gameMode, gameState, simState.day, tutorialStep, gameMenuOpen, inGameGuideOpen, diplomaModalOpen, achievementsModalOpen, exitModalOpen, privacyModalOpen, systemAlert]);
+  }, [gameMode, gameState, simState.day, tutorialStep, gameMenuOpen, inGameGuideOpen, diplomaModalOpen, officeProfileOpen, exitModalOpen, privacyModalOpen, systemAlert]);
 
   useEffect(() => {
     setTutorialCollapsed(false);
@@ -434,8 +427,8 @@ function App() {
       const isTyping = targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select' || Boolean(e.target?.isContentEditable);
       const hasOpenModal = Boolean(
         st.systemAlert || st.englishModalOpen || st.storyCardModalData || st.tutorialBriefingOpen ||
-        st.ratingTerminalData || st.privacyModalOpen || st.passportModalOpen || st.careerFinaleModalOpen ||
-        st.diplomaModalOpen || st.achievementsModalOpen || st.officeProfileOpen || st.selectedNewsArticle || st.loginModalOpen ||
+        st.ratingTerminalData || st.privacyModalOpen || st.careerFinaleModalOpen ||
+        st.diplomaModalOpen || st.officeProfileOpen || st.selectedNewsArticle || st.loginModalOpen ||
         st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen ||
         st.pmLivePrompt || st.pmLiveGameOver
       );
@@ -469,11 +462,9 @@ function App() {
       if (st.tutorialBriefingOpen) { actionsRef.current.closeTutorialBriefing?.(); return; }
       if (st.ratingTerminalData) { setRatingTerminalData(null); setSpeed(60); return; }
       if (st.privacyModalOpen) { setPrivacyModalOpen(false); return; }
-      if (st.passportModalOpen) { setPassportModalOpen(false); return; }
       if (st.careerFinaleModalOpen) { setCareerFinaleModalOpen(false); return; }
       if (st.diplomaModalOpen) { setDiplomaModalOpen(false); return; }
       if (st.officeProfileOpen) { setOfficeProfileOpen(false); return; }
-      if (st.achievementsModalOpen) { setAchievementsModalOpen(false); return; }
       if (st.selectedNewsArticle) { setSelectedNewsArticle(null); return; }
       if (st.loginModalOpen) { setLoginModalOpen(false); return; }
       if (st.exitModalOpen) { setExitModalOpen(false); return; }
@@ -493,22 +484,13 @@ function App() {
     };
   }, []);
 
-  const closeAchievementsModalCb = useCallback(() => actionsRef.current.setAchievementsModalOpen?.(false), []);
   const closeDiplomaModalCb = useCallback(() => actionsRef.current.setDiplomaModalOpen?.(false), []);
   const changeDiplomaHolderNameCb = useCallback((val) => actionsRef.current.updateDiplomaHolderName?.(val), []);
   const downloadDiplomaPngCb = useCallback(() => actionsRef.current.handleDownloadDiplomaPng?.(), []);
   const downloadDiplomaPdfCb = useCallback(() => actionsRef.current.handleDownloadDiplomaPdf?.(), []);
-  const openDiplomaFromAchievementsCb = useCallback(() => {
-    actionsRef.current.setAchievementsModalOpen?.(false);
-    actionsRef.current.openDiplomaModal?.();
-  }, []);
-  const openCareerDiplomaFromAchievementsCb = useCallback(() => {
-    actionsRef.current.setAchievementsModalOpen?.(false);
-    actionsRef.current.openCareerDiplomaModal?.();
-  }, []);
   const openAchievementsFromDiplomaCb = useCallback(() => {
     actionsRef.current.setDiplomaModalOpen?.(false);
-    actionsRef.current.setAchievementsModalOpen?.(true);
+    actionsRef.current.openOfficeProfile?.('achievements');
   }, []);
   const changeCareerDiplomaHolderNameCb = useCallback((val) => actionsRef.current.updateCareerDiplomaHolderName?.(val), []);
   const downloadCareerDiplomaPngCb = useCallback(() => actionsRef.current.handleDownloadCareerDiplomaPng?.(), []);
@@ -518,7 +500,6 @@ function App() {
   const openPrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(true), []);
   const closePrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(false), []);
   const acknowledgePrivacyCb = useCallback(() => actionsRef.current.acknowledgePrivacyPolicy?.(), []);
-  const closePassportModalCb = useCallback(() => actionsRef.current.setPassportModalOpen?.(false), []);
   const changePassportHolderNameCb = useCallback((val) => actionsRef.current.updatePassportHolderName?.(val), []);
   const handleExportPassportJsonCb = useCallback(() => actionsRef.current.handleExportPassportJson?.(), []);
   const triggerPassportImportCb = useCallback(() => actionsRef.current.triggerPassportImport?.(), []);
@@ -921,9 +902,9 @@ function App() {
     setInGameGuideOpen(false);
     setSelectedNewsArticle(null);
     setDiplomaModalOpen(false);
-    setPassportModalOpen(false);
     setStoryCardModalData(null);
-    setAchievementsModalOpen(true);
+    setOfficeProfileTab('achievements');
+    setOfficeProfileOpen(true);
   }, []);
 
   const grantTutorialDiplomaAndAchievement = (stateSnapshot = simStateRef.current) => {
@@ -1678,8 +1659,6 @@ function App() {
     setPmLiveGameOver(null);
     setTutorialBriefingOpen(false);
     tutorialBriefingShownKeyRef.current = null;
-    setEodDesksCollapsed(false);
-    setEodDesksCollapseTipDismissed(false);
     setEodNoticesCollapsed(false);
     setNotifications([]);
     addNotification(customToast || `Mentés betöltve! (${cfg.selectedOffice?.name || 'Kormányablak'} — ${s.day}. nap)`, "success");
@@ -2317,8 +2296,6 @@ function App() {
     setPmLiveGameOver(null);
     setTutorialBriefingOpen(false);
     tutorialBriefingShownKeyRef.current = null;
-    setEodDesksCollapsed(false);
-    setEodDesksCollapseTipDismissed(false);
     setEodNoticesCollapsed(false);
     setMyActiveTicket(null);
     setNotifications([]);
@@ -2377,10 +2354,8 @@ function App() {
     setPmLiveGameOver(null);
     setTutorialBriefingOpen(false);
     tutorialBriefingShownKeyRef.current = null;
-    setEodDesksCollapsed(false);
-    setEodDesksCollapseTipDismissed(false);
     setEodNoticesCollapsed(false);
-    setPassportModalOpen(false);
+    setOfficeProfileOpen(false);
     citizenVisitCanceledRef.current = false;
     setExitModalOpen(false);
     setGameMenuOpen(false);
@@ -3191,7 +3166,7 @@ function App() {
     if (simState.coffeeBoostLeft > 0) return;
     const brewCost = simState.autoCoffeeUnlocked ? COSTS.INTERN_COFFEE_BREW : COSTS.COFFEE_BREW;
     if (gameMode !== 'sandbox' && simState.money < brewCost) {
-      addNotification(`Nincs elég fedezet a hivatali kávészünethez (${brewCost.toLocaleString()} Ft).`, "error");
+      addNotification(`Nincs elég fedezet a friss presszókávék lefőzéséhez (${brewCost.toLocaleString()} Ft).`, "error");
       return;
     }
     const advanceTutorial = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.id === 'coffee_boost';
@@ -3229,8 +3204,8 @@ function App() {
     }
     addNotification(
       simState.autoCoffeeUnlocked
-        ? `A Hivatali Gyakornok soron kívül lefőzte a kávét! (-${brewCost.toLocaleString()} Ft, +40% sebesség 30 percre)`
-        : "Hivatali kávészünet elrendelve! (+40% ügyintézési sebesség 30 percre)",
+        ? `A Hivatali Gyakornok friss presszót vitt minden ügyintéző asztalához! (-${brewCost.toLocaleString()} Ft, +40% sebesség 30 percre)`
+        : "Friss presszókávét vittünk minden ügyintéző asztalához! (+40% ügyintézési sebesség 30 percre)",
       "success"
     );
     if (advanceTutorial) {
@@ -3838,11 +3813,7 @@ function App() {
         money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.NEW_DESK,
         desks: [...prev.desks, { id: newDeskId, activeCustomer: null, interruption: null, condition: 100, level: 1, specialTrainings: [], clerk: null }]
       }));
-      if (eodDesksCollapsed) setEodDesksCollapsed(false);
       addNotification(`${newDeskId}. sz. új munkaállomás telepítve.`, "success");
-      if (nextDeskCount === 6) {
-        addNotification("Tipp: 5 ablak felett a nap végi „Munkaállomások és Beosztások” listát az „Ablakok becsukása” gombbal bármikor összecsukhatod a könnyebb áttekintéshez (főleg mobilon)!", "info");
-      }
       warnIfOverspendingAfterPurchase(remainingMoney);
     } else {
       addNotification(`Nincs elég tőke! (${COSTS.NEW_DESK.toLocaleString()} Ft szükséges)`, "error");
@@ -5192,7 +5163,7 @@ function App() {
           label: "Saját Hivatali Aktád",
           onClick: () => {
             setGameState('menu');
-            openOfficeProfile('documents');
+            openOfficeProfile('career');
           }
         },
         cancelLabel: "Vissza a főmenübe",
@@ -5696,7 +5667,7 @@ function App() {
   };
 
   actionsRef.current = {
-    setAchievementsModalOpen,
+    openOfficeProfile,
     setDiplomaModalOpen,
     openDiplomaModal,
     updateDiplomaHolderName: handleDiplomaHolderNameChange,
@@ -5704,7 +5675,6 @@ function App() {
     handleDownloadDiplomaPdf,
     setPrivacyModalOpen,
     acknowledgePrivacyPolicy: () => unlockAchievement('privacy_reader'),
-    setPassportModalOpen,
     updatePassportHolderName: handlePassportHolderNameChange,
     handleExportPassportJson,
     triggerPassportImport: () => {
@@ -5715,7 +5685,7 @@ function App() {
     },
     closeRatingTerminal: () => { setRatingTerminalData(null); setSpeed(60); },
     handleSubmitOfficeRating,
-    openPassportFromRating: () => { setRatingTerminalData(null); setPassportModalOpen(true); },
+    openPassportFromRating: () => { setRatingTerminalData(null); openOfficeProfile('passport'); },
     openNextTicketFromRating: () => { setRatingTerminalData(null); setSpeed(60); openKiosk('home'); },
     setStoryCardModalData,
     openCitizenStoryCard,
@@ -5780,7 +5750,7 @@ function App() {
       onOpenProfile={() => {
         stopCeremonyMusic();
         setCareerFinaleModalOpen(false);
-        openOfficeProfile('documents');
+        openOfficeProfile('career');
       }}
       onClose={closeCareerFinaleModalCb}
     />
@@ -5825,47 +5795,11 @@ function App() {
             type="button"
             data-sidebar-profile="true"
             onClick={() => openOfficeProfile('overview')}
-            title="Saját Hivatali Aktád / Díszterem"
-            aria-label="Saját Hivatali Aktád megnyitása"
-            className={`relative w-8 h-8 rounded flex items-center justify-center transition-colors ${
-              officeProfileOpen
-                ? 'bg-mo-cyan text-white shadow-sm a11y-invert'
-                : 'bg-white/15 hover:bg-mo-cyan/40 text-sky-100'
-            }`}
+            title="Díszterem — Saját Hivatali Aktád"
+            aria-label="Díszterem megnyitása"
+            className={greyBtnClass(officeProfileOpen)}
           >
-            <i className="fa-solid fa-id-card-clip text-sm"></i>
-          </button>
-          <button
-            type="button"
-            onClick={() => setAchievementsModalOpen(true)}
-            title={`Kitüntetések (${unlockedAchievements.length}/${ACHIEVEMENTS.length})`}
-            aria-label="Kitüntetések megnyitása"
-            className={`relative w-8 h-8 rounded flex items-center justify-center transition-colors ${
-              achievementsModalOpen
-                ? 'bg-amber-400 text-slate-950 shadow-sm a11y-invert'
-                : 'bg-white/10 hover:bg-amber-400/25 text-amber-300'
-            }`}
-          >
-            <i className="fa-solid fa-trophy text-sm"></i>
-            <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-0.5 rounded-full bg-amber-400 text-slate-950 font-mono text-[9px] font-black flex items-center justify-center border border-mo-gray-bar">
-              {unlockedAchievements.length}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setPassportModalOpen(true)}
-            title={`Állampolgári Útlevél (${Object.keys(citizenPassport.stamps || {}).length}/${TOTAL_CITIZEN_STAMPS} pecsét)`}
-            aria-label="Állampolgári Útlevél megnyitása"
-            className={`relative w-8 h-8 rounded flex items-center justify-center transition-colors ${
-              passportModalOpen
-                ? 'bg-red-600 text-white shadow-sm a11y-invert'
-                : 'bg-white/10 hover:bg-red-500/35 text-red-200'
-            }`}
-          >
-            <i className="fa-solid fa-passport text-sm"></i>
-            <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-0.5 rounded-full bg-red-600 text-white font-mono text-[9px] font-black flex items-center justify-center border border-mo-gray-bar">
-              {Object.keys(citizenPassport.stamps || {}).length}
-            </span>
+            <i className="fa-solid fa-landmark text-sm"></i>
           </button>
 
           <div className="w-5 h-px bg-white/20 my-0.5"></div>
@@ -6057,42 +5991,13 @@ function App() {
               <button
                 type="button"
                 onClick={() => { setMobileGreyMenuOpen(false); openOfficeProfile('overview'); }}
-                className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
-              >
-                <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-id-card-clip w-4 text-center"></i>
-                  <span>Saját Hivatali Aktád / Díszterem</span>
-                </span>
-                <span className="font-mono text-[10px] bg-white/20 text-white border border-white/30 px-1.5 py-0.5 rounded-[2px] font-bold">
-                  Összesítő
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => { setMobileGreyMenuOpen(false); setAchievementsModalOpen(true); }}
                 className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
               >
                 <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-trophy text-amber-600 w-4 text-center"></i>
-                  <span>Hivatali Kitüntetések</span>
+                  <i className="fa-solid fa-landmark text-slate-600 w-4 text-center"></i>
+                  <span>Díszterem</span>
                 </span>
-                <span className="font-mono text-[10.5px] bg-amber-50 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded-[2px] font-bold">
-                  {unlockedAchievements.length}/{ACHIEVEMENTS.length}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => { setMobileGreyMenuOpen(false); setPassportModalOpen(true); }}
-                className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
-              >
-                <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-passport text-red-700 w-4 text-center"></i>
-                  <span>Állampolgári Útlevél</span>
-                </span>
-                <span className="font-mono text-[10.5px] bg-red-50 text-red-900 border border-red-300 px-1.5 py-0.5 rounded-[2px] font-bold">
-                  {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
-                </span>
+                <i className="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
               </button>
 
               <button
@@ -6606,23 +6511,17 @@ function App() {
     if (gameState === 'menu') {
       return (
         <MenuView
-        achievementsModalOpen={achievementsModalOpen}
         acknowledgePrivacyCb={acknowledgePrivacyCb}
         careerAutosave={careerAutosave}
         changeDiplomaHolderNameCb={changeDiplomaHolderNameCb}
-        changePassportHolderNameCb={changePassportHolderNameCb}
-        citizenPassport={citizenPassport}
         completedChallengesCount={completedChallenges.length}
-        closeAchievementsModalCb={closeAchievementsModalCb}
         closeDiplomaModalCb={closeDiplomaModalCb}
-        closePassportModalCb={closePassportModalCb}
         closePrivacyModalCb={closePrivacyModalCb}
         diplomaModalOpen={diplomaModalOpen}
         downloadDiplomaPdfCb={downloadDiplomaPdfCb}
         downloadDiplomaPngCb={downloadDiplomaPngCb}
         filteredNews={filteredNews}
         handleClearCareerAutosave={handleClearCareerAutosave}
-        handleExportPassportJsonCb={handleExportPassportJsonCb}
         handleKauLogout={handleKauLogout}
         handleModeSelect={handleModeSelect}
         handleResumeCareerAutosave={handleResumeCareerAutosave}
@@ -6631,13 +6530,10 @@ function App() {
         loginModalOpen={loginModalOpen}
         managerDiploma={managerDiploma}
         openAchievementsFromDiplomaCb={openAchievementsFromDiplomaCb}
-        openCareerDiplomaFromAchievementsCb={openCareerDiplomaFromAchievementsCb}
-        openDiplomaFromAchievementsCb={openDiplomaFromAchievementsCb}
         openImpresszumModal={openImpresszumModal}
         openKauLogin={openKauLogin}
         openLanguageEasterEgg={openLanguageEasterEgg}
         openOfficeProfile={openOfficeProfile}
-        passportModalOpen={passportModalOpen}
         portalSearch={portalSearch}
         privacyModalOpen={privacyModalOpen}
         renderCareerFinaleModal={renderCareerFinaleModal}
@@ -6647,7 +6543,6 @@ function App() {
         renderMobileMenuButton={renderMobileMenuButton}
         renderMobileMenuModal={renderMobileMenuModal}
         renderNewsArticleModal={renderNewsArticleModal}
-        renderPassportFileInput={renderPassportFileInput}
         renderSystemAlertModal={renderSystemAlertModal}
         renderSzechenyiBadge={renderSzechenyiBadge}
         selectedPortalCat={selectedPortalCat}
@@ -6660,7 +6555,6 @@ function App() {
         setupConfig={setupConfig}
         simState={simState}
         triggerFileLoadDialog={triggerFileLoadDialog}
-        triggerPassportImportCb={triggerPassportImportCb}
         unlockedAchievements={unlockedAchievements}
       />
     );
@@ -6683,13 +6577,6 @@ function App() {
           privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
           onMarkRead={acknowledgePrivacyCb}
         />
-        <AchievementsModal
-          isOpen={achievementsModalOpen}
-          unlockedAchievements={unlockedAchievements}
-          onClose={closeAchievementsModalCb}
-          onOpenDiploma={openDiplomaFromAchievementsCb}
-          onOpenCareerDiploma={openCareerDiplomaFromAchievementsCb}
-        />
         {renderSystemAlertModal()}
       </>
     );
@@ -6698,15 +6585,10 @@ function App() {
   if (gameState === 'setup') {
     return (
       <SetupView
-        achievementsModalOpen={achievementsModalOpen}
         acknowledgePrivacyCb={acknowledgePrivacyCb}
         changeDiplomaHolderNameCb={changeDiplomaHolderNameCb}
-        changePassportHolderNameCb={changePassportHolderNameCb}
-        citizenPassport={citizenPassport}
         citizenSetupConfig={citizenSetupConfig}
-        closeAchievementsModalCb={closeAchievementsModalCb}
         closeDiplomaModalCb={closeDiplomaModalCb}
-        closePassportModalCb={closePassportModalCb}
         closePrivacyModalCb={closePrivacyModalCb}
         closeTutorialBriefingCb={closeTutorialBriefingCb}
         diplomaModalOpen={diplomaModalOpen}
@@ -6715,16 +6597,12 @@ function App() {
         filteredOffices={filteredOffices}
         gameMode={gameMode}
         handleCloseHourChange={handleCloseHourChange}
-        handleExportPassportJsonCb={handleExportPassportJsonCb}
         handleOpenHourChange={handleOpenHourChange}
         managerDiploma={managerDiploma}
         officeRegionFilter={officeRegionFilter}
         officeSearch={officeSearch}
         openAchievementsFromDiplomaCb={openAchievementsFromDiplomaCb}
-        openCareerDiplomaFromAchievementsCb={openCareerDiplomaFromAchievementsCb}
-        openDiplomaFromAchievementsCb={openDiplomaFromAchievementsCb}
         openTutorialBriefingCb={openTutorialBriefingCb}
-        passportModalOpen={passportModalOpen}
         privacyModalOpen={privacyModalOpen}
         renderCareerFinaleModal={renderCareerFinaleModal}
         renderEnglishEasterEggModal={renderEnglishEasterEggModal}
@@ -6733,7 +6611,6 @@ function App() {
         renderMobileMenuButton={renderMobileMenuButton}
         renderMobileMenuModal={renderMobileMenuModal}
         renderNewsArticleModal={renderNewsArticleModal}
-        renderPassportFileInput={renderPassportFileInput}
         renderSystemAlertModal={renderSystemAlertModal}
         renderSzechenyiBadge={renderSzechenyiBadge}
         scrollToTutorialAnchor={scrollToTutorialAnchor}
@@ -6743,13 +6620,11 @@ function App() {
         setGameState={setGameState}
         setOfficeRegionFilter={setOfficeRegionFilter}
         setOfficeSearch={setOfficeSearch}
-        setPassportModalOpen={setPassportModalOpen}
         setSelectedChallengeId={setSelectedChallengeId}
         setTutorialCollapsed={setTutorialCollapsed}
         setupConfig={setupConfig}
         completedChallenges={completedChallenges}
         startGame={startGame}
-        triggerPassportImportCb={triggerPassportImportCb}
         tutorialBriefingOpen={tutorialBriefingOpen}
         tutorialCollapsed={tutorialCollapsed}
         tutorialStep={tutorialStep}
@@ -6761,17 +6636,12 @@ function App() {
   if (gameState === 'endOfDay') {
     return (
       <EndOfDayView
-        achievementsModalOpen={achievementsModalOpen}
         acknowledgePrivacyCb={acknowledgePrivacyCb}
         addNotificationCb={addNotificationCb}
         buyAutoCoffeeMachine={buyAutoCoffeeMachine}
         buyNewDesk={buyNewDesk}
         changeDiplomaHolderNameCb={changeDiplomaHolderNameCb}
-        changePassportHolderNameCb={changePassportHolderNameCb}
-        citizenPassport={citizenPassport}
-        closeAchievementsModalCb={closeAchievementsModalCb}
         closeDiplomaModalCb={closeDiplomaModalCb}
-        closePassportModalCb={closePassportModalCb}
         closePrivacyModalCb={closePrivacyModalCb}
         closeStoryCardModalCb={closeStoryCardModalCb}
         closeTutorialBriefingCb={closeTutorialBriefingCb}
@@ -6781,8 +6651,6 @@ function App() {
         downloadDiplomaPdfCb={downloadDiplomaPdfCb}
         downloadDiplomaPngCb={downloadDiplomaPngCb}
         downloadStoryPngCb={downloadStoryPngCb}
-        eodDesksCollapseTipDismissed={eodDesksCollapseTipDismissed}
-        eodDesksCollapsed={eodDesksCollapsed}
         eodNoticesCollapsed={eodNoticesCollapsed}
         exitModalOpen={exitModalOpen}
         fireClerk={fireClerk}
@@ -6793,7 +6661,6 @@ function App() {
         getPendingEndOfDayCosts={getPendingEndOfDayCosts}
         getTotalRepairAllCost={getTotalRepairAllCost}
         handleCloseHourChange={handleCloseHourChange}
-        handleExportPassportJsonCb={handleExportPassportJsonCb}
         handleNextDay={handleNextDay}
         handleOpenHourChange={handleOpenHourChange}
         handleSaveGameToFile={handleSaveGameToFile}
@@ -6803,14 +6670,11 @@ function App() {
         hireItAdmin={hireItAdmin}
         managerDiploma={managerDiploma}
         openAchievementsFromDiplomaCb={openAchievementsFromDiplomaCb}
-        openCareerDiplomaFromAchievementsCb={openCareerDiplomaFromAchievementsCb}
         openCareerFinaleModal={openCareerFinaleModal}
-        openDiplomaFromAchievementsCb={openDiplomaFromAchievementsCb}
         openDiplomaModal={openDiplomaModal}
         openOfficeProfile={openOfficeProfile}
         openOfficeStoryCard={openOfficeStoryCard}
         openTutorialBriefingCb={openTutorialBriefingCb}
-        passportModalOpen={passportModalOpen}
         privacyModalOpen={privacyModalOpen}
         renderCareerFinaleModal={renderCareerFinaleModal}
         renderEnglishEasterEggModal={renderEnglishEasterEggModal}
@@ -6819,15 +6683,11 @@ function App() {
         renderMobileMenuButton={renderMobileMenuButton}
         renderMobileMenuModal={renderMobileMenuModal}
         renderNewsArticleModal={renderNewsArticleModal}
-        renderPassportFileInput={renderPassportFileInput}
         renderSystemAlertModal={renderSystemAlertModal}
         renderSzechenyiBadge={renderSzechenyiBadge}
         repairAllDesks={repairAllDesks}
         repairDesk={repairDesk}
         scrollToTutorialAnchor={scrollToTutorialAnchor}
-        setAchievementsModalOpen={setAchievementsModalOpen}
-        setEodDesksCollapseTipDismissed={setEodDesksCollapseTipDismissed}
-        setEodDesksCollapsed={setEodDesksCollapsed}
         setEodNoticesCollapsed={setEodNoticesCollapsed}
         setExitModalOpen={setExitModalOpen}
         setGameMenuOpen={setGameMenuOpen}
@@ -6839,7 +6699,6 @@ function App() {
         storyCardModalData={storyCardModalData}
         trainClerkSpecial={trainClerkSpecial}
         triggerFileLoadDialog={triggerFileLoadDialog}
-        triggerPassportImportCb={triggerPassportImportCb}
         tutorialBriefingOpen={tutorialBriefingOpen}
         tutorialCollapsed={tutorialCollapsed}
         tutorialStep={tutorialStep}
@@ -6858,28 +6717,19 @@ function App() {
   if (gameState === 'clerkEnd') {
     return (
       <ClerkEndView
-        achievementsModalOpen={achievementsModalOpen}
         acknowledgePrivacyCb={acknowledgePrivacyCb}
         changeDiplomaHolderNameCb={changeDiplomaHolderNameCb}
-        changePassportHolderNameCb={changePassportHolderNameCb}
-        citizenPassport={citizenPassport}
-        closeAchievementsModalCb={closeAchievementsModalCb}
         closeDiplomaModalCb={closeDiplomaModalCb}
-        closePassportModalCb={closePassportModalCb}
         closePrivacyModalCb={closePrivacyModalCb}
         confirmExitToMenu={confirmExitToMenu}
         diplomaModalOpen={diplomaModalOpen}
         downloadDiplomaPdfCb={downloadDiplomaPdfCb}
         downloadDiplomaPngCb={downloadDiplomaPngCb}
-        handleExportPassportJsonCb={handleExportPassportJsonCb}
         managerDiploma={managerDiploma}
         onOpenProfile={() => openOfficeProfile('career')}
         onStartCareer={() => launchModeSetup('normal')}
         onStartChallenges={handleStartChallengesFromMode}
         openAchievementsFromDiplomaCb={openAchievementsFromDiplomaCb}
-        openCareerDiplomaFromAchievementsCb={openCareerDiplomaFromAchievementsCb}
-        openDiplomaFromAchievementsCb={openDiplomaFromAchievementsCb}
-        passportModalOpen={passportModalOpen}
         privacyModalOpen={privacyModalOpen}
         renderCareerFinaleModal={renderCareerFinaleModal}
         renderEnglishEasterEggModal={renderEnglishEasterEggModal}
@@ -6888,14 +6738,11 @@ function App() {
         renderMobileMenuButton={renderMobileMenuButton}
         renderMobileMenuModal={renderMobileMenuModal}
         renderNewsArticleModal={renderNewsArticleModal}
-        renderPassportFileInput={renderPassportFileInput}
         renderSystemAlertModal={renderSystemAlertModal}
         renderSzechenyiBadge={renderSzechenyiBadge}
-        setAchievementsModalOpen={setAchievementsModalOpen}
         setupConfig={setupConfig}
         simState={simState}
         startGame={startGame}
-        triggerPassportImportCb={triggerPassportImportCb}
         unlockedAchievements={unlockedAchievements}
       />
     );
@@ -6904,7 +6751,6 @@ function App() {
   return (
     <PlayingView
       a11yMode={a11yMode}
-      achievementsModalOpen={achievementsModalOpen}
       acknowledgePrivacyCb={acknowledgePrivacyCb}
       activeBooking={activeBooking}
       activeCitizenChain={activeCitizenChain}
@@ -6915,14 +6761,11 @@ function App() {
       buyNewDesk={buyNewDesk}
       buyWaitingRoomUpgrade={buyWaitingRoomUpgrade}
       changeDiplomaHolderNameCb={changeDiplomaHolderNameCb}
-      changePassportHolderNameCb={changePassportHolderNameCb}
       citizenPassport={citizenPassport}
       citizenWaitEvent={citizenWaitEvent}
       clerkActionLock={clerkActionLock}
-      closeAchievementsModalCb={closeAchievementsModalCb}
       closeDiplomaModalCb={closeDiplomaModalCb}
       closeKioskModalCb={closeKioskModalCb}
-      closePassportModalCb={closePassportModalCb}
       closePrivacyModalCb={closePrivacyModalCb}
       closeRatingTerminalCb={closeRatingTerminalCb}
       closeStoryCardModalCb={closeStoryCardModalCb}
@@ -6951,7 +6794,6 @@ function App() {
       handleClerkDrinkCoffee={handleClerkDrinkCoffee}
       handleClerkFinishShiftEarly={handleClerkFinishShiftEarly}
       handleCoffeeBoost={handleCoffeeBoost}
-      handleExportPassportJsonCb={handleExportPassportJsonCb}
       handleManualServerReboot={handleManualServerReboot}
       handleOpenGameMenu={handleOpenGameMenu}
       handleResolveCitizenEvent={handleResolveCitizenEvent}
@@ -6969,16 +6811,13 @@ function App() {
       myActiveTicket={myActiveTicket}
       notifications={notifications}
       openAchievementsFromDiplomaCb={openAchievementsFromDiplomaCb}
-      openCareerDiplomaFromAchievementsCb={openCareerDiplomaFromAchievementsCb}
       openCitizenStoryCardCb={openCitizenStoryCardCb}
-      openDiplomaFromAchievementsCb={openDiplomaFromAchievementsCb}
       openDiplomaModal={openDiplomaModal}
       openKiosk={openKiosk}
       openLanguageEasterEggCb={openLanguageEasterEggCb}
       openNextTicketFromRatingCb={openNextTicketFromRatingCb}
       openPassportFromRatingCb={openPassportFromRatingCb}
       openTutorialBriefingCb={openTutorialBriefingCb}
-      passportModalOpen={passportModalOpen}
       playUiClickSoundCb={playUiClickSoundCb}
       privacyModalOpen={privacyModalOpen}
       ratingTerminalData={ratingTerminalData}
@@ -6988,7 +6827,6 @@ function App() {
       renderHiddenFileInput={renderHiddenFileInput}
       renderLeftIconStrip={renderLeftIconStrip}
       renderNewsArticleModal={renderNewsArticleModal}
-      renderPassportFileInput={renderPassportFileInput}
       renderSystemAlertModal={renderSystemAlertModal}
       renderSzechenyiBadge={renderSzechenyiBadge}
       repairAllDesks={repairAllDesks}
@@ -6997,7 +6835,6 @@ function App() {
       sandboxSpawnMultiplier={sandboxSpawnMultiplier}
       sandboxWaveOverride={sandboxWaveOverride}
       setA11yMode={setA11yMode}
-      setAchievementsModalOpen={setAchievementsModalOpen}
       setActiveTab={setActiveTab}
       setAudioEnabled={setAudioEnabled}
       setDailyEventBannerDismissed={setDailyEventBannerDismissed}
@@ -7006,7 +6843,6 @@ function App() {
       setInGameGuideOpen={setInGameGuideOpen}
       setMobileControlsOpen={setMobileControlsOpen}
       setMyActiveTicket={setMyActiveTicket}
-      setPassportModalOpen={setPassportModalOpen}
       setPrivacyModalOpen={setPrivacyModalOpen}
       setSandboxSpawnMultiplier={setSandboxSpawnMultiplier}
       setSelectedNewsArticle={setSelectedNewsArticle}
@@ -7030,7 +6866,6 @@ function App() {
       toggleA11yModeCb={toggleA11yModeCb}
       trainClerkSpecialCb={trainClerkSpecialCb}
       triggerFileLoadDialog={triggerFileLoadDialog}
-      triggerPassportImportCb={triggerPassportImportCb}
       triggerSandboxBurst={triggerSandboxBurst}
       triggerSandboxSpecial={triggerSandboxSpecial}
       tutorialBriefingOpen={tutorialBriefingOpen}
@@ -7054,6 +6889,7 @@ function App() {
   return (
     <>
       {renderActiveView()}
+      {renderPassportFileInput()}
       <AchievementUnlockToast
         item={achievementToastQueue[0] || null}
         queueCount={achievementToastQueue.length}
@@ -7076,9 +6912,9 @@ function App() {
         liveOffice={setupConfig.selectedOffice}
         onOpenTutorialDiploma={openDiplomaModal}
         onOpenCareerDiploma={() => openCareerFinaleModal('diploma')}
-        onOpenPassport={() => setPassportModalOpen(true)}
-        onLaunchMode={launchModeSetup}
-        onResumeCareer={handleResumeCareerAutosave}
+        onChangePassportHolderName={changePassportHolderNameCb}
+        onExportPassportJson={handleExportPassportJsonCb}
+        onTriggerPassportImport={triggerPassportImportCb}
       />
     </>
   );

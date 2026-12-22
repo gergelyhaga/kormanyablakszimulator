@@ -172,7 +172,7 @@ export const CLERK_TRAITS = {
   COFFEE_ADDICT: {
     id: 'COFFEE_ADDICT',
     name: 'Kávéfüggő',
-    shortDesc: 'Kávészünetben +60% sebesség, nélküle -5% tempó.',
+    shortDesc: 'Friss kávéval +60% sebesség, nélküle -5% tempó.',
     icon: 'fa-mug-hot',
     badge: 'bg-amber-100 text-amber-900 border-amber-300'
   },

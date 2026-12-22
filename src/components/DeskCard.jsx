@@ -20,8 +20,7 @@ export const DeskCard = memo(({
   highlightMissingDoc = false,
   highlightInterruption = false,
   progressTransitionMs = 0,
-  assistReward = 1500,
-  compact = false
+  assistReward = 1500
 }) => {
   const isHired = !!desk.clerk;
   const isDoingOvertime = isClerkOnShift && isOvertimeNow;
@@ -56,15 +55,14 @@ export const DeskCard = memo(({
   return (
     <div
       data-desk-card={desk.id}
-      data-desk-compact={compact ? 'true' : 'false'}
-      className={`desk-card-perf rounded border border-slate-300 border-t-4 flex flex-col ${compact ? 'p-2 min-h-[112px]' : 'p-3 min-h-[155px]'} ${cardBorder}`}
+      className={`desk-card-perf rounded border border-slate-300 border-t-4 flex flex-col p-3 min-h-[155px] ${cardBorder}`}
     >
-      <div className={`flex justify-between items-center border-b border-slate-200 shrink-0 ${compact ? 'mb-0.5 pb-0.5' : 'mb-1 pb-1'}`}>
+      <div className="flex justify-between items-center border-b border-slate-200 shrink-0 mb-1 pb-1">
         <div className="flex items-center gap-1.5 font-extrabold text-xs text-slate-800">
-          <span className={`bg-mo-blue text-white rounded flex items-center justify-center font-mono ${compact ? 'w-4.5 h-4.5 px-1 text-[10px]' : 'w-5 h-5 text-[11px]'}`}>
+          <span className="bg-mo-blue text-white rounded flex items-center justify-center font-mono w-5 h-5 text-[11px]">
             {desk.id}
           </span>
-          <span className={compact ? 'text-[11px]' : ''}>Ablak</span>
+          <span>Ablak</span>
           {(desk.level || 1) > 1 && (
             <span
               className="text-[9px] bg-sky-100 text-mo-blue px-1 rounded font-bold select-none"
@@ -107,7 +105,7 @@ export const DeskCard = memo(({
         </div>
       </div>
       {isHired && desk.clerk.name && (
-        <div className={`flex items-center justify-between gap-1 shrink-0 min-w-0 ${compact ? 'text-[9.5px] mb-0.5' : 'text-[10px] mb-1'}`}>
+        <div className="flex items-center justify-between gap-1 shrink-0 min-w-0 text-[10px] mb-1">
           <div className="flex items-center gap-1 min-w-0">
             <span className="font-bold text-slate-600 truncate">
               {desk.clerk.substituteActive ? (desk.clerk.substituteName || desk.clerk.name) : desk.clerk.name}
@@ -120,16 +118,16 @@ export const DeskCard = memo(({
           </div>
           {clerkTrait && (
             <span
-              className={`font-extrabold rounded border shrink-0 select-none underline decoration-dotted decoration-current/40 underline-offset-2 md:no-underline ${compact ? 'text-[8.5px] px-1 py-0' : 'text-[9px] px-1.5 py-0.5'} ${clerkTrait.badge}`}
+              className={`font-extrabold rounded border shrink-0 select-none underline decoration-dotted decoration-current/40 underline-offset-2 md:no-underline text-[9px] px-1.5 py-0.5 ${clerkTrait.badge}`}
               title={`${clerkTrait.name}: ${clerkTrait.shortDesc}`}
             >
-              <i className={`fa-solid ${clerkTrait.icon} mr-0.5`}></i>{compact ? '' : clerkTrait.name}
+              <i className={`fa-solid ${clerkTrait.icon} mr-0.5`}></i>{clerkTrait.name}
             </span>
           )}
         </div>
       )}
 
-      <div className={`flex-1 flex flex-col justify-center items-center ${compact ? 'py-1' : 'py-2'}`}>
+      <div className="flex-1 flex flex-col justify-center items-center py-2">
         {desk.condition === 0 ? (
           <div className="text-red-600 flex flex-col items-center text-center">
             <i className="fa-solid fa-triangle-exclamation text-xl mb-1"></i>

@@ -216,7 +216,7 @@ export const CareerFinaleModal = memo(({
                     </div>
                     <div className="bg-white/10 border border-white/20 rounded-lg p-2 sm:p-2.5">
                       <div className="text-[9px] uppercase font-bold text-blue-200">Kitüntetések</div>
-                      <div className="text-xs sm:text-base font-black font-mono text-amber-200 break-words">{unlockedCount} / {totalAchievements}</div>
+                      <div className="text-xs sm:text-base font-black font-mono text-amber-200 break-words">{Math.round((unlockedCount / Math.max(1, totalAchievements)) * 100)}%</div>
                     </div>
                   </div>
                 </div>
@@ -461,10 +461,10 @@ export const CareerFinaleModal = memo(({
                   <button
                     type="button"
                     onClick={onOpenProfile}
-                    className="text-xs font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-3 py-1.5 rounded-[2px] flex items-center gap-1.5"
+                    className="text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-[2px] flex items-center gap-1.5"
                   >
-                    <i className="fa-solid fa-id-card-clip text-amber-700"></i>
-                    <span>Hivatali Akta</span>
+                    <i className="fa-solid fa-landmark text-slate-600"></i>
+                    <span>Díszterem</span>
                   </button>
                 )}
               </div>

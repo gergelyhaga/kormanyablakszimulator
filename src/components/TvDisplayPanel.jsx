@@ -1,5 +1,4 @@
 import { memo, useState } from 'react';
-import { HelpTooltipButton } from './HelpTooltipButton';
 
 export const MAX_VISIBLE_QUEUE_PILLS = 24;
 export const MAX_EXPANDED_QUEUE_PILLS = 60;
@@ -208,16 +207,11 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab, collapsed = false
       className={`tv-panel-perf w-full md:w-[30%] lg:w-[23%] xl:w-[22%] flex-col bg-slate-950 rounded border-2 border-slate-700 shadow-lg overflow-hidden shrink-0 ${activeTab === 'display' ? 'flex h-full' : 'hidden md:flex'}`}
     >
       <div className="bg-mo-blue text-white px-2.5 py-2 font-extrabold tracking-wider text-xs uppercase border-b border-slate-700 shrink-0 flex items-center justify-between gap-1.5">
-        <div className="flex items-center gap-1.5 min-w-0">
+        <div className="flex items-center gap-1.5 min-w-0" title="Fent az éppen behívott sorszámok, lent pedig a váróteremben sorban álló ügyfelek láthatók.">
           <i className="fa-solid fa-tv text-mo-cyan shrink-0"></i>
           <span className="truncate">Központi Ügyfélhívó</span>
         </div>
         <div className="flex items-center gap-1 shrink-0">
-          <HelpTooltipButton
-            dark={true}
-            text="Fent az éppen behívott sorszámok, lent pedig a váróteremben sorban álló ügyfelek láthatók."
-            label="Ügyfélhívó súgó"
-          />
           {onToggleCollapse && (
             <button
               type="button"

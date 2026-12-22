@@ -1,29 +1,17 @@
-import { AchievementsModal } from '../components/AchievementsModal';
-import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
-import { ACHIEVEMENTS } from '../data/gameplay';
 
 export default function ClerkEndView({
-  achievementsModalOpen,
   acknowledgePrivacyCb,
   changeDiplomaHolderNameCb,
-  changePassportHolderNameCb,
-  citizenPassport,
-  closeAchievementsModalCb,
   closeDiplomaModalCb,
-  closePassportModalCb,
   closePrivacyModalCb,
   confirmExitToMenu,
   diplomaModalOpen,
   downloadDiplomaPdfCb,
   downloadDiplomaPngCb,
-  handleExportPassportJsonCb,
   managerDiploma,
   openAchievementsFromDiplomaCb,
-  openCareerDiplomaFromAchievementsCb,
-  openDiplomaFromAchievementsCb,
-  passportModalOpen,
   privacyModalOpen,
   renderCareerFinaleModal,
   renderEnglishEasterEggModal,
@@ -32,17 +20,14 @@ export default function ClerkEndView({
   renderMobileMenuButton,
   renderMobileMenuModal,
   renderNewsArticleModal,
-  renderPassportFileInput,
   renderSystemAlertModal,
   renderSzechenyiBadge,
-  setAchievementsModalOpen,
   setupConfig,
   simState,
   startGame,
   onStartCareer,
   onStartChallenges,
   onOpenProfile,
-  triggerPassportImportCb,
   unlockedAchievements,
 }) {
   const ev = simState.clerkEvaluation || {
@@ -121,18 +106,11 @@ export default function ClerkEndView({
                   <button
                     type="button"
                     onClick={onOpenProfile}
-                    className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                    className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
                   >
-                    <i className="fa-solid fa-id-card-clip text-amber-700"></i> Saját Hivatali Aktád
+                    <i className="fa-solid fa-landmark text-slate-600"></i> Díszterem
                   </button>
                 ) : null}
-                <button
-                  type="button"
-                  onClick={() => setAchievementsModalOpen(true)}
-                  className="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
-                >
-                  <i className="fa-solid fa-trophy text-amber-600"></i> Kitüntetések ({unlockedAchievements.length}/{ACHIEVEMENTS.length})
-                </button>
               </div>
               <button
                 type="button"
@@ -173,18 +151,10 @@ export default function ClerkEndView({
           </div>
         </div>
       </div>
-      {renderPassportFileInput()}
       {renderSzechenyiBadge()}
       {renderSystemAlertModal()}
       {renderNewsArticleModal()}
       {renderMobileMenuModal()}
-      <AchievementsModal
-        isOpen={achievementsModalOpen}
-        unlockedAchievements={unlockedAchievements}
-        onClose={closeAchievementsModalCb}
-        onOpenDiploma={openDiplomaFromAchievementsCb}
-        onOpenCareerDiploma={openCareerDiplomaFromAchievementsCb}
-      />
       <ManagerDiplomaModal
         isOpen={diplomaModalOpen}
         diploma={managerDiploma}
@@ -201,14 +171,6 @@ export default function ClerkEndView({
         onClose={closePrivacyModalCb}
         privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
         onMarkRead={acknowledgePrivacyCb}
-      />
-      <CitizenPassportModal
-        isOpen={passportModalOpen}
-        passport={citizenPassport}
-        onClose={closePassportModalCb}
-        onChangeHolderName={changePassportHolderNameCb}
-        onExportJson={handleExportPassportJsonCb}
-        onTriggerImport={triggerPassportImportCb}
       />
       {renderEnglishEasterEggModal()}
     </div>
