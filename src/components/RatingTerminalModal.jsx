@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClose, onSubmitRating, onOpenPassport, onNextTicket, onExitToMenu, onOpenStoryCard }) => {
+export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClose, onSubmitRating, onOpenPassport, onNextTicket, onExitToMenu, onOpenStoryCard, onStartClerk, onStartCareer }) => {
   if (!data) return null;
   const d = data;
   const isChainFinished = Array.isArray(d.chainSteps) && d.chainSteps.length >= 2;
@@ -160,6 +160,36 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                     <i className="fa-solid fa-door-open mr-1"></i> Kilépés
                   </button>
                 </div>
+
+                {(onStartClerk || onStartCareer) && (
+                  <div className="pt-2 border-t border-slate-200 space-y-1.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Próbálja ki a pult másik oldalát is:
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {onStartClerk && (
+                        <button
+                          type="button"
+                          onClick={onStartClerk}
+                          className="bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 font-bold text-[11px] py-1.5 px-3 rounded flex items-center justify-center gap-1.5"
+                        >
+                          <i className="fa-solid fa-stamp"></i>
+                          <span>Ügyintézői Szolgálat →</span>
+                        </button>
+                      )}
+                      {onStartCareer && (
+                        <button
+                          type="button"
+                          onClick={onStartCareer}
+                          className="bg-blue-50 hover:bg-blue-100 text-mo-blue border border-mo-blue/40 font-bold text-[11px] py-1.5 px-3 rounded flex items-center justify-center gap-1.5"
+                        >
+                          <i className="fa-solid fa-briefcase"></i>
+                          <span>Hivatalvezetői Karrier →</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>

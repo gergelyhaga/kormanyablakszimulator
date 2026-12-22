@@ -1,5 +1,6 @@
 import { AchievementsModal } from '../components/AchievementsModal';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
+import { HelpTooltipButton } from '../components/HelpTooltipButton';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { OfficeSelectorList } from '../components/OfficeSelectorList';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
@@ -92,7 +93,13 @@ export default function SetupView({
           <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6 animate-fade-in">
             <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
               <div className="min-w-0">
-                <h2 className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight">Hivatali Helyszín és Működési Rend</h2>
+                <h2 className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight flex items-center gap-2">
+                  <span>Hivatali Helyszín és Működési Rend</span>
+                  <HelpTooltipButton
+                    text="Válassza ki, melyik Kormányablakban szeretne játszani; a hivatal mérete meghatározza a kezdő tőkét és a forgalmat."
+                    label="Helyszínválasztás súgó"
+                  />
+                </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
                 </p>
@@ -209,7 +216,13 @@ export default function SetupView({
           {/* NYITVATARTÁS (Karrier és Sandbox módban) */}
           {(gameMode === 'normal' || gameMode === 'sandbox') && (
             <div className="bg-slate-50 border border-slate-200 rounded p-3 sm:p-4">
-              <div className="text-xs font-extrabold text-slate-700 uppercase mb-2.5 sm:mb-3">Napi Hivatali Nyitvatartás</div>
+              <div className="text-xs font-extrabold text-slate-700 uppercase mb-2.5 sm:mb-3 flex items-center gap-1.5">
+                <span>Napi Hivatali Nyitvatartás</span>
+                <HelpTooltipButton
+                  text="A nyitás és zárás órája határozza meg a napi műszak hosszát — ügyeljen rá, hogy minden órában dolgozzon legalább egy ablak."
+                  label="Nyitvatartás súgó"
+                />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-2.5 sm:p-3">
                   <span className="text-xs font-bold text-slate-600">Nyitás:</span>

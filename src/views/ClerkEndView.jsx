@@ -39,6 +39,9 @@ export default function ClerkEndView({
   setupConfig,
   simState,
   startGame,
+  onStartCareer,
+  onStartChallenges,
+  onOpenProfile,
   triggerPassportImportCb,
   unlockedAchievements,
 }) {
@@ -111,25 +114,60 @@ export default function ClerkEndView({
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-between items-center gap-3 pt-2 border-t border-slate-200">
-            <button
-              onClick={() => setAchievementsModalOpen(true)}
-              className="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs py-2 px-4 rounded flex items-center gap-1.5"
-            >
-              <i className="fa-solid fa-trophy text-amber-600"></i> Kitüntetések ({unlockedAchievements.length}/{ACHIEVEMENTS.length})
-            </button>
-            <div className="flex flex-wrap gap-2 ml-auto">
+          <div className="space-y-3 pt-2 border-t border-slate-200">
+            <div className="flex flex-wrap justify-between items-center gap-2">
+              <div className="flex flex-wrap gap-2">
+                {onOpenProfile ? (
+                  <button
+                    type="button"
+                    onClick={onOpenProfile}
+                    className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-id-card-clip text-amber-700"></i> Saját Hivatali Aktád
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setAchievementsModalOpen(true)}
+                  className="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                >
+                  <i className="fa-solid fa-trophy text-amber-600"></i> Kitüntetések ({unlockedAchievements.length}/{ACHIEVEMENTS.length})
+                </button>
+              </div>
               <button
+                type="button"
+                onClick={startGame}
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-4 rounded shadow"
+              >
+                Új Ügyintézői Műszak →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {onStartCareer && (
+                <button
+                  type="button"
+                  onClick={onStartCareer}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                >
+                  <i className="fa-solid fa-briefcase"></i> Hivatalvezetői Karrier →
+                </button>
+              )}
+              {onStartChallenges && (
+                <button
+                  type="button"
+                  onClick={onStartChallenges}
+                  className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                >
+                  <i className="fa-solid fa-trophy text-amber-600"></i> Küldetések
+                </button>
+              )}
+              <button
+                type="button"
                 onClick={confirmExitToMenu}
-                className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2.5 px-4 rounded"
+                className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2 px-3 rounded"
               >
                 Vissza a főmenübe
-              </button>
-              <button
-                onClick={startGame}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-5 rounded shadow"
-              >
-                Új Ügyintézői Műszak Indítása →
               </button>
             </div>
           </div>

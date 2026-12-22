@@ -2,9 +2,11 @@ import { AchievementsModal } from '../components/AchievementsModal';
 import { AltCoatOfArmsIcon } from '../components/BrandIcons';
 import logoVerticalSvg from '../../assets/images/logo_vertical.svg';
 import { CitizenPassportModal } from '../components/CitizenPassportModal';
+import { HelpTooltipButton } from '../components/HelpTooltipButton';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { CATEGORIES } from '../data/categories';
+import { ACHIEVEMENTS } from '../data/gameplay';
 import { PORTAL_HIGHLIGHTS } from '../data/portal';
 
 export default function MenuView({
@@ -38,6 +40,7 @@ export default function MenuView({
   openImpresszumModal,
   openKauLogin,
   openLanguageEasterEgg,
+  openOfficeProfile,
   passportModalOpen,
   portalSearch,
   privacyModalOpen,
@@ -124,6 +127,22 @@ export default function MenuView({
             <i className="fa-solid fa-folder-open text-mo-blue"></i>
             <span>Mentés betöltése (.json)</span>
           </button>
+
+          {openOfficeProfile && (
+            <button
+              type="button"
+              onClick={() => openOfficeProfile('overview')}
+              className="w-full max-w-[230px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-bold text-[11px] py-1.5 px-3 rounded-[3px] flex items-center justify-between gap-1.5 transition-colors"
+            >
+              <span className="flex items-center gap-1.5 truncate">
+                <i className="fa-solid fa-id-card-clip text-amber-700 shrink-0"></i>
+                <span className="truncate">Saját Hivatali Aktád</span>
+              </span>
+              <span className="font-mono text-[9.5px] bg-white border border-amber-300 px-1 rounded shrink-0">
+                {unlockedAchievements.length}/{ACHIEVEMENTS.length}
+              </span>
+            </button>
+          )}
         </div>
 
         <div className="mx-5 border-b border-slate-300"></div>
@@ -241,6 +260,59 @@ export default function MenuView({
 
         {/* HÍREK ÉS KIEMELT SÁV */}
         <div className="flex-1 overflow-y-auto px-4 md:px-8 lg:px-10 pt-2 pb-40">
+          {/* EGYÉRTELMŰ INDÍTÓPULT */}
+          <div className="max-w-6xl mx-auto mb-5 bg-slate-50 border border-slate-300 border-t-4 border-t-mo-blue rounded-[3px] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm sm:text-base font-extrabold text-mo-blue uppercase tracking-wide truncate">
+                  Kormányablak Szimulátor
+                </h2>
+                <HelpTooltipButton
+                  text="A Saját Hivatali Aktában egy helyen látja az okleveleit, útlevelét, kitüntetéseit, ügyintézői rangját és karrier-haladását."
+                  label="Indítópult és Hivatali Akta súgó"
+                />
+              </div>
+              <p className="text-xs text-slate-600 mt-0.5 leading-snug">
+                Indítsa el a betanulást, a hivatalvezetői karriert, egy küldetést vagy látogasson el ügyfélként!
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-start-game-cta="true"
+                onClick={openKauLogin}
+                className="flex-1 sm:flex-none bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs sm:text-sm py-2.5 px-5 rounded-[3px] shadow-sm inline-flex items-center justify-center gap-2 tracking-wide whitespace-nowrap a11y-invert"
+              >
+                <i className="fa-solid fa-play"></i>
+                <span>Játék indítása</span>
+              </button>
+              {careerAutosave && (
+                <button
+                  type="button"
+                  onClick={handleResumeCareerAutosave}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-3.5 rounded-[3px] shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap a11y-invert"
+                >
+                  <i className="fa-solid fa-forward-step"></i>
+                  <span>Karrier folytatása ({careerAutosave.simState?.day || 1}. nap)</span>
+                </button>
+              )}
+              {openOfficeProfile && (
+                <button
+                  type="button"
+                  data-open-office-profile="true"
+                  onClick={() => openOfficeProfile('overview')}
+                  className="bg-white hover:bg-amber-50 border-2 border-amber-400 text-slate-900 font-extrabold text-xs py-2 px-3 rounded-[3px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                >
+                  <i className="fa-solid fa-id-card-clip text-amber-700"></i>
+                  <span>Saját Hivatali Aktád</span>
+                  <span className="font-mono text-[10px] bg-amber-100 text-amber-950 border border-amber-300 px-1.5 py-0.5 rounded">
+                    {unlockedAchievements.length}/{ACHIEVEMENTS.length}
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+
           <div className="max-w-6xl mx-auto grid grid-cols-1 xl:grid-cols-4 gap-8">
             {/* HÍREK RÁCS */}
             <div className="xl:col-span-3">

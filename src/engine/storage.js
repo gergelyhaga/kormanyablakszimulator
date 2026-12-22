@@ -189,3 +189,69 @@ export const mergeCompletedChallenges = (incoming) => {
   } catch (err) {}
   return merged;
 };
+
+export const CLERK_RECORD_KEY = 'kormanyablak_clerk_record_v1';
+
+export const CLERK_RANK_ORDER = [
+  'Csendes Bélyegzőőrző',
+  'Továbbképzésre Javasolt Gyakornok',
+  'Próbaidős Pecsétkezelő',
+  'Megbízható Ablak-ügyintéző',
+  'Kiváló Közszolgálati Főtanácsos',
+  'Miniszteri Főpecsételő (Kiváló)'
+];
+
+const getClerkRankScore = (title) => {
+  const idx = CLERK_RANK_ORDER.indexOf(title);
+  return idx >= 0 ? idx : -1;
+};
+
+export const loadClerkRecord = () => {
+  try {
+    const raw = localStorage.getItem(CLERK_RECORD_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    return parsed;
+  } catch (err) {
+    return null;
+  }
+};
+
+export const saveClerkRecord = (evaluation, officeName = 'Kormányablak') => {
+  if (!evaluation || typeof evaluation !== 'object') return loadClerkRecord();
+  const prev = loadClerkRecord();
+  const served = Math.max(0, Number(evaluation.served) || 0);
+  const perfect = Math.max(0, Number(evaluation.perfect) || 0);
+  const commission = Math.max(0, Number(evaluation.commission) || 0);
+  const accuracy = Math.max(0, Math.min(100, Number(evaluation.accuracy) || 0));
+  const streak = Math.max(0, Number(evaluation.bestStreak) || 0);
+  const rankTitle = typeof evaluation.rankTitle === 'string' && evaluation.rankTitle.trim()
+    ? evaluation.rankTitle.trim()
+    : 'Próbaidős Pecsétkezelő';
+
+  const prevBestRank = prev?.bestRankTitle || rankTitle;
+  const bestRankTitle = getClerkRankScore(rankTitle) >= getClerkRankScore(prevBestRank)
+    ? rankTitle
+    : prevBestRank;
+
+  const next = {
+    shiftsCompleted: (prev?.shiftsCompleted || 0) + 1,
+    totalServed: (prev?.totalServed || 0) + served,
+    totalPerfect: (prev?.totalPerfect || 0) + perfect,
+    totalCommission: (prev?.totalCommission || 0) + commission,
+    bestServed: Math.max(prev?.bestServed || 0, served),
+    bestAccuracy: prev ? Math.max(prev.bestAccuracy || 0, accuracy) : accuracy,
+    bestStreak: Math.max(prev?.bestStreak || 0, streak),
+    bestRankTitle,
+    lastRankTitle: rankTitle,
+    lastOfficeName: officeName || prev?.lastOfficeName || 'Kormányablak',
+    updatedAt: new Date().toISOString()
+  };
+
+  try {
+    localStorage.setItem(CLERK_RECORD_KEY, JSON.stringify(next));
+  } catch (err) {}
+  return next;
+};
+

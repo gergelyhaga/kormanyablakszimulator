@@ -3,6 +3,7 @@ import { AchievementsModal } from './components/AchievementsModal';
 import { AchievementUnlockToast } from './components/AchievementUnlockToast';
 import { AltCoatOfArmsIcon } from './components/BrandIcons';
 import { CareerFinaleModal } from './components/CareerFinaleModal';
+import { OfficeProfileModal } from './components/OfficeProfileModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
 import { ALL_CATEGORY_IDS, CATEGORIES, SPECIAL_CASES } from './data/categories';
 import { CHALLENGE_SCENARIOS, evaluateChallengeProgress, getChallengeById } from './data/challenges';
@@ -15,7 +16,7 @@ import { getTutorialStepIndex, TUTORIAL_STEPS } from './data/tutorial';
 import { playCoffeeSteam, playDingDong, playKeyClick, playServerAlarm, playServerOk, playStampThud, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
 import { buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, getUncoveredOfficeIntervals, samplePoisson } from './engine/simulation';
-import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, loadCareerAutosave, loadCareerDiploma, loadCompletedChallenges, loadKauSession, mergeCompletedChallenges, mergeOfficeRatings, saveCareerAutosave, saveCareerDiploma, saveCompletedChallenge, saveKauSession, saveOfficeReputation } from './engine/storage';
+import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, loadCareerAutosave, loadCareerDiploma, loadClerkRecord, loadCompletedChallenges, loadKauSession, mergeCompletedChallenges, mergeOfficeRatings, saveCareerAutosave, saveCareerDiploma, saveClerkRecord, saveCompletedChallenge, saveKauSession, saveOfficeReputation } from './engine/storage';
 import { buildStoryCardSvgString, isStoryMilestoneDay, renderStoryCardToCanvas } from './engine/storyCard';
 import { KauDapLoginView } from './views/KauDapLoginView';
 import MenuView from './views/MenuView';
@@ -69,12 +70,15 @@ function App() {
   const [ticketModalOpen, setTicketModalOpen] = useState(false);
   const [exitModalOpen, setExitModalOpen] = useState(false);
   const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
+  const [officeProfileOpen, setOfficeProfileOpen] = useState(false);
+  const [officeProfileTab, setOfficeProfileTab] = useState('overview');
   const [diplomaModalOpen, setDiplomaModalOpen] = useState(false);
   const [careerFinaleModalOpen, setCareerFinaleModalOpen] = useState(false);
   const [careerFinaleInitialAct, setCareerFinaleInitialAct] = useState('ceremony');
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [passportModalOpen, setPassportModalOpen] = useState(false);
   const [careerAutosave, setCareerAutosave] = useState(() => loadCareerAutosave());
+  const [clerkRecord, setClerkRecord] = useState(() => loadClerkRecord());
   const [clerkActionLock, setClerkActionLock] = useState(false);
   const [citizenWaitEvent, setCitizenWaitEvent] = useState(null);
   const [ratingTerminalData, setRatingTerminalData] = useState(null);
@@ -298,6 +302,7 @@ function App() {
     careerFinaleModalOpen,
     diplomaModalOpen,
     achievementsModalOpen,
+    officeProfileOpen,
     privacyModalOpen,
     selectedNewsArticle,
     loginModalOpen,
@@ -430,7 +435,7 @@ function App() {
       const hasOpenModal = Boolean(
         st.systemAlert || st.englishModalOpen || st.storyCardModalData || st.tutorialBriefingOpen ||
         st.ratingTerminalData || st.privacyModalOpen || st.passportModalOpen || st.careerFinaleModalOpen ||
-        st.diplomaModalOpen || st.achievementsModalOpen || st.selectedNewsArticle || st.loginModalOpen ||
+        st.diplomaModalOpen || st.achievementsModalOpen || st.officeProfileOpen || st.selectedNewsArticle || st.loginModalOpen ||
         st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen ||
         st.pmLivePrompt || st.pmLiveGameOver
       );
@@ -467,6 +472,7 @@ function App() {
       if (st.passportModalOpen) { setPassportModalOpen(false); return; }
       if (st.careerFinaleModalOpen) { setCareerFinaleModalOpen(false); return; }
       if (st.diplomaModalOpen) { setDiplomaModalOpen(false); return; }
+      if (st.officeProfileOpen) { setOfficeProfileOpen(false); return; }
       if (st.achievementsModalOpen) { setAchievementsModalOpen(false); return; }
       if (st.selectedNewsArticle) { setSelectedNewsArticle(null); return; }
       if (st.loginModalOpen) { setLoginModalOpen(false); return; }
@@ -3107,6 +3113,7 @@ function App() {
     if (evaluation.served >= 10 && evaluation.mistakes === 0) {
       unlockAchievement('veteran_clerk');
     }
+    setClerkRecord(saveClerkRecord(evaluation, setupConfig.selectedOffice?.name || 'Kormányablak'));
     setGameState('clerkEnd');
   };
 
@@ -3864,6 +3871,9 @@ function App() {
         unlockAchievement(ev.id);
       } else if (ev.type === 'clerkShiftEnd') {
         setSpeed(0);
+        if (ev.evaluation) {
+          setClerkRecord(saveClerkRecord(ev.evaluation, setupConfig.selectedOffice?.name || 'Kormányablak'));
+        }
         setGameState('clerkEnd');
       } else if (ev.type === 'setSpeed') {
         setSpeed(ev.value);
@@ -3967,7 +3977,7 @@ function App() {
             if (evaluation.served >= 10 && evaluation.mistakes === 0) {
               tickEventsRef.current.push({ type: 'unlockAchievement', id: 'veteran_clerk' });
             }
-            tickEventsRef.current.push({ type: 'clerkShiftEnd' });
+            tickEventsRef.current.push({ type: 'clerkShiftEnd', evaluation });
             return {
               ...state,
               clerkEvaluation: evaluation
@@ -5112,16 +5122,46 @@ function App() {
     return { salaries, guardCosts, itCosts, overtimePay, overheadCost, totalCosts };
   };
 
+  const openOfficeProfile = useCallback((tab = 'overview') => {
+    setOfficeProfileTab(tab || 'overview');
+    setOfficeProfileOpen(true);
+  }, []);
+
+  const closeOfficeProfile = useCallback(() => {
+    setOfficeProfileOpen(false);
+  }, []);
+
+  const launchModeSetup = useCallback((mode, challengeId = null) => {
+    stopCeremonyMusic();
+    setCareerFinaleModalOpen(false);
+    setRatingTerminalData(null);
+    setDiplomaModalOpen(false);
+    setTutorialBriefingOpen(false);
+    tutorialBriefingShownKeyRef.current = null;
+    setSpeed(0);
+    if (challengeId) setSelectedChallengeId(challengeId);
+    setGameMode(mode);
+    setSetupConfig(prev => ({ ...prev, openHour: 8, closeHour: 16 }));
+    setGameState('setup');
+  }, []);
+
+  const handleStartChallengesFromMode = useCallback(() => {
+    launchModeSetup('challenge');
+  }, [launchModeSetup]);
+
+  const handleStartClerkFromCitizen = useCallback(() => {
+    launchModeSetup('clerk');
+  }, [launchModeSetup]);
+
+  const handleStartCareerFromCitizen = useCallback(() => {
+    launchModeSetup('normal');
+  }, [launchModeSetup]);
+
   const handleStartCareerFromTutorial = () => {
     if (gameMode === 'tutorial' && simState.day >= 2) {
       grantTutorialDiplomaAndAchievement(simState);
     }
-    setTutorialBriefingOpen(false);
-    tutorialBriefingShownKeyRef.current = null;
-    setDiplomaModalOpen(false);
-    setGameMode('normal');
-    setSetupConfig(prev => ({ ...prev, openHour: 8, closeHour: 16 }));
-    setGameState('setup');
+    launchModeSetup('normal');
   };
 
   const handleNextDay = (opts = null) => {
@@ -5144,10 +5184,20 @@ function App() {
       setDiplomaModalOpen(false);
       setSystemAlert({
         title: "Betanulás Befejezve!",
-        message: "Gratulálunk! Sikeresen elvégezte az Oktatási Központ Hivatalvezetői Betanulását — megkapta az „Okleveles Hivatalvezető” kitüntetést és a névre szóló Hivatalvezetői Oklevelet!",
-        type: "success"
+        message: "Gratulálunk! Sikeresen elvégezte az Oktatási Központ Hivatalvezetői Betanulását — megkapta az „Okleveles Hivatalvezető” kitüntetést és a névre szóló Hivatalvezetői Oklevelet! Indíthatja rögtön a Hivatalvezetői Karriert vagy megnézheti az eredményeit a Hivatali Aktában.",
+        type: "success",
+        confirmLabel: "Hivatalvezetői Karrier indítása →",
+        onConfirm: () => launchModeSetup('normal'),
+        secondaryAction: {
+          label: "Saját Hivatali Aktád",
+          onClick: () => {
+            setGameState('menu');
+            openOfficeProfile('documents');
+          }
+        },
+        cancelLabel: "Vissza a főmenübe",
+        onCancel: () => setGameState('menu')
       });
-      setGameState('menu');
       return;
     }
 
@@ -5231,16 +5281,39 @@ function App() {
             unlockAchievement(scenario.exclusiveAchievementId);
           }
           playSfx('stamp');
+          const nextChallenge = CHALLENGE_SCENARIOS.find(c => !nextDone.includes(c.id));
           const pmLiveSummarySuffix = scenario.isPmLiveChallenge && simState.pmLive
             ? ` • Live elégedettség: ${Math.round(simState.pmLive.satisfaction)}% • Exkluzív kitüntetés feloldva: Abszolút Kormányablak!`
             : '';
-          setSystemAlert({
-            title: `Küldetés Teljesítve: ${scenario.title}!`,
-            message: `Bravó! Sikeresen teljesítette a(z) „${scenario.title}” küldetést (${scenario.targetDays} nap • Záróegyenleg: ${newMoney.toLocaleString()} Ft • Elégedettség: ${simState.reputation}%${pmLiveSummarySuffix}).`,
-            type: 'success',
-            confirmLabel: 'Vissza a küldetésekhez',
-            onConfirm: () => setGameState('setup')
-          });
+          if (nextChallenge) {
+            setSystemAlert({
+              title: `Küldetés Teljesítve: ${scenario.title}!`,
+              message: `Bravó! Sikeresen teljesítette a(z) „${scenario.title}” küldetést (${scenario.targetDays} nap • Záróegyenleg: ${newMoney.toLocaleString()} Ft • Elégedettség: ${simState.reputation}%${pmLiveSummarySuffix}).`,
+              type: 'success',
+              confirmLabel: `Következő: ${nextChallenge.title} →`,
+              onConfirm: () => launchModeSetup('challenge', nextChallenge.id),
+              secondaryAction: {
+                label: 'Karrier indítása',
+                onClick: () => launchModeSetup('normal')
+              },
+              cancelLabel: 'Összes küldetés',
+              onCancel: () => setGameState('setup')
+            });
+          } else {
+            setSystemAlert({
+              title: `Minden küldetés teljesítve! (${scenario.title})`,
+              message: `Bravó! Sikeresen teljesítette a(z) „${scenario.title}” küldetést (${scenario.targetDays} nap • Záróegyenleg: ${newMoney.toLocaleString()} Ft • Elégedettség: ${simState.reputation}%${pmLiveSummarySuffix}). Minden küldetést letudott!`,
+              type: 'success',
+              confirmLabel: 'Hivatalvezetői Karrier →',
+              onConfirm: () => launchModeSetup('normal'),
+              secondaryAction: {
+                label: 'Saját Hivatali Aktád',
+                onClick: () => openOfficeProfile('career')
+              },
+              cancelLabel: 'Vissza a főmenübe',
+              onCancel: () => setGameState('menu')
+            });
+          }
         } else {
           setSystemAlert({
             title: `Küldetés Sikertelen: ${scenario.title}`,
@@ -5703,6 +5776,12 @@ function App() {
       onDownloadPdf={downloadCareerDiplomaPdfCb}
       onFinishToMenu={handleFinishCareerFinaleToMenu}
       onContinueEndless={handleContinueCareerEndless}
+      onStartChallenges={handleStartChallengesFromMode}
+      onOpenProfile={() => {
+        stopCeremonyMusic();
+        setCareerFinaleModalOpen(false);
+        openOfficeProfile('documents');
+      }}
       onClose={closeCareerFinaleModalCb}
     />
   );
@@ -5742,6 +5821,20 @@ function App() {
     return (
       <div className="hidden md:flex w-11 bg-mo-gray-bar text-white flex-col items-center py-3 justify-between shrink-0 z-30 select-none">
         <div className="flex flex-col items-center gap-2 text-slate-200/80">
+          <button
+            type="button"
+            data-sidebar-profile="true"
+            onClick={() => openOfficeProfile('overview')}
+            title="Saját Hivatali Aktád / Díszterem"
+            aria-label="Saját Hivatali Aktád megnyitása"
+            className={`relative w-8 h-8 rounded flex items-center justify-center transition-colors ${
+              officeProfileOpen
+                ? 'bg-mo-cyan text-white shadow-sm a11y-invert'
+                : 'bg-white/15 hover:bg-mo-cyan/40 text-sky-100'
+            }`}
+          >
+            <i className="fa-solid fa-id-card-clip text-sm"></i>
+          </button>
           <button
             type="button"
             onClick={() => setAchievementsModalOpen(true)}
@@ -5961,6 +6054,19 @@ function App() {
               <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 pb-1">
                 Gyűjtemény és Haladás
               </div>
+              <button
+                type="button"
+                onClick={() => { setMobileGreyMenuOpen(false); openOfficeProfile('overview'); }}
+                className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
+              >
+                <span className="flex items-center gap-2">
+                  <i className="fa-solid fa-id-card-clip w-4 text-center"></i>
+                  <span>Saját Hivatali Aktád / Díszterem</span>
+                </span>
+                <span className="font-mono text-[10px] bg-white/20 text-white border border-white/30 px-1.5 py-0.5 rounded-[2px] font-bold">
+                  Összesítő
+                </span>
+              </button>
               <button
                 type="button"
                 onClick={() => { setMobileGreyMenuOpen(false); setAchievementsModalOpen(true); }}
@@ -6273,6 +6379,11 @@ function App() {
       setSystemAlert(null);
       if (typeof cb === 'function') cb();
     };
+    const handleSecondaryAction = () => {
+      const cb = systemAlert.secondaryAction?.onClick;
+      setSystemAlert(null);
+      if (typeof cb === 'function') cb();
+    };
     return (
       <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50">
         <div
@@ -6293,6 +6404,14 @@ function App() {
                 className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-400 font-bold text-xs py-1.5 px-4 rounded-[2px]"
               >
                 {systemAlert.cancelLabel}
+              </button>
+            )}
+            {systemAlert.secondaryAction?.label && (
+              <button
+                onClick={handleSecondaryAction}
+                className={systemAlert.secondaryAction.className || 'bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-900 font-bold text-xs py-1.5 px-4 rounded-[2px]'}
+              >
+                {systemAlert.secondaryAction.label}
               </button>
             )}
             <button
@@ -6517,6 +6636,7 @@ function App() {
         openImpresszumModal={openImpresszumModal}
         openKauLogin={openKauLogin}
         openLanguageEasterEgg={openLanguageEasterEgg}
+        openOfficeProfile={openOfficeProfile}
         passportModalOpen={passportModalOpen}
         portalSearch={portalSearch}
         privacyModalOpen={privacyModalOpen}
@@ -6687,6 +6807,7 @@ function App() {
         openCareerFinaleModal={openCareerFinaleModal}
         openDiplomaFromAchievementsCb={openDiplomaFromAchievementsCb}
         openDiplomaModal={openDiplomaModal}
+        openOfficeProfile={openOfficeProfile}
         openOfficeStoryCard={openOfficeStoryCard}
         openTutorialBriefingCb={openTutorialBriefingCb}
         passportModalOpen={passportModalOpen}
@@ -6724,6 +6845,7 @@ function App() {
         tutorialStep={tutorialStep}
         buyWaitingRoomUpgrade={buyWaitingRoomUpgrade}
         completedChallenges={completedChallenges}
+        handleStartChallengesFromMode={handleStartChallengesFromMode}
         restartChallengeCb={startGame}
         unlockCategory={unlockCategory}
         unlockedAchievements={unlockedAchievements}
@@ -6751,6 +6873,9 @@ function App() {
         downloadDiplomaPngCb={downloadDiplomaPngCb}
         handleExportPassportJsonCb={handleExportPassportJsonCb}
         managerDiploma={managerDiploma}
+        onOpenProfile={() => openOfficeProfile('career')}
+        onStartCareer={() => launchModeSetup('normal')}
+        onStartChallenges={handleStartChallengesFromMode}
         openAchievementsFromDiplomaCb={openAchievementsFromDiplomaCb}
         openCareerDiplomaFromAchievementsCb={openCareerDiplomaFromAchievementsCb}
         openDiplomaFromAchievementsCb={openDiplomaFromAchievementsCb}
@@ -6919,6 +7044,9 @@ function App() {
       onContinuePmLivePrompt={handleContinuePmLivePrompt}
       onPmLiveRetry={handlePmLiveRetry}
       onPmLiveBack={handlePmLiveBack}
+      openOfficeProfile={openOfficeProfile}
+      onStartClerkFromCitizen={handleStartClerkFromCitizen}
+      onStartCareerFromCitizen={handleStartCareerFromCitizen}
     />
     );
   };
@@ -6931,6 +7059,26 @@ function App() {
         queueCount={achievementToastQueue.length}
         onDismiss={dismissAchievementToast}
         onOpenAchievements={openAchievementsFromToast}
+      />
+      <OfficeProfileModal
+        isOpen={officeProfileOpen}
+        initialTab={officeProfileTab}
+        onClose={closeOfficeProfile}
+        unlockedAchievements={unlockedAchievements}
+        managerDiploma={managerDiploma}
+        careerDiploma={careerDiploma}
+        citizenPassport={citizenPassport}
+        clerkRecord={clerkRecord}
+        careerAutosave={careerAutosave}
+        completedChallenges={completedChallenges}
+        liveSimState={simState}
+        liveGameMode={gameMode}
+        liveOffice={setupConfig.selectedOffice}
+        onOpenTutorialDiploma={openDiplomaModal}
+        onOpenCareerDiploma={() => openCareerFinaleModal('diploma')}
+        onOpenPassport={() => setPassportModalOpen(true)}
+        onLaunchMode={launchModeSetup}
+        onResumeCareer={handleResumeCareerAutosave}
       />
     </>
   );

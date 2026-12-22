@@ -22,6 +22,8 @@ export const CareerFinaleModal = memo(({
   onDownloadPdf,
   onFinishToMenu,
   onContinueEndless,
+  onStartChallenges,
+  onOpenProfile,
   onClose
 }) => {
   const [act, setAct] = useState(initialAct);
@@ -447,15 +449,37 @@ export const CareerFinaleModal = memo(({
             </div>
 
             <div className="p-3 sm:p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setAct('diploma')}
-                className="order-last sm:order-first text-xs font-bold text-slate-600 hover:text-mo-blue underline text-center sm:text-left px-2 py-1"
-              >
-                ← Vissza az oklevélhez
-              </button>
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAct('diploma')}
+                  className="text-xs font-bold text-slate-600 hover:text-mo-blue underline px-2 py-1"
+                >
+                  ← Vissza az oklevélhez
+                </button>
+                {onOpenProfile && (
+                  <button
+                    type="button"
+                    onClick={onOpenProfile}
+                    className="text-xs font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-3 py-1.5 rounded-[2px] flex items-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-id-card-clip text-amber-700"></i>
+                    <span>Hivatali Akta</span>
+                  </button>
+                )}
+              </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 sm:ml-auto">
+                {onStartChallenges && (
+                  <button
+                    type="button"
+                    onClick={onStartChallenges}
+                    className="px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-colors a11y-invert"
+                  >
+                    <i className="fa-solid fa-trophy"></i>
+                    <span>Küldetések →</span>
+                  </button>
+                )}
                 <a
                   href={GITHUB_REPO_URL}
                   target="_blank"
@@ -463,7 +487,7 @@ export const CareerFinaleModal = memo(({
                   className="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-colors a11y-invert"
                 >
                   <i className="fa-brands fa-github text-base"></i>
-                  <span>GitHub projekt megnyitása</span>
+                  <span>GitHub projekt</span>
                 </a>
                 <button
                   type="button"
@@ -471,7 +495,7 @@ export const CareerFinaleModal = memo(({
                   className="px-5 py-2.5 rounded-lg bg-mo-blue hover:bg-mo-blue-dark text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-colors a11y-invert"
                 >
                   <i className="fa-solid fa-house"></i>
-                  <span>Vissza a főmenübe</span>
+                  <span>Főmenü</span>
                 </button>
               </div>
             </div>
