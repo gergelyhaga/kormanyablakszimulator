@@ -2,12 +2,14 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AchievementUnlockToast } from './components/AchievementUnlockToast';
 import { AltCoatOfArmsIcon } from './components/BrandIcons';
 import { CareerFinaleModal } from './components/CareerFinaleModal';
+import { ModeLoadingScreen } from './components/ModeLoadingScreen';
 import { OfficeProfileModal } from './components/OfficeProfileModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
 import { ALL_CATEGORY_IDS, CATEGORIES, SPECIAL_CASES } from './data/categories';
 import { CHALLENGE_SCENARIOS, evaluateChallengeProgress, getChallengeById } from './data/challenges';
 import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_STAMP_META, CITIZEN_TROPHIES, CITIZEN_WAIT_EVENTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from './data/citizenMode';
 import { ACHIEVEMENTS, BGM_URL, COMPLAINT_QUOTES, COSTS, DAILY_EVENTS, IMPATIENT_QUOTES, JUST_ASKING_QUOTES, MAX_DESKS, TRAFFIC_WAVES, WAITING_ROOM_UPGRADES } from './data/gameplay';
+import { createLoadingSessionConfig } from './data/loadingPosters';
 import { CAREER_FINALE_CONFIG, REAL_OFFICES } from './data/offices';
 import { PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
 import { createInitialPmLiveState, pickPmLiveScenario, PM_LIVE_REACTIONS } from './data/pmLive';
@@ -37,6 +39,7 @@ function App() {
   const [playerName, setPlayerName] = useState(() => loadPlayerName());
   const [deskFeedbackMap, setDeskFeedbackMap] = useState({});
   const [dayTransition, setDayTransition] = useState(null);
+  const [modeLoading, setModeLoading] = useState(null);
   const [selectedChallengeId, setSelectedChallengeId] = useState(CHALLENGE_SCENARIOS[0].id);
   const [completedChallenges, setCompletedChallenges] = useState(() => loadCompletedChallenges());
   const [a11yMode, setA11yMode] = useState(false);
@@ -266,6 +269,9 @@ function App() {
   const deskFeedbackTimersRef = useRef({});
   const dayTransitionTimerRef = useRef(null);
   const pendingDayEndFnRef = useRef(null);
+  const pendingModeStartRef = useRef(null);
+  const recentLoadingPostersRef = useRef([]);
+  const modeLoadingRef = useRef(modeLoading);
   const sfxThrottleRef = useRef({});
   const a11yModeRef = useRef(a11yMode);
   const clerkActionLockRef = useRef(false);
@@ -301,6 +307,7 @@ function App() {
   a11yModeRef.current = a11yMode;
   pmLivePromptRef.current = pmLivePrompt;
   pmLiveGameOverRef.current = pmLiveGameOver;
+  modeLoadingRef.current = modeLoading;
   escapeStateRef.current = {
     gameState,
     gameMode,
@@ -321,6 +328,7 @@ function App() {
     mobileGreyMenuOpen,
     audioMixerOpen,
     dayTransition,
+    modeLoading,
     pmLivePrompt,
     pmLiveGameOver
   };
@@ -555,8 +563,12 @@ function App() {
         st.ratingTerminalData || st.privacyModalOpen || st.careerFinaleModalOpen ||
         st.diplomaModalOpen || st.officeProfileOpen || st.selectedNewsArticle || st.loginModalOpen ||
         st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen ||
-        st.dayTransition || st.pmLivePrompt || st.pmLiveGameOver
+        st.dayTransition || st.modeLoading || st.pmLivePrompt || st.pmLiveGameOver
       );
+
+      if (st.modeLoading) {
+        return;
+      }
 
       if (st.dayTransition) {
         const isModifierOnly = e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta';
@@ -2143,7 +2155,7 @@ function App() {
     }));
   };
 
-  const startGame = () => {
+  const executeStartGame = () => {
     initAudio();
     if (audioEnabled) {
       ensureOfficeBgm();
@@ -2622,7 +2634,39 @@ function App() {
     }
   };
 
+  const handleModeLoadingComplete = useCallback(() => {
+    const fn = pendingModeStartRef.current;
+    pendingModeStartRef.current = null;
+    setModeLoading(null);
+    if (typeof fn === 'function') fn();
+  }, []);
+
+  const startGame = () => {
+    if (modeLoadingRef.current) return;
+    initAudio();
+    cancelDayTransition();
+    const office = setupConfigRef.current?.selectedOffice || REAL_OFFICES[0];
+    const mode = gameModeRef.current;
+    const challengeScenario = mode === 'challenge' ? getChallengeById(selectedChallengeId) : null;
+    const session = createLoadingSessionConfig(
+      mode,
+      office?.name || 'Kormányablak Ügyfélszolgálat',
+      challengeScenario?.title || null,
+      recentLoadingPostersRef.current
+    );
+    recentLoadingPostersRef.current = [
+      ...recentLoadingPostersRef.current.slice(-3),
+      session.poster.id
+    ];
+    pendingModeStartRef.current = () => {
+      executeStartGame();
+    };
+    setModeLoading(session);
+  };
+
   const confirmExitToMenu = () => {
+    pendingModeStartRef.current = null;
+    setModeLoading(null);
     cancelDayTransition();
     clearAllDeskFeedback();
     setAudioMixerOpen(false);
@@ -4190,7 +4234,7 @@ function App() {
   }, [simState]);
 
   useEffect(() => {
-    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || pmLivePrompt || pmLiveGameOver || dayTransition) return;
+    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || pmLivePrompt || pmLiveGameOver || dayTransition || modeLoading) return;
 
     const tickIntervalMs = gameMode === 'clerk' ? 1000 : 333;
     const gameSecondsPerTick = gameMode === 'clerk'
@@ -5401,7 +5445,7 @@ function App() {
     }, tickIntervalMs);
 
     return () => clearInterval(interval);
-  }, [gameState, speed, gameMode, tutorialBriefingOpen, pmLivePrompt, pmLiveGameOver, dayTransition]);
+  }, [gameState, speed, gameMode, tutorialBriefingOpen, pmLivePrompt, pmLiveGameOver, dayTransition, modeLoading]);
 
   const getExpectedDailySalaries = (desks) => {
     return desks.reduce((sum, desk) => {
@@ -7358,6 +7402,12 @@ function App() {
         onExportPassportJson={handleExportFullProfileJsonCb}
         onTriggerPassportImport={triggerFileLoadDialogCb}
       />
+      {modeLoading && (
+        <ModeLoadingScreen
+          session={modeLoading}
+          onComplete={handleModeLoadingComplete}
+        />
+      )}
       {dayTransition && (
         <div
           role="dialog"

@@ -704,13 +704,34 @@ html.modal-scroll-locked body {
     will-change: transform;
 }
 
+@keyframes loading-bar-sheen {
+    0% { background-position: 0 0; }
+    100% { background-position: 28px 0; }
+}
+.loading-bar-stripes {
+    background-color: #1e88e5;
+    background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.16) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.16) 75%,
+        transparent 75%,
+        transparent
+    );
+    background-size: 28px 28px;
+    animation: loading-bar-sheen 0.9s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .desk-float-chip,
     .desk-flash-success,
     .desk-flash-warning,
     .desk-flash-error,
     .waiting-stat-pulse,
-    .closing-countdown-bar {
+    .closing-countdown-bar,
+    .loading-bar-stripes {
         animation: none !important;
     }
 }
