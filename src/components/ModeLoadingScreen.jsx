@@ -1,8 +1,83 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AltCoatOfArmsIcon } from './BrandIcons';
-import { evaluateLoadingProgress, LOADING_STATUS_MESSAGES } from '../data/loadingPosters';
+import { evaluateLoadingProgress, EXIT_LOADING_STATUS_MESSAGES, LOADING_STATUS_MESSAGES } from '../data/loadingPosters';
+
+function NewEraBlueBillboardPoster({ poster }) {
+  return (
+    <div
+      className="absolute inset-0 w-full h-full overflow-hidden select-none text-white flex flex-col justify-between"
+      style={{
+        background: 'linear-gradient(135deg, #0038d4 0%, #0023ad 62%, #00188f 100%)'
+      }}
+    >
+      {/* Digitális kijelző finom tükröződés */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse at 28% 18%, rgba(120,175,255,0.22) 0%, transparent 56%), linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 38%, rgba(0,10,55,0.26) 100%)'
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Bal oldali ferde trikolór sáv */}
+      <div
+        className="absolute top-0 bottom-0 left-[2.8%] w-[3.2%] flex flex-col pointer-events-none z-10 shadow-md"
+        style={{ transform: 'skewX(-8deg)', transformOrigin: 'bottom left' }}
+        aria-hidden="true"
+      >
+        <div className="flex-1 bg-[#e11d2e]" />
+        <div className="flex-1 bg-white" />
+        <div className="flex-1 bg-[#16a34a]" />
+      </div>
+
+      {/* Fő szövegblokk */}
+      <div className="relative z-10 flex-1 flex flex-col justify-center pl-[11.5%] pr-[6%] pt-[5%] pb-[2%] min-h-0">
+        <div
+          className="font-black italic uppercase tracking-tight leading-[0.98] text-[#eaff96] text-[clamp(22px,5.6vw,58px)]"
+          style={{ textShadow: '0 2px 10px rgba(0,15,75,0.45)' }}
+        >
+          {poster.headlineTop}
+        </div>
+        <div
+          className="mt-[2.8%] font-extrabold italic uppercase tracking-[0.015em] leading-[1.08] text-white text-[clamp(11px,2.5vw,25px)]"
+          style={{ textShadow: '0 2px 6px rgba(0,12,60,0.4)' }}
+        >
+          {poster.headlineMid}
+        </div>
+        <div
+          className="font-extrabold italic uppercase tracking-[0.015em] leading-[1.08] text-white text-[clamp(11px,2.5vw,25px)]"
+          style={{ textShadow: '0 2px 6px rgba(0,12,60,0.4)' }}
+        >
+          {poster.headlineBottom}
+        </div>
+      </div>
+
+      {/* Alsó sor: fehér címervonal + részletek URL */}
+      <div className="relative z-10 shrink-0 pl-[11.5%] pr-[6%] pb-[5%] pt-[2%] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-[clamp(6px,1.2vw,12px)] min-w-0">
+          <AltCoatOfArmsIcon
+            outlineOnly
+            outlineColor="#ffffff"
+            className="h-[clamp(24px,4.8vw,46px)] w-auto shrink-0"
+          />
+          <div className="min-w-0 leading-[1.08] font-extrabold uppercase tracking-[0.04em] text-white text-[clamp(6.8px,1.28vw,12px)]">
+            <div className="truncate">{poster.crestLine1}</div>
+            <div className="truncate">{poster.crestLine2}</div>
+          </div>
+        </div>
+        <div className="font-extrabold uppercase tracking-[0.03em] text-[#fef08a] text-[clamp(6.8px,1.35vw,13px)] whitespace-nowrap shrink-0">
+          {poster.detailsText}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function BlueBillboardPoster({ poster }) {
+  if (poster.variant === 'new_era_blue') {
+    return <NewEraBlueBillboardPoster poster={poster} />;
+  }
   return (
     <div className="absolute inset-0 w-full h-full flex flex-col justify-between overflow-hidden select-none bg-[#0057b8] text-white">
       {/* Plakátragasztás finom csíkjai és külső fényes árnyékolás */}
@@ -409,13 +484,14 @@ export function ModeLoadingScreen({ session, onComplete }) {
   onCompleteRef.current = onComplete;
 
   const statusSequence = useMemo(() => {
-    const shuffled = [...LOADING_STATUS_MESSAGES];
+    const source = session?.isExit ? EXIT_LOADING_STATUS_MESSAGES : LOADING_STATUS_MESSAGES;
+    const shuffled = [...source];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     return shuffled.slice(0, 6);
-  }, [session?.id]);
+  }, [session?.id, session?.isExit]);
 
   useEffect(() => {
     if (!session) return;
@@ -466,7 +542,9 @@ export function ModeLoadingScreen({ session, onComplete }) {
     Math.floor((progressPct / 100) * statusSequence.length)
   );
   const currentStatus = progressPct >= 100
-    ? 'Rendszer készen áll. Munkaterület megnyitása...'
+    ? (session.isExit
+        ? 'Munkamenet lezárva. Visszatérés a főmenübe...'
+        : 'Rendszer készen áll. Munkaterület megnyitása...')
     : statusSequence[statusIdx];
 
   return (
@@ -496,7 +574,7 @@ export function ModeLoadingScreen({ session, onComplete }) {
           <AltCoatOfArmsIcon className="w-6 h-10 sm:w-7 sm:h-12 shrink-0" />
           <div className="min-w-0">
             <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-[#93c5fd] truncate">
-              Kormányablak • Rendszerbetöltés
+              {session.isExit ? 'Kormányablak • Munkamenet lezárása' : 'Kormányablak • Rendszerbetöltés'}
             </div>
             <div className="text-sm sm:text-base font-bold text-white truncate">
               {session.modeLabel}

@@ -113,6 +113,17 @@ export const LOADING_POSTERS = [
     stripText: 'Érvényes lakcímkártya  •  Két tanú  •  Friss kávé',
     footerBrand: 'KÖZIGAZGATÁSI TÁJÉKOZTATÁS',
     footerSub: 'Tájékoztatási Főosztály'
+  },
+  {
+    id: 'blue_uj_arculat',
+    type: 'blue_billboard',
+    variant: 'new_era_blue',
+    headlineTop: '100% ÚJ ARCULAT',
+    headlineMid: 'ISMERT KÉK HÁTTÉRREL,',
+    headlineBottom: 'MEGSZOKOTT PLAKÁTHELYEKEN',
+    crestLine1: 'KÖZIGAZGATÁSI',
+    crestLine2: 'TÁJÉKOZTATÁS',
+    detailsText: 'RÉSZLETEK: HIVATAL.HU/ARNYALAT'
   }
 ];
 
@@ -131,6 +142,15 @@ export const LOADING_STATUS_MESSAGES = [
   'Ügyfélfogadási környezet véglegesítése...'
 ];
 
+export const EXIT_LOADING_STATUS_MESSAGES = [
+  'Munkamenet adatainak szinkronizálása...',
+  'Aktív munkaállomás-kapcsolatok bontása...',
+  'Hivatali pecsétek és irattár lezárása...',
+  'KEK KH munkamenet-napló véglegesítése...',
+  'Kijelentkeztetés az ügyintézői modulból...',
+  'Központi főportál előkészítése...'
+];
+
 export const PACING_PROFILES = [
   'steady',
   'bursty',
@@ -144,7 +164,8 @@ export const MODE_LOADING_LABELS = {
   customer: 'Állampolgári Mód',
   clerk: 'Ügyintézői Szolgálat',
   challenge: 'Küldetés',
-  sandbox: 'Szabad Mód'
+  sandbox: 'Szabad Mód',
+  exitToMenu: 'Visszatérés a főmenübe'
 };
 
 export function pickNextLoadingPoster(recentIds = []) {
@@ -169,7 +190,8 @@ export function createLoadingSessionConfig(gameMode, officeName, challengeTitle,
     pacingProfile,
     poster,
     modeLabel,
-    officeName: officeName || 'Kormányablak Ügyfélszolgálat'
+    officeName: officeName || 'Kormányablak Ügyfélszolgálat',
+    isExit: gameMode === 'exitToMenu'
   };
 }
 
