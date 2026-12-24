@@ -3834,6 +3834,8 @@ function App() {
   };
 
   const hireClerk = (deskId) => {
+    const curOpen = Number.isFinite(setupConfigRef.current?.openHour) ? Math.floor(setupConfigRef.current.openHour) : 8;
+    const curClose = Number.isFinite(setupConfigRef.current?.closeHour) ? Math.max(curOpen + 1, Math.floor(setupConfigRef.current.closeHour)) : Math.max(curOpen + 1, 16);
     setSimState(prev => {
       const usedNames = prev.desks.map(d => d.clerk?.name).filter(Boolean);
       const profile = generateClerkProfile(usedNames);
@@ -3841,7 +3843,7 @@ function App() {
         ...prev,
         desks: prev.desks.map(d => d.id === deskId ? {
           ...d,
-          clerk: { shiftStart: setupConfig.openHour, shiftEnd: setupConfig.closeHour, ...profile, dailyServed: 0 }
+          clerk: { shiftStart: curOpen, shiftEnd: curClose, ...profile, dailyServed: 0 }
         } : d)
       };
     });
@@ -5399,7 +5401,7 @@ function App() {
     }, tickIntervalMs);
 
     return () => clearInterval(interval);
-  }, [gameState, speed, gameMode, tutorialBriefingOpen, pmLivePrompt, pmLiveGameOver]);
+  }, [gameState, speed, gameMode, tutorialBriefingOpen, pmLivePrompt, pmLiveGameOver, dayTransition]);
 
   const getExpectedDailySalaries = (desks) => {
     return desks.reduce((sum, desk) => {

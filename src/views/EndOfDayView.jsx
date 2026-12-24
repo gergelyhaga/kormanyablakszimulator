@@ -1001,9 +1001,25 @@ export default function EndOfDayView({
                                   </div>
                                 );
                               })()}
-                              <div className="flex justify-between text-[11px]">
+                              <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
                                 <span className="font-bold text-mo-blue">Műszak: {desk.clerk.shiftStart}:00–{desk.clerk.shiftEnd}:00</span>
-                                <span className="text-slate-500">{desk.clerk.shiftEnd - desk.clerk.shiftStart} óra</span>
+                                <div className="flex items-center gap-1.5">
+                                  {(desk.clerk.shiftStart !== setupConfig.openHour || desk.clerk.shiftEnd !== setupConfig.closeHour) && (
+                                    <button
+                                      type="button"
+                                      data-full-shift={desk.id}
+                                      onClick={() => {
+                                        updateShift(desk.id, 'start', setupConfig.openHour);
+                                        updateShift(desk.id, 'end', setupConfig.closeHour);
+                                      }}
+                                      title="Műszak visszaállítása a teljes nyitvatartási időre"
+                                      className="text-[9.5px] font-bold bg-blue-50 hover:bg-blue-100 text-mo-blue border border-blue-200 px-1.5 py-0.5 rounded-[2px] whitespace-nowrap"
+                                    >
+                                      Teljes műszak
+                                    </button>
+                                  )}
+                                  <span className="text-slate-500 whitespace-nowrap">{desk.clerk.shiftEnd - desk.clerk.shiftStart} óra</span>
+                                </div>
                               </div>
                               {setupConfig.closeHour - setupConfig.openHour > 1 && (
                                 <>
