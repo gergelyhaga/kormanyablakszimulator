@@ -1,18 +1,19 @@
-export const startCeremonyAnthem = (ctx) => {
+export const startCeremonyAnthem = (ctx, volumeScale = 1) => {
   if (!ctx || typeof ctx.createGain !== 'function' || typeof ctx.createOscillator !== 'function') {
     return () => {};
   }
   let stopped = false;
   let loopTimer = null;
   const activeNodes = new Set();
+  const vol = typeof volumeScale === 'number' && Number.isFinite(volumeScale) ? Math.max(0.02, Math.min(2, volumeScale)) : 1;
 
   const master = ctx.createGain();
   const now0 = ctx.currentTime || 0;
   try {
     master.gain.setValueAtTime(0.0001, now0);
-    master.gain.exponentialRampToValueAtTime(0.22, now0 + 0.18);
+    master.gain.exponentialRampToValueAtTime(Math.max(0.001, 0.22 * vol), now0 + 0.18);
   } catch (err) {
-    master.gain.value = 0.20;
+    master.gain.value = 0.20 * vol;
   }
   master.connect(ctx.destination);
 
@@ -222,38 +223,77 @@ const playNoiseBurst = (ctx, { startOffset = 0, dur = 0.12, peakGain = 0.08, fil
 };
 
 // Klasszikus kormányablakos kéttonusú „ding-dong” sorszámhívó hang
-export const playDingDong = (ctx) => {
-  playTone(ctx, { freq: 659.25, type: 'sine', startOffset: 0, dur: 0.28, peakGain: 0.22 });
-  playTone(ctx, { freq: 1318.5, type: 'sine', startOffset: 0, dur: 0.18, peakGain: 0.06 });
-  playTone(ctx, { freq: 523.25, type: 'sine', startOffset: 0.21, dur: 0.44, peakGain: 0.22 });
-  playTone(ctx, { freq: 1046.5, type: 'sine', startOffset: 0.21, dur: 0.26, peakGain: 0.06 });
+const clampScale = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0.02, Math.min(2, v)) : 1);
+
+export const playDingDong = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 659.25, type: 'sine', startOffset: 0, dur: 0.28, peakGain: 0.22 * s });
+  playTone(ctx, { freq: 1318.5, type: 'sine', startOffset: 0, dur: 0.18, peakGain: 0.06 * s });
+  playTone(ctx, { freq: 523.25, type: 'sine', startOffset: 0.21, dur: 0.44, peakGain: 0.22 * s });
+  playTone(ctx, { freq: 1046.5, type: 'sine', startOffset: 0.21, dur: 0.26, peakGain: 0.06 * s });
 };
 
 // Pecsétcsattanás (gumibélyegző + papírlap puffanás) sikeres ügylezáráskor
-export const playStampThud = (ctx) => {
-  playTone(ctx, { freq: 210, endFreq: 72, type: 'sine', startOffset: 0, dur: 0.11, peakGain: 0.28 });
-  playNoiseBurst(ctx, { startOffset: 0, dur: 0.065, peakGain: 0.18, filterType: 'bandpass', filterHz: 1400, q: 1.2, attack: 0.005 });
+export const playStampThud = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 210, endFreq: 72, type: 'sine', startOffset: 0, dur: 0.11, peakGain: 0.28 * s });
+  playNoiseBurst(ctx, { startOffset: 0, dur: 0.065, peakGain: 0.18 * s, filterType: 'bandpass', filterHz: 1400, q: 1.2, attack: 0.005 });
 };
 
 // Kávégép gőzsziszegés + mély főzőmorgás
-export const playCoffeeSteam = (ctx) => {
-  playTone(ctx, { freq: 110, type: 'triangle', startOffset: 0, dur: 0.45, peakGain: 0.08, filterHz: 260 });
-  playNoiseBurst(ctx, { startOffset: 0.03, dur: 0.54, peakGain: 0.16, filterType: 'bandpass', filterHz: 2200, q: 1.6, attack: 0.14 });
+export const playCoffeeSteam = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 110, type: 'triangle', startOffset: 0, dur: 0.45, peakGain: 0.08 * s, filterHz: 260 });
+  playNoiseBurst(ctx, { startOffset: 0.03, dur: 0.54, peakGain: 0.16 * s, filterType: 'bandpass', filterHz: 2200, q: 1.6, attack: 0.14 });
 };
 
 // KEK KH szerverhiba figyelmeztető kétcsippanás
-export const playServerAlarm = (ctx) => {
-  playTone(ctx, { freq: 880, endFreq: 660, type: 'sawtooth', startOffset: 0, dur: 0.13, peakGain: 0.15, filterHz: 1800 });
-  playTone(ctx, { freq: 740, endFreq: 520, type: 'sawtooth', startOffset: 0.16, dur: 0.16, peakGain: 0.15, filterHz: 1800 });
+export const playServerAlarm = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 880, endFreq: 660, type: 'sawtooth', startOffset: 0, dur: 0.13, peakGain: 0.15 * s, filterHz: 1800 });
+  playTone(ctx, { freq: 740, endFreq: 520, type: 'sawtooth', startOffset: 0.16, dur: 0.16, peakGain: 0.15 * s, filterHz: 1800 });
 };
 
 // Szerver helyreállt megerősítő hang
-export const playServerOk = (ctx) => {
-  playTone(ctx, { freq: 523.25, type: 'triangle', startOffset: 0, dur: 0.11, peakGain: 0.17 });
-  playTone(ctx, { freq: 783.99, type: 'triangle', startOffset: 0.11, dur: 0.22, peakGain: 0.19 });
+export const playServerOk = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 523.25, type: 'triangle', startOffset: 0, dur: 0.11, peakGain: 0.17 * s });
+  playTone(ctx, { freq: 783.99, type: 'triangle', startOffset: 0.11, dur: 0.22, peakGain: 0.19 * s });
 };
 
 // Rövid, visszafogott billentyűzet-/monitor-kattanás
-export const playKeyClick = (ctx) => {
-  playNoiseBurst(ctx, { startOffset: 0, dur: 0.03, peakGain: 0.11, filterType: 'highpass', filterHz: 2400, q: 0.8, attack: 0.003 });
+export const playKeyClick = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playNoiseBurst(ctx, { startOffset: 0, dur: 0.03, peakGain: 0.11 * s, filterType: 'highpass', filterHz: 2400, q: 0.8, attack: 0.003 });
 };
+
+// Fejlesztés / vásárlás fémes kasszahang
+export const playPurchaseChime = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 880, type: 'triangle', startOffset: 0, dur: 0.09, peakGain: 0.15 * s });
+  playTone(ctx, { freq: 1318.5, type: 'sine', startOffset: 0.075, dur: 0.21, peakGain: 0.17 * s });
+};
+
+// Elégedetlen ügyfél távozásának halk, ereszkedő hangja
+export const playWalkoutSad = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 370, endFreq: 311, type: 'triangle', startOffset: 0, dur: 0.18, peakGain: 0.12 * s, filterHz: 900 });
+  playTone(ctx, { freq: 277.18, endFreq: 220, type: 'triangle', startOffset: 0.15, dur: 0.28, peakGain: 0.12 * s, filterHz: 900 });
+};
+
+// Kitüntetés feloldásának rövid fanfárja
+export const playAchievementFanfare = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 523.25, type: 'triangle', startOffset: 0, dur: 0.14, peakGain: 0.17 * s });
+  playTone(ctx, { freq: 659.25, type: 'triangle', startOffset: 0.1, dur: 0.16, peakGain: 0.17 * s });
+  playTone(ctx, { freq: 1046.5, type: 'sine', startOffset: 0.21, dur: 0.42, peakGain: 0.2 * s });
+};
+
+// Záróra-csengő a munkanap végén
+export const playClosingBell = (ctx, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  playTone(ctx, { freq: 783.99, type: 'sine', startOffset: 0, dur: 0.26, peakGain: 0.17 * s });
+  playTone(ctx, { freq: 659.25, type: 'sine', startOffset: 0.18, dur: 0.28, peakGain: 0.17 * s });
+  playTone(ctx, { freq: 523.25, type: 'sine', startOffset: 0.36, dur: 0.56, peakGain: 0.2 * s });
+};
+

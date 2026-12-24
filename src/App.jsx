@@ -12,10 +12,10 @@ import { CAREER_FINALE_CONFIG, REAL_OFFICES } from './data/offices';
 import { PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
 import { createInitialPmLiveState, pickPmLiveScenario, PM_LIVE_REACTIONS } from './data/pmLive';
 import { getTutorialStepIndex, TUTORIAL_STEPS } from './data/tutorial';
-import { playCoffeeSteam, playDingDong, playKeyClick, playServerAlarm, playServerOk, playStampThud, startCeremonyAnthem } from './engine/audio';
+import { playAchievementFanfare, playClosingBell, playCoffeeSteam, playDingDong, playKeyClick, playPurchaseChime, playServerAlarm, playServerOk, playStampThud, playWalkoutSad, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
 import { buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, getUncoveredOfficeIntervals, samplePoisson } from './engine/simulation';
-import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, loadCareerAutosave, loadCareerDiploma, loadClerkRecord, loadCompletedChallenges, loadKauSession, mergeCompletedChallenges, mergeOfficeRatings, saveCareerAutosave, saveCareerDiploma, saveClerkRecord, saveCompletedChallenge, saveKauSession, saveOfficeReputation } from './engine/storage';
+import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, isGenericPlayerName, loadAudioPrefs, loadCareerAutosave, loadCareerDiploma, loadClerkRecord, loadCompletedChallenges, loadKauSession, loadPlayerName, mergeClerkRecord, mergeCompletedChallenges, mergeOfficeRatings, saveAudioPrefs, saveCareerAutosave, saveCareerDiploma, saveClerkRecord, saveCompletedChallenge, saveKauSession, saveOfficeReputation, savePlayerName } from './engine/storage';
 import { buildStoryCardSvgString, isStoryMilestoneDay, renderStoryCardToCanvas } from './engine/storyCard';
 import { KauDapLoginView } from './views/KauDapLoginView';
 import MenuView from './views/MenuView';
@@ -28,8 +28,15 @@ function App() {
   const [gameState, setGameState] = useState('menu'); 
   const [gameMode, setGameMode] = useState('normal'); 
   const [speed, setSpeed] = useState(0); 
-  const [audioEnabled, setAudioEnabled] = useState(true);
-  const [sfxEnabled, setSfxEnabled] = useState(true);
+  const [initialAudioPrefs] = useState(() => loadAudioPrefs());
+  const [audioEnabled, setAudioEnabled] = useState(initialAudioPrefs.audioEnabled);
+  const [sfxEnabled, setSfxEnabled] = useState(initialAudioPrefs.sfxEnabled);
+  const [musicVolume, setMusicVolume] = useState(initialAudioPrefs.musicVolume);
+  const [sfxVolume, setSfxVolume] = useState(initialAudioPrefs.sfxVolume);
+  const [audioMixerOpen, setAudioMixerOpen] = useState(false);
+  const [playerName, setPlayerName] = useState(() => loadPlayerName());
+  const [deskFeedbackMap, setDeskFeedbackMap] = useState({});
+  const [dayTransition, setDayTransition] = useState(null);
   const [selectedChallengeId, setSelectedChallengeId] = useState(CHALLENGE_SCENARIOS[0].id);
   const [completedChallenges, setCompletedChallenges] = useState(() => loadCompletedChallenges());
   const [a11yMode, setA11yMode] = useState(false);
@@ -245,7 +252,6 @@ function App() {
   const bgmShouldPlayRef = useRef(false);
   const ceremonyMusicStopRef = useRef(null);
   const fileInputRef = useRef(null);
-  const passportFileInputRef = useRef(null);
   const actionsRef = useRef({});
   const escapeStateRef = useRef({});
   const speedRef = useRef(speed);
@@ -254,6 +260,12 @@ function App() {
   const gameStateRef = useRef(gameState);
   const audioEnabledRef = useRef(audioEnabled);
   const sfxEnabledRef = useRef(sfxEnabled);
+  const musicVolumeRef = useRef(musicVolume);
+  const sfxVolumeRef = useRef(sfxVolume);
+  const playerNameRef = useRef(playerName);
+  const deskFeedbackTimersRef = useRef({});
+  const dayTransitionTimerRef = useRef(null);
+  const pendingDayEndFnRef = useRef(null);
   const sfxThrottleRef = useRef({});
   const a11yModeRef = useRef(a11yMode);
   const clerkActionLockRef = useRef(false);
@@ -283,6 +295,9 @@ function App() {
   gameStateRef.current = gameState;
   audioEnabledRef.current = audioEnabled;
   sfxEnabledRef.current = sfxEnabled;
+  musicVolumeRef.current = musicVolume;
+  sfxVolumeRef.current = sfxVolume;
+  playerNameRef.current = playerName;
   a11yModeRef.current = a11yMode;
   pmLivePromptRef.current = pmLivePrompt;
   pmLiveGameOverRef.current = pmLiveGameOver;
@@ -304,9 +319,123 @@ function App() {
     ticketModalOpen,
     gameMenuOpen,
     mobileGreyMenuOpen,
+    audioMixerOpen,
+    dayTransition,
     pmLivePrompt,
     pmLiveGameOver
   };
+
+  useEffect(() => {
+    saveAudioPrefs({ audioEnabled, sfxEnabled, musicVolume, sfxVolume });
+  }, [audioEnabled, sfxEnabled, musicVolume, sfxVolume]);
+
+  useEffect(() => {
+    if (bgmGainRef.current && audioCtxRef.current) {
+      const targetGain = (Math.max(0, Math.min(100, musicVolume)) / 100) * 0.12;
+      try {
+        bgmGainRef.current.gain.setValueAtTime(targetGain, audioCtxRef.current.currentTime || 0);
+      } catch (err) {
+        bgmGainRef.current.gain.value = targetGain;
+      }
+    }
+  }, [musicVolume]);
+
+  useEffect(() => () => {
+    Object.values(deskFeedbackTimersRef.current || {}).forEach((t) => clearTimeout(t));
+    deskFeedbackTimersRef.current = {};
+    if (dayTransitionTimerRef.current) clearTimeout(dayTransitionTimerRef.current);
+  }, []);
+
+  const clearAllDeskFeedback = useCallback(() => {
+    Object.values(deskFeedbackTimersRef.current || {}).forEach((t) => clearTimeout(t));
+    deskFeedbackTimersRef.current = {};
+    setDeskFeedbackMap({});
+  }, []);
+
+  const pushDeskFeedback = useCallback((deskId, payload) => {
+    if (!deskId || !payload) return;
+    if (deskFeedbackTimersRef.current[deskId]) {
+      clearTimeout(deskFeedbackTimersRef.current[deskId]);
+    }
+    const entry = { id: `${deskId}-${Date.now()}-${Math.random()}`, ...payload };
+    setDeskFeedbackMap((prev) => ({ ...prev, [deskId]: entry }));
+    deskFeedbackTimersRef.current[deskId] = setTimeout(() => {
+      delete deskFeedbackTimersRef.current[deskId];
+      setDeskFeedbackMap((prev) => {
+        if (!prev[deskId] || prev[deskId].id !== entry.id) return prev;
+        const next = { ...prev };
+        delete next[deskId];
+        return next;
+      });
+    }, 1250);
+  }, []);
+
+  const cancelDayTransition = useCallback(() => {
+    if (dayTransitionTimerRef.current) {
+      clearTimeout(dayTransitionTimerRef.current);
+      dayTransitionTimerRef.current = null;
+    }
+    pendingDayEndFnRef.current = null;
+    setDayTransition(null);
+  }, []);
+
+  const dismissDayTransition = useCallback(() => {
+    if (dayTransitionTimerRef.current) {
+      clearTimeout(dayTransitionTimerRef.current);
+      dayTransitionTimerRef.current = null;
+    }
+    const pendingFn = pendingDayEndFnRef.current;
+    pendingDayEndFnRef.current = null;
+    setDayTransition(null);
+    if (typeof pendingFn === 'function') pendingFn();
+  }, []);
+
+  const triggerOpeningTransition = useCallback((payload, durationMs = 1050) => {
+    if (dayTransitionTimerRef.current) {
+      clearTimeout(dayTransitionTimerRef.current);
+      dayTransitionTimerRef.current = null;
+    }
+    pendingDayEndFnRef.current = null;
+    setDayTransition({ type: 'opening', ...payload });
+    dayTransitionTimerRef.current = setTimeout(() => {
+      dayTransitionTimerRef.current = null;
+      setDayTransition(null);
+    }, durationMs);
+  }, []);
+
+  const triggerClosingTransition = useCallback((payload, onComplete, durationMs = 900) => {
+    if (dayTransitionTimerRef.current) {
+      clearTimeout(dayTransitionTimerRef.current);
+      dayTransitionTimerRef.current = null;
+    }
+    pendingDayEndFnRef.current = typeof onComplete === 'function' ? onComplete : null;
+    setDayTransition({ type: 'closing', ...payload });
+    dayTransitionTimerRef.current = setTimeout(() => {
+      dayTransitionTimerRef.current = null;
+      const fn = pendingDayEndFnRef.current;
+      pendingDayEndFnRef.current = null;
+      setDayTransition(null);
+      if (typeof fn === 'function') fn();
+    }, durationMs);
+  }, []);
+
+  const handleMusicVolumeChange = useCallback((val) => {
+    const num = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+    setMusicVolume(num);
+    if (num > 0 && !audioEnabledRef.current) {
+      setAudioEnabled(true);
+      initAudio();
+    }
+  }, []);
+
+  const handleSfxVolumeChange = useCallback((val) => {
+    const num = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+    setSfxVolume(num);
+    if (num > 0 && !sfxEnabledRef.current) {
+      sfxEnabledRef.current = true;
+      setSfxEnabled(true);
+    }
+  }, []);
 
   const computeTutorialEodStep = (st) => {
     if ((st.unlockedCategories || [1]).length < 2) return getTutorialStepIndex('eod_unlock_cat');
@@ -430,8 +559,14 @@ function App() {
         st.ratingTerminalData || st.privacyModalOpen || st.careerFinaleModalOpen ||
         st.diplomaModalOpen || st.officeProfileOpen || st.selectedNewsArticle || st.loginModalOpen ||
         st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen ||
-        st.pmLivePrompt || st.pmLiveGameOver
+        st.dayTransition || st.pmLivePrompt || st.pmLiveGameOver
       );
+
+      if (st.dayTransition && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        actionsRef.current.dismissDayTransition?.();
+        return;
+      }
 
       if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === '1' || e.key === '2' || e.key === '3')) {
         if (st.gameState === 'playing' && !hasOpenModal && !document.querySelector('[data-clerk-doc-modal="true"]')) {
@@ -449,6 +584,7 @@ function App() {
       if (e.key !== 'Escape') return;
       if (document.querySelector('[data-clerk-doc-modal="true"]')) return;
       if (st.pmLivePrompt || st.pmLiveGameOver) return;
+      if (st.audioMixerOpen) { setAudioMixerOpen(false); return; }
       if (st.systemAlert) {
         const cancelCb = st.systemAlert.onCancel;
         const confirmCb = st.systemAlert.cancelLabel ? null : st.systemAlert.onConfirm;
@@ -501,8 +637,9 @@ function App() {
   const closePrivacyModalCb = useCallback(() => actionsRef.current.setPrivacyModalOpen?.(false), []);
   const acknowledgePrivacyCb = useCallback(() => actionsRef.current.acknowledgePrivacyPolicy?.(), []);
   const changePassportHolderNameCb = useCallback((val) => actionsRef.current.updatePassportHolderName?.(val), []);
-  const handleExportPassportJsonCb = useCallback(() => actionsRef.current.handleExportPassportJson?.(), []);
-  const triggerPassportImportCb = useCallback(() => actionsRef.current.triggerPassportImport?.(), []);
+  const handleExportFullProfileJsonCb = useCallback(() => actionsRef.current.handleExportFullProfileJson?.(), []);
+  const triggerFileLoadDialogCb = useCallback(() => actionsRef.current.triggerFileLoadDialog?.(), []);
+  const dismissDayTransitionCb = useCallback(() => actionsRef.current.dismissDayTransition?.(), []);
   const closeRatingTerminalCb = useCallback(() => actionsRef.current.closeRatingTerminal?.(), []);
   const submitOfficeRatingCb = useCallback((type) => actionsRef.current.handleSubmitOfficeRating?.(type), []);
   const openPassportFromRatingCb = useCallback(() => actionsRef.current.openPassportFromRating?.(), []);
@@ -595,7 +732,7 @@ function App() {
     try {
       if (!bgmGainRef.current) {
         const gain = ctx.createGain();
-        gain.gain.value = 0.08;
+        gain.gain.value = (Math.max(0, Math.min(100, musicVolumeRef.current)) / 100) * 0.12;
         gain.connect(ctx.destination);
         bgmGainRef.current = gain;
       }
@@ -792,7 +929,7 @@ function App() {
     initAudio();
     if (!audioEnabledRef.current || !audioCtxRef.current) return;
     if (typeof startCeremonyAnthem === 'function') {
-      ceremonyMusicStopRef.current = startCeremonyAnthem(audioCtxRef.current);
+      ceremonyMusicStopRef.current = startCeremonyAnthem(audioCtxRef.current, (Math.max(0, Math.min(100, musicVolumeRef.current)) / 100) * 1.25);
     }
   };
 
@@ -816,6 +953,8 @@ function App() {
 
   const playSfx = (kind) => {
     if (!sfxEnabledRef.current) return;
+    const volScale = (Math.max(0, Math.min(100, sfxVolumeRef.current)) / 100) * 1.25;
+    if (volScale <= 0.01) return;
     const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const minGapMap = {
       dingDong: 850,
@@ -823,7 +962,11 @@ function App() {
       coffee: 700,
       serverAlarm: 1200,
       serverOk: 600,
-      keyClick: 80
+      keyClick: 80,
+      purchase: 120,
+      walkout: 900,
+      achievement: 500,
+      closingBell: 1200
     };
     const minGap = minGapMap[kind] || 200;
     if (sfxThrottleRef.current[kind] && now - sfxThrottleRef.current[kind] < minGap) return;
@@ -832,12 +975,16 @@ function App() {
       const ctx = initAudio() || audioCtxRef.current;
       if (!ctx) return;
       const runSfx = (activeCtx) => {
-        if (kind === 'dingDong') playDingDong(activeCtx);
-        else if (kind === 'stamp') playStampThud(activeCtx);
-        else if (kind === 'coffee') playCoffeeSteam(activeCtx);
-        else if (kind === 'serverAlarm') playServerAlarm(activeCtx);
-        else if (kind === 'serverOk') playServerOk(activeCtx);
-        else if (kind === 'keyClick') playKeyClick(activeCtx);
+        if (kind === 'dingDong') playDingDong(activeCtx, volScale);
+        else if (kind === 'stamp') playStampThud(activeCtx, volScale);
+        else if (kind === 'coffee') playCoffeeSteam(activeCtx, volScale);
+        else if (kind === 'serverAlarm') playServerAlarm(activeCtx, volScale);
+        else if (kind === 'serverOk') playServerOk(activeCtx, volScale);
+        else if (kind === 'keyClick') playKeyClick(activeCtx, volScale);
+        else if (kind === 'purchase') playPurchaseChime(activeCtx, volScale);
+        else if (kind === 'walkout') playWalkoutSad(activeCtx, volScale);
+        else if (kind === 'achievement') playAchievementFanfare(activeCtx, volScale);
+        else if (kind === 'closingBell') playClosingBell(activeCtx, volScale);
       };
       if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
         ctx.resume()
@@ -878,6 +1025,7 @@ function App() {
     try {
       localStorage.setItem('kormanyablak_achievements_v1', JSON.stringify(next));
     } catch (err) {}
+    playSfx('achievement');
     addNotification(`Új hivatali kitüntetés megszerezve: „${ach.title}”!`, 'success');
     setAchievementToastQueue(prev => [
       ...prev,
@@ -907,6 +1055,33 @@ function App() {
     setOfficeProfileOpen(true);
   }, []);
 
+  const updatePlayerName = useCallback((rawName) => {
+    const saved = savePlayerName(rawName);
+    playerNameRef.current = saved;
+    setPlayerName(saved);
+
+    const curPass = citizenPassportRef.current || createDefaultCitizenPassport();
+    const nextPass = { ...curPass, holderName: saved || 'Minta János (Állampolgár)' };
+    citizenPassportRef.current = nextPass;
+    setCitizenPassport(nextPass);
+    try { localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(nextPass)); } catch (err) {}
+
+    if (managerDiplomaRef.current) {
+      const nextDip = { ...managerDiplomaRef.current, holderName: saved || 'Tisztelt Hivatalvezető' };
+      managerDiplomaRef.current = nextDip;
+      setManagerDiploma(nextDip);
+      try { localStorage.setItem('kormanyablak_diploma_v1', JSON.stringify(nextDip)); } catch (err) {}
+    }
+
+    if (careerDiplomaRef.current) {
+      const nextCDip = { ...careerDiplomaRef.current, holderName: saved || 'Tisztelt Főigazgató' };
+      careerDiplomaRef.current = nextCDip;
+      setCareerDiploma(nextCDip);
+      saveCareerDiploma(nextCDip);
+    }
+    return saved;
+  }, []);
+
   const grantTutorialDiplomaAndAchievement = (stateSnapshot = simStateRef.current) => {
     unlockAchievement('tutorial_graduate');
     const existing = managerDiplomaRef.current || (() => {
@@ -918,8 +1093,11 @@ function App() {
       }
     })();
     const officeName = setupConfigRef.current?.selectedOffice?.name || existing?.officeName || 'Kormányablak Gyakorló Hivatal';
+    const baseDip = existing || createDefaultManagerDiploma(officeName);
+    const syncedHolder = playerNameRef.current || baseDip.holderName || 'Tisztelt Hivatalvezető';
     const nextDiploma = {
-      ...(existing || createDefaultManagerDiploma(officeName)),
+      ...baseDip,
+      holderName: syncedHolder,
       officeName,
       issuedAt: existing?.issuedAt || new Date().toLocaleDateString('hu-HU'),
       totalServed: Math.max(existing?.totalServed || 0, stateSnapshot?.stats?.totalServed || 0),
@@ -934,19 +1112,15 @@ function App() {
   };
 
   const handleDiplomaHolderNameChange = (nextName) => {
-    const clean = String(nextName || '').slice(0, 48);
-    const current = managerDiplomaRef.current || createDefaultManagerDiploma(setupConfigRef.current?.selectedOffice?.name);
-    const updated = { ...current, holderName: clean };
-    managerDiplomaRef.current = updated;
-    setManagerDiploma(updated);
-    try {
-      localStorage.setItem('kormanyablak_diploma_v1', JSON.stringify(updated));
-    } catch (err) {}
+    updatePlayerName(nextName);
   };
 
   const openDiplomaModal = () => {
     if (!managerDiplomaRef.current) {
-      const created = createDefaultManagerDiploma(setupConfigRef.current?.selectedOffice?.name || 'Kormányablak Gyakorló Hivatal');
+      const created = {
+        ...createDefaultManagerDiploma(setupConfigRef.current?.selectedOffice?.name || 'Kormányablak Gyakorló Hivatal'),
+        holderName: playerNameRef.current || 'Tisztelt Hivatalvezető'
+      };
       managerDiplomaRef.current = created;
       setManagerDiploma(created);
       try {
@@ -1005,12 +1179,7 @@ function App() {
   };
 
   const handleCareerDiplomaHolderNameChange = (nextName) => {
-    const clean = String(nextName || '').slice(0, 48);
-    const current = careerDiplomaRef.current || createDefaultCareerDiploma(setupConfigRef.current?.selectedOffice?.name || 'Kormányablak', clean);
-    const updated = { ...current, holderName: clean };
-    careerDiplomaRef.current = updated;
-    setCareerDiploma(updated);
-    saveCareerDiploma(updated);
+    updatePlayerName(nextName);
   };
 
   const handleDownloadCareerDiplomaPng = async () => {
@@ -1400,16 +1569,22 @@ function App() {
   const buildSavePayload = (stateSnapshot = simStateRef.current, cfgSnapshot = setupConfigRef.current, overrides = {}) => {
     const curGameMode = overrides.gameMode || gameModeRef.current;
     const curGameState = overrides.gameState || gameStateRef.current;
+    const hasActiveSession = overrides.hasActiveSession !== false;
     return {
-      version: 4,
+      type: 'kormanyablak_unified_save',
+      version: 6,
+      hasActiveSession,
       savedAt: new Date().toISOString(),
+      playerName: playerNameRef.current || '',
       gameMode: curGameMode,
       gameState: curGameState === 'endOfDay' ? 'endOfDay' : 'playing',
       tutorialStep: tutorialStepRef.current,
       sandboxWaveOverride,
       sandboxSpawnMultiplier,
-      setupConfig: cfgSnapshot,
-      simState: stateSnapshot,
+      setupConfig: hasActiveSession ? cfgSnapshot : null,
+      simState: hasActiveSession ? stateSnapshot : null,
+      careerAutosave: loadCareerAutosave(),
+      clerkRecord: loadClerkRecord(),
       unlockedAchievements: unlockedAchRef.current,
       managerDiploma: managerDiplomaRef.current,
       careerDiploma: careerDiplomaRef.current,
@@ -1419,14 +1594,115 @@ function App() {
       uiPrefs: {
         audioEnabled: audioEnabledRef.current,
         sfxEnabled: sfxEnabledRef.current,
+        musicVolume: musicVolumeRef.current,
+        sfxVolume: sfxVolumeRef.current,
         a11yMode: a11yModeRef.current
       }
     };
   };
 
+  const applyProfileDataFromSave = (parsed) => {
+    if (!parsed || typeof parsed !== 'object') return;
+    if (Array.isArray(parsed.unlockedAchievements)) {
+      const validIds = new Set(ACHIEVEMENTS.map(a => a.id));
+      const mergedAch = [...new Set([...(unlockedAchRef.current || []), ...parsed.unlockedAchievements])]
+        .filter(id => validIds.has(id));
+      unlockedAchRef.current = mergedAch;
+      setUnlockedAchievements(mergedAch);
+      try { localStorage.setItem('kormanyablak_achievements_v1', JSON.stringify(mergedAch)); } catch (err) {}
+    }
+
+    if (parsed.managerDiploma && typeof parsed.managerDiploma === 'object') {
+      const prevDip = managerDiplomaRef.current;
+      const nextDip = prevDip
+        ? {
+            ...prevDip,
+            ...parsed.managerDiploma,
+            holderName: parsed.managerDiploma.holderName || prevDip.holderName || '',
+            totalServed: Math.max(prevDip.totalServed || 0, parsed.managerDiploma.totalServed || 0)
+          }
+        : parsed.managerDiploma;
+      managerDiplomaRef.current = nextDip;
+      setManagerDiploma(nextDip);
+      try { localStorage.setItem('kormanyablak_diploma_v1', JSON.stringify(nextDip)); } catch (err) {}
+    }
+
+    if (parsed.careerDiploma && typeof parsed.careerDiploma === 'object') {
+      const prevCDip = careerDiplomaRef.current;
+      const nextCDip = prevCDip
+        ? {
+            ...prevCDip,
+            ...parsed.careerDiploma,
+            holderName: parsed.careerDiploma.holderName || prevCDip.holderName || '',
+            totalServed: Math.max(prevCDip.totalServed || 0, parsed.careerDiploma.totalServed || 0),
+            daysCompleted: Math.max(prevCDip.daysCompleted || 1, parsed.careerDiploma.daysCompleted || 1)
+          }
+        : parsed.careerDiploma;
+      careerDiplomaRef.current = nextCDip;
+      setCareerDiploma(nextCDip);
+      saveCareerDiploma(nextCDip);
+    }
+
+    if (parsed.clerkRecord && typeof parsed.clerkRecord === 'object') {
+      setClerkRecord(mergeClerkRecord(parsed.clerkRecord));
+    }
+
+    if (parsed.officeRatings && typeof parsed.officeRatings === 'object') {
+      mergeOfficeRatings(parsed.officeRatings);
+    }
+
+    if (parsed.citizenPassport && typeof parsed.citizenPassport === 'object') {
+      const pStamps = parsed.citizenPassport.stamps || {};
+      const pTrophies = Array.isArray(parsed.citizenPassport.trophies) ? parsed.citizenPassport.trophies : [];
+      const curPass = citizenPassportRef.current || createDefaultCitizenPassport();
+      const nextPass = {
+        ...curPass,
+        passportId: parsed.citizenPassport.passportId || curPass.passportId,
+        holderName: parsed.citizenPassport.holderName || curPass.holderName || '',
+        stamps: { ...(curPass.stamps || {}), ...pStamps },
+        trophies: [...new Set([...(curPass.trophies || []), ...pTrophies])],
+        totalVisits: Math.max(curPass.totalVisits || 0, parsed.citizenPassport.totalVisits || 0),
+        ratingsGiven: Math.max(curPass.ratingsGiven || 0, parsed.citizenPassport.ratingsGiven || 0)
+      };
+      citizenPassportRef.current = nextPass;
+      setCitizenPassport(nextPass);
+      try { localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(nextPass)); } catch (err) {}
+    }
+
+    if (parsed.completedChallenges) {
+      setCompletedChallenges(mergeCompletedChallenges(parsed.completedChallenges));
+    }
+
+    if (parsed.careerAutosave && parsed.careerAutosave.gameMode === 'normal' && parsed.careerAutosave.simState && parsed.careerAutosave.setupConfig) {
+      const savedAuto = saveCareerAutosave(parsed.careerAutosave);
+      if (savedAuto) setCareerAutosave(savedAuto);
+    }
+
+    const incomingName = (typeof parsed.playerName === 'string' && !isGenericPlayerName(parsed.playerName))
+      ? parsed.playerName
+      : (parsed.citizenPassport?.holderName && !isGenericPlayerName(parsed.citizenPassport.holderName)
+          ? parsed.citizenPassport.holderName
+          : (parsed.careerDiploma?.holderName && !isGenericPlayerName(parsed.careerDiploma.holderName)
+              ? parsed.careerDiploma.holderName
+              : (parsed.managerDiploma?.holderName && !isGenericPlayerName(parsed.managerDiploma.holderName)
+                  ? parsed.managerDiploma.holderName
+                  : '')));
+    if (incomingName) {
+      updatePlayerName(incomingName);
+    }
+
+    if (parsed.uiPrefs && typeof parsed.uiPrefs === 'object') {
+      if (typeof parsed.uiPrefs.audioEnabled === 'boolean') setAudioEnabled(parsed.uiPrefs.audioEnabled);
+      if (typeof parsed.uiPrefs.sfxEnabled === 'boolean') setSfxEnabled(parsed.uiPrefs.sfxEnabled);
+      if (typeof parsed.uiPrefs.musicVolume === 'number') setMusicVolume(Math.max(0, Math.min(100, Math.round(parsed.uiPrefs.musicVolume))));
+      if (typeof parsed.uiPrefs.sfxVolume === 'number') setSfxVolume(Math.max(0, Math.min(100, Math.round(parsed.uiPrefs.sfxVolume))));
+      if (typeof parsed.uiPrefs.a11yMode === 'boolean') setA11yMode(parsed.uiPrefs.a11yMode);
+    }
+  };
+
   const handleSaveGameToFile = () => {
     try {
-      const payload = buildSavePayload(simState, setupConfig, { gameMode, gameState });
+      const payload = buildSavePayload(simState, setupConfig, { gameMode, gameState, hasActiveSession: true });
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1437,9 +1713,33 @@ function App() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      addNotification("Játékállás sikeresen mentve (.json fájl letöltve).", "success");
+      addNotification("Teljes játékállás és profil sikeresen mentve (.json).", "success");
     } catch (err) {
       addNotification("Hiba történt a játékállás mentése közben!", "error");
+    }
+  };
+
+  const handleExportFullProfileJson = () => {
+    try {
+      const inSession = gameStateRef.current === 'playing' || gameStateRef.current === 'endOfDay';
+      const payload = buildSavePayload(simStateRef.current, setupConfigRef.current, {
+        gameMode: gameModeRef.current,
+        gameState: gameStateRef.current,
+        hasActiveSession: inSession
+      });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `kormanyablak_profil_${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      addNotification("Teljes hivatali profil mentve (.json)!", "success");
+    } catch (err) {
+      addNotification("Hiba történt a profil mentése közben!", "error");
     }
   };
 
@@ -1461,6 +1761,8 @@ function App() {
     ) {
       throw new Error("Érvénytelen mentésfájl.");
     }
+    cancelDayTransition();
+    clearAllDeskFeedback();
     initAudio();
     if (clerkLockTimerRef.current) {
       clearTimeout(clerkLockTimerRef.current);
@@ -1505,76 +1807,7 @@ function App() {
       };
     });
 
-    if (Array.isArray(parsed.unlockedAchievements)) {
-      const validIds = new Set(ACHIEVEMENTS.map(a => a.id));
-      const mergedAch = [...new Set([...(unlockedAchRef.current || []), ...parsed.unlockedAchievements])]
-        .filter(id => validIds.has(id));
-      unlockedAchRef.current = mergedAch;
-      setUnlockedAchievements(mergedAch);
-      try { localStorage.setItem('kormanyablak_achievements_v1', JSON.stringify(mergedAch)); } catch (err) {}
-    }
-
-    if (parsed.managerDiploma && typeof parsed.managerDiploma === 'object') {
-      const prevDip = managerDiplomaRef.current;
-      const nextDip = prevDip
-        ? {
-            ...prevDip,
-            ...parsed.managerDiploma,
-            holderName: parsed.managerDiploma.holderName || prevDip.holderName || '',
-            totalServed: Math.max(prevDip.totalServed || 0, parsed.managerDiploma.totalServed || 0)
-          }
-        : parsed.managerDiploma;
-      managerDiplomaRef.current = nextDip;
-      setManagerDiploma(nextDip);
-      try { localStorage.setItem('kormanyablak_diploma_v1', JSON.stringify(nextDip)); } catch (err) {}
-    }
-
-    if (parsed.careerDiploma && typeof parsed.careerDiploma === 'object') {
-      const prevCDip = careerDiplomaRef.current;
-      const nextCDip = prevCDip
-        ? {
-            ...prevCDip,
-            ...parsed.careerDiploma,
-            holderName: parsed.careerDiploma.holderName || prevCDip.holderName || '',
-            totalServed: Math.max(prevCDip.totalServed || 0, parsed.careerDiploma.totalServed || 0),
-            daysCompleted: Math.max(prevCDip.daysCompleted || 1, parsed.careerDiploma.daysCompleted || 1)
-          }
-        : parsed.careerDiploma;
-      careerDiplomaRef.current = nextCDip;
-      setCareerDiploma(nextCDip);
-      saveCareerDiploma(nextCDip);
-    }
-
-    if (parsed.officeRatings && typeof parsed.officeRatings === 'object') {
-      mergeOfficeRatings(parsed.officeRatings);
-    }
-
-    if (parsed.citizenPassport && typeof parsed.citizenPassport === 'object') {
-      const pStamps = parsed.citizenPassport.stamps || {};
-      const pTrophies = Array.isArray(parsed.citizenPassport.trophies) ? parsed.citizenPassport.trophies : [];
-      const curPass = citizenPassportRef.current || createDefaultCitizenPassport();
-      const nextPass = {
-        ...curPass,
-        holderName: parsed.citizenPassport.holderName || curPass.holderName || '',
-        stamps: { ...(curPass.stamps || {}), ...pStamps },
-        trophies: [...new Set([...(curPass.trophies || []), ...pTrophies])],
-        totalVisits: Math.max(curPass.totalVisits || 0, parsed.citizenPassport.totalVisits || 0),
-        ratingsGiven: Math.max(curPass.ratingsGiven || 0, parsed.citizenPassport.ratingsGiven || 0)
-      };
-      citizenPassportRef.current = nextPass;
-      setCitizenPassport(nextPass);
-      try { localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(nextPass)); } catch (err) {}
-    }
-
-    if (parsed.completedChallenges) {
-      setCompletedChallenges(mergeCompletedChallenges(parsed.completedChallenges));
-    }
-
-    if (parsed.uiPrefs && typeof parsed.uiPrefs === 'object') {
-      if (typeof parsed.uiPrefs.audioEnabled === 'boolean') setAudioEnabled(parsed.uiPrefs.audioEnabled);
-      if (typeof parsed.uiPrefs.sfxEnabled === 'boolean') setSfxEnabled(parsed.uiPrefs.sfxEnabled);
-      if (typeof parsed.uiPrefs.a11yMode === 'boolean') setA11yMode(parsed.uiPrefs.a11yMode);
-    }
+    applyProfileDataFromSave(parsed);
 
     setGameMode(parsed.gameMode);
     setSetupConfig(cfg);
@@ -1671,11 +1904,40 @@ function App() {
     reader.onload = (ev) => {
       try {
         const parsed = JSON.parse(ev.target.result);
+        if (!parsed || typeof parsed !== 'object') {
+          throw new Error('Érvénytelen fájl.');
+        }
+
+        // 1. Unified v6 profile-only JSON
+        if (parsed.type === 'kormanyablak_unified_save' && parsed.hasActiveSession === false) {
+          applyProfileDataFromSave(parsed);
+          addNotification('Teljes hivatali profil sikeresen betöltve!', 'success');
+          return;
+        }
+
+        // 2. Legacy standalone Citizen Passport JSON
+        if (
+          parsed.type === 'kormanyablak_citizen_passport' ||
+          (!parsed.simState && parsed.type !== 'kormanyablak_unified_save' && (parsed.citizenPassport || (parsed.stamps && typeof parsed.stamps === 'object')))
+        ) {
+          const incoming = parsed.citizenPassport || parsed;
+          if (!incoming || typeof incoming !== 'object' || typeof incoming.stamps !== 'object') {
+            throw new Error('Érvénytelen útlevél fájl.');
+          }
+          applyProfileDataFromSave({
+            citizenPassport: incoming,
+            officeRatings: parsed.officeRatings
+          });
+          addNotification('Régi Állampolgári Útlevél mentés sikeresen beolvasva!', 'success');
+          return;
+        }
+
+        // 3. Full Game Save (v1–v5 legacy OR v6 with active simState)
         hydrateSavePayload(parsed);
       } catch (err) {
         setSystemAlert({
           title: "Hibás mentésfájl",
-          message: "A kiválasztott fájl nem érvényes Kormányablak Szimulátor mentés (.json)!",
+          message: "A kiválasztott fájl nem érvényes Kormányablak Szimulátor mentés, profil vagy útlevél (.json)!",
           type: "error"
         });
       }
@@ -1767,7 +2029,7 @@ function App() {
       type: 'info',
       message: (
         <div className="space-y-3 text-xs text-slate-700 leading-relaxed">
-          <div className="flex flex-col items-center text-center bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-1.5">
+          <div className="flex flex-col items-center text-center bg-slate-50 border border-slate-200 rounded p-3.5 space-y-1.5">
             <AltCoatOfArmsIcon className="w-24 sm:w-28 h-auto block shrink-0" />
             <div className="text-sm font-extrabold text-slate-900 tracking-tight">
               Kormányablak Szimulátor
@@ -2300,6 +2562,20 @@ function App() {
     setMyActiveTicket(null);
     setNotifications([]);
     setGameMenuOpen(false);
+    clearAllDeskFeedback();
+    if (gameMode === 'normal' || gameMode === 'challenge' || gameMode === 'sandbox') {
+      triggerOpeningTransition({
+        day: 1,
+        officeName: office.name,
+        openHour: effectiveOpen,
+        closeHour: effectiveClose,
+        eventTitle: challengeScenario ? challengeScenario.title : (initialDailyEvent?.title || 'Átlagos ügyfélforgalom'),
+        eventIcon: challengeScenario ? (challengeScenario.icon || 'fa-flag') : (initialDailyEvent?.icon || 'fa-calendar-day'),
+        subtitle: challengeScenario
+          ? challengeScenario.goalSummary
+          : (gameMode === 'sandbox' ? 'Rendkívüli Hatáskör aktiválva — minden ügykör elérhető.' : 'Sikeres ügyfélfogadást kívánunk!')
+      });
+    }
     if (challengeScenario) {
       addNotification(
         `Küldetés — ${challengeScenario.title}: ${challengeScenario.goalSummary}`,
@@ -2328,6 +2604,9 @@ function App() {
   };
 
   const confirmExitToMenu = () => {
+    cancelDayTransition();
+    clearAllDeskFeedback();
+    setAudioMixerOpen(false);
     if (gameMode === 'normal' && (gameState === 'playing' || gameState === 'endOfDay')) {
       const saved = saveCareerAutosave(buildSavePayload(simStateRef.current, setupConfigRef.current));
       if (saved) setCareerAutosave(saved);
@@ -2375,10 +2654,7 @@ function App() {
   };
 
   const handlePassportHolderNameChange = (val) => {
-    const updated = { ...(citizenPassportRef.current || createDefaultCitizenPassport()), holderName: val };
-    citizenPassportRef.current = updated;
-    try { localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(updated)); } catch (err) {}
-    setCitizenPassport(prev => ({ ...prev, holderName: val }));
+    updatePlayerName(val);
   };
 
   const awardCitizenProgress = ({ stampsToAward = [], trophyIds = [], addVisit = false, addRating = false, officeName = '' }) => {
@@ -2422,67 +2698,6 @@ function App() {
       localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(nextPassport));
     } catch (err) {}
     return { newStampTitles, newTrophyTitles };
-  };
-
-  const handleExportPassportJson = () => {
-    try {
-      const curPass = citizenPassportRef.current || citizenPassport;
-      const officeRatings = getOfficeRatingsMap();
-      const payload = {
-        type: 'kormanyablak_citizen_passport',
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        citizenPassport: curPass,
-        officeRatings
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `allampolgari_utlevel_${(curPass.passportId || 'hu').toLowerCase().replace(/[^a-z0-9]/g, '_')}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      addNotification('Állampolgári Útlevél exportálva (.json).', 'success');
-    } catch (err) {
-      addNotification('Hiba történt az Útlevél mentésekor!', 'error');
-    }
-  };
-
-  const handleImportPassportJson = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      try {
-        const parsed = JSON.parse(ev.target.result);
-        const incoming = parsed.citizenPassport || parsed;
-        if (!incoming || typeof incoming !== 'object' || typeof incoming.stamps !== 'object') {
-          throw new Error('Érvénytelen útlevél fájl.');
-        }
-        const merged = {
-          ...createDefaultCitizenPassport(),
-          ...incoming,
-          stamps: incoming.stamps || {},
-          trophies: Array.isArray(incoming.trophies) ? incoming.trophies : []
-        };
-        citizenPassportRef.current = merged;
-        setCitizenPassport(merged);
-        localStorage.setItem('kormanyablak_citizen_passport_v1', JSON.stringify(merged));
-        if (parsed.officeRatings && typeof parsed.officeRatings === 'object') {
-          mergeOfficeRatings(parsed.officeRatings);
-        }
-        addNotification('Állampolgári Útlevél sikeresen betöltve!', 'success');
-      } catch (err) {
-        setSystemAlert({
-          title: 'Hibás Útlevél-fájl',
-          message: 'A kiválasztott fájl nem érvényes Állampolgári Útlevél (.json)!',
-          type: 'error'
-        });
-      }
-    };
-    reader.readAsText(file);
   };
 
   const handleDrawTicket = (category, subCase, options = {}) => {
@@ -3275,9 +3490,11 @@ function App() {
 
     if (action === 'assist') {
       playSfx('stamp');
+      pushDeskFeedback(deskId, { text: `+${assistReward.toLocaleString()} Ft`, subtext: 'Kiegészítve', tone: 'success' });
       addNotification(`Helyszíni hiánypótlás sikeres (+${assistReward.toLocaleString()} Ft illeték, +${assistRepGain}% elégedettség).`, "success");
     } else {
       playSfx('keyClick');
+      pushDeskFeedback(deskId, { text: 'Elutasítva', subtext: '-4% Elég.', tone: 'warning' });
       addNotification("Ügyfél hiánypótlásra elküldve, ablak felszabadítva (-4% elégedettség).", "info");
     }
 
@@ -3442,6 +3659,7 @@ function App() {
           : [...prev.unlockedCategories, categoryId]
       };
     });
+    playSfx('purchase');
     addNotification(`Hatáskör-átruházási okirat jóváhagyva: ${cat.name} (${cat.authorityName}) feloldva!`, "success");
     warnIfOverspendingAfterPurchase(remainingMoney);
   };
@@ -3465,6 +3683,7 @@ function App() {
           : [...prev.unlockedSpecialDevs, specialId]
       };
     });
+    playSfx('purchase');
     addNotification(`Központi szakrendszer akkreditálva: ${spec.devName}! Ne felejtse el az ügyintézők képzését sem!`, "success");
     warnIfOverspendingAfterPurchase(remainingMoney);
   };
@@ -3487,6 +3706,7 @@ function App() {
         : d
       )
     }));
+    playSfx('purchase');
     addNotification(`${deskId}. sz. ablak tisztviselője megszerezte a(z) „${spec.trainingName}” tanúsítványt!`, "success");
     warnIfOverspendingAfterPurchase(remainingMoney);
   };
@@ -3515,6 +3735,7 @@ function App() {
         desks: prev.desks.map(d => d.id === deskId ? { ...d, condition: 100 } : d),
         pmLive: prev.pmLive ? applyPmLiveDelta(prev.pmLive, 1.5, { forcePulse: true }) : prev.pmLive
       }));
+      playSfx('purchase');
       addNotification(`${deskId}. sz. ablak restaurálva (${repairCost.toLocaleString()} Ft).`, "success");
       warnIfOverspendingAfterPurchase(remainingMoney);
     }
@@ -3538,6 +3759,7 @@ function App() {
       desks: prev.desks.map(d => ({ ...d, condition: 100 })),
       pmLive: prev.pmLive ? applyPmLiveDelta(prev.pmLive, 1.5, { forcePulse: true }) : prev.pmLive
     }));
+    playSfx('purchase');
     addNotification(`Összes munkaállomás karbantartva! (${totalCost.toLocaleString()} Ft)`, "success");
     warnIfOverspendingAfterPurchase(remainingMoney);
   };
@@ -3563,6 +3785,7 @@ function App() {
         coffeeBoostLeft: Math.max(prev.coffeeBoostLeft, 1800)
       };
     });
+    playSfx('purchase');
     addNotification(`Hivatali Gyakornok szolgálatba állt! Roham vagy feltorlódott sor esetén automatikusan és kedvezményesen (${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft) főzi a presszót.`, "success");
     warnIfOverspendingAfterPurchase(remainingMoney);
   };
@@ -3585,6 +3808,7 @@ function App() {
         desks: prev.desks.map(d => d.id === deskId ? { ...d, level: (d.level || 1) + 1 } : d)
       };
     });
+    playSfx('purchase');
     addNotification(`${deskId}. sz. ablak munkatársa sikeres szakvizsgát tett! (+20% sebesség)`, "success");
     warnIfOverspendingAfterPurchase(remainingMoney);
   };
@@ -3601,6 +3825,7 @@ function App() {
         } : d)
       };
     });
+    playSfx('purchase');
   };
 
   const fireClerk = (deskId) => {
@@ -3640,9 +3865,15 @@ function App() {
     }));
   };
 
-  const hireGuard = () => setSimState(prev => ({ ...prev, guards: prev.guards + 1 }));
+  const hireGuard = () => {
+    setSimState(prev => ({ ...prev, guards: prev.guards + 1 }));
+    playSfx('purchase');
+  };
   const fireGuard = () => setSimState(prev => ({ ...prev, guards: Math.max(0, prev.guards - 1) }));
-  const hireItAdmin = () => setSimState(prev => ({ ...prev, itAdmins: prev.itAdmins + 1 }));
+  const hireItAdmin = () => {
+    setSimState(prev => ({ ...prev, itAdmins: prev.itAdmins + 1 }));
+    playSfx('purchase');
+  };
   const fireItAdmin = () => setSimState(prev => ({ ...prev, itAdmins: Math.max(0, prev.itAdmins - 1) }));
 
   const hireSubstituteClerk = (deskId) => {
@@ -3671,7 +3902,7 @@ function App() {
         } : d)
       };
     });
-    playSfx('keyClick');
+    playSfx('purchase');
     addNotification(`Beugró ügyintéző (${subProfile.name}) átvette a(z) ${deskId}. ablakot mára (-${cost.toLocaleString()} Ft).`, "success");
   };
 
@@ -3780,7 +4011,7 @@ function App() {
         waitingRoomUpgrades: [...(prev.waitingRoomUpgrades || []), upgradeId]
       };
     });
-    playSfx('stamp');
+    playSfx('purchase');
     addNotification(`Várótermi fejlesztés telepítve: ${up.name}!`, "success");
     warnIfOverspendingAfterPurchase(remainingMoney);
   };
@@ -3791,7 +4022,7 @@ function App() {
       ...prev,
       waitingRoomUpgrades: WAITING_ROOM_UPGRADES.map(u => u.id)
     }));
-    playSfx('stamp');
+    playSfx('purchase');
     addNotification("Minden várótermi fejlesztés aktiválva (Sandbox)!", "success");
   };
 
@@ -3813,6 +4044,7 @@ function App() {
         money: gameMode === 'sandbox' ? prev.money : prev.money - COSTS.NEW_DESK,
         desks: [...prev.desks, { id: newDeskId, activeCustomer: null, interruption: null, condition: 100, level: 1, specialTrainings: [], clerk: null }]
       }));
+      playSfx('purchase');
       addNotification(`${newDeskId}. sz. új munkaállomás telepítve.`, "success");
       warnIfOverspendingAfterPurchase(remainingMoney);
     } else {
@@ -3831,6 +4063,8 @@ function App() {
         playChime();
       } else if (ev.type === 'sfx') {
         playSfx(ev.kind);
+      } else if (ev.type === 'deskFeedback') {
+        pushDeskFeedback(ev.deskId, ev.payload);
       } else if (ev.type === 'ticket') {
         setMyActiveTicket(ev.ticket);
       } else if (ev.type === 'citizenEvent') {
@@ -3842,6 +4076,7 @@ function App() {
         unlockAchievement(ev.id);
       } else if (ev.type === 'clerkShiftEnd') {
         setSpeed(0);
+        playSfx('closingBell');
         if (ev.evaluation) {
           setClerkRecord(saveClerkRecord(ev.evaluation, setupConfig.selectedOffice?.name || 'Kormányablak'));
         }
@@ -3882,23 +4117,40 @@ function App() {
           });
           setGameState('menu');
         } else {
-          if (gameMode === 'tutorial') {
-            setTutorialCollapsed(false);
-            if (simState.day === 1) {
-              setTutorialStep(7);
-            } else if (simState.day >= 2) {
-              grantTutorialDiplomaAndAchievement(simState);
-              setDiplomaModalOpen(true);
+          playSfx('closingBell');
+          const daySnap = simState;
+          const cfgSnap = setupConfig;
+          const modeSnap = gameMode;
+          const finalizeDayEnd = () => {
+            if (modeSnap === 'tutorial') {
+              setTutorialCollapsed(false);
+              if (daySnap.day === 1) {
+                setTutorialStep(7);
+              } else if (daySnap.day >= 2) {
+                grantTutorialDiplomaAndAchievement(daySnap);
+                setDiplomaModalOpen(true);
+              }
             }
-          }
-          setGameState('endOfDay');
-          if (
-            (gameMode === 'normal' || gameMode === 'sandbox') &&
-            isStoryMilestoneDay(simState.day) &&
-            !(gameMode === 'normal' && evaluateCareerFinaleUnlock(simState, setupConfig))
-          ) {
-            setStoryCardModalData(buildOfficeStoryPayload(simState, setupConfig, gameMode));
-          }
+            setGameState('endOfDay');
+            if (
+              (modeSnap === 'normal' || modeSnap === 'sandbox') &&
+              isStoryMilestoneDay(daySnap.day) &&
+              !(modeSnap === 'normal' && evaluateCareerFinaleUnlock(daySnap, cfgSnap))
+            ) {
+              setStoryCardModalData(buildOfficeStoryPayload(daySnap, cfgSnap, modeSnap));
+            }
+          };
+          triggerClosingTransition(
+            {
+              day: daySnap.day,
+              officeName: cfgSnap.selectedOffice?.name || 'Kormányablak',
+              served: daySnap.stats?.dailyServed || 0,
+              income: daySnap.stats?.dailyIncome || 0,
+              closeHour: cfgSnap.closeHour || 16
+            },
+            finalizeDayEnd,
+            900
+          );
         }
       } else if (ev.type === 'allBroken') {
         setSpeed(0);
@@ -4579,6 +4831,10 @@ function App() {
               newState.stats.dailyComplaintPenalties = (newState.stats.dailyComplaintPenalties || 0) + 1;
             }
             tickEventsRef.current.push({
+              type: 'sfx',
+              kind: 'walkout'
+            });
+            tickEventsRef.current.push({
               type: 'notify',
               msg: isComplaintLover
                 ? `Botrány a váróban (${cust.ticket}): A panaszkönyv-imádó bejegyzést írt és távozott! (-${repLoss}% elégedettség)`
@@ -4728,6 +4984,11 @@ function App() {
                     updatedDesk.condition = Math.max(0, updatedDesk.condition - (Math.random() * 1.4));
                     someoneCompletedCleanly = true;
                     tickEventsRef.current.push({
+                      type: 'deskFeedback',
+                      deskId: updatedDesk.id,
+                      payload: { text: `+${fullSpecialReward.toLocaleString()} Ft`, subtext: '+2% Kiemelt', tone: 'success' }
+                    });
+                    tickEventsRef.current.push({
                       type: 'notify',
                       msg: `Különleges eljárás (${cust.ticket} – ${spec?.shortName || cust.type.name}) teljes körűen lezárva a(z) ${updatedDesk.id}. ablaknál! (+${fullSpecialReward.toLocaleString()} Ft kiemelt illeték)`,
                       level: 'success'
@@ -4746,6 +5007,11 @@ function App() {
                     newState.reputation = Math.max(0, newState.reputation - 2);
                     updatedDesk.condition = Math.max(0, updatedDesk.condition - (Math.random() * 1.0));
                     tickEventsRef.current.push({
+                      type: 'deskFeedback',
+                      deskId: updatedDesk.id,
+                      payload: { text: `+${fallback.toLocaleString()} Ft`, subtext: '-2% Áttéve', tone: 'warning' }
+                    });
+                    tickEventsRef.current.push({
                       type: 'notify',
                       msg: `${updatedDesk.id}. ablak (${cust.ticket}): Hatáskör hiányában áttéve a Járási Kormányhivatalba! Hiányzott: ${missingParts.join(' és ')}. Csak ${fallback.toLocaleString()} Ft iktatási díj járt, a kiemelt illeték elveszett.`,
                       level: 'error'
@@ -4755,6 +5021,11 @@ function App() {
                   newState.stats.dailyProblems++;
                   newState.stats.totalProblems = (newState.stats.totalProblems || 0) + 1;
                   if (newState.guards > 0) {
+                    tickEventsRef.current.push({
+                      type: 'deskFeedback',
+                      deskId: updatedDesk.id,
+                      payload: { text: `+${reward.toLocaleString()} Ft`, subtext: 'Megfékezve', tone: 'success' }
+                    });
                     tickEventsRef.current.push({
                       type: 'notify',
                       msg: `A hivatali őrség megfékezett egy randalírozó ügyfelet (${cust.ticket}).`,
@@ -4770,6 +5041,11 @@ function App() {
                     if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                   } else if (traitId === 'CALM_NATURE' && Math.random() < 0.5) {
                     tickEventsRef.current.push({
+                      type: 'deskFeedback',
+                      deskId: updatedDesk.id,
+                      payload: { text: `+${reward.toLocaleString()} Ft`, subtext: 'Megfékezve', tone: 'success' }
+                    });
+                    tickEventsRef.current.push({
                       type: 'notify',
                       msg: `${updatedDesk.clerk?.name || `${updatedDesk.id}. ablak`} (Nyugodt természet) higgadtan leszerelte a hőbörgő ügyfelet (${cust.ticket}).`,
                       level: 'success'
@@ -4783,13 +5059,19 @@ function App() {
                     liveSatDelta += 1.0;
                     if (updatedDesk.clerk) updatedDesk.clerk = { ...updatedDesk.clerk, dailyServed: (updatedDesk.clerk.dailyServed || 0) + 1 };
                   } else {
+                    const repPenalty = (gameMode === 'normal' || gameMode === 'challenge') ? 4 : 3;
+                    tickEventsRef.current.push({
+                      type: 'deskFeedback',
+                      deskId: updatedDesk.id,
+                      payload: { text: 'Terminál sérült!', subtext: `-${repPenalty}% Elég.`, tone: 'error' }
+                    });
                     tickEventsRef.current.push({
                       type: 'notify',
                       msg: `A(z) ${cust.ticket}. sz. ügyfél megrongálta a(z) ${updatedDesk.id}. sz. terminált!`,
                       level: 'error'
                     });
                     updatedDesk.condition = Math.max(0, updatedDesk.condition - Math.floor(Math.random() * 20 + 18));
-                    newState.reputation = Math.max(0, newState.reputation - ((gameMode === 'normal' || gameMode === 'challenge') ? 4 : 3));
+                    newState.reputation = Math.max(0, newState.reputation - repPenalty);
                     liveSatDelta -= 6;
                   }
                 } else {
@@ -4805,10 +5087,13 @@ function App() {
                   else if (waitRatio < 0.85) liveSatDelta += 0.8;
                   else liveSatDelta -= 0.6;
                   if (cust.persona === 'senior' && traitId === 'CALM_NATURE') liveSatDelta += 1.5;
+                  let fbSubtext = null;
+                  let fbTone = 'success';
                   if (cust.persona === 'senior' && traitId === 'CALM_NATURE') {
                     newState.reputation = Math.min(100, newState.reputation + 3);
                     newState.stats.dailySeniorPraises = (newState.stats.dailySeniorPraises || 0) + 1;
                     newState.repProgressCounter = 0;
+                    fbSubtext = '+3% Dicséret!';
                     tickEventsRef.current.push({
                       type: 'notify',
                       msg: `Kedves idős ügyfél (${cust.ticket}) külön megdicsérte ${updatedDesk.clerk?.name || `${updatedDesk.id}. ablak`} türelmes segítségét! (+3% elégedettség)`,
@@ -4818,6 +5103,9 @@ function App() {
                     newState.reputation = Math.max(0, newState.reputation - 2);
                     newState.stats.dailyComplaintPenalties = (newState.stats.dailyComplaintPenalties || 0) + 1;
                     newState.repProgressCounter = 0;
+                    fbSubtext = '-2% Panasz';
+                    fbTone = 'warning';
+                    tickEventsRef.current.push({ type: 'sfx', kind: 'walkout' });
                     tickEventsRef.current.push({
                       type: 'notify',
                       msg: `A panaszkönyv-imádó ügyfél (${cust.ticket}) a hosszú sor miatt panaszbejegyzést tett távozáskor (-2% elégedettség).`,
@@ -4827,18 +5115,27 @@ function App() {
                     if (waitRatio >= 0.92) {
                       newState.reputation = Math.max(0, newState.reputation - 1);
                       newState.repProgressCounter = 0;
+                      fbSubtext = '-1% Elég.';
+                      fbTone = 'warning';
                     } else if (waitRatio < 0.75) {
                       const nextProgress = (newState.repProgressCounter || 0) + 1;
                       if (nextProgress >= 2) {
                         newState.reputation = Math.min(100, newState.reputation + 1);
                         newState.repProgressCounter = 0;
+                        fbSubtext = '+1% Elég.';
                       } else {
                         newState.repProgressCounter = nextProgress;
                       }
                     }
                   } else {
                     newState.reputation = Math.min(100, newState.reputation + 1);
+                    fbSubtext = '+1% Elég.';
                   }
+                  tickEventsRef.current.push({
+                    type: 'deskFeedback',
+                    deskId: updatedDesk.id,
+                    payload: { text: `+${reward.toLocaleString()} Ft`, subtext: fbSubtext, tone: fbTone }
+                  });
                   updatedDesk.condition = Math.max(0, updatedDesk.condition - (Math.random() * 1.2));
                 }
                 updatedDesk.activeCustomer = null;
@@ -4944,6 +5241,11 @@ function App() {
                   }
                 };
                 anyDeskChanged = true;
+                tickEventsRef.current.push({
+                  type: 'deskFeedback',
+                  deskId: targetD.id,
+                  payload: { text: 'Megszakítás!', tone: 'warning' }
+                });
                 tickEventsRef.current.push({
                   type: 'notify',
                   msg: `„Csak kérdezni jöttem!”: Sorszám nélküli látogató tartja fel a(z) ${targetD.id}. ablakot!`,
@@ -5483,6 +5785,20 @@ function App() {
     if (survivedBankruptcyNotice) {
       unlockAchievement('survived_bankruptcy');
     }
+    clearAllDeskFeedback();
+    if (gameMode === 'normal' || gameMode === 'challenge' || gameMode === 'sandbox' || (gameMode === 'tutorial' && nextDay >= 2)) {
+      triggerOpeningTransition({
+        day: nextDay,
+        officeName: setupConfig.selectedOffice?.name || 'Kormányablak',
+        openHour: nextOpen,
+        closeHour: nextClose,
+        eventTitle: nextDailyEvent?.title || 'Átlagos ügyfélforgalom',
+        eventIcon: nextDailyEvent?.icon || 'fa-calendar-day',
+        subtitle: rolledSickDeskName
+          ? `Betegszabadság: ${rolledSickDeskName} (${rolledSickDeskId}. ablak)`
+          : 'Sikeres ügyfélfogadást kívánunk!'
+      });
+    }
     addNotification(`Új munkanap indult (${nextDay}. nap, ${nextOpen}:00–${nextClose}:00).`, "info");
     if (rolledSickDeskId) {
       addNotification(`Betegszabadság (${rolledSickDeskId}. ablak): ${rolledSickDeskName} ma lebetegedett! Hívhat beugrót (${COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft).`, "error");
@@ -5516,7 +5832,7 @@ function App() {
     const selectedOffice = cfgSnapshot?.selectedOffice;
     const officeName = selectedOffice?.name || stateSnapshot?.officeName || existing?.officeName || 'Kormányablak Gyakorló Hivatal';
     const officeTierLabel = getOfficeCareerProfile(selectedOffice).shortLabel;
-    const defaultHolder = existing?.holderName || managerDiplomaRef.current?.holderName || 'Tisztelt Főigazgató';
+    const defaultHolder = playerNameRef.current || existing?.holderName || managerDiplomaRef.current?.holderName || 'Tisztelt Főigazgató';
     const nextDiploma = {
       ...createDefaultCareerDiploma(officeName, defaultHolder, {
         officeTierLabel,
@@ -5676,13 +5992,9 @@ function App() {
     setPrivacyModalOpen,
     acknowledgePrivacyPolicy: () => unlockAchievement('privacy_reader'),
     updatePassportHolderName: handlePassportHolderNameChange,
-    handleExportPassportJson,
-    triggerPassportImport: () => {
-      if (passportFileInputRef.current) {
-        passportFileInputRef.current.value = '';
-        passportFileInputRef.current.click();
-      }
-    },
+    handleExportFullProfileJson,
+    triggerFileLoadDialog,
+    dismissDayTransition,
     closeRatingTerminal: () => { setRatingTerminalData(null); setSpeed(60); },
     handleSubmitOfficeRating,
     openPassportFromRating: () => { setRatingTerminalData(null); openOfficeProfile('passport'); },
@@ -5898,6 +6210,74 @@ function App() {
           >
             <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-sky-300' : 'fa-volume-off text-slate-400'}`}></i>
           </button>
+          <div className="relative">
+            <button
+              type="button"
+              data-audio-mixer-btn="true"
+              onClick={() => setAudioMixerOpen(prev => !prev)}
+              title="Hangerő beállítása (Zene / Hangeffektek)"
+              aria-label="Hangerő beállítása"
+              className={greyBtnClass(audioMixerOpen)}
+            >
+              <i className="fa-solid fa-sliders text-xs"></i>
+            </button>
+            {audioMixerOpen && (
+              <div
+                data-audio-mixer-popover="true"
+                className="fixed bottom-12 left-12 z-50 w-60 bg-white text-slate-800 border border-slate-300 border-t-4 border-t-mo-blue rounded-[2px] shadow-xl p-3 space-y-2.5 text-xs"
+              >
+                <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                  <span className="font-extrabold text-[11px] uppercase tracking-wider text-mo-blue-dark">
+                    <i className="fa-solid fa-sliders mr-1.5 text-mo-blue"></i>Hangerő-szabályozó
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setAudioMixerOpen(false)}
+                    aria-label="Hangerő-szabályozó bezárása"
+                    className="w-5 h-5 rounded-[2px] hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center"
+                  >
+                    <i className="fa-solid fa-xmark text-[11px]"></i>
+                  </button>
+                </div>
+                <label className="block space-y-1">
+                  <div className="flex items-center justify-between text-[11px] font-bold">
+                    <span className="flex items-center gap-1.5 text-slate-700">
+                      <i className="fa-solid fa-music text-emerald-700 w-3.5 text-center"></i>Háttérzene
+                    </span>
+                    <span className="font-mono text-slate-600">{audioEnabled ? `${musicVolume}%` : 'Némítva'}</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="1"
+                    data-music-volume-slider="sidebar"
+                    value={musicVolume}
+                    onChange={(e) => handleMusicVolumeChange(e.target.value)}
+                    className="w-full accent-mo-blue cursor-pointer"
+                  />
+                </label>
+                <label className="block space-y-1">
+                  <div className="flex items-center justify-between text-[11px] font-bold">
+                    <span className="flex items-center gap-1.5 text-slate-700">
+                      <i className="fa-solid fa-volume-high text-mo-blue w-3.5 text-center"></i>Hangeffektek
+                    </span>
+                    <span className="font-mono text-slate-600">{sfxEnabled ? `${sfxVolume}%` : 'Némítva'}</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="1"
+                    data-sfx-volume-slider="sidebar"
+                    value={sfxVolume}
+                    onChange={(e) => handleSfxVolumeChange(e.target.value)}
+                    className="w-full accent-mo-blue cursor-pointer"
+                  />
+                </label>
+              </div>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => setA11yMode(prev => !prev)}
@@ -6089,6 +6469,20 @@ function App() {
                   {audioEnabled ? 'BE' : 'KI'}
                 </span>
               </button>
+              <div className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-[2px] flex items-center gap-2">
+                <span className="text-[10px] font-bold text-slate-600 shrink-0 w-20 whitespace-nowrap">Zene hangerő</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  data-music-volume-slider="mobile"
+                  value={musicVolume}
+                  onChange={(e) => handleMusicVolumeChange(e.target.value)}
+                  className="flex-1 accent-mo-blue cursor-pointer"
+                />
+                <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{musicVolume}%</span>
+              </div>
 
               <button
                 type="button"
@@ -6103,6 +6497,20 @@ function App() {
                   {sfxEnabled ? 'BE' : 'KI'}
                 </span>
               </button>
+              <div className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-[2px] flex items-center gap-2">
+                <span className="text-[10px] font-bold text-slate-600 shrink-0 w-20 whitespace-nowrap">SFX hangerő</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  data-sfx-volume-slider="mobile"
+                  value={sfxVolume}
+                  onChange={(e) => handleSfxVolumeChange(e.target.value)}
+                  className="flex-1 accent-mo-blue cursor-pointer"
+                />
+                <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{sfxVolume}%</span>
+              </div>
 
               <button
                 type="button"
@@ -6255,16 +6663,6 @@ function App() {
       type="file"
       accept=".json,application/json"
       onChange={handleLoadGameFromFile}
-      className="hidden"
-    />
-  );
-
-  const renderPassportFileInput = () => (
-    <input
-      ref={passportFileInputRef}
-      type="file"
-      accept=".json,application/json"
-      onChange={handleImportPassportJson}
       className="hidden"
     />
   );
@@ -6534,6 +6932,8 @@ function App() {
         openKauLogin={openKauLogin}
         openLanguageEasterEgg={openLanguageEasterEgg}
         openOfficeProfile={openOfficeProfile}
+        playerName={playerName}
+        onSavePlayerName={updatePlayerName}
         portalSearch={portalSearch}
         privacyModalOpen={privacyModalOpen}
         renderCareerFinaleModal={renderCareerFinaleModal}
@@ -6880,6 +7280,11 @@ function App() {
       onPmLiveRetry={handlePmLiveRetry}
       onPmLiveBack={handlePmLiveBack}
       openOfficeProfile={openOfficeProfile}
+      deskFeedbackMap={deskFeedbackMap}
+      musicVolume={musicVolume}
+      sfxVolume={sfxVolume}
+      onChangeMusicVolume={handleMusicVolumeChange}
+      onChangeSfxVolume={handleSfxVolumeChange}
       onStartClerkFromCitizen={handleStartClerkFromCitizen}
       onStartCareerFromCitizen={handleStartCareerFromCitizen}
     />
@@ -6889,7 +7294,6 @@ function App() {
   return (
     <>
       {renderActiveView()}
-      {renderPassportFileInput()}
       <AchievementUnlockToast
         item={achievementToastQueue[0] || null}
         queueCount={achievementToastQueue.length}
@@ -6910,12 +7314,68 @@ function App() {
         liveSimState={simState}
         liveGameMode={gameMode}
         liveOffice={setupConfig.selectedOffice}
+        playerName={playerName}
+        onChangePlayerName={updatePlayerName}
         onOpenTutorialDiploma={openDiplomaModal}
         onOpenCareerDiploma={() => openCareerFinaleModal('diploma')}
         onChangePassportHolderName={changePassportHolderNameCb}
-        onExportPassportJson={handleExportPassportJsonCb}
-        onTriggerPassportImport={triggerPassportImportCb}
+        onExportPassportJson={handleExportFullProfileJsonCb}
+        onTriggerPassportImport={triggerFileLoadDialogCb}
       />
+      {dayTransition && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          data-day-transition={dayTransition.type}
+          onClick={dismissDayTransitionCb}
+          className="fixed inset-0 z-[70] bg-slate-900/70 flex items-center justify-center p-4 cursor-pointer animate-fade-in"
+        >
+          <div className={`w-full max-w-md bg-white border border-slate-400 border-t-4 ${dayTransition.type === 'closing' ? 'border-t-amber-600' : 'border-t-mo-blue'} rounded-[2px] shadow-2xl overflow-hidden text-slate-800`}>
+            <div className={`px-4 py-2.5 flex items-center justify-between border-b ${dayTransition.type === 'closing' ? 'bg-amber-50 border-amber-200 text-amber-950' : 'bg-[#eef2f6] border-slate-300 text-mo-blue-dark'}`}>
+              <span className="text-[11px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5">
+                <i className={`fa-solid ${dayTransition.type === 'closing' ? 'fa-bell text-amber-600' : 'fa-door-open text-mo-blue'}`}></i>
+                <span>{dayTransition.type === 'closing' ? 'Munkanap vége' : 'Ügyfélfogadás megnyitása'}</span>
+              </span>
+              <span className="font-mono text-[11px] font-bold">
+                {dayTransition.type === 'closing'
+                  ? `${dayTransition.closeHour || 16}:00`
+                  : `${dayTransition.openHour || 8}:00–${dayTransition.closeHour || 16}:00`}
+              </span>
+            </div>
+            <div className="p-5 text-center space-y-2.5">
+              <div className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+                {dayTransition.type === 'closing'
+                  ? `Záróra! (${dayTransition.day}. nap)`
+                  : `${dayTransition.day}. munkanap`}
+              </div>
+              <div className="text-xs font-bold text-slate-600 truncate">
+                {dayTransition.officeName}
+              </div>
+              {dayTransition.type === 'closing' ? (
+                <div className="pt-1 flex items-center justify-center gap-4 text-xs font-mono">
+                  <span className="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded-[2px]">
+                    Ügyek: <strong className="text-mo-blue-dark">{dayTransition.served ?? 0} db</strong>
+                  </span>
+                  <span className="px-2.5 py-1 bg-emerald-50 border border-emerald-300 rounded-[2px] text-emerald-900">
+                    Bevétel: <strong>+{(dayTransition.income ?? 0).toLocaleString()} Ft</strong>
+                  </span>
+                </div>
+              ) : (
+                <div className="bg-slate-50 border border-slate-200 rounded-[2px] px-3 py-2 text-xs text-slate-700 inline-flex items-center justify-center gap-2 max-w-full">
+                  <i className={`fa-solid ${dayTransition.eventIcon || 'fa-calendar-day'} text-mo-blue shrink-0`}></i>
+                  <span className="font-bold truncate">{dayTransition.eventTitle}</span>
+                </div>
+              )}
+              {dayTransition.subtitle && (
+                <p className="text-[11px] text-slate-500 leading-snug">{dayTransition.subtitle}</p>
+              )}
+              <div className="pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Kattintson bárhova az azonnali folytatáshoz
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

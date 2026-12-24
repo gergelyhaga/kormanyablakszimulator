@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { AltCoatOfArmsIcon } from '../components/BrandIcons';
 import logoVerticalSvg from '../../assets/images/logo_vertical.svg';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
@@ -24,11 +25,13 @@ export default function MenuView({
   lastAuthMethod,
   loginModalOpen,
   managerDiploma,
+  onSavePlayerName,
   openAchievementsFromDiplomaCb,
   openImpresszumModal,
   openKauLogin,
   openLanguageEasterEgg,
   openOfficeProfile,
+  playerName = '',
   portalSearch,
   privacyModalOpen,
   renderCareerFinaleModal,
@@ -52,6 +55,23 @@ export default function MenuView({
   triggerFileLoadDialog,
   unlockedAchievements,
 }) {
+  const [nameDraft, setNameDraft] = useState(playerName || '');
+  const [editingPlayerName, setEditingPlayerName] = useState(!playerName);
+
+  useEffect(() => {
+    setNameDraft(playerName || '');
+    if (!loginModalOpen) {
+      setEditingPlayerName(!playerName);
+    }
+  }, [playerName, loginModalOpen]);
+
+  const handleSaveNameSubmit = (e) => {
+    if (e?.preventDefault) e.preventDefault();
+    const cleaned = nameDraft.trim().slice(0, 40);
+    onSavePlayerName?.(cleaned);
+    setEditingPlayerName(!cleaned);
+  };
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-white text-slate-800 relative">
       {renderHiddenFileInput()}
@@ -79,17 +99,24 @@ export default function MenuView({
           </button>
 
           {isKauAuthenticated && (
-            <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-emerald-700">
-              <i className="fa-solid fa-circle-check text-[9px]"></i>
-              <span>{lastAuthMethod === 'ukp' ? 'Ügyfélkapu+' : 'DÁP'} aktív</span>
-              <span className="text-slate-300">•</span>
-              <button
-                type="button"
-                onClick={handleKauLogout}
-                className="text-slate-500 hover:text-red-600 underline"
-              >
-                Kilépés
-              </button>
+            <div className="flex flex-col items-center gap-0.5 text-[10px] font-bold">
+              {playerName && (
+                <div className="text-slate-700 truncate max-w-[190px]" title={playerName}>
+                  Üdv, <strong className="text-mo-blue-dark">{playerName}</strong>!
+                </div>
+              )}
+              <div className="flex items-center justify-center gap-1.5 text-emerald-700">
+                <i className="fa-solid fa-circle-check text-[9px]"></i>
+                <span>{lastAuthMethod === 'ukp' ? 'Ügyfélkapu+' : 'DÁP'} aktív</span>
+                <span className="text-slate-300">•</span>
+                <button
+                  type="button"
+                  onClick={handleKauLogout}
+                  className="text-slate-500 hover:text-red-600 underline"
+                >
+                  Kilépés
+                </button>
+              </div>
             </div>
           )}
 
@@ -97,7 +124,7 @@ export default function MenuView({
             <button
               type="button"
               onClick={handleResumeCareerAutosave}
-              className="w-full max-w-[230px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-extrabold text-[11px] py-1.5 px-3 rounded-[3px] flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full max-w-[230px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-extrabold text-[11px] py-1.5 px-3 rounded-[2px] flex items-center justify-center gap-1.5 transition-colors"
             >
               <i className="fa-solid fa-play text-emerald-600"></i>
               <span className="truncate">Karrier folytatása ({careerAutosave.simState?.day || 1}. nap)</span>
@@ -228,45 +255,7 @@ export default function MenuView({
         </div>
 
         {/* HÍREK ÉS KIEMELT SÁV */}
-        <div className="flex-1 overflow-y-auto px-4 md:px-8 lg:px-10 pt-2 pb-40">
-          {/* EGYÉRTELMŰ INDÍTÓPULT */}
-          <div className="max-w-6xl mx-auto mb-5 bg-slate-50 border border-slate-300 border-t-4 border-t-mo-blue rounded-[3px] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h2
-                  className="text-sm sm:text-base font-extrabold text-mo-blue uppercase tracking-wide truncate"
-                  title="A Díszteremben egy helyen látja az okleveleit, útlevelét, kitüntetéseit, ügyintézői rangját és karrier-haladását."
-                >
-                  Kormányablak Szimulátor
-                </h2>
-              </div>
-              <p className="text-xs text-slate-600 mt-0.5 leading-snug">
-                Indítsa el a betanulást, a hivatalvezetői karriert, egy küldetést vagy látogasson el ügyfélként!
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                data-start-game-cta="true"
-                onClick={openKauLogin}
-                className="flex-1 sm:flex-none bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs sm:text-sm py-2.5 px-5 rounded-[3px] shadow-sm inline-flex items-center justify-center gap-2 tracking-wide whitespace-nowrap a11y-invert"
-              >
-                <i className="fa-solid fa-play"></i>
-                <span>Játék indítása</span>
-              </button>
-              {careerAutosave && (
-                <button
-                  type="button"
-                  onClick={handleResumeCareerAutosave}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-3.5 rounded-[3px] shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap a11y-invert"
-                >
-                  <i className="fa-solid fa-forward-step"></i>
-                  <span>Karrier folytatása ({careerAutosave.simState?.day || 1}. nap)</span>
-                </button>
-              )}
-            </div>
-          </div>
-
+        <div className="flex-1 overflow-y-auto px-4 md:px-8 lg:px-10 pt-4 pb-40">
           <div className="max-w-6xl mx-auto grid grid-cols-1 xl:grid-cols-4 gap-8">
             {/* HÍREK RÁCS */}
             <div className="xl:col-span-3">
@@ -431,8 +420,55 @@ export default function MenuView({
             </div>
 
             <div className="p-4 sm:p-5 overflow-y-auto space-y-4 bg-mo-bg scrollbar-thin">
+              <div
+                data-player-name-box="true"
+                className="bg-white border border-slate-300 border-l-4 border-l-mo-blue rounded-[2px] px-3 py-2.5"
+              >
+                {editingPlayerName || !playerName ? (
+                  <form onSubmit={handleSaveNameSubmit} className="space-y-1.5">
+                    <label className="block text-[11px] font-bold text-slate-700">
+                      <i className="fa-solid fa-id-badge text-mo-blue mr-1.5"></i>
+                      Hivatali név <span className="font-normal text-slate-500">(megjelenik az okleveleiden és az útleveledben)</span>
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        maxLength={40}
+                        value={nameDraft}
+                        onChange={(e) => setNameDraft(e.target.value)}
+                        placeholder="pl. Kovács Eszter"
+                        data-player-name-input="true"
+                        className="flex-1 min-w-0 bg-slate-50 border border-slate-300 focus:border-mo-blue rounded-[2px] px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none"
+                      />
+                      <button
+                        type="submit"
+                        data-player-name-save="true"
+                        className="bg-mo-blue hover:bg-mo-blue-dark text-white text-xs font-bold px-3 py-1.5 rounded-[2px] shrink-0"
+                      >
+                        Mentés
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="flex items-center gap-1.5 text-slate-700 min-w-0">
+                      <i className="fa-solid fa-id-badge text-mo-blue shrink-0"></i>
+                      <span className="shrink-0">Bejelentkezett név:</span>
+                      <strong className="text-slate-900 truncate">{playerName}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setEditingPlayerName(true)}
+                      className="text-[11px] font-bold text-mo-blue hover:underline shrink-0"
+                    >
+                      Módosítás
+                    </button>
+                  </div>
+                )}
+              </div>
+
               {careerAutosave && (
-                <div className="bg-emerald-50 border-2 border-emerald-400 rounded-lg p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-emerald-50 border-2 border-emerald-400 rounded p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="bg-emerald-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded">Automatikus Karrier-mentés</span>
@@ -475,9 +511,9 @@ export default function MenuView({
 
                 <button
                   onClick={() => handleModeSelect('tutorial')}
-                  className="w-full bg-white hover:bg-emerald-50 border-2 border-emerald-500 rounded-lg p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
+                  className="w-full bg-white hover:bg-emerald-50 border-2 border-emerald-500 rounded p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
                 >
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
                     <i className="fa-solid fa-graduation-cap"></i>
                   </div>
                   <div className="min-w-0 flex-1">
@@ -495,9 +531,9 @@ export default function MenuView({
 
                 <button
                   onClick={() => handleModeSelect('normal')}
-                  className="w-full bg-white hover:bg-blue-50 border-2 border-mo-blue rounded-lg p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
+                  className="w-full bg-white hover:bg-blue-50 border-2 border-mo-blue rounded p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
                 >
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-100 text-mo-blue border border-blue-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-blue-100 text-mo-blue border border-blue-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
                     <i className="fa-solid fa-briefcase"></i>
                   </div>
                   <div className="min-w-0 flex-1">
@@ -515,9 +551,9 @@ export default function MenuView({
 
                 <button
                   onClick={() => handleModeSelect('customer')}
-                  className="w-full bg-white hover:bg-sky-50 border-2 border-mo-cyan rounded-lg p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
+                  className="w-full bg-white hover:bg-sky-50 border-2 border-mo-cyan rounded p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
                 >
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-sky-100 text-sky-700 border border-sky-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-sky-100 text-sky-700 border border-sky-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
                     <i className="fa-solid fa-ticket"></i>
                   </div>
                   <div className="min-w-0 flex-1">
@@ -547,7 +583,7 @@ export default function MenuView({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     onClick={() => handleModeSelect('challenge')}
-                    className="sm:col-span-2 bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors flex items-center justify-between gap-2.5 sm:gap-3"
+                    className="sm:col-span-2 bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-300 rounded p-2.5 sm:p-3 text-left transition-colors flex items-center justify-between gap-2.5 sm:gap-3"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 text-xs font-extrabold text-amber-950 mb-0.5">
@@ -565,7 +601,7 @@ export default function MenuView({
 
                   <button
                     onClick={() => handleModeSelect('sandbox')}
-                    className="bg-slate-50 hover:bg-white border border-slate-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors"
+                    className="bg-slate-50 hover:bg-white border border-slate-300 rounded p-2.5 sm:p-3 text-left transition-colors"
                   >
                     <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700 mb-1">
                       <i className="fa-solid fa-sliders text-amber-600"></i>
@@ -578,7 +614,7 @@ export default function MenuView({
 
                   <button
                     onClick={() => handleModeSelect('clerk')}
-                    className="bg-slate-50 hover:bg-white border border-slate-300 rounded-lg p-2.5 sm:p-3 text-left transition-colors"
+                    className="bg-slate-50 hover:bg-white border border-slate-300 rounded p-2.5 sm:p-3 text-left transition-colors"
                   >
                     <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700 mb-1">
                       <i className="fa-solid fa-stamp text-indigo-600"></i>

@@ -9,9 +9,9 @@ export const AchievementUnlockToast = memo(({ item, queueCount = 1, onDismiss, o
         role="status"
         aria-live="polite"
         data-achievement-toast="true"
-        className="pointer-events-auto bg-slate-900 text-white border-2 border-amber-400 rounded-xl shadow-2xl px-2.5 py-2 sm:px-4 sm:py-3 flex items-center gap-2 sm:gap-3 animate-fade-in"
+        className="pointer-events-auto bg-slate-900 text-white border-2 border-amber-400 rounded shadow-2xl px-2.5 py-2 sm:px-4 sm:py-3 flex items-center gap-2 sm:gap-3 animate-fade-in"
       >
-        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-amber-400 text-slate-950 border border-amber-300 flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-amber-400 text-slate-950 border border-amber-300 flex items-center justify-center shrink-0">
           <i className={`fa-solid ${item.icon || 'fa-trophy'} text-sm sm:text-base`}></i>
         </div>
 
@@ -38,7 +38,7 @@ export const AchievementUnlockToast = memo(({ item, queueCount = 1, onDismiss, o
           <button
             type="button"
             onClick={onOpenAchievements}
-            className="bg-white/10 hover:bg-white/20 border border-white/20 text-amber-200 hover:text-white text-[10px] sm:text-[10.5px] font-bold px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg whitespace-nowrap flex items-center gap-1 transition-colors"
+            className="bg-white/10 hover:bg-white/20 border border-white/20 text-amber-200 hover:text-white text-[10px] sm:text-[10.5px] font-bold px-2 py-1 sm:px-2.5 sm:py-1.5 rounded whitespace-nowrap flex items-center gap-1 transition-colors"
             title="Összes kitüntetés megtekintése"
           >
             <i className="fa-solid fa-trophy text-[9.5px] sm:text-[10px]"></i>
@@ -48,7 +48,7 @@ export const AchievementUnlockToast = memo(({ item, queueCount = 1, onDismiss, o
             type="button"
             onClick={onDismiss}
             aria-label="Kitüntetés értesítés bezárása"
-            className="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center"
+            className="w-7 h-7 rounded hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center"
           >
             <i className="fa-solid fa-xmark text-xs"></i>
           </button>

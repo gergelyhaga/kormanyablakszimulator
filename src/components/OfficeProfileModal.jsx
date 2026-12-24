@@ -28,19 +28,22 @@ export const OfficeProfileModal = memo(({
   liveSimState = null,
   liveGameMode = null,
   liveOffice = null,
+  playerName = '',
+  onChangePlayerName,
   onOpenTutorialDiploma,
   onOpenCareerDiploma,
   onChangePassportHolderName,
   onExportPassportJson,
   onTriggerPassportImport
 }) => {
+  const effectiveName = playerName || citizenPassport?.holderName || '';
   const [activeTab, setActiveTab] = useState(initialTab || 'overview');
-  const [nameDraft, setNameDraft] = useState(citizenPassport?.holderName || '');
-  const nameDraftRef = useRef(citizenPassport?.holderName || '');
+  const [nameDraft, setNameDraft] = useState(effectiveName);
+  const nameDraftRef = useRef(effectiveName);
   const dirtyNameRef = useRef(false);
   const nameTimerRef = useRef(null);
-  const onChangeRef = useRef(onChangePassportHolderName);
-  onChangeRef.current = onChangePassportHolderName;
+  const onChangeRef = useRef(onChangePlayerName || onChangePassportHolderName);
+  onChangeRef.current = onChangePlayerName || onChangePassportHolderName;
 
   const flushNameSave = () => {
     if (nameTimerRef.current) {
@@ -57,14 +60,14 @@ export const OfficeProfileModal = memo(({
     if (isOpen) {
       setActiveTab(initialTab || 'overview');
       if (!dirtyNameRef.current) {
-        const incoming = citizenPassport?.holderName || '';
+        const incoming = playerName || citizenPassport?.holderName || '';
         nameDraftRef.current = incoming;
         setNameDraft(incoming);
       }
     } else {
       flushNameSave();
     }
-  }, [isOpen, initialTab, citizenPassport?.holderName]);
+  }, [isOpen, initialTab, playerName, citizenPassport?.holderName]);
 
   useEffect(() => {
     return () => flushNameSave();
@@ -166,7 +169,9 @@ export const OfficeProfileModal = memo(({
                 Díszterem • Saját Hivatali Aktád
               </h3>
               <p className="text-[10.5px] sm:text-[11px] text-blue-100 truncate">
-                Kitüntetések, Állampolgári Útlevél, oklevelek, ügyintézői rang és karrier haladás
+                {playerName
+                  ? `Tulajdonos: ${playerName} • Kitüntetések, Útlevél, oklevelek és karrier`
+                  : 'Kitüntetések, Állampolgári Útlevél, oklevelek, ügyintézői rang és karrier haladás'}
               </p>
             </div>
           </div>
@@ -571,7 +576,7 @@ export const OfficeProfileModal = memo(({
                       return (
                         <div
                           key={meta.key}
-                          className={`rounded-lg border p-2.5 flex flex-col items-center justify-center text-center min-h-[104px] transition-colors ${
+                          className={`rounded border p-2.5 flex flex-col items-center justify-center text-center min-h-[104px] transition-colors ${
                             rec
                               ? 'bg-white border-amber-400 shadow-sm'
                               : 'bg-slate-100/80 border-dashed border-slate-300 opacity-65'
@@ -609,13 +614,13 @@ export const OfficeProfileModal = memo(({
                       return (
                         <div
                           key={tr.id}
-                          className={`p-2.5 rounded-lg border flex items-start gap-2.5 ${
+                          className={`p-2.5 rounded border flex items-start gap-2.5 ${
                             hasIt
                               ? 'bg-gradient-to-br from-amber-50 to-emerald-50 border-amber-400 shadow-sm'
                               : 'bg-white border-slate-200 opacity-70'
                           }`}
                         >
-                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
+                          <div className={`w-9 h-9 rounded flex items-center justify-center shrink-0 border ${
                             hasIt ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-slate-100 text-slate-400 border-slate-300'
                           }`}>
                             <i className={`fa-solid ${hasIt ? tr.icon : 'fa-lock'} text-sm`}></i>
@@ -634,27 +639,6 @@ export const OfficeProfileModal = memo(({
                     })}
                   </div>
                 </div>
-              </div>
-
-              <div className="p-3 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center gap-2">
-                {onExportPassportJson && (
-                  <button
-                    type="button"
-                    onClick={() => { flushNameSave(); onExportPassportJson(); }}
-                    className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-xs py-1.5 px-3 rounded-[2px] flex items-center gap-1.5"
-                  >
-                    <i className="fa-solid fa-download"></i> Útlevél mentése (.json)
-                  </button>
-                )}
-                {onTriggerPassportImport && (
-                  <button
-                    type="button"
-                    onClick={onTriggerPassportImport}
-                    className="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs py-1.5 px-3 rounded-[2px] flex items-center gap-1.5"
-                  >
-                    <i className="fa-solid fa-upload"></i> Betöltés (.json)
-                  </button>
-                )}
               </div>
             </div>
           )}
@@ -812,11 +796,37 @@ export const OfficeProfileModal = memo(({
         </div>
 
         {/* Lábléc */}
-        <div className="px-3.5 py-2.5 bg-[#f4f6f8] border-t border-slate-300 flex justify-end shrink-0">
+        <div className="px-3.5 py-2.5 bg-[#f4f6f8] border-t border-slate-300 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            {onExportPassportJson && (
+              <button
+                type="button"
+                data-export-profile-json="true"
+                onClick={() => { flushNameSave(); onExportPassportJson(); }}
+                title="Teljes hivatali profil exportálása (karrier, kitüntetések, oklevelek, útlevél, küldetések)"
+                className="bg-white hover:bg-slate-100 text-mo-blue-dark border border-slate-300 font-bold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3 rounded-[2px] inline-flex items-center gap-1.5"
+              >
+                <i className="fa-solid fa-download text-mo-blue"></i>
+                <span>Teljes profil mentése (.json)</span>
+              </button>
+            )}
+            {onTriggerPassportImport && (
+              <button
+                type="button"
+                data-import-profile-json="true"
+                onClick={onTriggerPassportImport}
+                title="Régi játékmentéseket és önálló útlevélfájlokat is beolvas"
+                className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3 rounded-[2px] inline-flex items-center gap-1.5"
+              >
+                <i className="fa-solid fa-upload text-slate-600"></i>
+                <span>Betöltés (.json)</span>
+              </button>
+            )}
+          </div>
           <button
             type="button"
             onClick={handleClose}
-            className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-1.5 px-5 rounded-[2px]"
+            className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-1.5 px-5 rounded-[2px] ml-auto"
           >
             Bezárás
           </button>

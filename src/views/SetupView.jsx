@@ -100,7 +100,7 @@ export default function SetupView({
           </div>
 
           {gameMode === 'challenge' && (
-            <div className="bg-amber-50/70 border border-amber-300 rounded-lg p-3 sm:p-3.5 space-y-2.5">
+            <div className="bg-amber-50/70 border border-amber-300 rounded p-3 sm:p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
                   <i className="fa-solid fa-trophy text-amber-600"></i> Válasszon Küldetést
@@ -119,7 +119,7 @@ export default function SetupView({
                       type="button"
                       data-challenge-id={sc.id}
                       onClick={() => setSelectedChallengeId(sc.id)}
-                      className={`text-left rounded-lg border-2 p-2.5 sm:p-3 transition-colors ${
+                      className={`text-left rounded border-2 p-2.5 sm:p-3 transition-colors ${
                         selected
                           ? 'bg-white border-amber-600 shadow-sm'
                           : 'bg-white/80 border-amber-200 hover:border-amber-400'
@@ -268,7 +268,7 @@ export default function SetupView({
           {gameMode === 'customer' && (() => {
             const savedRep = getSavedOfficeReputation(setupConfig.selectedOffice?.id);
             return (
-              <div className="bg-sky-50/70 border-2 border-mo-cyan rounded-lg p-4 space-y-4">
+              <div className="bg-sky-50/70 border-2 border-mo-cyan rounded p-4 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2.5">
                   <div>
                     <div className="text-xs font-extrabold text-mo-blue uppercase tracking-wide flex items-center gap-1.5">
@@ -285,7 +285,7 @@ export default function SetupView({
                   <button
                     type="button"
                     onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'walkin' }))}
-                    className={`p-3 rounded-lg border-2 text-left transition-colors ${
+                    className={`p-3 rounded border-2 text-left transition-colors ${
                       citizenSetupConfig.mode === 'walkin'
                         ? 'bg-white border-mo-blue shadow-md a11y-invert'
                         : 'bg-white/60 border-slate-300 hover:border-mo-blue/60'
@@ -303,7 +303,7 @@ export default function SetupView({
                   <button
                     type="button"
                     onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'eAppointment' }))}
-                    className={`p-3 rounded-lg border-2 text-left transition-colors ${
+                    className={`p-3 rounded border-2 text-left transition-colors ${
                       citizenSetupConfig.mode === 'eAppointment'
                         ? 'bg-white border-mo-cyan shadow-md a11y-invert'
                         : 'bg-white/60 border-slate-300 hover:border-mo-cyan/60'
@@ -320,7 +320,7 @@ export default function SetupView({
                 </div>
 
                 {citizenSetupConfig.mode === 'walkin' ? (
-                  <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-2">
+                  <div className="bg-white border border-slate-300 rounded p-3 space-y-2">
                     <label className="text-[11px] font-extrabold text-slate-700 uppercase block">
                       Érkezési időpont / Várótermi hangulat:
                     </label>
@@ -346,7 +346,7 @@ export default function SetupView({
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-white border border-mo-cyan/60 rounded-lg p-3.5 space-y-3">
+                  <div className="bg-white border border-mo-cyan/60 rounded p-3.5 space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="text-[11px] font-extrabold text-slate-700 uppercase block mb-1">Lefoglalt idősáv:</label>

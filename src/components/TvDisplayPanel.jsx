@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 
 export const MAX_VISIBLE_QUEUE_PILLS = 24;
 export const MAX_EXPANDED_QUEUE_PILLS = 60;
@@ -98,6 +98,10 @@ const QueueTicketPill = memo(({
 export const areTvPropsEqual = (prevProps, nextProps) => {
   if (prevProps.activeTab !== nextProps.activeTab) return false;
   if (prevProps.collapsed !== nextProps.collapsed) return false;
+  if (prevProps.showWaitingRoomBar !== nextProps.showWaitingRoomBar) return false;
+  if (prevProps.dailySelfServed !== nextProps.dailySelfServed) return false;
+  if (prevProps.dailyInfoDeskSaved !== nextProps.dailyInfoDeskSaved) return false;
+  if ((prevProps.waitingRoomUpgrades || []).length !== (nextProps.waitingRoomUpgrades || []).length) return false;
   const pd = prevProps.desks;
   const nd = nextProps.desks;
   if (pd !== nd) {
@@ -134,8 +138,54 @@ export const areTvPropsEqual = (prevProps, nextProps) => {
   return true;
 };
 
-export const TvDisplayPanel = memo(({ desks, queue, activeTab, collapsed = false, onToggleCollapse }) => {
+const WR_ICON_MAP = {
+  comfort_seats: { icon: 'fa-couch', label: 'Kényelmesebb széksorok (+türelem)' },
+  water_dispenser: { icon: 'fa-glass-water', label: 'Ballonos vízautomata (+türelem)' },
+  kids_corner: { icon: 'fa-cubes', label: 'Gyereksarok (+türelem)' },
+  self_kiosk: { icon: 'fa-tablet-screen-button', label: 'Önkiszolgáló terminál aktív' },
+  info_desk: { icon: 'fa-circle-info', label: 'Információs pult aktív (szűrés ~90%)' }
+};
+
+export const TvDisplayPanel = memo(({
+  desks,
+  queue,
+  activeTab,
+  collapsed = false,
+  onToggleCollapse,
+  waitingRoomUpgrades = [],
+  dailySelfServed = 0,
+  dailyInfoDeskSaved = 0,
+  showWaitingRoomBar = false
+}) => {
   const [queueExpanded, setQueueExpanded] = useState(false);
+  const [selfPulse, setSelfPulse] = useState(false);
+  const [infoPulse, setInfoPulse] = useState(false);
+  const prevSelfRef = useRef(dailySelfServed);
+  const prevInfoRef = useRef(dailyInfoDeskSaved);
+
+  useEffect(() => {
+    if (dailySelfServed > prevSelfRef.current) {
+      setSelfPulse(true);
+      const t = setTimeout(() => setSelfPulse(false), 750);
+      prevSelfRef.current = dailySelfServed;
+      return () => clearTimeout(t);
+    }
+    prevSelfRef.current = dailySelfServed;
+  }, [dailySelfServed]);
+
+  useEffect(() => {
+    if (dailyInfoDeskSaved > prevInfoRef.current) {
+      setInfoPulse(true);
+      const t = setTimeout(() => setInfoPulse(false), 750);
+      prevInfoRef.current = dailyInfoDeskSaved;
+      return () => clearTimeout(t);
+    }
+    prevInfoRef.current = dailyInfoDeskSaved;
+  }, [dailyInfoDeskSaved]);
+
+  const hasWrFooter = showWaitingRoomBar && waitingRoomUpgrades.length > 0;
+  const hasSelfKiosk = waitingRoomUpgrades.includes('self_kiosk');
+  const hasInfoDesk = waitingRoomUpgrades.includes('info_desk');
 
   const calledDesks = desks
     .filter(d => d.activeCustomer)
@@ -251,14 +301,14 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab, collapsed = false
 
       <div
         style={{ contain: 'layout style paint' }}
-        className="bg-slate-900 border-t border-slate-800 px-2.5 pt-2.5 pb-16 md:pb-2.5 flex flex-col shrink-0 min-h-[10.5rem] max-h-56"
+        className={`bg-slate-900 border-t border-slate-800 px-2.5 pt-2.5 ${hasWrFooter ? 'pb-2.5' : 'pb-16 md:pb-2.5'} flex flex-col shrink-0 min-h-[10.5rem] max-h-56`}
       >
         <div className="text-slate-300 text-[10px] font-bold uppercase tracking-wider mb-1.5 flex justify-between items-center gap-1.5">
           <span>Várakozó Ügyfelek</span>
-          <span className="bg-mo-blue text-white px-2 py-0.5 rounded font-mono">{queue.length} fő</span>
+          <span className="bg-mo-blue text-white px-2 py-0.5 rounded-[2px] font-mono">{queue.length} fő</span>
         </div>
         {grumbler && (
-          <div className="mb-1.5 bg-amber-950/80 border border-amber-500/70 rounded px-2 py-1 text-[10px] text-amber-200 leading-snug flex items-start gap-1.5">
+          <div className="mb-1.5 bg-amber-950/80 border border-amber-500/70 rounded-[2px] px-2 py-1 text-[10px] text-amber-200 leading-snug flex items-start gap-1.5">
             <i className="fa-solid fa-comment-dots text-amber-400 mt-0.5 shrink-0"></i>
             <span className="min-w-0">
               <strong className="font-mono text-amber-300 mr-1">{grumbler.ticket}:</strong>
@@ -292,7 +342,7 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab, collapsed = false
                   type="button"
                   data-toggle-queue-expand="true"
                   onClick={() => setQueueExpanded(true)}
-                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-slate-600 bg-slate-800 hover:bg-slate-700 text-sky-300"
+                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-[2px] border border-slate-600 bg-slate-800 hover:bg-slate-700 text-sky-300"
                 >
                   +{hiddenQueueCount} várakozó
                 </button>
@@ -302,7 +352,7 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab, collapsed = false
                   type="button"
                   data-toggle-queue-expand="true"
                   onClick={() => setQueueExpanded(false)}
-                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300"
+                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-[2px] border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300"
                 >
                   Kevesebb ▲
                 </button>
@@ -311,6 +361,49 @@ export const TvDisplayPanel = memo(({ desks, queue, activeTab, collapsed = false
           )}
         </div>
       </div>
+
+      {hasWrFooter && (
+        <div
+          data-waiting-room-status="true"
+          className="bg-slate-950 border-t border-slate-800 px-2.5 py-1.5 pb-16 md:pb-1.5 flex items-center justify-between gap-2 text-[10px] text-slate-300 shrink-0"
+        >
+          <div className="flex items-center gap-1 min-w-0">
+            {waitingRoomUpgrades.map(id => {
+              const meta = WR_ICON_MAP[id];
+              if (!meta) return null;
+              return (
+                <span
+                  key={id}
+                  title={meta.label}
+                  className="w-5 h-5 rounded-[2px] bg-slate-900 border border-slate-700 text-emerald-300 inline-flex items-center justify-center shrink-0"
+                >
+                  <i className={`fa-solid ${meta.icon} text-[9px]`}></i>
+                </span>
+              );
+            })}
+          </div>
+          {(hasSelfKiosk || hasInfoDesk) && (
+            <div className="flex items-center gap-1.5 font-mono text-[9.5px] shrink-0">
+              {hasSelfKiosk && (
+                <span
+                  title={`Önkiszolgáló terminál ma elintézett: ${dailySelfServed} ügy`}
+                  className={`px-1.5 py-0.5 rounded-[2px] border border-emerald-500/40 bg-emerald-950/60 text-emerald-300 whitespace-nowrap ${selfPulse ? 'waiting-stat-pulse' : ''}`}
+                >
+                  Önkisz.: <strong>{dailySelfServed}</strong>
+                </span>
+              )}
+              {hasInfoDesk && (
+                <span
+                  title={`Információs pult ma kiszűrt: ${dailyInfoDeskSaved} hiányos ügy`}
+                  className={`px-1.5 py-0.5 rounded-[2px] border border-sky-500/40 bg-sky-950/60 text-sky-300 whitespace-nowrap ${infoPulse ? 'waiting-stat-pulse' : ''}`}
+                >
+                  Infó: <strong>{dailyInfoDeskSaved}</strong>
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }, areTvPropsEqual);
