@@ -1,10 +1,10 @@
 import { memo, useId } from 'react';
 import logoHorizontalImg from '../../assets/images/logo_horizontal.png';
 
-export const AltCoatOfArmsIcon = memo(({ className = "w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150", outlineOnly = false } = {}) => {
+export const AltCoatOfArmsIcon = memo(({ className = "w-4 h-7 inline-block shrink-0 transition-transform hover:scale-150", outlineOnly = false, outlineColor = '#94a3b8' } = {}) => {
   const clipId = useId();
-  const strokeCol = outlineOnly ? '#94a3b8' : '#000';
-  const detailStroke = outlineOnly ? '#94a3b8' : '#c81e1e';
+  const strokeCol = outlineOnly ? outlineColor : '#000';
+  const detailStroke = outlineOnly ? outlineColor : '#c81e1e';
   const f = (color) => (outlineOnly ? 'none' : color);
   return (
   <svg

@@ -2689,16 +2689,10 @@ function App() {
     );
   };
 
-  const confirmExitToMenu = () => {
-    pendingModeStartRef.current = null;
-    setModeLoading(null);
+  const executeExitToMenu = () => {
     cancelDayTransition();
     clearAllDeskFeedback();
     setAudioMixerOpen(false);
-    if (gameMode === 'normal' && (gameState === 'playing' || gameState === 'endOfDay')) {
-      const saved = saveCareerAutosave(buildSavePayload(simStateRef.current, setupConfigRef.current));
-      if (saved) setCareerAutosave(saved);
-    }
     if (clerkLockTimerRef.current) {
       clearTimeout(clerkLockTimerRef.current);
       clerkLockTimerRef.current = null;
@@ -2729,6 +2723,36 @@ function App() {
     setInGameGuideOpen(false);
     setMobileGreyMenuOpen(false);
     stopOfficeBgm();
+  };
+
+  const confirmExitToMenu = () => {
+    const gs = gameStateRef.current;
+    if (gs === 'menu' || gs === 'setup' || gs === 'kauLogin') {
+      pendingModeStartRef.current = null;
+      setModeLoading(null);
+      executeExitToMenu();
+      return;
+    }
+    if (modeLoadingRef.current) return;
+    if (gameModeRef.current === 'normal' && (gs === 'playing' || gs === 'endOfDay')) {
+      const saved = saveCareerAutosave(buildSavePayload(simStateRef.current, setupConfigRef.current));
+      if (saved) setCareerAutosave(saved);
+    }
+    cancelDayTransition();
+    setSpeed(0);
+    stopOfficeBgm();
+    setExitModalOpen(false);
+    setGameMenuOpen(false);
+    setInGameGuideOpen(false);
+    setMobileGreyMenuOpen(false);
+    setAudioMixerOpen(false);
+    launchWithLoadingScreen(
+      {
+        mode: 'exitToMenu',
+        officeName: setupConfigRef.current?.selectedOffice?.name || 'Kormányablak Ügyfélszolgálat'
+      },
+      () => executeExitToMenu()
+    );
   };
 
   const openLanguageEasterEgg = (lang = 'EN') => {
@@ -5571,7 +5595,7 @@ function App() {
           }
         },
         cancelLabel: "Vissza a főmenübe",
-        onCancel: () => setGameState('menu')
+        onCancel: () => confirmExitToMenu()
       });
       return;
     }
@@ -5686,7 +5710,7 @@ function App() {
                 onClick: () => openOfficeProfile('career')
               },
               cancelLabel: 'Vissza a főmenübe',
-              onCancel: () => setGameState('menu')
+              onCancel: () => confirmExitToMenu()
             });
           }
         } else {
@@ -5991,7 +6015,13 @@ function App() {
     setCareerFinaleModalOpen(false);
     setSpeed(0);
     stopOfficeBgm();
-    setGameState('menu');
+    launchWithLoadingScreen(
+      {
+        mode: 'exitToMenu',
+        officeName: setupConfigRef.current?.selectedOffice?.name || 'Kormányablak Ügyfélszolgálat'
+      },
+      () => executeExitToMenu()
+    );
   };
 
   const handleContinueCareerEndless = () => {
