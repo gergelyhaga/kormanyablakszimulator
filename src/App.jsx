@@ -1761,17 +1761,27 @@ function App() {
     }
   };
 
-  const hydrateSavePayload = (parsed, customToast = null) => {
-    const s = parsed?.simState;
-    const cfg = parsed?.setupConfig;
-    if (
-      !s || !cfg || !parsed?.gameMode ||
-      !Array.isArray(s.desks) || !Array.isArray(s.queue) ||
-      typeof s.time !== 'number' || typeof s.day !== 'number' || typeof s.money !== 'number' ||
-      typeof cfg.openHour !== 'number' || typeof cfg.closeHour !== 'number'
-    ) {
-      throw new Error("Érvénytelen mentésfájl.");
-    }
+  const launchWithLoadingScreen = ({ mode, officeName, challengeTitle = null }, onFinish) => {
+    if (modeLoadingRef.current) return;
+    initAudio();
+    cancelDayTransition();
+    const session = createLoadingSessionConfig(
+      mode,
+      officeName || 'Kormányablak Ügyfélszolgálat',
+      challengeTitle,
+      recentLoadingPostersRef.current
+    );
+    recentLoadingPostersRef.current = [
+      ...recentLoadingPostersRef.current.slice(-3),
+      session.poster.id
+    ];
+    pendingModeStartRef.current = onFinish;
+    setModeLoading(session);
+  };
+
+  const executeHydrateSavePayload = (parsed, customToast = null) => {
+    const s = parsed.simState;
+    const cfg = parsed.setupConfig;
     cancelDayTransition();
     clearAllDeskFeedback();
     initAudio();
@@ -1906,6 +1916,30 @@ function App() {
     setEodNoticesCollapsed(false);
     setNotifications([]);
     addNotification(customToast || `Mentés betöltve! (${cfg.selectedOffice?.name || 'Kormányablak'} — ${s.day}. nap)`, "success");
+  };
+
+  const hydrateSavePayload = (parsed, customToast = null) => {
+    const s = parsed?.simState;
+    const cfg = parsed?.setupConfig;
+    if (
+      !s || !cfg || !parsed?.gameMode ||
+      !Array.isArray(s.desks) || !Array.isArray(s.queue) ||
+      typeof s.time !== 'number' || typeof s.day !== 'number' || typeof s.money !== 'number' ||
+      typeof cfg.openHour !== 'number' || typeof cfg.closeHour !== 'number'
+    ) {
+      throw new Error("Érvénytelen mentésfájl.");
+    }
+    const challengeTitle = parsed.gameMode === 'challenge'
+      ? (getChallengeById(s.challengeId)?.title || null)
+      : null;
+    launchWithLoadingScreen(
+      {
+        mode: parsed.gameMode,
+        officeName: cfg.selectedOffice?.name || 'Kormányablak Ügyfélszolgálat',
+        challengeTitle
+      },
+      () => executeHydrateSavePayload(parsed, customToast)
+    );
   };
 
   const handleLoadGameFromFile = (e) => {
@@ -2642,26 +2676,17 @@ function App() {
   }, []);
 
   const startGame = () => {
-    if (modeLoadingRef.current) return;
-    initAudio();
-    cancelDayTransition();
     const office = setupConfigRef.current?.selectedOffice || REAL_OFFICES[0];
     const mode = gameModeRef.current;
     const challengeScenario = mode === 'challenge' ? getChallengeById(selectedChallengeId) : null;
-    const session = createLoadingSessionConfig(
-      mode,
-      office?.name || 'Kormányablak Ügyfélszolgálat',
-      challengeScenario?.title || null,
-      recentLoadingPostersRef.current
+    launchWithLoadingScreen(
+      {
+        mode,
+        officeName: office?.name || 'Kormányablak Ügyfélszolgálat',
+        challengeTitle: challengeScenario?.title || null
+      },
+      () => executeStartGame()
     );
-    recentLoadingPostersRef.current = [
-      ...recentLoadingPostersRef.current.slice(-3),
-      session.poster.id
-    ];
-    pendingModeStartRef.current = () => {
-      executeStartGame();
-    };
-    setModeLoading(session);
   };
 
   const confirmExitToMenu = () => {
