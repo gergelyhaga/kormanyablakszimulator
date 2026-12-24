@@ -369,11 +369,11 @@ export const TUTORIAL_STEPS = [
     scrollLabel: 'Ugrás a váróteremhez ↓',
     mood: 'coffee',
     title: '10. LECKE — VÁRÓTERMI FEJLESZTÉSEK',
-    shortTask: 'Vásároljon legalább 1 várótermi fejlesztést (pl. Vízautomata vagy Széksor)!',
-    task: 'A „Várótermi Fejlesztések” dobozban vásároljon meg 1 elérhető fejlesztést (pl. Ballonos vízautomata)!',
-    detail: 'A Vízautomata Hőhullám napján teljesen kivédi a forróság miatti türelemvesztést; később Önkiszolgáló terminál és Infópult is elérhető!',
-    whereMobile: 'A gombra nyomva rögtön odagörgetünk — nyomja meg bármelyik elérhető kék „Beszerzés” gombot!',
-    whereDesktop: 'A jobb oszlopban a „Várótermi Fejlesztések & Ügyfélkomfort” dobozban válasszon egy fejlesztést.',
+    shortTask: 'Vásárolja meg az első elérhető várótermi fejlesztést (Ballonos vízautomata)!',
+    task: 'A „Várótermi Fejlesztések” dobozban vásárolja meg a Ballonos vízautomatát!',
+    detail: 'A Vízautomata Hőhullám napján teljesen kivédi a forróság miatti türelemvesztést; további fejlesztések a következő munkanapok végén fokozatosan válnak elérhetővé!',
+    whereMobile: 'A gombra nyomva rögtön odagörgetünk — nyomja meg a kék „Beszerzés” gombot!',
+    whereDesktop: 'A „Hivatal fejlesztése” fülön a „Várótermi Fejlesztések” dobozban vásárolja meg az elérhető fejlesztést.',
     ctaLabel: 'Értem, bővítem a várótermet! ↓',
     buttonPreviews: [
       { variant: 'blue', icon: 'fa-couch', label: 'Beszerzés' }
@@ -383,17 +383,17 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'explaining',
         speakerTag: 'Ügyfélkomfort',
-        text: 'Hiába gyors a pult, ha a váróteremben az emberek műanyag székeken főnek a nyári kánikulában! Egy <strong>Vízautomata</strong> vagy <strong>Párnázott széksor</strong> csodákat tesz a türelemmel.'
+        text: 'Hiába gyors a pult, ha a váróteremben az emberek műanyag székeken főnek a nyári kánikulában! Elsőként a <strong>Ballonos vízautomata</strong> érhető el — csodákat tesz a türelemmel.'
       },
       {
         mood: 'proud',
         speakerTag: 'Komolyabb gépek',
-        text: 'A 2. naptól még jobb cuccok nyílnak meg: a <strong>Gyereksarok</strong> (+18% türelem), az <strong>Önkiszolgáló terminál</strong> (a könnyű ügyek ~35%-át elviszi!), és az <strong>Információs pult</strong>, ami kiszűri a hiányos papírok ~90%-át és a kérdezősködőket!'
+        text: 'A következő munkanapok végén fokozatosan újabb fejlesztések nyílnak meg: a <strong>Párnázott széksor</strong>, a <strong>Gyereksarok</strong>, az <strong>Önkiszolgáló terminál</strong> és az <strong>Információs pult</strong> — és az Országos Mintahivatal ranghoz is kelleni fognak!'
       },
       {
         mood: 'smug',
         speakerTag: 'Feladat',
-        text: 'Egy ballonos vízautomata árából még senki nem ment tönkre. Válasszon egy elérhető <strong>Várótermi fejlesztést</strong> és nyomja meg a <strong>Beszerzés</strong> gombot!'
+        text: 'Egy ballonos vízautomata árából még senki nem ment tönkre. Nyomja meg az elérhető <strong>Várótermi fejlesztés</strong> mellett a <strong>Beszerzés</strong> gombot!'
       }
     ]
   },

@@ -14,7 +14,7 @@ import { createInitialPmLiveState, pickPmLiveScenario, PM_LIVE_REACTIONS } from 
 import { getTutorialStepIndex, TUTORIAL_STEPS } from './data/tutorial';
 import { playAchievementFanfare, playClosingBell, playCoffeeSteam, playDingDong, playKeyClick, playPurchaseChime, playServerAlarm, playServerOk, playStampThud, playWalkoutSad, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
-import { buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, getUncoveredOfficeIntervals, samplePoisson } from './engine/simulation';
+import { adaptClerkShiftToHours, buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, getUncoveredOfficeIntervals, samplePoisson } from './engine/simulation';
 import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, isGenericPlayerName, loadAudioPrefs, loadCareerAutosave, loadCareerDiploma, loadClerkRecord, loadCompletedChallenges, loadKauSession, loadPlayerName, mergeClerkRecord, mergeCompletedChallenges, mergeOfficeRatings, saveAudioPrefs, saveCareerAutosave, saveCareerDiploma, saveClerkRecord, saveCompletedChallenge, saveKauSession, saveOfficeReputation, savePlayerName } from './engine/storage';
 import { buildStoryCardSvgString, isStoryMilestoneDay, renderStoryCardToCanvas } from './engine/storyCard';
 import { KauDapLoginView } from './views/KauDapLoginView';
@@ -1792,12 +1792,12 @@ function App() {
             nextTrait = prof.traitId;
           }
         }
-        clerk = {
+        clerk = adaptClerkShiftToHours({
           ...clerk,
           name: nextName,
           traitId: nextTrait || null,
           dailyServed: typeof clerk.dailyServed === 'number' ? clerk.dailyServed : 0
-        };
+        }, cfg.openHour, cfg.closeHour);
       }
       return {
         ...d,
@@ -2110,18 +2110,38 @@ function App() {
   };
 
   const handleOpenHourChange = (newHour) => {
-    setSetupConfig(prev => {
-      let close = prev.closeHour;
-      if (close <= newHour) close = Math.min(22, newHour + 2);
-      return { ...prev, openHour: newHour, closeHour: close };
-    });
+    const prevCfg = setupConfigRef.current;
+    const clampedOpen = Math.max(6, Math.min(12, Math.floor(newHour)));
+    const prevOpen = prevCfg.openHour;
+    const prevClose = prevCfg.closeHour;
+    const nextClose = prevClose < clampedOpen + 2 ? Math.min(22, clampedOpen + 2) : prevClose;
+    if (clampedOpen === prevOpen && nextClose === prevClose) return;
+    setupConfigRef.current = { ...prevCfg, openHour: clampedOpen, closeHour: nextClose };
+    setSetupConfig(prev => ({ ...prev, openHour: clampedOpen, closeHour: nextClose }));
+    setSimState(prev => ({
+      ...prev,
+      desks: prev.desks.map(d => d.clerk ? {
+        ...d,
+        clerk: adaptClerkShiftToHours(d.clerk, clampedOpen, nextClose, prevOpen, prevClose)
+      } : d)
+    }));
   };
 
   const handleCloseHourChange = (newHour) => {
-    setSetupConfig(prev => {
-      if (newHour <= prev.openHour) return prev;
-      return { ...prev, closeHour: newHour };
-    });
+    const prevCfg = setupConfigRef.current;
+    const prevOpen = prevCfg.openHour;
+    const prevClose = prevCfg.closeHour;
+    const clampedClose = Math.max(prevOpen + 2, Math.min(22, Math.floor(newHour)));
+    if (clampedClose === prevClose) return;
+    setupConfigRef.current = { ...prevCfg, closeHour: clampedClose };
+    setSetupConfig(prev => ({ ...prev, closeHour: clampedClose }));
+    setSimState(prev => ({
+      ...prev,
+      desks: prev.desks.map(d => d.clerk ? {
+        ...d,
+        clerk: adaptClerkShiftToHours(d.clerk, prevOpen, clampedClose, prevOpen, prevClose)
+      } : d)
+    }));
   };
 
   const startGame = () => {
@@ -3742,6 +3762,7 @@ function App() {
   };
 
   const repairAllDesks = () => {
+    if (simState.desks.length <= 5) return;
     if (gameMode === 'normal' && gameState !== 'endOfDay') {
       addNotification("Karrier módban ez a fejlesztés / csoportos javítás csak a munkanap végén érhető el!", "info");
       return;
@@ -3852,14 +3873,17 @@ function App() {
   };
 
   const updateShift = (deskId, field, value) => {
+    const curOpen = setupConfigRef.current.openHour;
+    const curClose = setupConfigRef.current.closeHour;
     setSimState(prev => ({
       ...prev,
       desks: prev.desks.map(d => {
         if (d.id !== deskId || !d.clerk) return d;
-        let newStart = d.clerk.shiftStart;
-        let newEnd = d.clerk.shiftEnd;
-        if (field === 'start') newStart = Math.min(value, newEnd - 1);
-        else newEnd = Math.max(value, newStart + 1);
+        const norm = adaptClerkShiftToHours(d.clerk, curOpen, curClose);
+        let newStart = norm.shiftStart;
+        let newEnd = norm.shiftEnd;
+        if (field === 'start') newStart = Math.max(curOpen, Math.min(value, newEnd - 1));
+        else newEnd = Math.min(curClose, Math.max(value, newStart + 1));
         return { ...d, clerk: { ...d.clerk, shiftStart: newStart, shiftEnd: newEnd } };
       })
     }));
@@ -4294,6 +4318,14 @@ function App() {
                     newDecreeItems.push(`Különleges Szakrendszer: ${readySpec.devName} (${readySpec.devCost.toLocaleString()} Ft)`);
                   }
                 }
+              }
+
+              if (gameMode === 'normal') {
+                WAITING_ROOM_UPGRADES.forEach(upg => {
+                  if ((upg.unlockDay || 1) === state.day && !(state.waitingRoomUpgrades || []).includes(upg.id)) {
+                    newDecreeItems.push(`Várótermi fejlesztés: ${upg.name} (${upg.cost.toLocaleString()} Ft)`);
+                  }
+                });
               }
 
               if (newDecreeItems.length > 0) {
@@ -5705,6 +5737,7 @@ function App() {
           usedNames.push(prof.name);
           clerkMeta = { ...clerkMeta, ...prof };
         }
+        const normShift = adaptClerkShiftToHours(clerkMeta, nextOpen, nextClose);
         return {
           ...d,
           activeCustomer: null,
@@ -5715,8 +5748,8 @@ function App() {
             sickToday: false,
             substituteActive: false,
             substituteName: null,
-            shiftStart: Math.max(nextOpen, Math.min(clerkMeta.shiftStart, nextClose - 1)),
-            shiftEnd: Math.min(nextClose, Math.max(clerkMeta.shiftEnd, nextOpen + 1))
+            shiftStart: normShift.shiftStart,
+            shiftEnd: normShift.shiftEnd
           }
         };
       });
@@ -5812,11 +5845,13 @@ function App() {
     if (!stateSnapshot || !cfgSnapshot || gameMode !== 'normal' || stateSnapshot.careerFinaleCompleted) return false;
     const unlockedCatCount = (stateSnapshot.unlockedCategories || [1]).length;
     const unlockedSpecCount = (stateSnapshot.unlockedSpecialDevs || []).length;
+    const unlockedWaitingRoomCount = (stateSnapshot.waitingRoomUpgrades || []).length;
     const hiredClerksCount = stateSnapshot.desks.filter(d => !!d.clerk).length;
     const projectedAfterWages = stateSnapshot.money - getPendingEndOfDayCosts(stateSnapshot, cfgSnapshot).totalCosts;
     return (
       unlockedCatCount >= CATEGORIES.length &&
       unlockedSpecCount >= SPECIAL_CASES.length &&
+      unlockedWaitingRoomCount >= WAITING_ROOM_UPGRADES.length &&
       stateSnapshot.desks.length >= CAREER_FINALE_CONFIG.minDesks &&
       hiredClerksCount >= CAREER_FINALE_CONFIG.minDesks &&
       (stateSnapshot.reputation || 0) >= CAREER_FINALE_CONFIG.minReputation &&

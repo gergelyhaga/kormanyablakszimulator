@@ -189,7 +189,7 @@ export const CareerFinaleModal = memo(({
                       {officeName}
                     </div>
                     <p className="text-[11px] sm:text-sm text-blue-100 leading-relaxed">
-                      Gratulálunk, Főigazgató! Kiváltotta mind a 7 állami ügykört és a 3 K-9xx szakrendszert, legalább {CAREER_FINALE_CONFIG.minDesks} ablakos stabil hivatalt épített fel, és példamutató elégedettséggel, pozitív egyenleggel zárta a kihívást!
+                      Gratulálunk, Főigazgató! Kiváltotta az összes állami ügykört, K-9xx szakrendszert és várótermi fejlesztést, legalább {CAREER_FINALE_CONFIG.minDesks} ablakos stabil hivatalt épített fel, és példamutató elégedettséggel, pozitív egyenleggel zárta a kihívást!
                     </p>
                   </div>
 
@@ -306,7 +306,7 @@ export const CareerFinaleModal = memo(({
                       </div>
                     </div>
                     <p className="text-[11px] sm:text-sm text-slate-700 leading-relaxed max-w-xl mx-auto pt-1">
-                      A <strong>Kormányablak Hivatalvezetői Testülete</strong> ünnepélyesen tanúsítja, hogy az okirat tulajdonosa mind a 7 állami ügykört, a 3 K-9xx szakrendszert és legalább {CAREER_FINALE_CONFIG.minDesks} működő ablakot kiépítve,{' '}
+                      A <strong>Kormányablak Hivatalvezetői Testülete</strong> ünnepélyesen tanúsítja, hogy az okirat tulajdonosa az összes állami ügykört, K-9xx szakrendszert és várótermi fejlesztést kiépítve,{' '}
                       <strong className="text-amber-700">példamutató elégedettséggel és szilárd költségvetéssel kiérdemelte az Országos Mintahivatal címet</strong>.
                     </p>
                   </div>

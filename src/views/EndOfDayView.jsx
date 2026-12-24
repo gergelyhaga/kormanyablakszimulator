@@ -98,12 +98,22 @@ export default function EndOfDayView({
   const officeProfile = getOfficeCareerProfile(setupConfig.selectedOffice);
   const unlockedCatCount = (simState.unlockedCategories || [1]).length;
   const unlockedSpecCount = (simState.unlockedSpecialDevs || []).length;
+  const unlockedWaitingRoomCount = (simState.waitingRoomUpgrades || []).length;
+  const allCatsOwned = unlockedCatCount >= CATEGORIES.length;
+  const allSpecsOwned = unlockedSpecCount >= SPECIAL_CASES.length;
+  const allWaitingRoomOwned = unlockedWaitingRoomCount >= WAITING_ROOM_UPGRADES.length;
   const finaleCriteria = [
     {
       id: 'jurisdiction',
-      label: 'Teljes hatáskör (7 ügykör + 3 K-9xx)',
-      done: unlockedCatCount >= CATEGORIES.length && unlockedSpecCount >= SPECIAL_CASES.length,
-      status: `${unlockedCatCount}/${CATEGORIES.length} • ${unlockedSpecCount}/${SPECIAL_CASES.length}`
+      label: 'Teljes hatáskör (ügykörök + K-9xx)',
+      done: allCatsOwned && allSpecsOwned,
+      status: (allCatsOwned && allSpecsOwned) ? 'Összes megvan ✓' : 'Folyamatban'
+    },
+    {
+      id: 'waitingRoom',
+      label: 'Összes várótermi fejlesztés',
+      done: allWaitingRoomOwned,
+      status: allWaitingRoomOwned ? 'Összes megvan ✓' : 'Folyamatban'
     },
     {
       id: 'desks',
@@ -234,9 +244,11 @@ export default function EndOfDayView({
                       {simState.day}. Munkanap Zárása
                     </h2>
                   </div>
-                  <p className="text-[11px] text-slate-500 truncate">
-                    {setupConfig.selectedOffice?.name || 'Kormányablak'} • Nyitvatartás: <span className="font-mono font-bold text-slate-700">{setupConfig.openHour}:00–{setupConfig.closeHour}:00</span>
-                  </p>
+                  <div className="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug">
+                    <span className="truncate max-w-full">{setupConfig.selectedOffice?.name || 'Kormányablak'}</span>
+                    <span className="hidden sm:inline">•</span>
+                    <span className="whitespace-nowrap">Nyitvatartás: <span className="font-mono font-bold text-slate-700">{String(setupConfig.openHour).padStart(2, '0')}:00–{String(setupConfig.closeHour).padStart(2, '0')}:00</span></span>
+                  </div>
                 </div>
                 <div className="shrink-0 lg:hidden">{renderMobileMenuButton()}</div>
               </div>
@@ -320,23 +332,28 @@ export default function EndOfDayView({
             {/* 3 TISZTA FÜL */}
             <div
               data-eod-tabs="true"
-              className="bg-slate-100 border-t border-slate-200 px-1.5 sm:px-4 pt-2 flex items-end gap-1 overflow-x-auto no-scrollbar"
+              className="bg-slate-100 border-t border-slate-200 px-2 sm:px-4 pt-2 grid grid-cols-3 sm:flex sm:items-end gap-1"
             >
               <button
                 type="button"
                 data-eod-tab="summary"
                 onClick={() => setEodActiveTab('summary')}
-                className={`shrink-0 px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-extrabold rounded-t-[3px] border border-b-0 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                className={`min-w-0 sm:shrink-0 px-1.5 sm:px-4 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-extrabold rounded-t-[3px] border border-b-0 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 leading-tight whitespace-nowrap transition-colors ${
                   eodActiveTab === 'summary'
-                    ? 'bg-white text-mo-blue border-slate-300 border-t-2 border-t-mo-blue -mb-px pb-[9px]'
+                    ? 'bg-white text-mo-blue border-slate-300 border-t-2 border-t-mo-blue -mb-px pb-[7px] sm:pb-[9px]'
                     : 'bg-slate-200/70 hover:bg-white/80 text-slate-600 border-transparent'
                 }`}
               >
-                <i className="fa-solid fa-scale-balanced text-[11px]"></i>
-                <span className="sm:hidden">Mérleg</span>
+                <span className="inline-flex items-center gap-1 sm:contents">
+                  <i className="fa-solid fa-scale-balanced text-[11px]"></i>
+                  {gameMode === 'tutorial' && currentTutId === 'eod_start_day2' && (
+                    <span className="sm:hidden w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  )}
+                </span>
+                <span className="sm:hidden truncate max-w-full">Mérleg</span>
                 <span className="hidden sm:inline">Napi mérleg és értékelés</span>
                 {gameMode === 'tutorial' && currentTutId === 'eod_start_day2' && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 )}
               </button>
 
@@ -344,45 +361,52 @@ export default function EndOfDayView({
                 type="button"
                 data-eod-tab="desks"
                 onClick={() => setEodActiveTab('desks')}
-                className={`shrink-0 px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-extrabold rounded-t-[3px] border border-b-0 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                className={`min-w-0 sm:shrink-0 px-1.5 sm:px-4 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-extrabold rounded-t-[3px] border border-b-0 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 leading-tight whitespace-nowrap transition-colors ${
                   eodActiveTab === 'desks'
-                    ? 'bg-white text-mo-blue border-slate-300 border-t-2 border-t-mo-blue -mb-px pb-[9px]'
+                    ? 'bg-white text-mo-blue border-slate-300 border-t-2 border-t-mo-blue -mb-px pb-[7px] sm:pb-[9px]'
                     : 'bg-slate-200/70 hover:bg-white/80 text-slate-600 border-transparent'
                 }`}
               >
-                <i className="fa-solid fa-desktop text-[11px]"></i>
-                <span className="sm:hidden">Ablakok</span>
-                <span className="hidden sm:inline">Ablakok és személyzet</span>
-                <span className="font-mono text-[10px] bg-slate-100 text-slate-700 border border-slate-300 px-1 rounded">
-                  {hiredClerksCount}/{simState.desks.length}
+                <span className="inline-flex items-center gap-1 sm:contents">
+                  <i className="fa-solid fa-desktop text-[11px]"></i>
+                  <span className="font-mono text-[9.5px] sm:text-[10px] bg-slate-100 text-slate-700 border border-slate-300 px-1 rounded leading-none py-0.5 sm:order-2">
+                    {hiredClerksCount}/{simState.desks.length}
+                  </span>
+                  {showCoverageGapHint && (
+                    <span className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-amber-500 text-white text-[9px] sm:text-[10px] font-black inline-flex items-center justify-center sm:order-3">!</span>
+                  )}
+                  {!showCoverageGapHint && simState.desks.length > 5 && repairAllCost > 0 && (
+                    <i className="fa-solid fa-screwdriver-wrench text-amber-600 text-[10px] sm:order-3" title="Javítás szükséges"></i>
+                  )}
+                  {isDeskTutActive && (
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse sm:order-4"></span>
+                  )}
                 </span>
-                {showCoverageGapHint && (
-                  <span className="w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-black inline-flex items-center justify-center">!</span>
-                )}
-                {!showCoverageGapHint && repairAllCost > 0 && (
-                  <i className="fa-solid fa-screwdriver-wrench text-amber-600 text-[10px]" title="Javítás szükséges"></i>
-                )}
-                {isDeskTutActive && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                )}
+                <span className="sm:hidden truncate max-w-full">Ablakok</span>
+                <span className="hidden sm:inline sm:order-1">Ablakok és személyzet</span>
               </button>
 
               <button
                 type="button"
                 data-eod-tab="upgrades"
                 onClick={() => setEodActiveTab('upgrades')}
-                className={`shrink-0 px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-extrabold rounded-t-[3px] border border-b-0 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                className={`min-w-0 sm:shrink-0 px-1.5 sm:px-4 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-extrabold rounded-t-[3px] border border-b-0 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 leading-tight whitespace-nowrap transition-colors ${
                   eodActiveTab === 'upgrades'
-                    ? 'bg-white text-mo-blue border-slate-300 border-t-2 border-t-mo-blue -mb-px pb-[9px]'
+                    ? 'bg-white text-mo-blue border-slate-300 border-t-2 border-t-mo-blue -mb-px pb-[7px] sm:pb-[9px]'
                     : 'bg-slate-200/70 hover:bg-white/80 text-slate-600 border-transparent'
                 }`}
               >
-                <i className="fa-solid fa-building-circle-arrow-right text-[11px]"></i>
-                <span className="sm:hidden">Fejlesztés</span>
+                <span className="inline-flex items-center gap-1 sm:contents">
+                  <i className="fa-solid fa-building-circle-arrow-right text-[11px]"></i>
+                  {isUpgradeTutActive && (
+                    <span className="sm:hidden w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  )}
+                </span>
+                <span className="sm:hidden truncate max-w-full">Fejlesztés</span>
                 <span className="hidden sm:inline">Hivatal fejlesztése</span>
                 <span className="hidden md:inline text-[10px] font-bold text-slate-500">(hatáskörök, váróterem, őr/IT)</span>
                 {isUpgradeTutActive && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 )}
               </button>
             </div>
@@ -598,7 +622,7 @@ export default function EndOfDayView({
                           </div>
                         ) : (
                           <p className="text-[11px] text-amber-950 leading-snug">
-                            Gratulálunk! Teljesítette mind a 4 miniszteri kritériumot — a hivatalt korlátlan ideig vezetheti tovább rekordokra vagy 20 ablakig!
+                            Gratulálunk! Teljesítette mind az 5 miniszteri kritériumot — a hivatalt korlátlan ideig vezetheti tovább rekordokra vagy 20 ablakig!
                           </p>
                         )}
                         {(allFinaleCriteriaMet || simState.careerFinaleCompleted) && (
@@ -810,11 +834,11 @@ export default function EndOfDayView({
                           </div>
                           <div className="bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5">
                             <div className="text-slate-500">Ügykörök</div>
-                            <div className="font-mono font-bold text-slate-800">{unlockedCatCount}/{CATEGORIES.length}</div>
+                            <div className="font-mono font-bold text-slate-800">{allCatsOwned ? 'Összes megvan ✓' : 'Folyamatban'}</div>
                           </div>
                           <div className="bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5">
                             <div className="text-slate-500">Váróterem</div>
-                            <div className="font-mono font-bold text-slate-800">{(simState.waitingRoomUpgrades || []).length}/{WAITING_ROOM_UPGRADES.length}</div>
+                            <div className="font-mono font-bold text-slate-800">{allWaitingRoomOwned ? 'Összes megvan ✓' : (unlockedWaitingRoomCount > 0 ? 'Folyamatban' : 'Nincs még')}</div>
                           </div>
                           <div className="bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5">
                             <div className="text-slate-500">Őrség / IT</div>
@@ -858,18 +882,22 @@ export default function EndOfDayView({
                       <span>Hivatali Nyitvatartás</span>
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <div className="flex items-center gap-1.5">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
+                    <div className="flex flex-col sm:flex-row items-center sm:justify-start gap-1 sm:gap-1.5 bg-slate-50 sm:bg-transparent border border-slate-200 sm:border-0 rounded px-2 py-1.5 sm:p-0">
                       <span className="text-slate-600 font-semibold">Nyitás:</span>
-                      <button onClick={() => handleOpenHourChange(Math.max(6, setupConfig.openHour - 1))} className="w-7 h-7 bg-slate-200 hover:bg-slate-300 rounded font-bold">-</button>
-                      <span className="font-mono font-extrabold text-mo-blue min-w-[42px] text-center">{setupConfig.openHour.toString().padStart(2, '0')}:00</span>
-                      <button onClick={() => handleOpenHourChange(Math.min(12, setupConfig.openHour + 1))} className="w-7 h-7 bg-slate-200 hover:bg-slate-300 rounded font-bold">+</button>
+                      <div className="flex items-center gap-1">
+                        <button onClick={() => handleOpenHourChange(Math.max(6, setupConfig.openHour - 1))} className="w-7 h-7 bg-slate-200 hover:bg-slate-300 rounded font-bold">-</button>
+                        <span className="font-mono font-extrabold text-mo-blue min-w-[40px] text-center">{setupConfig.openHour.toString().padStart(2, '0')}:00</span>
+                        <button onClick={() => handleOpenHourChange(Math.min(12, setupConfig.openHour + 1))} className="w-7 h-7 bg-slate-200 hover:bg-slate-300 rounded font-bold">+</button>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-col sm:flex-row items-center sm:justify-start gap-1 sm:gap-1.5 bg-slate-50 sm:bg-transparent border border-slate-200 sm:border-0 rounded px-2 py-1.5 sm:p-0">
                       <span className="text-slate-600 font-semibold">Zárás:</span>
-                      <button onClick={() => handleCloseHourChange(Math.max(setupConfig.openHour + 2, setupConfig.closeHour - 1))} className="w-7 h-7 bg-slate-200 hover:bg-slate-300 rounded font-bold">-</button>
-                      <span className="font-mono font-extrabold text-mo-blue min-w-[42px] text-center">{setupConfig.closeHour.toString().padStart(2, '0')}:00</span>
-                      <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-7 h-7 bg-slate-200 hover:bg-slate-300 rounded font-bold">+</button>
+                      <div className="flex items-center gap-1">
+                        <button onClick={() => handleCloseHourChange(Math.max(setupConfig.openHour + 2, setupConfig.closeHour - 1))} className="w-7 h-7 bg-slate-200 hover:bg-slate-300 rounded font-bold">-</button>
+                        <span className="font-mono font-extrabold text-mo-blue min-w-[40px] text-center">{setupConfig.closeHour.toString().padStart(2, '0')}:00</span>
+                        <button onClick={() => handleCloseHourChange(Math.min(22, setupConfig.closeHour + 1))} className="w-7 h-7 bg-slate-200 hover:bg-slate-300 rounded font-bold">+</button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -895,7 +923,7 @@ export default function EndOfDayView({
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    {repairAllCost > 0 && (
+                    {simState.desks.length > 5 && repairAllCost > 0 && (
                       <button
                         onClick={repairAllDesks}
                         disabled={gameMode !== 'sandbox' && simState.money < repairAllCost}
@@ -1166,13 +1194,30 @@ export default function EndOfDayView({
                   )}
                   <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2">
                     <div className="min-w-0 flex-1">
-                      <h3
-                        className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5"
-                        title="A várótermi bővítések növelik az ügyfelek türelmét, vagy önkiszolgálóval és infópulttal tehermentesítik az ablakokat."
-                      >
-                        <i className="fa-solid fa-couch text-mo-cyan shrink-0"></i>
-                        <span>Várótermi Fejlesztések ({(simState.waitingRoomUpgrades || []).length}/{WAITING_ROOM_UPGRADES.length})</span>
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3
+                          className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5"
+                          title="A várótermi bővítések növelik az ügyfelek türelmét, vagy önkiszolgálóval és infópulttal tehermentesítik az ablakokat."
+                        >
+                          <i className="fa-solid fa-couch text-mo-cyan shrink-0"></i>
+                          <span>Várótermi Fejlesztések</span>
+                        </h3>
+                        {allWaitingRoomOwned && (
+                          <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
+                            ✓ Összes megvan
+                          </span>
+                        )}
+                      </div>
+                      {(() => {
+                        const hasHiddenWr = (gameMode === 'normal' || gameMode === 'tutorial') && WAITING_ROOM_UPGRADES.some(
+                          (upg) => !(simState.waitingRoomUpgrades || []).includes(upg.id) && simState.day < (upg.unlockDay || 1)
+                        );
+                        return hasHiddenWr ? (
+                          <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                            További várótermi fejlesztések a következő munkanapok végén fokozatosan válnak elérhetővé.
+                          </p>
+                        ) : null;
+                      })()}
                     </div>
                     <button
                       type="button"
@@ -1186,7 +1231,12 @@ export default function EndOfDayView({
                   </div>
                   {!waitingRoomCollapsed && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {WAITING_ROOM_UPGRADES.map((upg) => {
+                      {WAITING_ROOM_UPGRADES.filter((upg) =>
+                        gameMode === 'sandbox' ||
+                        gameMode === 'challenge' ||
+                        (simState.waitingRoomUpgrades || []).includes(upg.id) ||
+                        simState.day >= (upg.unlockDay || 1)
+                      ).map((upg) => {
                         const owned = (simState.waitingRoomUpgrades || []).includes(upg.id);
                         const dayLocked = (gameMode === 'normal' || gameMode === 'tutorial') && simState.day < (upg.unlockDay || 1);
                         const canAfford = gameMode === 'sandbox' || simState.money >= upg.cost;
@@ -1258,18 +1308,25 @@ export default function EndOfDayView({
                     )}
                     <div className="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2.5 mb-3">
                       <div className="min-w-0">
-                        <h3
-                          className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5"
-                          title="Új állami ügykörök kiváltásával magasabb illetékű ügyiratok érkeznek a hivatalba."
-                        >
-                          <i className="fa-solid fa-folder-plus text-mo-cyan"></i>
-                          <span>Állami Ügykör-engedélyek ({unlockedCatCount}/{CATEGORIES.length})</span>
-                        </h3>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3
+                            className="text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5"
+                            title="Új állami ügykörök kiváltásával magasabb illetékű ügyiratok érkeznek a hivatalba."
+                          >
+                            <i className="fa-solid fa-folder-plus text-mo-cyan"></i>
+                            <span>Állami Ügykör-engedélyek</span>
+                          </h3>
+                          {allCatsOwned && (
+                            <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
+                              ✓ Összes megvan
+                            </span>
+                          )}
+                        </div>
                         <p className="text-[11px] text-slate-500">
                           {gameMode !== 'sandbox' && gameMode !== 'tutorial' && hiddenCatCount > 0 ? (
                             totalUnpurchasedVisible >= 2
-                              ? `Jelenleg ${totalUnpurchasedVisible} megvásárolatlan fejlesztés várakozik — újabb rendelet akkor érkezik, ha 2-nél kevesebb marad!`
-                              : `További ${hiddenCatCount} ügykör válik fokozatosan elérhetővé a következő napok végén.`
+                              ? 'Több elérhető fejlesztés várakozik — újabb rendelet akkor érkezik, ha kevesebb marad megvásárolatlanul!'
+                              : 'További ügykörök fokozatosan válnak elérhetővé a következő napok végén.'
                           ) : 'Kormányhivatali hatáskör-átruházási okiratok magasabb illetékű ügyiratokhoz.'}
                         </p>
                       </div>
@@ -1329,7 +1386,7 @@ export default function EndOfDayView({
                 return (
                   <div className="bg-white border border-purple-300 rounded shadow p-3.5 sm:p-4">
                     <div className="border-b border-slate-200 pb-2.5 mb-3 flex flex-wrap items-start justify-between gap-2">
-                      <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
                         <h3
                           className="text-sm font-extrabold text-purple-900 uppercase flex items-center gap-1.5"
                           title="A K-9xx rendszerek kiemelt díjazású ügyeket hoznak, amelyekhez az ablak ügyintézőjének külön képzése is szükséges."
@@ -1337,16 +1394,21 @@ export default function EndOfDayView({
                           <i className="fa-solid fa-star text-purple-600"></i>
                           <span>Különleges Szakrendszerek (K-9xx)</span>
                         </h3>
+                        {allSpecsOwned && (
+                          <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded shrink-0">
+                            ✓ Összes megvan
+                          </span>
+                        )}
                       </div>
                       {gameMode !== 'sandbox' && !allSpecialsRevealed && nextSpecObj && (
                         <span className="text-[10px] font-extrabold bg-purple-100 text-purple-900 border border-purple-300 px-2.5 py-1 rounded max-w-full whitespace-normal leading-snug">
-                          Következő ({nextSpecObj.shortName}): {remainingForNextSpecial > 0 ? `${remainingForNextSpecial} fejlesztés hátra` : 'fejlesztés ✓'} • min. {nextSpecObj.unlockDay}. nap ({purchasedCount} db)
+                          Következő ({nextSpecObj.shortName}): {remainingForNextSpecial > 0 ? `${remainingForNextSpecial} fejlesztés hátra` : 'fejlesztés ✓'} • min. {nextSpecObj.unlockDay}. nap
                         </span>
                       )}
                     </div>
                     {visibleSpecs.length === 0 ? (
                       <div className="bg-purple-50/50 border border-dashed border-purple-300 rounded p-4 text-center text-xs text-purple-900 font-semibold">
-                        Minden <strong>3. megvásárolt fejlesztés</strong> és az előírt munkanap ({SPECIAL_CASES[0].unlockDay}. naptól) után nyílik meg egy új különleges K-9xx szakrendszer! (Jelenleg: {purchasedCount}/3)
+                        Új különleges K-9xx szakrendszerek a hivatali fejlesztések és az előírt munkanapok előrehaladtával válnak elérhetővé.
                       </div>
                     ) : (
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">

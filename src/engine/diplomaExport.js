@@ -323,7 +323,7 @@ export           const buildCareerDiplomaSvgString = (d) => {
   <line x1="275" y1="267" x2="925" y2="267" stroke="#d97706" stroke-width="3"/>
 
   <text x="600" y="311" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="17">A Kormányablak Hivatalvezetői Testülete ünnepélyesen tanúsítja, hogy az okirat tulajdonosa</text>
-  <text x="600" y="337" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="17">mind a 7 állami ügykört, a 3 K-9xx szakrendszert és legalább ${CAREER_FINALE_CONFIG.minDesks} működő ablakot kiépítve,</text>
+  <text x="600" y="337" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="17">az összes állami ügykört, K-9xx szakrendszert és várótermi fejlesztést kiépítve,</text>
   <text x="600" y="364" text-anchor="middle" fill="#b45309" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">példamutató elégedettséggel és szilárd költségvetéssel kiérdemelte az Országos Mintahivatal címet.</text>
 
   <g transform="translate(96, 400)">

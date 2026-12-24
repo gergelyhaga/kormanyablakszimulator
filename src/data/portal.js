@@ -151,7 +151,7 @@ export const PORTAL_NEWS = [
         iconColor: "text-indigo-700",
         borderClass: "border-l-indigo-600",
         badge: "3. Lépés",
-        text: "Ha már zsebben az Oklevél, vágj bele a Hivatalvezetői Karrierbe (2 ablakkal, csak az OKMÁNYOK ügykörrel indulva érd el a 4 pontos Országos Mintahivatal célt, majd játssz tovább Végtelen módban!) vagy pihenj meg az Állampolgári Vizitben!",
+        text: "Ha már zsebben az Oklevél, vágj bele a Hivatalvezetői Karrierbe (2 ablakkal, csak az OKMÁNYOK ügykörrel indulva érd el az 5 pontos Országos Mintahivatal célt, majd játssz tovább Végtelen módban!) vagy pihenj meg az Állampolgári Vizitben!",
         bullets: [
           { icon: "fa-sliders", label: "Használd a bal oldali szürke ikonsávot:", detail: "Minden képernyőről egy kattintással elérheted a Kitüntetéseket, az Állampolgári Útlevelet, ezt a Kezdő útmutatót, a 12 fejezetes Teljes Hivatalvezetői Kódexet, az Ikon-segédletet, az Oklevelet, a .json mentés betöltését, az Adatkezelést, a Hangot és az Akadálymentesített nézetet." },
           { icon: "fa-floppy-disk", label: "Automatikus mentés és .json csomag:", detail: "Karrier módban automatikus mentés (autosave) óvja a haladásodat a böngészőben, emellett a Hivatali Menüből (☰ vagy Esc) teljes .json mentést is letölthetsz, amelyet innen a főoldalról is visszatölthetsz." }
@@ -163,7 +163,7 @@ export const PORTAL_NEWS = [
   {
     title: "Teljes Hivatalvezetői Kódex: A Kormányablak Szimulátor Összes Mechanikája",
     category: "OKTATÁS, KUTATÁS",
-    desc: "Részletes, 12 fejezetes államigazgatási kézikönyv ikonokkal: belépés és módok, mind a 7 ügykör, K-9xx eljárások, forgalmi görbe, személyiségjegyek, pénzügy és mobilhasználat.",
+    desc: "Részletes, 12 fejezetes államigazgatási kézikönyv ikonokkal: belépés és módok, az állami ügykörök, K-9xx eljárások, forgalmi görbe, személyiségjegyek, pénzügy és mobilhasználat.",
     body: "Üdvözöljük a Kormányablak Szimulátor teljes, minden mechanikára kiterjedő hivatalos kézikönyvében! Az alábbi 12 fejezet pontos számokkal, költségekkel és taktikai tanácsokkal foglalja össze a hivatal működését az első bejelentkezéstől a csúcsforgalmi rohamokon át az Állampolgári Útlevélig.",
     icon: "fa-book-atlas",
     color: "from-mo-blue-dark via-mo-blue to-mo-cyan",
@@ -179,18 +179,18 @@ export const PORTAL_NEWS = [
           { icon: "fa-qrcode", label: "DÁP mobilalkalmazás:", detail: "Egy kattintással megnyitja a stilizált QR-kódot, amelyet egy virtuális kéz automatikusan beolvas; az aktív munkamenet bármikor lezárható a „Kijelentkezés” gombbal." },
           { icon: "fa-shield-halved", label: "Ügyfélkapu+ alternatíva:", detail: "Pörgős kétfaktoros minijáték — egy alulról felbukkanó telefonról kell beírnia az időre cserélődő 6 jegyű kódokat; ha túl sokszor lejár, a belépés sikertelenül megszakad." },
           { icon: "fa-graduation-cap", label: "1. Fő mód — Hivatalvezetői Betanulás (Tutorial):", detail: "Az Oktatási Központ két üresjárat nélküli, pörgős 13:00–14:00-s gyakorló műszakon át vezeti végig — kötelező interaktív feladatokkal a vezérlőkön, a 3 sebességfokozaton (⏸ / 15× / 60×) és a nap végi beruházásokon is (180 000 Ft induló tőkével)." },
-          { icon: "fa-briefcase", label: "2. Fő mód — Hivatalvezetői Karrier:", detail: "A játék gerince: helyszínfüggő induló tőke (55–80 000 Ft), napi rezsi, automatikus mentés, valós gazdálkodás, 4 pontos Országos Mintahivatal cél (utána Végtelen mód) a 322 hazai Kormányablak bármelyikében." },
+          { icon: "fa-briefcase", label: "2. Fő mód — Hivatalvezetői Karrier:", detail: "A játék gerince: helyszínfüggő induló tőke (55–80 000 Ft), napi rezsi, automatikus mentés, valós gazdálkodás, 5 pontos Országos Mintahivatal cél (utána Végtelen mód) a 322 hazai Kormányablak bármelyikében." },
           { icon: "fa-ticket", label: "3. Fő mód — Állampolgári Vizit:", detail: "Teljes látogatói élmény sorszámkiadó Kioszkkal, E-Időponttal, várótermi minieseményekkel, 3 lépcsős ügyintézési láncokkal, gyűjthető Útlevél-pecsétekkel és kilépő értékelő terminállal." },
           { icon: "fa-sliders", label: "Kiegészítő módok (Sandbox & Hivatalnok):", detail: "A Rendkívüli Hatáskör (korlátlan teszthomokozó) és az Ügyintézői Szolgálat (08:00–12:00-s pultos minijáték az 1. ablaknál) kiegészítő extraként választhatók." }
         ],
         tip: "Kezdőként érdemes a Hivatalvezetői Betanulással (Tutorial) nyitni, majd Karrier módban kipróbálni egy kisebb városi vagy nagy forgalmú fővárosi hivatalt."
       },
       {
-        heading: "2. A 7 állami ügykör és az organikus feloldás",
+        heading: "2. Az állami ügykörök és az organikus feloldás",
         icon: "fa-folder-tree",
         iconColor: "text-indigo-700",
         borderClass: "border-l-indigo-600",
-        badge: "7 Ügykör",
+        badge: "Ügykörök",
         text: "Karrier módban csak az OKMÁNYOK ügykörrel indul a hivatal. Az 1. munkanap végén nyílik meg az első új engedély, a továbbiak pedig akkor válnak láthatóvá, ha kettőnél kevesebb meg nem vásárolt fejlesztés várakozik, és Karrierben legalább 2 munkanap telt el az előző rendelet óta.",
         bullets: [
           { icon: "fa-id-card", label: "OKMÁNYOK (100–199 • Alap, 0 Ft):", detail: "Személyi, útlevél, jogosítvány és okmányátvétel; megbízható alapilletékek 1 000–4 200 Ft között." },
@@ -340,10 +340,10 @@ export const PORTAL_NEWS = [
         bullets: [
           { icon: "fa-graduation-cap", label: "Okleveles Hivatalvezető:", detail: "Az Oktatási Központ Hivatalvezetői Betanulás (Tutorial) teljesítése és a névre szóló, letölthető Hivatalvezetői Oklevél megszerzése." },
           { icon: "fa-sun", label: "Első Túlélőnap & Veterán Hivatalvezető:", detail: "Az 1. munkanap lezárása, illetve eljutás legalább a 7. munkanap végéig Karrier módban." },
-          { icon: "fa-crown", label: "Országos Mintahivatal & Küldetések Bajnoka:", detail: "Mind a 4 miniszteri Karrier-kritérium teljesítése, valamint bármelyik küldetés sikeres végrehajtása." },
+          { icon: "fa-crown", label: "Országos Mintahivatal & Küldetések Bajnoka:", detail: "Mind az 5 miniszteri Karrier-kritérium teljesítése, valamint bármelyik küldetés sikeres végrehajtása." },
           { icon: "fa-coins", label: "Első Millió & Pecsétkirály:", detail: "1 000 000 Ft tőkeállomány elérése, illetve 100+ lezárt ügyirat 0 távozó ügyféllel egy nap alatt." },
           { icon: "fa-life-ring", label: "Túléltük a Csődöt & Feddhetetlen Hivatal:", detail: "Visszatérés 2/2-es kincstári csődvészből pozitívba, valamint 85%+ elégedettség Központi Ellenőrzés napján." },
-          { icon: "fa-star", label: "Teljes Hatáskör & Mindenre Van Emberünk:", detail: "Mind a 7 ügykör + az összes különleges szakrendszer és képzés megszerzése." },
+          { icon: "fa-star", label: "Teljes Hatáskör & Mindenre Van Emberünk:", detail: "Az összes ügykör + az összes különleges szakrendszer és képzés megszerzése." },
           { icon: "fa-user-tie", label: "Minta-Ügyintéző & Titkos Kitüntetések (????):", detail: "Ügyintézői Szolgálatban 10+ hibátlan ügy, illetve 4 rejtett easter egg (pl. adatvédelmi tájékoztató elolvasása, extrém kávézás, üres hivatal vagy 0%-os elégedettség túlélése)!" }
         ]
       },

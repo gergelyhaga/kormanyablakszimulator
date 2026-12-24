@@ -921,7 +921,7 @@ export default function PlayingView({
                   )}
                   <span className="hidden xl:inline"><i className="fa-solid fa-calendar-check text-mo-cyan mr-1"></i>E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
                   <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i>Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
-                  <span className="hidden xl:inline"><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i>Ügykör: <strong>{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></span>
+                  <span className="hidden xl:inline"><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i>Ügykör: <strong>{(simState.unlockedCategories || [1]).length >= CATEGORIES.length ? 'Összes megvan' : 'Bővíthető'}</strong></span>
                   <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i>Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
                   <span className="font-mono text-blue-100 hidden lg:inline">
                     {setupConfig.openHour}:00–{setupConfig.closeHour}:00 • <strong className="text-white">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong>

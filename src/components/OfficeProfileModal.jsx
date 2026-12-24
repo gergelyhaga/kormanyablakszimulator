@@ -3,7 +3,7 @@ import { AltCoatOfArmsIcon } from './BrandIcons';
 import { CATEGORIES, SPECIAL_CASES } from '../data/categories';
 import { CHALLENGE_SCENARIOS } from '../data/challenges';
 import { CITIZEN_STAMP_META, CITIZEN_TROPHIES, TOTAL_CITIZEN_STAMPS } from '../data/citizenMode';
-import { ACHIEVEMENTS } from '../data/gameplay';
+import { ACHIEVEMENTS, WAITING_ROOM_UPGRADES } from '../data/gameplay';
 import { CAREER_FINALE_CONFIG } from '../data/offices';
 import { CLERK_RANK_ORDER } from '../engine/storage';
 
@@ -99,6 +99,7 @@ export const OfficeProfileModal = memo(({
         reputation: liveSimState.reputation ?? 76,
         unlockedCats: (liveSimState.unlockedCategories || [1]).length,
         unlockedSpecs: (liveSimState.unlockedSpecialDevs || []).length,
+        waitingRoomCount: (liveSimState.waitingRoomUpgrades || []).length,
         hiredClerks: (liveSimState.desks || []).filter(d => !!d.clerk).length,
         totalDesks: (liveSimState.desks || []).length,
         finaleDone: Boolean(liveSimState.careerFinaleCompleted),
@@ -112,6 +113,7 @@ export const OfficeProfileModal = memo(({
         reputation: careerAutosave.simState.reputation ?? 76,
         unlockedCats: (careerAutosave.simState.unlockedCategories || [1]).length,
         unlockedSpecs: (careerAutosave.simState.unlockedSpecialDevs || []).length,
+        waitingRoomCount: (careerAutosave.simState.waitingRoomUpgrades || []).length,
         hiredClerks: (careerAutosave.simState.desks || []).filter(d => !!d.clerk).length,
         totalDesks: (careerAutosave.simState.desks || []).length,
         finaleDone: Boolean(careerAutosave.simState.careerFinaleCompleted),
@@ -119,32 +121,42 @@ export const OfficeProfileModal = memo(({
       }
     : null;
 
-  const careerCriteria = careerSource ? [
-    {
-      id: 'jurisdiction',
-      label: `Hatáskör (${CATEGORIES.length} ügykör + ${SPECIAL_CASES.length} K-9xx)`,
-      done: careerSource.unlockedCats >= CATEGORIES.length && careerSource.unlockedSpecs >= SPECIAL_CASES.length,
-      status: `${careerSource.unlockedCats}/${CATEGORIES.length} • ${careerSource.unlockedSpecs}/${SPECIAL_CASES.length}`
-    },
-    {
-      id: 'desks',
-      label: `Min. ${CAREER_FINALE_CONFIG.minDesks} ablak személyzettel`,
-      done: Math.min(careerSource.totalDesks, careerSource.hiredClerks) >= CAREER_FINALE_CONFIG.minDesks,
-      status: `${Math.min(careerSource.totalDesks, careerSource.hiredClerks)}/${CAREER_FINALE_CONFIG.minDesks}`
-    },
-    {
-      id: 'reputation',
-      label: `${CAREER_FINALE_CONFIG.minReputation}%+ Elégedettség`,
-      done: careerSource.reputation >= CAREER_FINALE_CONFIG.minReputation,
-      status: `${careerSource.reputation}%`
-    },
-    {
-      id: 'days',
-      label: `Min. ${CAREER_FINALE_CONFIG.minDay}. munkanap`,
-      done: careerSource.day >= CAREER_FINALE_CONFIG.minDay,
-      status: `${careerSource.day}/${CAREER_FINALE_CONFIG.minDay}`
-    }
-  ] : [];
+  const careerCriteria = careerSource ? (() => {
+    const allJuris = careerSource.unlockedCats >= CATEGORIES.length && careerSource.unlockedSpecs >= SPECIAL_CASES.length;
+    const allWr = careerSource.waitingRoomCount >= WAITING_ROOM_UPGRADES.length;
+    return [
+      {
+        id: 'jurisdiction',
+        label: 'Teljes hatáskör (ügykörök + K-9xx)',
+        done: allJuris,
+        status: allJuris ? 'Összes megvan ✓' : 'Folyamatban'
+      },
+      {
+        id: 'waitingRoom',
+        label: 'Összes várótermi fejlesztés',
+        done: allWr,
+        status: allWr ? 'Összes megvan ✓' : 'Folyamatban'
+      },
+      {
+        id: 'desks',
+        label: `Min. ${CAREER_FINALE_CONFIG.minDesks} ablak személyzettel`,
+        done: Math.min(careerSource.totalDesks, careerSource.hiredClerks) >= CAREER_FINALE_CONFIG.minDesks,
+        status: `${Math.min(careerSource.totalDesks, careerSource.hiredClerks)}/${CAREER_FINALE_CONFIG.minDesks}`
+      },
+      {
+        id: 'reputation',
+        label: `${CAREER_FINALE_CONFIG.minReputation}%+ Elégedettség`,
+        done: careerSource.reputation >= CAREER_FINALE_CONFIG.minReputation,
+        status: `${careerSource.reputation}%`
+      },
+      {
+        id: 'days',
+        label: `Min. ${CAREER_FINALE_CONFIG.minDay}. munkanap`,
+        done: careerSource.day >= CAREER_FINALE_CONFIG.minDay,
+        status: `${careerSource.day}/${CAREER_FINALE_CONFIG.minDay}`
+      }
+    ];
+  })() : [];
 
   return (
     <div
@@ -169,9 +181,14 @@ export const OfficeProfileModal = memo(({
                 Díszterem • Saját Hivatali Aktád
               </h3>
               <p className="text-[10.5px] sm:text-[11px] text-blue-100 truncate">
-                {playerName
-                  ? `Tulajdonos: ${playerName} • Kitüntetések, Útlevél, oklevelek és karrier`
-                  : 'Kitüntetések, Állampolgári Útlevél, oklevelek, ügyintézői rang és karrier haladás'}
+                <span className="sm:hidden">
+                  {playerName ? `Tulajdonos: ${playerName}` : 'Saját Hivatali Aktád'}
+                </span>
+                <span className="hidden sm:inline">
+                  {playerName
+                    ? `Tulajdonos: ${playerName} • Kitüntetések, Útlevél, oklevelek és karrier`
+                    : 'Kitüntetések, Állampolgári Útlevél, oklevelek, ügyintézői rang és karrier haladás'}
+                </span>
               </p>
             </div>
           </div>
@@ -186,7 +203,7 @@ export const OfficeProfileModal = memo(({
         </div>
 
         {/* Fülsor */}
-        <div className="bg-slate-100 border-b border-slate-300 px-1.5 sm:px-4 pt-2 flex items-end gap-1 overflow-x-auto no-scrollbar shrink-0">
+        <div className="bg-slate-100 border-b border-slate-300 px-2 sm:px-4 pt-2 grid grid-cols-4 sm:flex sm:items-end gap-1 shrink-0">
           {PROFILE_TABS.map(tab => {
             const active = activeTab === tab.id;
             return (
@@ -195,23 +212,30 @@ export const OfficeProfileModal = memo(({
                 type="button"
                 data-profile-tab={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`shrink-0 px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-extrabold rounded-t-[3px] border border-b-0 flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                className={`min-w-0 sm:shrink-0 px-1 sm:px-3.5 py-1.5 sm:py-2 text-[10px] sm:text-xs font-extrabold rounded-t-[3px] border border-b-0 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 leading-tight whitespace-nowrap transition-colors ${
                   active
-                    ? 'bg-white text-mo-blue border-slate-300 border-t-2 border-t-mo-blue -mb-px pb-[9px]'
+                    ? 'bg-white text-mo-blue border-slate-300 border-t-2 border-t-mo-blue -mb-px pb-[7px] sm:pb-[9px]'
                     : 'bg-slate-200/70 hover:bg-white/80 text-slate-600 border-transparent'
                 }`}
               >
-                <i className={`fa-solid ${tab.icon} text-[10.5px]`}></i>
+                <span className="inline-flex items-center gap-1 sm:contents">
+                  <i className={`fa-solid ${tab.icon} text-[10.5px]`}></i>
+                  {tab.id === 'achievements' && (
+                    <span className="sm:hidden font-mono text-[8.5px] leading-none bg-amber-100 text-amber-900 border border-amber-300 px-1 py-0.5 rounded">
+                      {achPct}%
+                    </span>
+                  )}
+                </span>
                 {tab.fullLabel ? (
                   <>
-                    <span className="sm:hidden">{tab.label}</span>
+                    <span className="sm:hidden truncate max-w-full">{tab.label}</span>
                     <span className="hidden sm:inline">{tab.fullLabel}</span>
                   </>
                 ) : (
-                  <span>{tab.label}</span>
+                  <span className="truncate max-w-full">{tab.label}</span>
                 )}
                 {tab.id === 'achievements' && (
-                  <span className="font-mono text-[9.5px] bg-amber-100 text-amber-900 border border-amber-300 px-1 rounded">
+                  <span className="hidden sm:inline font-mono text-[9.5px] bg-amber-100 text-amber-900 border border-amber-300 px-1 rounded">
                     {achPct}%
                   </span>
                 )}
@@ -411,7 +435,7 @@ export const OfficeProfileModal = memo(({
                       <strong>{careerSource.officeName}</strong> — {careerSource.day}. nap •{' '}
                       <span className="font-mono font-bold text-mo-blue">{careerSource.money.toLocaleString()} Ft</span> •{' '}
                       Elégedettség: <strong className="text-emerald-700">{careerSource.reputation}%</strong> •{' '}
-                      Hatáskör: <strong>{careerSource.unlockedCats}/{CATEGORIES.length}</strong>
+                      Hatáskör: <strong>{careerSource.unlockedCats >= CATEGORIES.length ? 'Összes megvan ✓' : 'Folyamatban'}</strong>
                     </div>
                   ) : (
                     <p className="text-[11px] text-slate-600">
@@ -432,17 +456,19 @@ export const OfficeProfileModal = memo(({
 
           {activeTab === 'achievements' && (
             <div className="space-y-3">
-              <div className="bg-white border border-slate-300 rounded-[2px] p-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <div className="flex items-center gap-2 shrink-0">
-                  <i className="fa-solid fa-trophy text-amber-600"></i>
-                  <span className="text-xs font-extrabold text-slate-900 uppercase">
-                    Kitüntetések teljesítettsége:
+              <div className="bg-white border border-slate-300 rounded-[2px] p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5">
+                <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto sm:shrink-0">
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <i className="fa-solid fa-trophy text-amber-600 shrink-0"></i>
+                    <span className="text-[11px] sm:text-xs font-extrabold text-slate-900 uppercase">
+                      Kitüntetések teljesítettsége
+                    </span>
                   </span>
-                  <span className="font-mono text-xs font-extrabold text-amber-900 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-[2px]">
+                  <span className="font-mono text-xs font-extrabold text-amber-900 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-[2px] shrink-0">
                     {achPct}%
                   </span>
                 </div>
-                <div className="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden a11y-progress-track">
+                <div className="w-full sm:flex-1 h-2.5 shrink-0 bg-slate-200 rounded-full overflow-hidden a11y-progress-track">
                   <div
                     className="h-full bg-amber-500 a11y-progress-fill"
                     style={{ width: `${achPct}%` }}
@@ -471,11 +497,11 @@ export const OfficeProfileModal = memo(({
                         <i className={`fa-solid ${unlocked ? ach.icon : (isHiddenSecret ? 'fa-question' : 'fa-lock')} text-sm`}></i>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-200 pb-1">
-                          <div className={`text-xs font-bold ${unlocked ? 'text-slate-900' : 'text-slate-600'}`}>
+                        <div className="flex items-start justify-between gap-2 border-b border-slate-200 pb-1">
+                          <div className={`text-xs font-bold leading-snug min-w-0 ${unlocked ? 'text-slate-900' : 'text-slate-600'}`}>
                             {isHiddenSecret ? '????' : ach.title}
                           </div>
-                          <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-[2px] border ${
+                          <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-[2px] border shrink-0 whitespace-nowrap ${
                             unlocked ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-slate-100 text-slate-500 border-slate-300'
                           }`}>
                             {unlocked ? '✓ Megszerezve' : 'Zárolt'}
@@ -684,7 +710,7 @@ export const OfficeProfileModal = memo(({
                   <p className="text-[11px] text-slate-600 leading-snug">
                     {hasCareerDiploma
                       ? `Országos Mintahivatal: ${careerDiploma?.officeName || 'Kormányablak'} (${careerDiploma?.daysCompleted || 12}. nap).`
-                      : 'A Hivatalvezetői Karrier 4 Mintahivatal-kritériumának teljesítése után oldható fel.'}
+                      : 'A Hivatalvezetői Karrier 5 Mintahivatal-kritériumának teljesítése után oldható fel.'}
                   </p>
                   {hasCareerDiploma && onOpenCareerDiploma && (
                     <button
@@ -796,18 +822,19 @@ export const OfficeProfileModal = memo(({
         </div>
 
         {/* Lábléc */}
-        <div className="px-3.5 py-2.5 bg-[#f4f6f8] border-t border-slate-300 flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="px-3 sm:px-3.5 py-2.5 bg-[#f4f6f8] border-t border-slate-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0">
+          <div className="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
             {onExportPassportJson && (
               <button
                 type="button"
                 data-export-profile-json="true"
                 onClick={() => { flushNameSave(); onExportPassportJson(); }}
                 title="Teljes hivatali profil exportálása (karrier, kitüntetések, oklevelek, útlevél, küldetések)"
-                className="bg-white hover:bg-slate-100 text-mo-blue-dark border border-slate-300 font-bold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3 rounded-[2px] inline-flex items-center gap-1.5"
+                className="bg-white hover:bg-slate-100 text-mo-blue-dark border border-slate-300 font-bold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3 rounded-[2px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 <i className="fa-solid fa-download text-mo-blue"></i>
-                <span>Teljes profil mentése (.json)</span>
+                <span className="sm:hidden">Mentés (.json)</span>
+                <span className="hidden sm:inline">Teljes profil mentése (.json)</span>
               </button>
             )}
             {onTriggerPassportImport && (
@@ -816,7 +843,7 @@ export const OfficeProfileModal = memo(({
                 data-import-profile-json="true"
                 onClick={onTriggerPassportImport}
                 title="Régi játékmentéseket és önálló útlevélfájlokat is beolvas"
-                className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3 rounded-[2px] inline-flex items-center gap-1.5"
+                className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3 rounded-[2px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 <i className="fa-solid fa-upload text-slate-600"></i>
                 <span>Betöltés (.json)</span>
@@ -826,7 +853,7 @@ export const OfficeProfileModal = memo(({
           <button
             type="button"
             onClick={handleClose}
-            className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-1.5 px-5 rounded-[2px] ml-auto"
+            className="w-full sm:w-auto sm:ml-auto bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-2 sm:py-1.5 px-5 rounded-[2px]"
           >
             Bezárás
           </button>

@@ -139,11 +139,11 @@ export const areTvPropsEqual = (prevProps, nextProps) => {
 };
 
 const WR_ICON_MAP = {
-  comfort_seats: { icon: 'fa-couch', label: 'Kényelmesebb széksorok (+türelem)' },
   water_dispenser: { icon: 'fa-glass-water', label: 'Ballonos vízautomata (+türelem)' },
-  kids_corner: { icon: 'fa-cubes', label: 'Gyereksarok (+türelem)' },
-  self_kiosk: { icon: 'fa-tablet-screen-button', label: 'Önkiszolgáló terminál aktív' },
-  info_desk: { icon: 'fa-circle-info', label: 'Információs pult aktív (szűrés ~90%)' }
+  comfy_chairs: { icon: 'fa-chair', label: 'Párnázott várótermi széksor (+türelem)' },
+  kids_corner: { icon: 'fa-shapes', label: 'Gyereksarok & Színezőasztal (+türelem)' },
+  self_service_kiosk: { icon: 'fa-tablet-screen-button', label: 'Önkiszolgáló E-Terminál aktív' },
+  info_desk: { icon: 'fa-circle-info', label: 'Információs Pult aktív (szűrés ~90%)' }
 };
 
 export const TvDisplayPanel = memo(({
@@ -184,7 +184,7 @@ export const TvDisplayPanel = memo(({
   }, [dailyInfoDeskSaved]);
 
   const hasWrFooter = showWaitingRoomBar && waitingRoomUpgrades.length > 0;
-  const hasSelfKiosk = waitingRoomUpgrades.includes('self_kiosk');
+  const hasSelfKiosk = waitingRoomUpgrades.includes('self_service_kiosk');
   const hasInfoDesk = waitingRoomUpgrades.includes('info_desk');
 
   const calledDesks = desks
