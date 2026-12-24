@@ -90,7 +90,7 @@ export const WAITING_ROOM_UPGRADES = [
     name: 'Párnázott várótermi széksor',
     shortLabel: 'Széksor',
     cost: 38000,
-    unlockDay: 1,
+    unlockDay: 3,
     icon: 'fa-chair',
     badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-300',
     desc: 'Ergonomikus várótermi székek: +15% türelem minden várakozó állampolgárnak.'
@@ -100,7 +100,7 @@ export const WAITING_ROOM_UPGRADES = [
     name: 'Gyereksarok & Színezőasztal',
     shortLabel: 'Gyereksarok',
     cost: 45000,
-    unlockDay: 2,
+    unlockDay: 6,
     icon: 'fa-shapes',
     badgeClass: 'bg-amber-50 text-amber-950 border-amber-300',
     desc: 'Foglalkoztató sarok a legkisebbeknek: +18% extra türelem a váróteremben (összeadódik a többi kényelemmel).'
@@ -110,7 +110,7 @@ export const WAITING_ROOM_UPGRADES = [
     name: 'Önkiszolgáló E-Terminál',
     shortLabel: 'Önkiszolgáló',
     cost: 78000,
-    unlockDay: 2,
+    unlockDay: 9,
     icon: 'fa-tablet-screen-button',
     badgeClass: 'bg-indigo-50 text-indigo-950 border-indigo-300',
     desc: 'A rövid alapügyek ~35%-át az ügyfelek sorban állás nélkül maguk elintézik (70% illeték, 0 ablak-terhelés)!'
@@ -120,7 +120,7 @@ export const WAITING_ROOM_UPGRADES = [
     name: 'Információs Pult (Előtéri Segítő)',
     shortLabel: 'Infópult',
     cost: 92000,
-    unlockDay: 3,
+    unlockDay: 11,
     icon: 'fa-circle-info',
     badgeClass: 'bg-teal-50 text-teal-950 border-teal-300',
     desc: 'Még sorba állás előtt kiszűri a hiányos papírral érkezők ~90%-át, és megállítja a „Csak kérdezni jöttem!” látogatókat is!'
@@ -172,7 +172,7 @@ export const CLERK_TRAITS = {
   COFFEE_ADDICT: {
     id: 'COFFEE_ADDICT',
     name: 'Kávéfüggő',
-    shortDesc: 'Kávészünetben +60% sebesség, nélküle -5% tempó.',
+    shortDesc: 'Friss kávéval +60% sebesség, nélküle -5% tempó.',
     icon: 'fa-mug-hot',
     badge: 'bg-amber-100 text-amber-900 border-amber-300'
   },
@@ -248,13 +248,13 @@ export const ACHIEVEMENTS = [
   {
     id: 'all_specials',
     title: 'Mindenre Van Emberünk',
-    desc: 'Mind a 3 K-9xx szakrendszer kifejlesztve, és mindegyikhez van kiképzett tisztviselő.',
+    desc: 'Az összes K-9xx szakrendszer kifejlesztve, és mindegyikhez van kiképzett tisztviselő.',
     icon: 'fa-star'
   },
   {
     id: 'full_jurisdiction',
     title: 'Teljes Hatáskör',
-    desc: 'Mind a 7 állami ügykör engedélyét kiváltotta Karrier módban.',
+    desc: 'Az összes állami ügykör engedélyét kiváltotta Karrier módban.',
     icon: 'fa-folder-tree'
   },
   {
@@ -278,7 +278,7 @@ export const ACHIEVEMENTS = [
   {
     id: 'career_finale',
     title: 'Országos Mintahivatal',
-    desc: 'Teljesítette a Karrier mód 4 pontos Főigazgatói Fináléját.',
+    desc: 'Teljesítette a Karrier mód 5 pontos Főigazgatói Fináléját.',
     icon: 'fa-crown'
   },
   {

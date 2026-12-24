@@ -1,29 +1,17 @@
-import { AchievementsModal } from '../components/AchievementsModal';
-import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
-import { ACHIEVEMENTS } from '../data/gameplay';
 
 export default function ClerkEndView({
-  achievementsModalOpen,
   acknowledgePrivacyCb,
   changeDiplomaHolderNameCb,
-  changePassportHolderNameCb,
-  citizenPassport,
-  closeAchievementsModalCb,
   closeDiplomaModalCb,
-  closePassportModalCb,
   closePrivacyModalCb,
   confirmExitToMenu,
   diplomaModalOpen,
   downloadDiplomaPdfCb,
   downloadDiplomaPngCb,
-  handleExportPassportJsonCb,
   managerDiploma,
   openAchievementsFromDiplomaCb,
-  openCareerDiplomaFromAchievementsCb,
-  openDiplomaFromAchievementsCb,
-  passportModalOpen,
   privacyModalOpen,
   renderCareerFinaleModal,
   renderEnglishEasterEggModal,
@@ -32,14 +20,14 @@ export default function ClerkEndView({
   renderMobileMenuButton,
   renderMobileMenuModal,
   renderNewsArticleModal,
-  renderPassportFileInput,
   renderSystemAlertModal,
   renderSzechenyiBadge,
-  setAchievementsModalOpen,
   setupConfig,
   simState,
   startGame,
-  triggerPassportImportCb,
+  onStartCareer,
+  onStartChallenges,
+  onOpenProfile,
   unlockedAchievements,
 }) {
   const ev = simState.clerkEvaluation || {
@@ -111,42 +99,62 @@ export default function ClerkEndView({
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-between items-center gap-3 pt-2 border-t border-slate-200">
-            <button
-              onClick={() => setAchievementsModalOpen(true)}
-              className="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs py-2 px-4 rounded flex items-center gap-1.5"
-            >
-              <i className="fa-solid fa-trophy text-amber-600"></i> Kitüntetések ({unlockedAchievements.length}/{ACHIEVEMENTS.length})
-            </button>
-            <div className="flex flex-wrap gap-2 ml-auto">
+          <div className="space-y-3 pt-2 border-t border-slate-200">
+            <div className="flex flex-wrap justify-between items-center gap-2">
+              <div className="flex flex-wrap gap-2">
+                {onOpenProfile ? (
+                  <button
+                    type="button"
+                    onClick={onOpenProfile}
+                    className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-landmark text-slate-600"></i> Díszterem
+                  </button>
+                ) : null}
+              </div>
               <button
+                type="button"
+                onClick={startGame}
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-4 rounded shadow"
+              >
+                Új Ügyintézői Műszak →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {onStartCareer && (
+                <button
+                  type="button"
+                  onClick={onStartCareer}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                >
+                  <i className="fa-solid fa-briefcase"></i> Hivatalvezetői Karrier →
+                </button>
+              )}
+              {onStartChallenges && (
+                <button
+                  type="button"
+                  onClick={onStartChallenges}
+                  className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                >
+                  <i className="fa-solid fa-trophy text-amber-600"></i> Küldetések
+                </button>
+              )}
+              <button
+                type="button"
                 onClick={confirmExitToMenu}
-                className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2.5 px-4 rounded"
+                className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2 px-3 rounded"
               >
                 Vissza a főmenübe
-              </button>
-              <button
-                onClick={startGame}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-5 rounded shadow"
-              >
-                Új Ügyintézői Műszak Indítása →
               </button>
             </div>
           </div>
         </div>
       </div>
-      {renderPassportFileInput()}
       {renderSzechenyiBadge()}
       {renderSystemAlertModal()}
       {renderNewsArticleModal()}
       {renderMobileMenuModal()}
-      <AchievementsModal
-        isOpen={achievementsModalOpen}
-        unlockedAchievements={unlockedAchievements}
-        onClose={closeAchievementsModalCb}
-        onOpenDiploma={openDiplomaFromAchievementsCb}
-        onOpenCareerDiploma={openCareerDiplomaFromAchievementsCb}
-      />
       <ManagerDiplomaModal
         isOpen={diplomaModalOpen}
         diploma={managerDiploma}
@@ -163,14 +171,6 @@ export default function ClerkEndView({
         onClose={closePrivacyModalCb}
         privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
         onMarkRead={acknowledgePrivacyCb}
-      />
-      <CitizenPassportModal
-        isOpen={passportModalOpen}
-        passport={citizenPassport}
-        onClose={closePassportModalCb}
-        onChangeHolderName={changePassportHolderNameCb}
-        onExportJson={handleExportPassportJsonCb}
-        onTriggerImport={triggerPassportImportCb}
       />
       {renderEnglishEasterEggModal()}
     </div>

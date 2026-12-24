@@ -20,7 +20,8 @@ export const DeskCard = memo(({
   highlightMissingDoc = false,
   highlightInterruption = false,
   progressTransitionMs = 0,
-  assistReward = 1500
+  assistReward = 1500,
+  feedback = null
 }) => {
   const isHired = !!desk.clerk;
   const isDoingOvertime = isClerkOnShift && isOvertimeNow;
@@ -52,11 +53,42 @@ export const DeskCard = memo(({
     ? Math.min(1, Math.max(0, 1 - (desk.activeCustomer.timeNeeded / Math.max(1, desk.activeCustomer.originalTimeNeeded))))
     : 0;
 
+  const flashClass = feedback?.tone === 'error'
+    ? 'desk-flash-error'
+    : feedback?.tone === 'warning'
+    ? 'desk-flash-warning'
+    : feedback?.tone === 'success'
+    ? 'desk-flash-success'
+    : '';
+
+  const chipClass = feedback?.tone === 'error'
+    ? 'bg-red-700 text-white border-red-900'
+    : feedback?.tone === 'warning'
+    ? 'bg-amber-100 text-amber-950 border-amber-500'
+    : 'bg-emerald-700 text-white border-emerald-900';
+
   return (
-    <div className={`desk-card-perf rounded border border-slate-300 border-t-4 p-3 flex flex-col min-h-[155px] ${cardBorder}`}>
-      <div className="flex justify-between items-center mb-1 pb-1 border-b border-slate-200 shrink-0">
+    <div
+      data-desk-card={desk.id}
+      className={`desk-card-perf relative rounded-[2px] border border-slate-300 border-t-4 flex flex-col p-3 min-h-[155px] ${cardBorder} ${flashClass}`}
+    >
+      {feedback && (
+        <div
+          key={feedback.id}
+          data-desk-feedback={desk.id}
+          className="pointer-events-none absolute inset-x-0 bottom-2 z-20 flex justify-center px-2"
+        >
+          <div className={`desk-float-chip border rounded-[2px] px-2 py-0.5 shadow-md text-[10px] font-mono font-extrabold flex items-center gap-1 whitespace-nowrap ${chipClass}`}>
+            <span>{feedback.text}</span>
+            {feedback.subtext && (
+              <span className="font-sans text-[9px] font-bold opacity-90">{feedback.subtext}</span>
+            )}
+          </div>
+        </div>
+      )}
+      <div className="flex justify-between items-center border-b border-slate-200 shrink-0 mb-1 pb-1">
         <div className="flex items-center gap-1.5 font-extrabold text-xs text-slate-800">
-          <span className="bg-mo-blue text-white w-5 h-5 rounded flex items-center justify-center text-[11px] font-mono">
+          <span className="bg-mo-blue text-white rounded flex items-center justify-center font-mono w-5 h-5 text-[11px]">
             {desk.id}
           </span>
           <span>Ablak</span>
@@ -102,7 +134,7 @@ export const DeskCard = memo(({
         </div>
       </div>
       {isHired && desk.clerk.name && (
-        <div className="flex items-center justify-between gap-1 text-[10px] mb-1 shrink-0 min-w-0">
+        <div className="flex items-center justify-between gap-1 shrink-0 min-w-0 text-[10px] mb-1">
           <div className="flex items-center gap-1 min-w-0">
             <span className="font-bold text-slate-600 truncate">
               {desk.clerk.substituteActive ? (desk.clerk.substituteName || desk.clerk.name) : desk.clerk.name}
@@ -115,7 +147,7 @@ export const DeskCard = memo(({
           </div>
           {clerkTrait && (
             <span
-              className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded border shrink-0 select-none underline decoration-dotted decoration-current/40 underline-offset-2 md:no-underline ${clerkTrait.badge}`}
+              className={`font-extrabold rounded border shrink-0 select-none underline decoration-dotted decoration-current/40 underline-offset-2 md:no-underline text-[9px] px-1.5 py-0.5 ${clerkTrait.badge}`}
               title={`${clerkTrait.name}: ${clerkTrait.shortDesc}`}
             >
               <i className={`fa-solid ${clerkTrait.icon} mr-0.5`}></i>{clerkTrait.name}
@@ -139,7 +171,7 @@ export const DeskCard = memo(({
             <span className="text-[11px] font-semibold">Betöltetlen álláshely</span>
           </div>
         ) : desk.clerk?.sickToday && !desk.clerk.substituteActive ? (
-          <div className="w-full bg-rose-50 border border-rose-300 rounded-lg p-2 flex flex-col justify-between gap-2 text-left">
+          <div className="w-full bg-rose-50 border border-rose-300 rounded p-2 flex flex-col justify-between gap-2 text-left">
             <div className="space-y-1">
               <div className="text-[11px] font-extrabold text-rose-900 flex items-center gap-1.5">
                 <i className="fa-solid fa-bed-pulse text-rose-600"></i>

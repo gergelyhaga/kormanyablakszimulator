@@ -19,7 +19,7 @@ export const PmLiveInterruptionModal = memo(({
         data-pm-live-gameover="true"
         className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-3 sm:p-4 z-[70] animate-fade-in"
       >
-        <div className="modal-panel bg-white border-t-4 border-rose-600 rounded-xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+        <div className="modal-panel bg-white border-t-4 border-rose-600 rounded w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
           <div className="bg-rose-950 text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0 border-b border-rose-700">
             <div className="flex items-center gap-2 min-w-0">
               <span className="inline-flex items-center gap-1 bg-rose-600 text-white px-2 py-0.5 rounded text-[10px] font-black uppercase shrink-0">
@@ -33,7 +33,7 @@ export const PmLiveInterruptionModal = memo(({
           </div>
 
           <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3.5">
-            <div className="relative rounded-lg overflow-hidden border border-slate-300 bg-slate-900">
+            <div className="relative rounded overflow-hidden border border-slate-300 bg-slate-900">
               <PmLiveAnimatedScene
                 mood="gameover"
                 isSpeaking={false}
@@ -60,7 +60,7 @@ export const PmLiveInterruptionModal = memo(({
               A Live elégedettség elérte a <strong>0%-ot</strong>, ezért a közvetítés és a küldetés azonnal véget ért.
             </p>
 
-            <div className="grid grid-cols-3 gap-2 text-center bg-slate-100 border border-slate-200 rounded-lg p-2.5">
+            <div className="grid grid-cols-3 gap-2 text-center bg-slate-100 border border-slate-200 rounded p-2.5">
               <div>
                 <div className="text-[10px] text-slate-500 font-bold uppercase">Csúcs nézőszám</div>
                 <div className="text-xs sm:text-sm font-mono font-extrabold text-slate-900">
@@ -122,7 +122,7 @@ export const PmLiveInterruptionModal = memo(({
       data-pm-live-modal="true"
       className="fixed inset-0 bg-slate-950/80 flex items-center justify-center p-2.5 sm:p-4 z-[65] animate-fade-in"
     >
-      <div className="modal-panel bg-white border-t-4 border-rose-600 rounded-xl w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="modal-panel bg-white border-t-4 border-rose-600 rounded w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
         <div className="bg-slate-950 text-white px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 shrink-0 border-b border-rose-500/60">
           <div className="flex items-center gap-2 min-w-0">
             <span className="inline-flex items-center gap-1 bg-rose-600 text-white px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider shrink-0">
@@ -147,7 +147,7 @@ export const PmLiveInterruptionModal = memo(({
         </div>
 
         <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 space-y-2.5 sm:space-y-3">
-          <div className="relative rounded-lg overflow-hidden border border-slate-300 bg-slate-900">
+          <div className="relative rounded overflow-hidden border border-slate-300 bg-slate-900">
             <PmLiveAnimatedScene mood={modalMood} isSpeaking={true} className="w-full h-32 sm:h-44" />
             <div className="relative z-10 bg-slate-900 px-3 py-2 flex items-center gap-2.5 border-t border-slate-700">
               <img
@@ -181,7 +181,7 @@ export const PmLiveInterruptionModal = memo(({
                   type="button"
                   data-pm-live-option={opt.id}
                   onClick={() => onSelectOption(opt)}
-                  className={`w-full text-left p-2.5 sm:p-3 rounded-lg border-2 transition-colors shadow-2xs ${opt.toneClass}`}
+                  className={`w-full text-left p-2.5 sm:p-3 rounded border-2 transition-colors shadow-2xs ${opt.toneClass}`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded uppercase ${opt.badgeClass}`}>
@@ -195,7 +195,7 @@ export const PmLiveInterruptionModal = memo(({
             </div>
           ) : (
             <div className="space-y-3 animate-fade-in">
-              <div className={`p-3 rounded-lg border-2 ${
+              <div className={`p-3 rounded border-2 ${
                 selectedOption.delta >= 0
                   ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
                   : 'bg-rose-50 border-rose-400 text-rose-950'
@@ -214,7 +214,7 @@ export const PmLiveInterruptionModal = memo(({
                 <p className="text-xs sm:text-sm font-bold leading-snug">{selectedOption.reply}</p>
               </div>
 
-              <div className="bg-slate-900 text-white rounded-lg p-2.5 border border-slate-700">
+              <div className="bg-slate-900 text-white rounded p-2.5 border border-slate-700">
                 <div className="flex items-center justify-between text-[10px] font-extrabold uppercase mb-1">
                   <span className="text-slate-300">Live elégedettség az adásban</span>
                   <span className="font-mono text-xs">{sat}%</span>

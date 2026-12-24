@@ -25,7 +25,7 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
   if (!isOpen) return null;
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[70] animate-fade-in">
-      <div className="modal-panel bg-white border-t-4 border-mo-blue rounded-lg w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="modal-panel bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
         <div className="p-3.5 sm:p-4 bg-mo-blue text-white flex justify-between items-center gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <i className="fa-solid fa-shield-halved text-mo-cyan text-lg shrink-0"></i>

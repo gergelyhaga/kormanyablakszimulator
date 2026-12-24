@@ -95,7 +95,7 @@ export const ClerkWorkstationScreen = memo(({
   return (
     <div
       data-clerk-monitor="true"
-      className="rounded-xl border-4 border-slate-800 bg-slate-900 shadow-lg overflow-hidden animate-fade-in"
+      className="rounded border-4 border-slate-800 bg-slate-900 shadow-lg overflow-hidden animate-fade-in"
     >
       {/* Monitor felső káva / állapotsáv */}
       <div className="bg-slate-800 text-slate-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 text-[11px]">
@@ -201,7 +201,7 @@ export const ClerkWorkstationScreen = memo(({
 
         {/* Aktív ügyfél fejlécsáv (ha van pultnál ügyfél) */}
         {activeCust && pTask && activeTab !== 'manual' && (
-          <div className="bg-white border border-mo-blue/30 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+          <div className="bg-white border border-mo-blue/30 rounded p-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
             <div className="min-w-0 space-y-0.5">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className={`px-2 py-0.5 rounded text-xs font-mono font-black border ${activeCust.hasAppointment ? 'bg-sky-100 text-mo-blue border-mo-cyan' : 'bg-amber-100 text-amber-900 border-amber-300'}`}>
@@ -229,7 +229,7 @@ export const ClerkWorkstationScreen = memo(({
         {/* 1. FÜL: SORSZÁMHÍVÓ / KONFLIKTUS */}
         {activeTab === 'queue' && (
           !activeCust || !pTask ? (
-            <div className="py-4 px-3 bg-white border border-dashed border-slate-300 rounded-lg text-center space-y-3">
+            <div className="py-4 px-3 bg-white border border-dashed border-slate-300 rounded text-center space-y-3">
               {nextWaiting ? (
                 <div className="text-xs text-slate-600">
                   Következő sorszám a váróban:{' '}
@@ -259,7 +259,7 @@ export const ClerkWorkstationScreen = memo(({
               </button>
             </div>
           ) : pTask.step === 'conflict' ? (
-            <div className="space-y-3 bg-white border border-slate-200 rounded-lg p-3">
+            <div className="space-y-3 bg-white border border-slate-200 rounded p-3">
               <div className="p-3 rounded border-l-4 bg-slate-50 border-mo-blue text-slate-900 text-xs font-semibold italic leading-relaxed">
                 <i className="fa-solid fa-comment-dots text-mo-blue mr-1.5 not-italic"></i>
                 „{pTask.quote}”
@@ -284,7 +284,7 @@ export const ClerkWorkstationScreen = memo(({
               </div>
             </div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="bg-white border border-slate-200 rounded p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-slate-600 font-medium">
                 Ügyfél jelenleg a pultnál tartózkodik ({pTask.step === 'docCheck' ? 'iratok ellenőrzés alatt' : 'iktatásra vár'}).
               </span>
@@ -302,7 +302,7 @@ export const ClerkWorkstationScreen = memo(({
         {/* 2. FÜL: KEK KH NYILVÁNTARTÓ */}
         {activeTab === 'registry' && (
           !activeCust || !pTask ? (
-            <div className="py-5 px-3 bg-white border border-dashed border-slate-300 rounded-lg text-center space-y-2 text-xs text-slate-600">
+            <div className="py-5 px-3 bg-white border border-dashed border-slate-300 rounded text-center space-y-2 text-xs text-slate-600">
               <div>Nincs aktív ügyfél a pultnál. Hívjon be egy sorszámot a nyilvántartási lekérdezéshez!</div>
               <button
                 type="button"
@@ -313,7 +313,7 @@ export const ClerkWorkstationScreen = memo(({
               </button>
             </div>
           ) : pTask.step === 'conflict' ? (
-            <div className="py-4 px-3 bg-white border border-amber-300 rounded-lg text-center space-y-2 text-xs text-amber-900 font-semibold">
+            <div className="py-4 px-3 bg-white border border-amber-300 rounded text-center space-y-2 text-xs text-amber-900 font-semibold">
               <div>Konfliktuskezelés aktív! Döntsön a Sorszámhívó / Ügyfélkezelés fülön.</div>
               <button
                 type="button"
@@ -326,7 +326,7 @@ export const ClerkWorkstationScreen = memo(({
           ) : (
             <div className="space-y-3">
               {/* Lekérdező gomb vagy központi nyilvántartási adatlap */}
-              <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-2.5 shadow-2xs">
+              <div className="bg-white border border-slate-300 rounded p-3 space-y-2.5 shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
                   <div className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
                     <i className="fa-solid fa-server text-mo-blue"></i>
@@ -399,7 +399,7 @@ export const ClerkWorkstationScreen = memo(({
               {pTask.step === 'docCheck' && (
                 <>
                   {/* Ellenőrzőlista (vizuális segédlet a döntés előtt) */}
-                  <div className="bg-white border border-slate-200 rounded-lg p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                  <div className="bg-white border border-slate-200 rounded p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
                     <label className="flex items-center gap-2 cursor-pointer select-none">
                       <input
                         type="checkbox"
@@ -482,7 +482,7 @@ export const ClerkWorkstationScreen = memo(({
                   )}
 
                   {rejectPanelOpen && registryQueried && (
-                    <div className="bg-red-50 border-2 border-red-300 rounded-lg p-3 space-y-2 animate-fade-in">
+                    <div className="bg-red-50 border-2 border-red-300 rounded p-3 space-y-2 animate-fade-in">
                       <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-red-900">
                         <span>Válassza ki az elutasítás jogcímét (+500 Ft pontos jogcím bónusz):</span>
                         <button
@@ -517,7 +517,7 @@ export const ClerkWorkstationScreen = memo(({
               )}
 
               {pTask.step === 'stamp' && (
-                <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="bg-emerald-50 border border-emerald-300 rounded p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-emerald-900">
                     Az adategyeztetés jóváhagyva — fejezze be az ügyiratot az E-Iktató &amp; Pecsét fülön!
                   </span>
@@ -537,7 +537,7 @@ export const ClerkWorkstationScreen = memo(({
         {/* 3. FÜL: E-IKTATÓ & PECSÉT */}
         {activeTab === 'filing' && (
           !activeCust || !pTask ? (
-            <div className="py-5 px-3 bg-white border border-dashed border-slate-300 rounded-lg text-center space-y-2 text-xs text-slate-600">
+            <div className="py-5 px-3 bg-white border border-dashed border-slate-300 rounded text-center space-y-2 text-xs text-slate-600">
               <div>Nincs iktatásra váró ügyfél. Hívjon be egy ügyfelet a Sorszámhívó fülön!</div>
               <button
                 type="button"
@@ -548,7 +548,7 @@ export const ClerkWorkstationScreen = memo(({
               </button>
             </div>
           ) : pTask.step === 'conflict' ? (
-            <div className="py-4 px-3 bg-white border border-amber-300 rounded-lg text-center space-y-2 text-xs text-amber-900 font-semibold">
+            <div className="py-4 px-3 bg-white border border-amber-300 rounded text-center space-y-2 text-xs text-amber-900 font-semibold">
               <div>Veszélyhelyzet / konfliktuskezelés aktív a Sorszámhívó fülön!</div>
               <button
                 type="button"
@@ -559,7 +559,7 @@ export const ClerkWorkstationScreen = memo(({
               </button>
             </div>
           ) : pTask.step === 'docCheck' ? (
-            <div className="py-4 px-3 bg-white border border-amber-300 rounded-lg text-center space-y-2 text-xs text-amber-950">
+            <div className="py-4 px-3 bg-white border border-amber-300 rounded text-center space-y-2 text-xs text-amber-950">
               <div className="font-bold">
                 Először futtassa a KEK KH lekérdezést és hozza meg a határozatot a KEK KH Nyilvántartó fülön!
               </div>
@@ -572,7 +572,7 @@ export const ClerkWorkstationScreen = memo(({
               </button>
             </div>
           ) : (
-            <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-3 shadow-2xs">
+            <div className="bg-white border border-slate-300 rounded p-3 space-y-3 shadow-2xs">
               <div>
                 <div className="text-xs font-extrabold text-slate-800 mb-1.5 flex items-center gap-1.5">
                   <span className="bg-mo-blue text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px]">1</span>
@@ -659,7 +659,7 @@ export const ClerkWorkstationScreen = memo(({
 
         {/* 4. FÜL: KÉZIKÖNYV */}
         {activeTab === 'manual' && (
-          <div className="bg-white border border-slate-300 rounded-lg p-3.5 space-y-2.5 text-[11px] text-slate-700 leading-relaxed">
+          <div className="bg-white border border-slate-300 rounded p-3.5 space-y-2.5 text-[11px] text-slate-700 leading-relaxed">
             <div className="font-extrabold text-xs text-mo-blue flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
               <i className="fa-solid fa-book-open"></i>
               <span>Ügyintézői Szolgálati Útmutató (IÜR 2026)</span>

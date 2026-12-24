@@ -89,7 +89,7 @@ export const pickOfficeStoryVerdict = (d) => {
   if (d.careerFinaleCompleted) {
     return {
       rank: 'ORSZÁGOS MINTAHIVATAL',
-      subtitle: 'A sorszámhúzás netovábbja: 4/4 miniszteri kritérium kipipálva!',
+      subtitle: 'A sorszámhúzás netovábbja: 5/5 miniszteri kritérium kipipálva!',
       stampTop: 'MINTA',
       stampMid: 'HIVATAL',
       stampBot: 'HITELES'

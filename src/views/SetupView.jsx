@@ -1,27 +1,20 @@
-import { AchievementsModal } from '../components/AchievementsModal';
-import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { OfficeSelectorList } from '../components/OfficeSelectorList';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { CATEGORIES } from '../data/categories';
 import { CHALLENGE_SCENARIOS } from '../data/challenges';
-import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from '../data/citizenMode';
+import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_WALKIN_PRESETS } from '../data/citizenMode';
 import { ALL_REGIONS, REAL_OFFICES } from '../data/offices';
 import { TUTORIAL_STEPS } from '../data/tutorial';
 import { generateBookingPin, getOfficeCareerProfile } from '../engine/simulation';
 import { getSavedOfficeReputation } from '../engine/storage';
 
 export default function SetupView({
-  achievementsModalOpen,
   acknowledgePrivacyCb,
   changeDiplomaHolderNameCb,
-  changePassportHolderNameCb,
-  citizenPassport,
   citizenSetupConfig,
-  closeAchievementsModalCb,
   closeDiplomaModalCb,
-  closePassportModalCb,
   closePrivacyModalCb,
   closeTutorialBriefingCb,
   completedChallenges = [],
@@ -31,16 +24,12 @@ export default function SetupView({
   filteredOffices,
   gameMode,
   handleCloseHourChange,
-  handleExportPassportJsonCb,
   handleOpenHourChange,
   managerDiploma,
   officeRegionFilter,
   officeSearch,
   openAchievementsFromDiplomaCb,
-  openCareerDiplomaFromAchievementsCb,
-  openDiplomaFromAchievementsCb,
   openTutorialBriefingCb,
-  passportModalOpen,
   privacyModalOpen,
   renderCareerFinaleModal,
   renderEnglishEasterEggModal,
@@ -49,7 +38,6 @@ export default function SetupView({
   renderMobileMenuButton,
   renderMobileMenuModal,
   renderNewsArticleModal,
-  renderPassportFileInput,
   renderSystemAlertModal,
   renderSzechenyiBadge,
   scrollToTutorialAnchor,
@@ -59,12 +47,10 @@ export default function SetupView({
   setGameState,
   setOfficeRegionFilter,
   setOfficeSearch,
-  setPassportModalOpen,
   setSelectedChallengeId,
   setTutorialCollapsed,
   setupConfig,
   startGame,
-  triggerPassportImportCb,
   tutorialBriefingOpen = false,
   tutorialCollapsed = false,
   tutorialStep = 0,
@@ -92,7 +78,12 @@ export default function SetupView({
           <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6 animate-fade-in">
             <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
               <div className="min-w-0">
-                <h2 className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight">Hivatali Helyszín és Működési Rend</h2>
+                <h2
+                  className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight flex items-center gap-2"
+                  title="Válassza ki, melyik Kormányablakban szeretne játszani; a hivatal mérete meghatározza a kezdő tőkét és a forgalmat."
+                >
+                  <span>Hivatali Helyszín és Működési Rend</span>
+                </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
                 </p>
@@ -109,7 +100,7 @@ export default function SetupView({
           </div>
 
           {gameMode === 'challenge' && (
-            <div className="bg-amber-50/70 border border-amber-300 rounded-lg p-3 sm:p-3.5 space-y-2.5">
+            <div className="bg-amber-50/70 border border-amber-300 rounded p-3 sm:p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
                   <i className="fa-solid fa-trophy text-amber-600"></i> Válasszon Küldetést
@@ -128,7 +119,7 @@ export default function SetupView({
                       type="button"
                       data-challenge-id={sc.id}
                       onClick={() => setSelectedChallengeId(sc.id)}
-                      className={`text-left rounded-lg border-2 p-2.5 sm:p-3 transition-colors ${
+                      className={`text-left rounded border-2 p-2.5 sm:p-3 transition-colors ${
                         selected
                           ? 'bg-white border-amber-600 shadow-sm'
                           : 'bg-white/80 border-amber-200 hover:border-amber-400'
@@ -209,7 +200,12 @@ export default function SetupView({
           {/* NYITVATARTÁS (Karrier és Sandbox módban) */}
           {(gameMode === 'normal' || gameMode === 'sandbox') && (
             <div className="bg-slate-50 border border-slate-200 rounded p-3 sm:p-4">
-              <div className="text-xs font-extrabold text-slate-700 uppercase mb-2.5 sm:mb-3">Napi Hivatali Nyitvatartás</div>
+              <div
+                className="text-xs font-extrabold text-slate-700 uppercase mb-2.5 sm:mb-3 flex items-center gap-1.5"
+                title="A nyitás és zárás órája határozza meg a napi műszak hosszát — ügyeljen rá, hogy minden órában dolgozzon legalább egy ablak."
+              >
+                <span>Napi Hivatali Nyitvatartás</span>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-2.5 sm:p-3">
                   <span className="text-xs font-bold text-slate-600">Nyitás:</span>
@@ -272,7 +268,7 @@ export default function SetupView({
           {gameMode === 'customer' && (() => {
             const savedRep = getSavedOfficeReputation(setupConfig.selectedOffice?.id);
             return (
-              <div className="bg-sky-50/70 border-2 border-mo-cyan rounded-lg p-4 space-y-4">
+              <div className="bg-sky-50/70 border-2 border-mo-cyan rounded p-4 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2.5">
                   <div>
                     <div className="text-xs font-extrabold text-mo-blue uppercase tracking-wide flex items-center gap-1.5">
@@ -283,21 +279,13 @@ export default function SetupView({
                       Kiválasztott hivatal hírneve: <strong className={`font-mono ${savedRep >= 75 ? 'text-emerald-700' : savedRep >= 45 ? 'text-amber-700' : 'text-red-700'}`}>{savedRep}%</strong>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setPassportModalOpen(true)}
-                    className="bg-white hover:bg-red-50 text-red-900 border border-red-300 px-2.5 py-1.5 rounded text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm"
-                  >
-                    <i className="fa-solid fa-passport text-red-700"></i>
-                    <span>Útlevél ({Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS} pecsét)</span>
-                  </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'walkin' }))}
-                    className={`p-3 rounded-lg border-2 text-left transition-colors ${
+                    className={`p-3 rounded border-2 text-left transition-colors ${
                       citizenSetupConfig.mode === 'walkin'
                         ? 'bg-white border-mo-blue shadow-md a11y-invert'
                         : 'bg-white/60 border-slate-300 hover:border-mo-blue/60'
@@ -315,7 +303,7 @@ export default function SetupView({
                   <button
                     type="button"
                     onClick={() => setCitizenSetupConfig(prev => ({ ...prev, mode: 'eAppointment' }))}
-                    className={`p-3 rounded-lg border-2 text-left transition-colors ${
+                    className={`p-3 rounded border-2 text-left transition-colors ${
                       citizenSetupConfig.mode === 'eAppointment'
                         ? 'bg-white border-mo-cyan shadow-md a11y-invert'
                         : 'bg-white/60 border-slate-300 hover:border-mo-cyan/60'
@@ -332,7 +320,7 @@ export default function SetupView({
                 </div>
 
                 {citizenSetupConfig.mode === 'walkin' ? (
-                  <div className="bg-white border border-slate-300 rounded-lg p-3 space-y-2">
+                  <div className="bg-white border border-slate-300 rounded p-3 space-y-2">
                     <label className="text-[11px] font-extrabold text-slate-700 uppercase block">
                       Érkezési időpont / Várótermi hangulat:
                     </label>
@@ -358,7 +346,7 @@ export default function SetupView({
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-white border border-mo-cyan/60 rounded-lg p-3.5 space-y-3">
+                  <div className="bg-white border border-mo-cyan/60 rounded p-3.5 space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="text-[11px] font-extrabold text-slate-700 uppercase block mb-1">Lefoglalt idősáv:</label>
@@ -446,18 +434,10 @@ export default function SetupView({
           </div>
         </div>
       </div>
-      {renderPassportFileInput()}
       {renderSzechenyiBadge()}
       {renderSystemAlertModal()}
       {renderNewsArticleModal()}
       {renderMobileMenuModal()}
-      <AchievementsModal
-        isOpen={achievementsModalOpen}
-        unlockedAchievements={unlockedAchievements}
-        onClose={closeAchievementsModalCb}
-        onOpenDiploma={openDiplomaFromAchievementsCb}
-        onOpenCareerDiploma={openCareerDiplomaFromAchievementsCb}
-      />
       <ManagerDiplomaModal
         isOpen={diplomaModalOpen}
         diploma={managerDiploma}
@@ -474,14 +454,6 @@ export default function SetupView({
         onClose={closePrivacyModalCb}
         privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
         onMarkRead={acknowledgePrivacyCb}
-      />
-      <CitizenPassportModal
-        isOpen={passportModalOpen}
-        passport={citizenPassport}
-        onClose={closePassportModalCb}
-        onChangeHolderName={changePassportHolderNameCb}
-        onExportJson={handleExportPassportJsonCb}
-        onTriggerImport={triggerPassportImportCb}
       />
       <TutorialBriefingModal
         isOpen={isTutorialSetup && tutorialBriefingOpen}

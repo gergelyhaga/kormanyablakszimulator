@@ -1,5 +1,4 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { ACHIEVEMENTS } from '../data/gameplay';
 import { TUTORIAL_CHARACTER, TUTORIAL_GRADUATION_QUOTE } from '../data/tutorial';
 import { OktatasiBagolyIcon } from './BrandIcons';
 import { BureaucratAvatar } from './BureaucratAvatar';
@@ -55,7 +54,9 @@ export const OktatasiTutorialPanel = memo(({
   onStartCareer,
   onFinishTutorial,
   onOpenDiploma,
-  onOpenAchievements
+  onOpenAchievements,
+  onStartChallenges,
+  onOpenProfile
 }) => {
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
 
@@ -209,13 +210,13 @@ export const OktatasiTutorialPanel = memo(({
                 <i className="fa-solid fa-trophy text-amber-600"></i>
                 <span>Új hivatali kitüntetés feloldva: <strong>Okleveles Hivatalvezető</strong></span>
               </div>
-              {onOpenAchievements && (
+              {onOpenProfile && (
                 <button
                   type="button"
-                  onClick={onOpenAchievements}
-                  className="w-full sm:w-auto text-center bg-white hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-[11px] px-2.5 py-1 rounded-[2px]"
+                  onClick={onOpenProfile}
+                  className="w-full sm:w-auto text-center bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-[11px] px-2.5 py-1 rounded-[2px]"
                 >
-                  Kitüntetések ({ACHIEVEMENTS.length}) →
+                  Díszterem →
                 </button>
               )}
             </div>
@@ -238,6 +239,16 @@ export const OktatasiTutorialPanel = memo(({
                 >
                   <i className="fa-solid fa-briefcase"></i>
                   <span>Indulhat a Hivatalvezetői Karrier! →</span>
+                </button>
+              )}
+              {onStartChallenges && (
+                <button
+                  type="button"
+                  onClick={onStartChallenges}
+                  className="w-full sm:w-auto justify-center bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-xs px-3.5 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5"
+                >
+                  <i className="fa-solid fa-trophy text-amber-600"></i>
+                  <span>Küldetések kipróbálása</span>
                 </button>
               )}
               {onFinishTutorial && (

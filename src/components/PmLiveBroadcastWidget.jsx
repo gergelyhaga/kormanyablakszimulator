@@ -117,7 +117,7 @@ export const PmLiveMobilePopover = memo(({ pmLive, isOpen = false, onClose }) =>
       />
       <div
         data-pm-live-mobile-panel="true"
-        className="md:hidden fixed bottom-[calc(3.6rem+env(safe-area-inset-bottom))] right-2 left-2 z-[55] max-w-[356px] ml-auto rounded-xl overflow-hidden bg-slate-950 text-white border border-rose-500/80 shadow-2xl animate-fade-in select-none"
+        className="md:hidden fixed bottom-[calc(3.6rem+env(safe-area-inset-bottom))] right-2 left-2 z-[55] max-w-[356px] ml-auto rounded overflow-hidden bg-slate-950 text-white border border-rose-500/80 shadow-2xl animate-fade-in select-none"
       >
         <div className="relative h-40 w-full bg-slate-900 overflow-hidden">
           <PmLiveAnimatedScene mood={sceneMood} isSpeaking={true} className="w-full h-full" />
@@ -228,7 +228,7 @@ export const PmLiveBroadcastWidget = memo(({ pmLive }) => {
       ) : (
         <div
           data-pm-live-widget="desktop"
-          className="w-[304px] lg:w-[324px] rounded-xl overflow-hidden bg-slate-950 text-white border border-rose-500/70 shadow-2xl"
+          className="w-[304px] lg:w-[324px] rounded overflow-hidden bg-slate-950 text-white border border-rose-500/70 shadow-2xl"
         >
           <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
             <PmLiveAnimatedScene mood={sceneMood} isSpeaking={true} className="w-full h-full" />

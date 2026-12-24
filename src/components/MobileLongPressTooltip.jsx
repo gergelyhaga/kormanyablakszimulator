@@ -174,7 +174,7 @@ export const MobileLongPressTooltip = memo(() => {
         width: `${tip.cardWidth}px`,
         transform: tip.placement === 'above' ? 'translateY(-100%)' : 'none'
       }}
-      className="fixed z-[95] bg-slate-900 text-white border-2 border-mo-cyan rounded-xl shadow-2xl px-3 py-2.5 text-left animate-fade-in"
+      className="fixed z-[95] bg-slate-900 text-white border-2 border-mo-cyan rounded shadow-2xl px-3 py-2.5 text-left animate-fade-in"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-300 leading-tight">

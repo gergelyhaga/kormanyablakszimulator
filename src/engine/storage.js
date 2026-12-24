@@ -189,3 +189,187 @@ export const mergeCompletedChallenges = (incoming) => {
   } catch (err) {}
   return merged;
 };
+
+export const CLERK_RECORD_KEY = 'kormanyablak_clerk_record_v1';
+
+export const CLERK_RANK_ORDER = [
+  'Csendes Bélyegzőőrző',
+  'Továbbképzésre Javasolt Gyakornok',
+  'Próbaidős Pecsétkezelő',
+  'Megbízható Ablak-ügyintéző',
+  'Kiváló Közszolgálati Főtanácsos',
+  'Miniszteri Főpecsételő (Kiváló)'
+];
+
+const getClerkRankScore = (title) => {
+  const idx = CLERK_RANK_ORDER.indexOf(title);
+  return idx >= 0 ? idx : -1;
+};
+
+export const loadClerkRecord = () => {
+  try {
+    const raw = localStorage.getItem(CLERK_RECORD_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    return parsed;
+  } catch (err) {
+    return null;
+  }
+};
+
+export const saveClerkRecord = (evaluation, officeName = 'Kormányablak') => {
+  if (!evaluation || typeof evaluation !== 'object') return loadClerkRecord();
+  const prev = loadClerkRecord();
+  const served = Math.max(0, Number(evaluation.served) || 0);
+  const perfect = Math.max(0, Number(evaluation.perfect) || 0);
+  const commission = Math.max(0, Number(evaluation.commission) || 0);
+  const accuracy = Math.max(0, Math.min(100, Number(evaluation.accuracy) || 0));
+  const streak = Math.max(0, Number(evaluation.bestStreak) || 0);
+  const rankTitle = typeof evaluation.rankTitle === 'string' && evaluation.rankTitle.trim()
+    ? evaluation.rankTitle.trim()
+    : 'Próbaidős Pecsétkezelő';
+
+  const prevBestRank = prev?.bestRankTitle || rankTitle;
+  const bestRankTitle = getClerkRankScore(rankTitle) >= getClerkRankScore(prevBestRank)
+    ? rankTitle
+    : prevBestRank;
+
+  const next = {
+    shiftsCompleted: (prev?.shiftsCompleted || 0) + 1,
+    totalServed: (prev?.totalServed || 0) + served,
+    totalPerfect: (prev?.totalPerfect || 0) + perfect,
+    totalCommission: (prev?.totalCommission || 0) + commission,
+    bestServed: Math.max(prev?.bestServed || 0, served),
+    bestAccuracy: prev ? Math.max(prev.bestAccuracy || 0, accuracy) : accuracy,
+    bestStreak: Math.max(prev?.bestStreak || 0, streak),
+    bestRankTitle,
+    lastRankTitle: rankTitle,
+    lastOfficeName: officeName || prev?.lastOfficeName || 'Kormányablak',
+    updatedAt: new Date().toISOString()
+  };
+
+  try {
+    localStorage.setItem(CLERK_RECORD_KEY, JSON.stringify(next));
+  } catch (err) {}
+  return next;
+};
+
+export const mergeClerkRecord = (incoming) => {
+  if (!incoming || typeof incoming !== 'object') return loadClerkRecord();
+  const prev = loadClerkRecord();
+  const prevBestRank = prev?.bestRankTitle || '';
+  const incBestRank = typeof incoming.bestRankTitle === 'string' ? incoming.bestRankTitle.trim() : '';
+  const incLastRank = typeof incoming.lastRankTitle === 'string' ? incoming.lastRankTitle.trim() : incBestRank;
+  const bestRankTitle = getClerkRankScore(incBestRank) >= getClerkRankScore(prevBestRank)
+    ? (incBestRank || prevBestRank || 'Próbaidős Pecsétkezelő')
+    : prevBestRank;
+  const merged = {
+    shiftsCompleted: Math.max(prev?.shiftsCompleted || 0, Math.max(0, Number(incoming.shiftsCompleted) || 0)),
+    totalServed: Math.max(prev?.totalServed || 0, Math.max(0, Number(incoming.totalServed) || 0)),
+    totalPerfect: Math.max(prev?.totalPerfect || 0, Math.max(0, Number(incoming.totalPerfect) || 0)),
+    totalCommission: Math.max(prev?.totalCommission || 0, Math.max(0, Number(incoming.totalCommission) || 0)),
+    bestServed: Math.max(prev?.bestServed || 0, Math.max(0, Number(incoming.bestServed) || 0)),
+    bestAccuracy: Math.max(prev?.bestAccuracy || 0, Math.max(0, Math.min(100, Number(incoming.bestAccuracy) || 0))),
+    bestStreak: Math.max(prev?.bestStreak || 0, Math.max(0, Number(incoming.bestStreak) || 0)),
+    bestRankTitle,
+    lastRankTitle: incLastRank || prev?.lastRankTitle || bestRankTitle,
+    lastOfficeName: incoming.lastOfficeName || prev?.lastOfficeName || 'Kormányablak',
+    updatedAt: incoming.updatedAt || prev?.updatedAt || new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(CLERK_RECORD_KEY, JSON.stringify(merged));
+  } catch (err) {}
+  return merged;
+};
+
+export const PLAYER_NAME_KEY = 'kormanyablak_player_name_v1';
+
+const GENERIC_PLAYER_NAMES = new Set([
+  'minta jános (állampolgár)',
+  'minta jános',
+  'tisztelt hivatalvezető',
+  'tisztelt főigazgató',
+  'állampolgár'
+]);
+
+export const isGenericPlayerName = (name) => {
+  if (typeof name !== 'string') return true;
+  const trimmed = name.trim();
+  if (!trimmed) return true;
+  return GENERIC_PLAYER_NAMES.has(trimmed.toLowerCase());
+};
+
+export const savePlayerName = (name) => {
+  const cleaned = typeof name === 'string' ? name.trim().slice(0, 40) : '';
+  try {
+    if (cleaned && !isGenericPlayerName(cleaned)) {
+      localStorage.setItem(PLAYER_NAME_KEY, cleaned);
+      return cleaned;
+    }
+    localStorage.removeItem(PLAYER_NAME_KEY);
+  } catch (err) {}
+  return '';
+};
+
+export const loadPlayerName = () => {
+  try {
+    const direct = localStorage.getItem(PLAYER_NAME_KEY);
+    if (direct && !isGenericPlayerName(direct)) return direct.trim().slice(0, 40);
+    const candidateKeys = [
+      'kormanyablak_citizen_passport_v1',
+      'kormanyablak_diploma_v1',
+      CAREER_DIPLOMA_KEY
+    ];
+    for (const key of candidateKeys) {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (parsed?.holderName && !isGenericPlayerName(parsed.holderName)) {
+        const migrated = parsed.holderName.trim().slice(0, 40);
+        try { localStorage.setItem(PLAYER_NAME_KEY, migrated); } catch (err) {}
+        return migrated;
+      }
+    }
+  } catch (err) {}
+  return '';
+};
+
+export const AUDIO_PREFS_KEY = 'kormanyablak_audio_prefs_v1';
+
+const clampVol = (v, fallback) => {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(0, Math.min(100, Math.round(n)));
+};
+
+export const loadAudioPrefs = () => {
+  const defaults = { audioEnabled: true, sfxEnabled: true, musicVolume: 65, sfxVolume: 80 };
+  try {
+    const raw = localStorage.getItem(AUDIO_PREFS_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return defaults;
+    return {
+      audioEnabled: typeof parsed.audioEnabled === 'boolean' ? parsed.audioEnabled : defaults.audioEnabled,
+      sfxEnabled: typeof parsed.sfxEnabled === 'boolean' ? parsed.sfxEnabled : defaults.sfxEnabled,
+      musicVolume: clampVol(parsed.musicVolume, defaults.musicVolume),
+      sfxVolume: clampVol(parsed.sfxVolume, defaults.sfxVolume)
+    };
+  } catch (err) {
+    return defaults;
+  }
+};
+
+export const saveAudioPrefs = (prefs) => {
+  const normalized = {
+    audioEnabled: prefs?.audioEnabled !== false,
+    sfxEnabled: prefs?.sfxEnabled !== false,
+    musicVolume: clampVol(prefs?.musicVolume, 65),
+    sfxVolume: clampVol(prefs?.sfxVolume, 80)
+  };
+  try {
+    localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify(normalized));
+  } catch (err) {}
+  return normalized;
+};

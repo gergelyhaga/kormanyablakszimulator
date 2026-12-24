@@ -59,7 +59,7 @@ export const TUTORIAL_STEPS = [
     title: '2. LECKE — A KÉPERNYŐ ÉS A HIVATALI MENÜ',
     shortTask: 'Nyissa meg a jobb felső „Menü” (☰) gombot, nézzen körül, majd zárja be a folytatáshoz!',
     task: 'Nyissa meg a Hivatali Menüt (☰) a jobb felső sarokban (PC-n „Esc”), nézzen körül, majd zárja be a „✕” gombbal vagy „Esc”-cel!',
-    detail: 'A Menüben mentheti (.json) az állást, külön némíthatja a háttérzenét és a hangeffekteket, nagy kontrasztú nézetre válthat, és itt találja a Kitüntetéseket is.',
+    detail: 'Tipp: PC-n vigye az egeret bármelyik ikonra vagy gombra (telefonon nyomjon rá hosszan), és megjelenik a részletes magyarázat! A Menüben mentheti (.json) az állást, külön némíthatja a zenét/hangeffekteket, és itt találja a Dísztermet is.',
     whereMobile: 'A képernyő legfelső sávjának jobb szélén találja a „Menü” (☰) gombot.',
     whereDesktop: 'A jobb felső sarokban, a sebességválasztó mellett találja a „Menü” (☰) gombot (vagy nyomja meg az „Esc” billentyűt).',
     ctaLabel: 'Értem, megnyitom a menüt! →',
@@ -76,12 +76,17 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'explaining',
         speakerTag: 'Felső műszerfal',
-        text: 'Felül figyelje a költségvetést, a forgalmi hullámot és az elégedettséget: ha <strong>85% felett</strong> tartja, minden lezárt ügy után <strong>+15% állami jutalék</strong> üti a markát! Mobilon hosszú nyomással bármelyik ikon magyarázatát megnézheti.'
+        text: 'Felül figyelje a költségvetést, a forgalmi hullámot és az elégedettséget: ha <strong>85% felett</strong> tartja, minden lezárt ügy után <strong>+15% állami jutalék</strong> üti a markát!'
+      },
+      {
+        mood: 'explaining',
+        speakerTag: 'Extra infók (Egér / Hosszú nyomás)',
+        text: 'Hasznos hivatali trükk: ha bármelyik ikonra, gombra vagy jelvényre <strong>ráviszi az egeret PC-n</strong> — vagy <strong>telefonon hosszan rajta tartja az ujját</strong> —, rögtön felugrik a részletes magyarázat! Próbálja ki bátran bárhol a játékban.'
       },
       {
         mood: 'smug',
         speakerTag: 'Vezérlőközpont',
-        text: 'Első gyakorlatként nyissa meg a <strong>Hivatali Menüt (☰)</strong> — ott lakik a .json mentés, a külön zene/SFX kapcsoló (ding-dong, pecsétcsattanás!), az akadálymentes nézet és a Kitüntetések. PC-n az <strong>Esc</strong> billentyű is azonnal nyitja! Ha körülnézett, <strong>zárja is be a „✕” gombbal (vagy Esc-cel)</strong>, és már ugrunk is a következő leckére!'
+        text: 'Első gyakorlatként nyissa meg a <strong>Hivatali Menüt (☰)</strong> — ott lakik a .json mentés, a külön zene/SFX kapcsoló (ding-dong, pecsétcsattanás!), az akadálymentes nézet és a <strong>Díszterem</strong> (kitüntetések, oklevelek, útlevél). PC-n az <strong>Esc</strong> billentyű is azonnal nyitja! Ha körülnézett, <strong>zárja is be a „✕” gombbal (vagy Esc-cel)</strong>, és már ugrunk is a következő leckére!'
       }
     ]
   },
@@ -160,9 +165,9 @@ export const TUTORIAL_STEPS = [
     showBriefing: true,
     target: 'coffee',
     mood: 'coffee',
-    title: '5. LECKE — HIVATALI KÁVÉSZÜNET (+40%)',
+    title: '5. LECKE — FRISS KÁVÉ AZ ASZTALOKHOZ (+40%)',
     shortTask: 'Főzzön presszókávét a barna „☕ Kávé (12e Ft)” gombbal!',
-    task: 'Rendeljen kávészünetet az ügyintézőknek a „☕ Kávé (12e Ft)” gombra kattintva!',
+    task: 'Vigyen friss presszókávét az ügyintézők asztalához a „☕ Kávé (12e Ft)” gombra kattintva!',
     detail: 'A 4. naptól a nap végén Hivatali Gyakornokot is felvehet, aki roham esetén magától, mindössze 4 500 Ft-ért főzi le ugyanezt a csodaitalt.',
     whereMobile: 'A felső fejléc 2. sorának jobb oldalán találja a barna „☕ Kávé” gombot.',
     whereDesktop: 'A felső fejlécben az óra bal oldalán találja a bögrés „☕ Kávé (12e Ft)” gombot.',
@@ -364,11 +369,11 @@ export const TUTORIAL_STEPS = [
     scrollLabel: 'Ugrás a váróteremhez ↓',
     mood: 'coffee',
     title: '10. LECKE — VÁRÓTERMI FEJLESZTÉSEK',
-    shortTask: 'Vásároljon legalább 1 várótermi fejlesztést (pl. Vízautomata vagy Széksor)!',
-    task: 'A „Várótermi Fejlesztések” dobozban vásároljon meg 1 elérhető fejlesztést (pl. Ballonos vízautomata)!',
-    detail: 'A Vízautomata Hőhullám napján teljesen kivédi a forróság miatti türelemvesztést; később Önkiszolgáló terminál és Infópult is elérhető!',
-    whereMobile: 'A gombra nyomva rögtön odagörgetünk — nyomja meg bármelyik elérhető kék „Beszerzés” gombot!',
-    whereDesktop: 'A jobb oszlopban a „Várótermi Fejlesztések & Ügyfélkomfort” dobozban válasszon egy fejlesztést.',
+    shortTask: 'Vásárolja meg az első elérhető várótermi fejlesztést (Ballonos vízautomata)!',
+    task: 'A „Várótermi Fejlesztések” dobozban vásárolja meg a Ballonos vízautomatát!',
+    detail: 'A Vízautomata Hőhullám napján teljesen kivédi a forróság miatti türelemvesztést; további fejlesztések a következő munkanapok végén fokozatosan válnak elérhetővé!',
+    whereMobile: 'A gombra nyomva rögtön odagörgetünk — nyomja meg a kék „Beszerzés” gombot!',
+    whereDesktop: 'A „Hivatal fejlesztése” fülön a „Várótermi Fejlesztések” dobozban vásárolja meg az elérhető fejlesztést.',
     ctaLabel: 'Értem, bővítem a várótermet! ↓',
     buttonPreviews: [
       { variant: 'blue', icon: 'fa-couch', label: 'Beszerzés' }
@@ -378,17 +383,17 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'explaining',
         speakerTag: 'Ügyfélkomfort',
-        text: 'Hiába gyors a pult, ha a váróteremben az emberek műanyag székeken főnek a nyári kánikulában! Egy <strong>Vízautomata</strong> vagy <strong>Párnázott széksor</strong> csodákat tesz a türelemmel.'
+        text: 'Hiába gyors a pult, ha a váróteremben az emberek műanyag székeken főnek a nyári kánikulában! Elsőként a <strong>Ballonos vízautomata</strong> érhető el — csodákat tesz a türelemmel.'
       },
       {
         mood: 'proud',
         speakerTag: 'Komolyabb gépek',
-        text: 'A 2. naptól még jobb cuccok nyílnak meg: a <strong>Gyereksarok</strong> (+18% türelem), az <strong>Önkiszolgáló terminál</strong> (a könnyű ügyek ~35%-át elviszi!), és az <strong>Információs pult</strong>, ami kiszűri a hiányos papírok ~90%-át és a kérdezősködőket!'
+        text: 'A következő munkanapok végén fokozatosan újabb fejlesztések nyílnak meg: a <strong>Párnázott széksor</strong>, a <strong>Gyereksarok</strong>, az <strong>Önkiszolgáló terminál</strong> és az <strong>Információs pult</strong> — és az Országos Mintahivatal ranghoz is kelleni fognak!'
       },
       {
         mood: 'smug',
         speakerTag: 'Feladat',
-        text: 'Egy ballonos vízautomata árából még senki nem ment tönkre. Válasszon egy elérhető <strong>Várótermi fejlesztést</strong> és nyomja meg a <strong>Beszerzés</strong> gombot!'
+        text: 'Egy ballonos vízautomata árából még senki nem ment tönkre. Nyomja meg az elérhető <strong>Várótermi fejlesztés</strong> mellett a <strong>Beszerzés</strong> gombot!'
       }
     ]
   },

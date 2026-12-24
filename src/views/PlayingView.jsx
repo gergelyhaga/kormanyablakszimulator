@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AchievementsModal } from '../components/AchievementsModal';
+import { useCallback, useEffect, useState } from 'react';
 import { AltCoatOfArmsIcon } from '../components/BrandIcons';
-import { CitizenPassportModal } from '../components/CitizenPassportModal';
 import { ClerkDocumentDesk } from '../components/ClerkDocumentDesk';
 import { ClerkWorkstationScreen } from '../components/ClerkWorkstationScreen';
 import { DeskCard } from '../components/DeskCard';
@@ -16,16 +14,15 @@ import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/Tuto
 import { TvDisplayPanel } from '../components/TvDisplayPanel';
 import { CATEGORIES } from '../data/categories';
 import { evaluateChallengeProgress, getChallengeById } from '../data/challenges';
-import { CITIZEN_CASE_CHAINS, TOTAL_CITIZEN_STAMPS } from '../data/citizenMode';
+import { CITIZEN_CASE_CHAINS } from '../data/citizenMode';
 import { CLERK_REF_DATE_LABEL } from '../data/clerkMode';
-import { ACHIEVEMENTS, COSTS, MAX_DESKS, WAITING_ROOM_UPGRADES } from '../data/gameplay';
+import { COSTS, MAX_DESKS, WAITING_ROOM_UPGRADES } from '../data/gameplay';
 import { ICON_GUIDE_ITEMS, PORTAL_NEWS } from '../data/portal';
 import { TUTORIAL_STEPS } from '../data/tutorial';
 import { formatElapsedTime, formatTime, getTimeOfDayTrafficProfile } from '../engine/simulation';
 
 export default function PlayingView({
   a11yMode,
-  achievementsModalOpen,
   acknowledgePrivacyCb,
   activeBooking,
   activeCitizenChain,
@@ -36,14 +33,11 @@ export default function PlayingView({
   buyNewDesk,
   buyWaitingRoomUpgrade,
   changeDiplomaHolderNameCb,
-  changePassportHolderNameCb,
   citizenPassport,
   citizenWaitEvent,
   clerkActionLock,
-  closeAchievementsModalCb,
   closeDiplomaModalCb,
   closeKioskModalCb,
-  closePassportModalCb,
   closePrivacyModalCb,
   closeRatingTerminalCb,
   closeStoryCardModalCb,
@@ -72,7 +66,6 @@ export default function PlayingView({
   handleClerkDrinkCoffee,
   handleClerkFinishShiftEarly,
   handleCoffeeBoost,
-  handleExportPassportJsonCb,
   handleManualServerReboot,
   handleOpenGameMenu,
   handleResolveCitizenEvent,
@@ -90,20 +83,20 @@ export default function PlayingView({
   myActiveTicket,
   notifications,
   openAchievementsFromDiplomaCb,
-  openCareerDiplomaFromAchievementsCb,
   openCitizenStoryCardCb,
-  openDiplomaFromAchievementsCb,
   openDiplomaModal,
   openKiosk,
   openLanguageEasterEggCb,
   openNextTicketFromRatingCb,
+  openOfficeProfile,
   openPassportFromRatingCb,
   openTutorialBriefingCb,
   onContinuePmLivePrompt,
   onPmLiveBack,
   onPmLiveRetry,
   onSelectPmLiveOption,
-  passportModalOpen,
+  onStartCareerFromCitizen,
+  onStartClerkFromCitizen,
   playUiClickSoundCb,
   pmLiveGameOver,
   pmLivePrompt,
@@ -115,7 +108,6 @@ export default function PlayingView({
   renderHiddenFileInput,
   renderLeftIconStrip,
   renderNewsArticleModal,
-  renderPassportFileInput,
   renderSystemAlertModal,
   renderSzechenyiBadge,
   repairAllDesks,
@@ -124,7 +116,6 @@ export default function PlayingView({
   sandboxSpawnMultiplier,
   sandboxWaveOverride,
   setA11yMode,
-  setAchievementsModalOpen,
   setActiveTab,
   setAudioEnabled,
   setDailyEventBannerDismissed,
@@ -133,7 +124,6 @@ export default function PlayingView({
   setInGameGuideOpen,
   setMobileControlsOpen,
   setMyActiveTicket,
-  setPassportModalOpen,
   setPrivacyModalOpen,
   setSandboxSpawnMultiplier,
   setSelectedNewsArticle,
@@ -157,7 +147,6 @@ export default function PlayingView({
   toggleA11yModeCb,
   trainClerkSpecialCb,
   triggerFileLoadDialog,
-  triggerPassportImportCb,
   triggerSandboxBurst,
   triggerSandboxSpecial,
   tutorialBriefingOpen,
@@ -165,12 +154,24 @@ export default function PlayingView({
   tutorialStep,
   unlockAllWaitingRoomSandbox,
   unlockedAchievements,
+  deskFeedbackMap = {},
+  musicVolume = 65,
+  sfxVolume = 80,
+  onChangeMusicVolume,
+  onChangeSfxVolume,
 }) {
   const [mobileToastDismissedId, setMobileToastDismissedId] = useState(null);
   const [mobileChallengeGoalOpen, setMobileChallengeGoalOpen] = useState(false);
   const [mobileLiveOpen, setMobileLiveOpen] = useState(false);
+  const [tvCollapsed, setTvCollapsed] = useState(false);
+  const [eventDetailOpen, setEventDetailOpen] = useState(false);
+  const toggleTvCollapsedCb = useCallback(() => setTvCollapsed(prev => !prev), []);
   const latestNoticeId = notifications[0]?.id || null;
   const latestNoticeType = notifications[0]?.type || 'info';
+
+  useEffect(() => {
+    setEventDetailOpen(false);
+  }, [simState.day, simState.dailyEvent?.id]);
 
   useEffect(() => {
     if (pmLivePrompt || pmLiveGameOver || gameMode !== 'challenge' || simState.challengeId !== 'tv_marathon') {
@@ -322,6 +323,20 @@ export default function PlayingView({
                       {audioEnabled ? 'BE' : 'KI'}
                     </span>
                   </button>
+                  <div className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-[2px] flex items-center gap-2">
+                    <span className="text-[10px] font-bold text-slate-600 shrink-0 w-20 whitespace-nowrap">Zene hangerő</span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      data-music-volume-slider="ingame"
+                      value={musicVolume}
+                      onChange={(e) => onChangeMusicVolume?.(e.target.value)}
+                      className="flex-1 accent-mo-blue cursor-pointer"
+                    />
+                    <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{musicVolume}%</span>
+                  </div>
 
                   <button
                     onClick={toggleSfxEnabled}
@@ -335,6 +350,20 @@ export default function PlayingView({
                       {sfxEnabled ? 'BE' : 'KI'}
                     </span>
                   </button>
+                  <div className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-[2px] flex items-center gap-2">
+                    <span className="text-[10px] font-bold text-slate-600 shrink-0 w-20 whitespace-nowrap">SFX hangerő</span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      data-sfx-volume-slider="ingame"
+                      value={sfxVolume}
+                      onChange={(e) => onChangeSfxVolume?.(e.target.value)}
+                      className="flex-1 accent-mo-blue cursor-pointer"
+                    />
+                    <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{sfxVolume}%</span>
+                  </div>
 
                   <button
                     onClick={() => setA11yMode(prev => !prev)}
@@ -389,30 +418,19 @@ export default function PlayingView({
                   <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 pb-1">
                     Hivatali Irattár és Kilépés
                   </div>
-                  <button
-                    onClick={() => { setGameMenuOpen(false); setAchievementsModalOpen(true); }}
-                    className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
-                  >
-                    <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-trophy text-amber-600 w-4 text-center"></i>
-                      <span>Hivatali Kitüntetések</span>
-                    </span>
-                    <span className="font-mono text-[10.5px] bg-amber-50 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded-[2px] font-bold">
-                      {unlockedAchievements.length}/{ACHIEVEMENTS.length}
-                    </span>
-                  </button>
-                  <button
-                    onClick={() => { setGameMenuOpen(false); setPassportModalOpen(true); }}
-                    className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
-                  >
-                    <span className="flex items-center gap-2">
-                      <i className="fa-solid fa-passport text-red-700 w-4 text-center"></i>
-                      <span>Állampolgári Útlevél</span>
-                    </span>
-                    <span className="font-mono text-[10.5px] bg-red-50 text-red-900 border border-red-300 px-1.5 py-0.5 rounded-[2px] font-bold">
-                      {Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}
-                    </span>
-                  </button>
+                  {openOfficeProfile && (
+                    <button
+                      type="button"
+                      onClick={() => { setGameMenuOpen(false); openOfficeProfile('overview'); }}
+                      className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
+                    >
+                      <span className="flex items-center gap-2">
+                        <i className="fa-solid fa-landmark text-slate-600 w-4 text-center"></i>
+                        <span>Díszterem</span>
+                      </span>
+                      <i className="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                    </button>
+                  )}
                   <button
                     onClick={() => {
                       const codexItem = PORTAL_NEWS.find(a => a.title && a.title.startsWith('Teljes Hivatalvezetői Kódex')) || PORTAL_NEWS[1];
@@ -493,7 +511,7 @@ export default function PlayingView({
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
 
         {/* FELSŐ PORTÁL FEJLÉC */}
-        <header className="bg-white border-b-2 border-mo-blue px-2.5 md:px-5 py-1.5 md:py-2 flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-1.5 md:gap-2 shrink-0 shadow-sm z-20">
+        <header data-playing-top-bar="primary" className="bg-white border-b-2 border-mo-blue px-2.5 md:px-5 py-1.5 md:py-2 flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-1.5 md:gap-2 shrink-0 shadow-sm z-20">
 
           {/* 1. SOR: Hivatal neve + Mobil Óra/Menü */}
           <div className="flex items-center justify-between gap-2 w-full md:w-auto">
@@ -525,7 +543,7 @@ export default function PlayingView({
               </span>
               <button
                 onClick={handleOpenGameMenu}
-                className={`px-2.5 py-1 bg-mo-blue hover:bg-mo-blue-dark text-white rounded-lg border border-mo-blue-dark shadow-sm text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] a11y-invert ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
+                className={`px-2.5 py-1 bg-mo-blue hover:bg-mo-blue-dark text-white rounded border border-mo-blue-dark shadow-sm text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] a11y-invert ${tutSpotMenu ? 'tutorial-spotlight' : ''}`}
                 title="Hivatali Menü: Beállítások, Mentés, Súgó és Kilépés"
               >
                 <i className="fa-solid fa-bars"></i>
@@ -538,7 +556,7 @@ export default function PlayingView({
           <div className="flex md:hidden items-center justify-between gap-1.5 w-full pt-1 border-t border-slate-100">
             {gameMode === 'clerk' ? (
               <>
-                <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
+                <div className="flex bg-slate-200/80 rounded border border-slate-300 p-0.5 gap-0.5 shrink-0">
                   <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Szünet (⏸)"><i className="fa-solid fa-pause"></i></button>
                   <button onClick={() => handleSetSpeed(1)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 1 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Lassított (30×)"><i className="fa-solid fa-play text-[9px]"></i><span>30×</span></button>
                   <button onClick={() => handleSetSpeed(2)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 2 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Hivatali tempó (60×)"><i className="fa-solid fa-forward-fast text-[9px]"></i><span>60×</span></button>
@@ -553,7 +571,7 @@ export default function PlayingView({
                 </div>
                 <button
                   onClick={handleClerkFinishShiftEarly}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-emerald-800 bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1 whitespace-nowrap shadow-sm shrink-0 a11y-invert"
+                  className="px-2.5 py-1 rounded text-[11px] font-extrabold border border-emerald-800 bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1 whitespace-nowrap shadow-sm shrink-0 a11y-invert"
                   title="Műszak zárása: Műszak azonnali lezárása és értékelés megtekintése"
                 >
                   <i className="fa-solid fa-flag-checkered"></i>
@@ -562,7 +580,7 @@ export default function PlayingView({
               </>
             ) : gameMode === 'customer' ? (
               <>
-                <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
+                <div className="flex bg-slate-200/80 rounded border border-slate-300 p-0.5 gap-0.5 shrink-0">
                   <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Szünet (⏸)"><i className="fa-solid fa-pause"></i></button>
                   <button onClick={() => handleSetSpeed(15)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 15 ? 'bg-mo-blue text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Lassított (15×)"><i className="fa-solid fa-play text-[9px]"></i><span>15×</span></button>
                   <button onClick={() => handleSetSpeed(60)} className={`px-1.5 py-1 rounded-md text-[11px] font-extrabold inline-flex items-center gap-0.5 ${speed === 60 ? 'bg-mo-cyan text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'}`} title="Hivatali fő tempó (60×)"><i className="fa-solid fa-forward-fast text-[9px]"></i><span>60×</span></button>
@@ -574,26 +592,18 @@ export default function PlayingView({
                   {activeBooking && !activeBooking.redeemed && (
                     <button
                       onClick={() => openKiosk('eAppointment')}
-                      className="bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-500 px-2 py-0.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap flex items-center gap-1 shadow-sm"
+                      className="bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-500 px-2 py-0.5 rounded text-[10px] font-extrabold whitespace-nowrap flex items-center gap-1 shadow-sm"
                       title="Kattintson az E-Időpont kioszkos aktiválásához!"
                     >
                       <i className="fa-solid fa-key text-amber-700"></i>
                       <span className="font-mono">{activeBooking.pin}</span>
                     </button>
                   )}
-                  <button
-                    onClick={() => setPassportModalOpen(true)}
-                    className="bg-white hover:bg-red-50 text-red-900 border-2 border-red-400 px-2 py-0.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap flex items-center gap-1 shadow-sm"
-                    title="Állampolgári Útlevél és gyűjtött pecsétek"
-                  >
-                    <i className="fa-solid fa-passport text-red-700"></i>
-                    <span>Útlevél ({Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS})</span>
-                  </button>
                 </div>
               </>
             ) : (
               <>
-                <div className="flex bg-slate-200/80 rounded-lg border border-slate-300 p-0.5 gap-0.5 shrink-0">
+                <div className="flex bg-slate-200/80 rounded border border-slate-300 p-0.5 gap-0.5 shrink-0">
                   <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded-md text-xs font-bold inline-flex items-center gap-1 ${speed === 0 ? 'bg-red-600 text-white shadow-sm a11y-invert' : 'bg-white text-slate-700 shadow-sm'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸)">
                     <i className="fa-solid fa-pause"></i>
                     {tutSpotPause && <span className="text-[10px] font-extrabold">Szünet</span>}
@@ -617,7 +627,7 @@ export default function PlayingView({
                     <button
                       onClick={handleManualServerReboot}
                       title="SZERVER HIBA: Kattintson a KEK KH központi rendszer azonnali újraindításához!"
-                      className={`bg-red-600 text-white border-2 border-red-800 rounded-lg px-2.5 py-1 text-[11px] font-extrabold shadow-sm animate-pulse flex items-center gap-1 whitespace-nowrap a11y-invert ${tutSpotServer ? 'tutorial-spotlight' : ''}`}
+                      className={`bg-red-600 text-white border-2 border-red-800 rounded px-2.5 py-1 text-[11px] font-extrabold shadow-sm animate-pulse flex items-center gap-1 whitespace-nowrap a11y-invert ${tutSpotServer ? 'tutorial-spotlight' : ''}`}
                     >
                       <i className="fa-solid fa-server"></i>
                       <span>Szerver hiba!</span>
@@ -626,8 +636,8 @@ export default function PlayingView({
 
                   {simState.coffeeBoostLeft > 0 ? (
                     <span
-                      title={`${simState.autoCoffeeUnlocked ? 'Hivatali Gyakornok kávé' : 'Hivatali kávészünet'}: +40% sebesség aktív még ${Math.ceil(simState.coffeeBoostLeft / 60)} percig!`}
-                      className="bg-amber-100 text-amber-900 border border-amber-400 rounded-lg px-2 py-1 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap select-none"
+                      title={`${simState.autoCoffeeUnlocked ? 'Gyakornoki kávészerviz' : 'Friss kávé az asztaloknál'}: +40% sebesség aktív még ${Math.ceil(simState.coffeeBoostLeft / 60)} percig!`}
+                      className="bg-amber-100 text-amber-900 border border-amber-400 rounded px-2 py-1 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap select-none"
                     >
                       <i className="fa-solid fa-mug-hot text-amber-700"></i>
                       <span>+40% • {Math.ceil(simState.coffeeBoostLeft / 60)}p</span>
@@ -636,9 +646,9 @@ export default function PlayingView({
                     <button
                       onClick={handleCoffeeBoost}
                       title={simState.autoCoffeeUnlocked
-                        ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért főz kávét (+40% sebesség 30 percre).`
-                        : `Hivatali presszókávé (${COSTS.COFFEE_BREW.toLocaleString()} Ft): 30 percre +40% sebesség minden munkaállomáson.`}
-                      className={`bg-amber-600 hover:bg-amber-700 text-white border border-amber-800 rounded-lg px-2 sm:px-2.5 py-1 text-[11px] font-extrabold shadow-sm flex items-center gap-1 whitespace-nowrap active:translate-y-[1px] a11y-invert ${tutSpotCoffee ? 'tutorial-spotlight' : ''}`}
+                        ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért visz kávét az asztalokhoz (+40% sebesség 30 percre).`
+                        : `Friss presszókávé az asztalokhoz (${COSTS.COFFEE_BREW.toLocaleString()} Ft): 30 percre +40% sebesség minden munkaállomáson.`}
+                      className={`bg-amber-600 hover:bg-amber-700 text-white border border-amber-800 rounded px-2 sm:px-2.5 py-1 text-[11px] font-extrabold shadow-sm flex items-center gap-1 whitespace-nowrap active:translate-y-[1px] a11y-invert ${tutSpotCoffee ? 'tutorial-spotlight' : ''}`}
                     >
                       <i className="fa-solid fa-mug-hot text-amber-200"></i>
                       <span>
@@ -752,15 +762,6 @@ export default function PlayingView({
                     <span>E-Időpont: <span className="font-mono">{activeBooking.pin}</span> ({activeBooking.slotLabel})</span>
                   </button>
                 )}
-                <button
-                  onClick={() => setPassportModalOpen(true)}
-                  className="bg-red-50 hover:bg-red-100 text-red-900 border border-red-300 px-2 py-1 rounded text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1"
-                  title="Állampolgári Útlevél és gyűjtött pecsétek"
-                >
-                  <i className="fa-solid fa-passport text-red-700"></i>
-                  <span>Útlevél:</span>
-                  <strong className="font-mono">{Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS}</strong>
-                </button>
               </div>
             )}
 
@@ -798,8 +799,8 @@ export default function PlayingView({
                     onClick={handleCoffeeBoost}
                     disabled={simState.coffeeBoostLeft > 0}
                     title={simState.autoCoffeeUnlocked
-                      ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért főz kávét (+40% sebesség 30 percre).`
-                      : `Hivatali presszókávé (${COSTS.COFFEE_BREW.toLocaleString()} Ft) - 30 percre +40% sebesség`}
+                      ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért visz kávét az asztalokhoz (+40% sebesség 30 percre).`
+                      : `Friss presszókávé az asztalokhoz (${COSTS.COFFEE_BREW.toLocaleString()} Ft) — 30 percre +40% sebesség`}
                     className={`px-2.5 py-1 rounded text-[11px] font-bold border flex items-center gap-1 transition-colors whitespace-nowrap ${
                       simState.coffeeBoostLeft > 0
                         ? 'bg-amber-100 text-amber-900 border-amber-400'
@@ -872,237 +873,200 @@ export default function PlayingView({
           </div>
         </header>
 
-        {/* KÉK ÁLLAPOTSOR: MOBILON LÉNYEGES MŰSZERFAL, ASZTALIN RÉSZLETES STATISZTIKA */}
-        {gameMode !== 'customer' && gameMode !== 'clerk' && (
-          <>
-            {/* MOBIL LÉNYEGES KÉK MŰSZERFAL (Nap + Tőke + Elégedettség + Várótermi terhelés szöveggel) */}
-            <div className="flex flex-col md:hidden bg-mo-blue text-white px-3 py-1.5 text-[11px] shrink-0 select-none space-y-1">
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className="font-extrabold whitespace-nowrap"
-                  title="Aktuális munkanap sorszáma: A részletes napi záróstatisztikák a munkanap végén jelennek meg."
-                >
-                  {simState.day}. nap
-                </span>
-
-                <div className="flex items-center gap-1.5 min-w-0">
+        {/* EGYESÍTETT 2. ÁLLAPOT- ÉS ESEMÉNYSÁV (max. 2 sáv összesen a képernyő tetején) */}
+        {gameMode !== 'customer' && gameMode !== 'clerk' && (() => {
+          const challengeSc = gameMode === 'challenge' ? getChallengeById(simState.challengeId) : null;
+          const challengeProg = challengeSc ? evaluateChallengeProgress(challengeSc, simState) : null;
+          const sickDesks = simState.desks.filter(d => d.clerk?.sickToday && !d.clerk.substituteActive);
+          const hasDailyEvent = (gameMode === 'normal' || gameMode === 'challenge') && simState.dailyEvent && !dailyEventBannerDismissed;
+          const hasMobileInsolvency = (gameMode === 'normal' || gameMode === 'challenge') && (simState.insolvencyDays || 0) > 0;
+          const hasAnyChip = Boolean(challengeSc || sickDesks.length > 0 || hasDailyEvent || hasMobileInsolvency);
+          return (
+            <div
+              data-playing-top-bar="secondary"
+              className="relative bg-mo-blue text-white border-b border-mo-blue-dark px-2.5 md:px-4 py-1 shrink-0 select-none z-10"
+            >
+              {/* MOBIL ÉS ASZTALI EGYESÍTETT 2. SÁV (kontextuális chipek pontosan EGYSZER a DOM-ban) */}
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-2 min-w-0">
+                {/* MOBIL KPI SOR */}
+                <div className="flex md:hidden items-center justify-between gap-2 text-[10.5px]">
+                  <span className="font-extrabold whitespace-nowrap">{simState.day}. nap</span>
                   <span
                     className={`font-mono font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap ${
                       gameMode !== 'sandbox' && (simState.money < 0 || (simState.insolvencyDays || 0) > 0)
                         ? 'text-red-200'
                         : 'text-white'
                     }`}
-                    title="Hivatali Tőkeállomány: Ebből fizeti a napi munkabéreket, az új ablakokat, javításokat és kávét."
                   >
                     <i className={`fa-solid fa-coins ${gameMode !== 'sandbox' && (simState.money < 0 || (simState.insolvencyDays || 0) > 0) ? 'text-red-300' : 'text-amber-300'}`}></i>
                     <span>{gameMode === 'sandbox' ? '∞ Ft' : `${simState.money.toLocaleString()} Ft`}</span>
                   </span>
-                  {(gameMode === 'normal' || gameMode === 'challenge') && (simState.insolvencyDays || 0) > 0 && (
-                    <span
-                      className={`px-1.5 py-0.5 rounded text-[9px] font-black border whitespace-nowrap ${
-                        simState.insolvencyDays >= 2
-                          ? 'bg-red-600 text-white border-red-200 animate-pulse a11y-invert'
-                          : 'bg-amber-400 text-slate-950 border-amber-200'
-                      }`}
-                      title={simState.insolvencyDays >= 2
-                        ? 'KRITIKUS CSŐDVESZÉLY: Ha a mai bérkifizetés után is mínuszban marad a hivatal, végleg csődbe megy!'
-                        : 'Kincstári Hiány Figyelmeztetés: 1/2 haladék aktív, a nap végéig hozza pozitívba a mérleget!'}
-                    >
-                      {simState.insolvencyDays >= 2 ? 'CSŐDVESZÉLY!' : `HIÁNY ${simState.insolvencyDays}/2`}
-                    </span>
-                  )}
+                  <span className="font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap">
+                    <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-emerald-300' : simState.reputation >= 45 ? 'text-amber-300' : 'text-red-300'}`}></i>
+                    <span>{simState.reputation}%</span>
+                  </span>
+                  <span className={`whitespace-nowrap ${simState.queue.length >= 10 ? 'text-amber-200 font-extrabold' : 'text-blue-100 font-bold'}`}>
+                    Váró: <strong className="font-mono text-white">{simState.queue.length}</strong>
+                  </span>
                 </div>
 
-                <span
-                  className="font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap"
-                  title="Hivatali Elégedettségi Index: 85% felett +15% állami jutalék jár minden lezárt ügyirat után!"
-                >
-                  <i className={`fa-solid fa-face-smile ${simState.reputation >= 75 ? 'text-emerald-300' : simState.reputation >= 45 ? 'text-amber-300' : 'text-red-300'}`}></i>
-                  <span>{simState.reputation}%</span>
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/15 text-[10px]">
-                <span
-                  className={`flex items-center gap-1 min-w-0 truncate ${
-                    simState.currentWave.key === 'BUS_ARRIVED'
-                      ? 'text-red-200 font-extrabold'
-                      : simState.currentWave.key === 'RUSH'
-                      ? 'text-amber-200 font-extrabold'
-                      : 'text-sky-100 font-bold'
-                  }`}
-                  title={`${simState.currentWave.name}${(gameMode === 'normal' || gameMode === 'sandbox') ? ` • Napszak: ${getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).label}` : ''}`}
-                >
-                  <i className={`fa-solid ${simState.currentWave.icon} shrink-0`}></i>
-                  <span className="truncate">{simState.currentWave.shortName || simState.currentWave.name}</span>
-                </span>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <span
-                    className={`whitespace-nowrap ${simState.queue.length >= 10 ? 'text-amber-200 font-extrabold' : 'text-blue-100 font-bold'}`}
-                    title={`Várótermi terhelés: Jelenleg ${simState.queue.length} fő várakozik a behívásra.`}
-                  >
-                    Váró: <strong className="font-mono text-white">{simState.queue.length} fő</strong>
-                  </span>
-                  {simState.serverStatus === 'online' ? (
-                    <span
-                      className="text-emerald-300 font-bold whitespace-nowrap flex items-center gap-1"
-                      title="KEK KH Központi Szerver: Online és stabilan működik"
-                    >
-                      <span className="text-[8px]">●</span>KEK KH
-                    </span>
-                  ) : (
-                    <span
-                      className="text-red-200 font-extrabold whitespace-nowrap animate-pulse flex items-center gap-1"
-                      title="KEK KH Szerverhiba: Használja a fenti piros Szerver hiba gombot!"
-                    >
-                      <span className="text-[8px]">●</span>HIBA
+                {/* ASZTALI KPI SOR */}
+                <div className="hidden md:flex items-center gap-3 overflow-x-auto no-scrollbar whitespace-nowrap min-w-0 text-[11px]">
+                  <span><i className="fa-solid fa-folder-open text-mo-cyan mr-1"></i>Lezárt: <strong>{simState.stats.dailyServed}</strong></span>
+                  {(gameMode === 'normal' || gameMode === 'sandbox') && (
+                    <span className="hidden lg:inline">
+                      <i className="fa-solid fa-clock text-amber-300 mr-1"></i>
+                      <strong>{getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).shortLabel}</strong>
                     </span>
                   )}
-                </div>
-              </div>
-            </div>
-
-            {/* ASZTALI RÉSZLETES KÉK INFORMÁCIÓS SÁV */}
-            <div className="hidden md:flex bg-mo-blue text-white px-4 py-1 text-[11px] items-center justify-between gap-3 shrink-0 overflow-x-auto no-scrollbar whitespace-nowrap">
-              <div className="flex items-center gap-4">
-                <span><i className="fa-solid fa-folder-open text-mo-cyan mr-1"></i> Lezárt: <strong>{simState.stats.dailyServed}</strong></span>
-                {(gameMode === 'normal' || gameMode === 'sandbox') && (
-                  <span>
-                    <i className="fa-solid fa-clock text-amber-300 mr-1"></i>
-                    <strong>{getTimeOfDayTrafficProfile(simState.time, setupConfig.openHour, setupConfig.closeHour).shortLabel}</strong>
+                  <span className="hidden xl:inline"><i className="fa-solid fa-calendar-check text-mo-cyan mr-1"></i>E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
+                  <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i>Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
+                  <span className="hidden xl:inline"><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i>Ügykör: <strong>{(simState.unlockedCategories || [1]).length >= CATEGORIES.length ? 'Összes megvan' : 'Bővíthető'}</strong></span>
+                  <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i>Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
+                  <span className="font-mono text-blue-100 hidden lg:inline">
+                    {setupConfig.openHour}:00–{setupConfig.closeHour}:00 • <strong className="text-white">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong>
                   </span>
+                </div>
+
+                {/* KONTEXTUÁLIS CHIPEK (Küldetés, Betegszabadság, Váratlan esemény, mobil csődjelző) — egyetlen DOM példány */}
+                {hasAnyChip && (
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar md:overflow-visible md:flex-wrap md:justify-end pt-1 border-t border-white/15 pb-0.5 md:pt-0 md:border-t-0 md:pb-0 shrink-0">
+                    {challengeSc && (
+                      <div
+                        data-challenge-hud="true"
+                        className="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-100 md:bg-amber-50 text-amber-950 border border-amber-300 text-[10px] font-bold whitespace-nowrap"
+                        title={challengeSc.goalSummary}
+                      >
+                        <i className={`fa-solid ${challengeSc.icon} text-amber-700`}></i>
+                        <button
+                          type="button"
+                          onClick={() => setMobileChallengeGoalOpen(prev => !prev)}
+                          className="font-extrabold md:uppercase hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                          <span>{challengeSc.title} ({simState.day}/{challengeSc.targetDays}. nap)</span>
+                          <span className="md:hidden text-[9px] bg-amber-200 text-amber-950 px-1 rounded font-bold">
+                            Célok {mobileChallengeGoalOpen ? '▲' : '▼'}
+                          </span>
+                        </button>
+                        {challengeProg && challengeProg.criteria.map(c => (
+                          <span
+                            key={c.id}
+                            className={`hidden md:inline-flex px-1 py-0 rounded border font-mono text-[9.5px] whitespace-nowrap ${
+                              c.failed
+                                ? 'bg-red-100 text-red-900 border-red-300'
+                                : c.done
+                                ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                                : 'bg-white text-amber-950 border-amber-300'
+                            }`}
+                          >
+                            {c.shortLabel || c.label.split(' ')[0]}: {c.status}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {sickDesks.length > 0 && (
+                      <button
+                        type="button"
+                        data-sick-leave-banner="true"
+                        data-jump-sick-leave="true"
+                        onClick={() => {
+                          setActiveTab('desks');
+                          setTimeout(() => {
+                            document.querySelector('[data-hire-substitute]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                          }, 80);
+                        }}
+                        title={`Betegszabadság: ${sickDesks.map(d => `${d.clerk.name} (${d.id}. ablak)`).join(', ')} — kattintson beugró hívásához!`}
+                        className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white border border-rose-300 font-extrabold text-[10px] whitespace-nowrap"
+                      >
+                        <i className="fa-solid fa-bed-pulse"></i>
+                        <span className="md:hidden">Beteg ({sickDesks.length}) → Beugró</span>
+                        <span className="hidden md:inline">Betegszabadság ({sickDesks.length}) → Beugró</span>
+                      </button>
+                    )}
+
+                    {hasDailyEvent && (
+                      <div className="shrink-0 inline-flex items-stretch rounded-[2px] border border-white/25 bg-white/10 overflow-hidden">
+                        <button
+                          type="button"
+                          data-daily-event-btn="true"
+                          onClick={() => setEventDetailOpen(prev => !prev)}
+                          title={simState.dailyEvent.desc}
+                          aria-expanded={eventDetailOpen}
+                          className={`px-2 py-0.5 text-[10.5px] font-bold text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
+                            eventDetailOpen ? 'bg-white/25' : 'hover:bg-white/20 active:bg-white/25'
+                          }`}
+                        >
+                          {simState.dailyEvent.id === 'LOCAL_TV_CREW' && (
+                            <span
+                              className="w-2 h-2 rounded-full bg-red-400 animate-pulse shrink-0"
+                              title="Élő TV-közvetítés"
+                            ></span>
+                          )}
+                          <i className={`fa-solid ${simState.dailyEvent.icon} text-sky-200 shrink-0 text-[10px]`}></i>
+                          <span className="whitespace-nowrap">{simState.dailyEvent.title}</span>
+                          <i className={`fa-solid ${eventDetailOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[9px] text-sky-200 ml-0.5 shrink-0`}></i>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => { setDailyEventBannerDismissed(true); setEventDetailOpen(false); }}
+                          className="border-l border-white/20 px-1.5 hover:bg-red-600/80 text-white/75 hover:text-white inline-flex items-center justify-center shrink-0 transition-colors"
+                          aria-label="Váratlan esemény elrejtése"
+                          title="Váratlan esemény elrejtése"
+                        >
+                          <i className="fa-solid fa-xmark text-[10px]"></i>
+                        </button>
+                      </div>
+                    )}
+
+                    {(gameMode === 'normal' || gameMode === 'challenge') && (simState.insolvencyDays || 0) > 0 && (
+                      <span className={`md:hidden shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-black border whitespace-nowrap ${
+                        simState.insolvencyDays >= 2 ? 'bg-red-600 text-white border-red-200 animate-pulse' : 'bg-amber-400 text-slate-950 border-amber-200'
+                      }`}>
+                        {simState.insolvencyDays >= 2 ? 'CSŐDVESZÉLY!' : `HIÁNY ${simState.insolvencyDays}/2`}
+                      </span>
+                    )}
+                  </div>
                 )}
-                <span><i className="fa-solid fa-calendar-check text-mo-cyan mr-1"></i> E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
-                <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i> Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
-                <span><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i> Ügykörök: <strong>{(simState.unlockedCategories || [1]).length}/{CATEGORIES.length}</strong></span>
-                <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i> Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
               </div>
-              <div className="font-mono text-blue-200">
-                Nyitvatartás: <strong className="text-white mr-3">{setupConfig.openHour}:00–{setupConfig.closeHour}:00</strong>
-                Napi bevétel: <strong className="text-white">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong>
-              </div>
-            </div>
-          </>
-        )}
 
-        {/* KÜLDETÉSEK CÉLKITŰZÉS SÁV */}
-        {gameMode === 'challenge' && (() => {
-          const sc = getChallengeById(simState.challengeId);
-          const progress = evaluateChallengeProgress(sc, simState);
-          return (
-            <div
-              data-challenge-hud="true"
-              className="px-3 md:px-4 py-1.5 bg-amber-50 border-b border-amber-300 flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-1.5 md:gap-2 text-[10px] md:text-[11px] shrink-0 animate-fade-in"
-              title={sc.goalSummary}
-            >
-              <div className="flex items-center justify-between md:justify-start gap-2 min-w-0 w-full md:w-auto">
-                <span className="font-extrabold text-amber-950 uppercase flex items-center gap-1.5 min-w-0 truncate">
-                  <i className={`fa-solid ${sc.icon} text-amber-600 shrink-0`}></i>
-                  <span className="truncate">Küldetés: {sc.title} ({simState.day}/{sc.targetDays}. nap)</span>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMobileChallengeGoalOpen((prev) => !prev)}
-                  className="md:hidden shrink-0 text-[10px] font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2 py-0.5 rounded flex items-center gap-1"
-                >
-                  <span>{mobileChallengeGoalOpen ? 'Elrejt' : 'Célok'}</span>
-                  <i className={`fa-solid ${mobileChallengeGoalOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[9px]`}></i>
-                </button>
-                <span className="hidden lg:inline text-amber-900/90 font-medium truncate">
-                  — {sc.goalSummary}
-                </span>
-              </div>
-              {mobileChallengeGoalOpen && (
-                <div className="md:hidden text-[10px] text-amber-900/90 font-medium leading-snug bg-amber-100/60 border border-amber-200 rounded px-2 py-1">
-                  {sc.goalSummary}
+              {/* LENYITHATÓ KÜLDETÉS RÉSZLETEK */}
+              {challengeSc && mobileChallengeGoalOpen && (
+                <div className="mt-1.5 bg-amber-50 text-amber-950 border border-amber-300 rounded px-2.5 py-2 text-[11px] leading-snug space-y-1.5 shadow-md">
+                  <div className="flex items-start justify-between gap-2">
+                    <span><strong>Küldetés célja:</strong> {challengeSc.goalSummary}</span>
+                    <button type="button" onClick={() => setMobileChallengeGoalOpen(false)} className="text-amber-800 font-bold shrink-0">✕</button>
+                  </div>
+                  {challengeProg && (
+                    <div className="flex flex-wrap gap-1">
+                      {challengeProg.criteria.map(c => (
+                        <span key={c.id} className={`px-2 py-0.5 rounded border text-[10px] font-bold ${
+                          c.failed ? 'bg-red-100 text-red-900 border-red-300' : c.done ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-white text-amber-950 border-amber-300'
+                        }`}>
+                          {c.label}: {c.status}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
-              <div className="flex flex-nowrap overflow-x-auto no-scrollbar md:flex-wrap items-center gap-1.5 w-full md:w-auto shrink-0 pb-0.5 md:pb-0">
-                {progress.criteria.map((c) => (
-                  <span
-                    key={c.id}
-                    className={`shrink-0 px-2 py-0.5 rounded border font-bold whitespace-nowrap ${
-                      c.failed
-                        ? 'bg-red-100 text-red-900 border-red-300'
-                        : c.done
-                        ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
-                        : 'bg-white text-amber-950 border-amber-300'
-                    }`}
-                  >
-                    {c.shortLabel || c.label.split(' ')[0]}: {c.status}
+
+              {/* LENYITHATÓ VÁRATLAN ESEMÉNY LEÍRÁS */}
+              {hasDailyEvent && eventDetailOpen && (
+                <div className="mt-1.5 bg-white text-slate-800 border border-slate-300 rounded px-2.5 py-2 text-[11px] leading-snug flex items-start justify-between gap-2 shadow-md">
+                  <span>
+                    <strong className="text-mo-blue uppercase mr-1">{simState.dailyEvent.title}:</strong>
+                    {simState.dailyEvent.desc}
                   </span>
-                ))}
-              </div>
+                  <button type="button" onClick={() => setEventDetailOpen(false)} className="text-slate-500 hover:text-slate-900 font-bold shrink-0">✕</button>
+                </div>
+              )}
             </div>
           );
         })()}
 
         {gameMode === 'challenge' && simState.challengeId === 'tv_marathon' && simState.pmLive && (
           <PmLiveBroadcastWidget pmLive={simState.pmLive} />
-        )}
-
-        {/* BETEGSZABADSÁG RIASZTÓSÁV */}
-        {gameMode !== 'customer' && gameMode !== 'clerk' && (() => {
-          const sickDesks = simState.desks.filter(d => d.clerk?.sickToday && !d.clerk.substituteActive);
-          if (sickDesks.length === 0) return null;
-          const namesText = sickDesks.map(d => `${d.clerk.name} (${d.id}. ablak)`).join(', ');
-          return (
-            <div
-              data-sick-leave-banner="true"
-              className="px-3 md:px-4 py-1.5 bg-rose-50 border-b border-rose-300 text-rose-900 flex items-center justify-between gap-2 text-[10px] md:text-[11px] shrink-0 animate-fade-in"
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <i className="fa-solid fa-bed-pulse text-rose-600 shrink-0"></i>
-                <span className="min-w-0 leading-snug">
-                  <strong>Betegszabadság:</strong> {namesText} ma hiányzik
-                  <span className="hidden md:inline"> — hívható beugró ({COSTS.SUBSTITUTE_CLERK_DAILY.toLocaleString()} Ft) közvetlenül az érintett ablak kártyáján!</span>
-                </span>
-              </div>
-              <button
-                type="button"
-                data-jump-sick-leave="true"
-                onClick={() => {
-                  setActiveTab('desks');
-                  setTimeout(() => {
-                    document.querySelector('[data-hire-substitute]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  }, 80);
-                }}
-                className="md:hidden shrink-0 bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded shadow-2xs flex items-center gap-1"
-              >
-                <span>Ugrás</span>
-                <i className="fa-solid fa-arrow-right text-[9px]"></i>
-              </button>
-            </div>
-          );
-        })()}
-
-        {/* NAPI VÁRATLAN ESEMÉNY SÁV */}
-        {(gameMode === 'normal' || gameMode === 'challenge') && simState.dailyEvent && !dailyEventBannerDismissed && (
-          <div className={`px-3 md:px-4 py-1.5 border-b flex items-center justify-between gap-2 text-[10px] md:text-[11px] shrink-0 animate-fade-in ${simState.dailyEvent.badge}`}>
-            <div className="flex items-start md:items-center gap-2 min-w-0">
-              <i className={`fa-solid ${simState.dailyEvent.icon} text-xs shrink-0 mt-0.5 md:mt-0`}></i>
-              <div className="min-w-0 leading-snug flex flex-wrap items-center gap-1.5 line-clamp-2 md:line-clamp-none">
-                {simState.dailyEvent.id === 'LOCAL_TV_CREW' && (
-                  <span className="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center gap-1 shrink-0">
-                    <i className="fa-solid fa-video text-[8px]"></i> ÉLŐ • HELYI TV
-                  </span>
-                )}
-                <span>
-                  <strong className="uppercase mr-1.5">Váratlan esemény — {simState.dailyEvent.title}:</strong>
-                  <span>{simState.dailyEvent.desc}</span>
-                </span>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setDailyEventBannerDismissed(true)}
-              className="w-7 h-7 md:w-auto md:h-auto flex items-center justify-center bg-black/10 hover:bg-black/20 rounded md:px-1.5 md:py-0.5 text-xs font-bold shrink-0"
-              title="Váratlan esemény elrejtése"
-            >
-              ✕
-            </button>
-          </div>
         )}
 
         {/* OKTATÁSI KÖZPONT — INTERAKTÍV TUTORIAL VEZETŐ PANEL */}
@@ -1132,68 +1096,54 @@ export default function PlayingView({
         <main className="flex-1 min-w-0 flex flex-col md:flex-row p-2 md:p-4 overflow-hidden gap-3 md:gap-4 pb-16 md:pb-4">
 
           {/* BAL OLDAL: KÖZPONTI ÜGYFÉLHÍVÓ KIJELZŐ (TV) */}
-          <TvDisplayPanel desks={simState.desks} queue={simState.queue} activeTab={activeTab} />
+          <TvDisplayPanel
+            desks={simState.desks}
+            queue={simState.queue}
+            activeTab={activeTab}
+            collapsed={tvCollapsed}
+            onToggleCollapse={toggleTvCollapsedCb}
+            waitingRoomUpgrades={simState.waitingRoomUpgrades || []}
+            dailySelfServed={simState.stats?.dailySelfServed || 0}
+            dailyInfoDeskSaved={simState.stats?.dailyInfoDeskSaved || 0}
+            showWaitingRoomBar={gameMode !== 'customer' && gameMode !== 'clerk'}
+          />
 
           {/* KÖZÉPSŐ PANEL: KORMÁNYABLAK MUNKAÁLLOMÁSOK */}
           <section data-desks-section="true" className={`flex-1 min-w-0 flex-col gap-2.5 md:gap-3 overflow-y-auto overflow-x-hidden pr-0.5 md:pr-1 scrollbar-thin ${activeTab === 'desks' ? 'flex' : 'hidden md:flex'}`}>
             {(() => {
-              const hasDeskTools = gameMode === 'sandbox' || !!simState.autoCoffeeUnlocked;
+              const hasDeskTools = gameMode === 'sandbox';
               return (
                 <div className="flex flex-col md:flex-row md:flex-wrap justify-between md:items-center gap-2 bg-white p-2 md:p-3 rounded border border-slate-300 shadow-sm shrink-0 min-w-0">
                   <div className="flex items-center justify-between gap-2 w-full md:w-auto min-w-0">
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-xs md:text-sm font-extrabold text-mo-blue uppercase truncate">
-                        {gameMode === 'customer'
-                          ? 'Ügyfélszolgálati Ablakok'
-                          : gameMode === 'clerk'
-                          ? 'Ügyintézői Szolgálat (1. Ablak + Kollégák)'
-                          : `Munkaállomások (${simState.desks.length}/${MAX_DESKS})`}
+                      <h2
+                        className="text-xs md:text-sm font-extrabold text-mo-blue uppercase truncate flex items-center gap-1.5"
+                        title="Az aktív ablakok automatikusan hívják a várakozókat; a sárga hiánypótlásra, narancs félbeszakításra és piros betegszabadságra kattintással tud beavatkozni."
+                      >
+                        <span className="truncate">
+                          {gameMode === 'customer'
+                            ? 'Ügyfélszolgálati Ablakok'
+                            : gameMode === 'clerk'
+                            ? 'Ügyintézői Szolgálat (1. Ablak + Kollégák)'
+                            : `Munkaállomások (${simState.desks.length}/${MAX_DESKS})`}
+                        </span>
                       </h2>
                       <p className="text-[11px] text-slate-500 hidden sm:block">
                         {setupConfig.selectedOffice?.name} — {setupConfig.selectedOffice?.address}
                       </p>
-                      {(simState.waitingRoomUpgrades || []).length > 0 && (
-                        <div className="flex flex-nowrap max-w-full overflow-x-auto no-scrollbar md:flex-wrap items-center gap-1 mt-1 pb-0.5 md:pb-0">
-                          {(simState.waitingRoomUpgrades || []).map((upgId) => {
-                            const upg = WAITING_ROOM_UPGRADES.find(u => u.id === upgId);
-                            if (!upg) return null;
-                            return (
-                              <span
-                                key={upg.id}
-                                className="shrink-0 text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded inline-flex items-center gap-1"
-                                title={upg.desc}
-                              >
-                                <i className={`fa-solid ${upg.icon} text-emerald-600`}></i>
-                                <span className="md:hidden">{upg.shortLabel || upg.name}</span>
-                                <span className="hidden md:inline">{upg.name}</span>
-                              </span>
-                            );
-                          })}
-                          {(simState.stats?.dailySelfServed || 0) > 0 && (
-                            <span className="shrink-0 text-[9.5px] font-bold bg-sky-50 text-sky-800 border border-sky-200 px-1.5 py-0.5 rounded">
-                              Önkiszolgáló: {simState.stats.dailySelfServed} db
-                            </span>
-                          )}
-                          {(simState.stats?.dailyInfoDeskSaved || 0) > 0 && (
-                            <span className="shrink-0 text-[9.5px] font-bold bg-teal-50 text-teal-800 border border-teal-200 px-1.5 py-0.5 rounded">
-                              Infópult szűrés: {simState.stats.dailyInfoDeskSaved} db
-                            </span>
-                          )}
-                        </div>
-                      )}
                     </div>
 
                     {gameMode !== 'customer' && gameMode !== 'clerk' && hasDeskTools && (
                       <button
                         onClick={() => setMobileControlsOpen(prev => !prev)}
-                        className={`md:hidden shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border-2 shadow-sm transition-colors ${
+                        className={`md:hidden shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded text-[11px] font-extrabold border-2 shadow-sm transition-colors ${
                           mobileControlsOpen
                             ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert'
                             : 'bg-white text-mo-blue border-mo-blue/50 hover:bg-blue-50'
                         }`}
                       >
-                        <i className={`fa-solid ${gameMode === 'sandbox' ? 'fa-sliders' : 'fa-screwdriver-wrench'}`}></i>
-                        <span>{gameMode === 'sandbox' ? 'Sandbox vezérlők' : 'Eszközök'}</span>
+                        <i className="fa-solid fa-sliders"></i>
+                        <span>Sandbox vezérlők</span>
                         <i className={`fa-solid ${mobileControlsOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[9px]`}></i>
                       </button>
                     )}
@@ -1220,20 +1170,16 @@ export default function PlayingView({
                           );
                         })()}
 
-                        {gameMode === 'sandbox' && !simState.autoCoffeeUnlocked ? (
+                        {gameMode === 'sandbox' && !simState.autoCoffeeUnlocked && (
                           <button
                             onClick={buyAutoCoffeeMachine}
-                            title={`Várható eredmény: +15–25% teljesítmény; rohamkor önműködően főz kávét ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért.`}
+                            title={`Várható eredmény: +15–25% teljesítmény; rohamkor önműködően visz kávét az asztalokhoz ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért.`}
                             className="flex-1 md:flex-none bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] md:text-xs font-bold py-1.5 px-2.5 md:px-3 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors"
                           >
                             <i className="fa-solid fa-user-graduate"></i>
                             <span>Hivatali Gyakornok ({COSTS.AUTO_COFFEE_UPGRADE.toLocaleString()} Ft)</span>
                           </button>
-                        ) : simState.autoCoffeeUnlocked ? (
-                          <span className="bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1">
-                            <i className="fa-solid fa-user-graduate text-amber-700"></i> Hivatali Gyakornok Aktív
-                          </span>
-                        ) : null}
+                        )}
                       </div>
 
                       {gameMode === 'sandbox' && (
@@ -1328,7 +1274,10 @@ export default function PlayingView({
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="bg-mo-blue text-white w-7 h-7 rounded font-mono font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
                       <div className="min-w-0">
-                        <div className="text-xs md:text-sm font-extrabold text-mo-blue uppercase tracking-wide flex flex-wrap items-center gap-1.5">
+                        <div
+                          className="text-xs md:text-sm font-extrabold text-mo-blue uppercase tracking-wide flex flex-wrap items-center gap-1.5"
+                          title="Hívja be a következő sorszámot, ellenőrizze az okmányokat a képernyőn, és igya meg a kávét, ha fogy az energiája."
+                        >
                           <span>Ügyintézői Pult — ÖN</span>
                           {cStats.streak >= 2 && (
                             <span className="text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded font-extrabold">
@@ -1391,7 +1340,7 @@ export default function PlayingView({
               );
             })()}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 md:gap-3 pb-36 md:pb-6">
+            <div className={`grid pb-36 md:pb-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${tvCollapsed ? 'xl:grid-cols-5' : 'xl:grid-cols-4'} gap-2.5 md:gap-3`}>
               {simState.desks.map(desk => {
                 if (gameMode === 'clerk' && desk.isPlayerDesk) return null;
                 const isOvertimeNow = simState.time >= setupConfig.closeHour * 3600;
@@ -1419,6 +1368,7 @@ export default function PlayingView({
                     highlightInterruption={tutSpotInterruption}
                     progressTransitionMs={speed === 0 ? 0 : (gameMode === 'clerk' ? 950 : 333)}
                     assistReward={simState.dailyEvent?.id === 'PAPER_SHORTAGE' ? 2500 : 1500}
+                    feedback={deskFeedbackMap?.[desk.id] || null}
                   />
                 );
               })}
@@ -1431,8 +1381,12 @@ export default function PlayingView({
               <div className="bg-white border-t-4 border-mo-blue border border-slate-300 rounded shadow-lg p-3 sm:p-4 pb-28 md:pb-4 flex flex-col justify-between h-full overflow-y-auto scrollbar-thin">
                 <div className="space-y-3">
                   <div className="border-b border-slate-200 pb-2 flex items-center justify-between">
-                    <h3 className="text-xs font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
-                      <i className="fa-solid fa-receipt"></i> Állampolgári Sorszám
+                    <h3
+                      className="text-xs font-extrabold text-mo-blue uppercase flex items-center gap-1.5"
+                      title="Kövesse nyomon sorszámát; ha zöldre vált és cseng, fáradjon a kijelzett ablakhoz!"
+                    >
+                      <i className="fa-solid fa-receipt"></i>
+                      <span>Állampolgári Sorszám</span>
                     </h3>
                     {myActiveTicket?.status === 'finished' && !activeCitizenChain && (
                       <button onClick={() => setMyActiveTicket(null)} className="text-[10px] text-slate-500 hover:text-slate-800 font-bold">
@@ -1588,11 +1542,6 @@ export default function PlayingView({
                         <button onClick={() => openKiosk('home')} className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white font-bold py-2 rounded text-xs">
                           Új sorszám húzása (Kioszk)
                         </button>
-                        {gameMode === 'customer' && (
-                          <button onClick={() => setPassportModalOpen(true)} className="w-full bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-1.5 rounded text-xs flex items-center justify-center gap-1.5">
-                            <i className="fa-solid fa-passport text-red-700"></i> Állampolgári Útlevél
-                          </button>
-                        )}
                       </div>
                     </div>
                   )}
@@ -1613,7 +1562,7 @@ export default function PlayingView({
               role="status"
               aria-live="polite"
               onClick={() => setMobileToastDismissedId(notifications[0].id)}
-              className={`pointer-events-auto w-full max-w-md bg-white border border-slate-300 border-l-4 rounded-lg shadow-lg px-3 py-2 flex items-center gap-2.5 animate-fade-in cursor-pointer ${
+              className={`pointer-events-auto w-full max-w-md bg-white border border-slate-300 border-l-4 rounded shadow-lg px-3 py-2 flex items-center gap-2.5 animate-fade-in cursor-pointer ${
                 notifications[0].type === 'error'
                   ? 'border-l-red-600'
                   : notifications[0].type === 'success'
@@ -1729,15 +1678,6 @@ export default function PlayingView({
           </div>
           {(gameMode === 'customer' || gameMode === 'sandbox') && (
             <div className="flex items-center gap-2 mr-48 shrink-0">
-              {gameMode === 'customer' && (
-                <button
-                  onClick={() => setPassportModalOpen(true)}
-                  className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-1.5 px-3 rounded flex items-center gap-1.5 text-xs shadow-sm"
-                >
-                  <i className="fa-solid fa-passport text-red-700"></i>
-                  <span>Útlevél ({Object.keys(citizenPassport.stamps || {}).length}/{TOTAL_CITIZEN_STAMPS})</span>
-                </button>
-              )}
               <button
                 onClick={() => openKiosk('home')}
                 disabled={myActiveTicket && myActiveTicket.status !== 'finished'}
@@ -1751,17 +1691,9 @@ export default function PlayingView({
         </footer>
       </div>
 
-      {renderPassportFileInput()}
       {renderSzechenyiBadge()}
       {renderSystemAlertModal()}
       {renderNewsArticleModal()}
-      <AchievementsModal
-        isOpen={achievementsModalOpen}
-        unlockedAchievements={unlockedAchievements}
-        onClose={closeAchievementsModalCb}
-        onOpenDiploma={openDiplomaFromAchievementsCb}
-        onOpenCareerDiploma={openCareerDiplomaFromAchievementsCb}
-      />
       <ManagerDiplomaModal
         isOpen={diplomaModalOpen}
         diploma={managerDiploma}
@@ -1779,14 +1711,6 @@ export default function PlayingView({
         privacyReadUnlocked={unlockedAchievements.includes('privacy_reader')}
         onMarkRead={acknowledgePrivacyCb}
       />
-      <CitizenPassportModal
-        isOpen={passportModalOpen}
-        passport={citizenPassport}
-        onClose={closePassportModalCb}
-        onChangeHolderName={changePassportHolderNameCb}
-        onExportJson={handleExportPassportJsonCb}
-        onTriggerImport={triggerPassportImportCb}
-      />
       <RatingTerminalModal
         data={ratingTerminalData}
         reputation={simState.reputation}
@@ -1797,6 +1721,8 @@ export default function PlayingView({
         onNextTicket={openNextTicketFromRatingCb}
         onExitToMenu={confirmExitToMenuCb}
         onOpenStoryCard={openCitizenStoryCardCb}
+        onStartClerk={onStartClerkFromCitizen}
+        onStartCareer={onStartCareerFromCitizen}
       />
       <ShareStoryModal
         data={storyCardModalData}

@@ -660,7 +660,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-panel w-full max-w-lg max-h-[92dvh] flex flex-col bg-white rounded-2xl border-2 border-mo-blue shadow-2xl overflow-hidden"
+            className="modal-panel w-full max-w-lg max-h-[92dvh] flex flex-col bg-white rounded border-2 border-mo-blue shadow-2xl overflow-hidden"
           >
             <div className="bg-mo-blue text-white px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 text-xs shrink-0">
               <span className="font-extrabold uppercase tracking-wide flex items-center gap-1.5 min-w-0 truncate">

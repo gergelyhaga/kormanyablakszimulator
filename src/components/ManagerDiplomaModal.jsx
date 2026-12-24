@@ -16,7 +16,7 @@ export const ManagerDiplomaModal = memo(({
   if (!isOpen || !diploma) return null;
   return (
     <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/80 flex items-center justify-center p-0 sm:p-4 z-[65] animate-fade-in">
-      <div className="modal-panel bg-white border-t-4 border-[#00995d] rounded-none sm:rounded-lg w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="modal-panel bg-white border-t-4 border-[#00995d] rounded-none sm:rounded w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl">
         <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#00995d] text-white flex justify-between items-center gap-3 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <i className="fa-solid fa-scroll text-base shrink-0"></i>
@@ -35,7 +35,7 @@ export const ManagerDiplomaModal = memo(({
         </div>
 
         <div className="flex-1 overflow-y-auto p-2 sm:p-5 bg-[#d6e4dc] scrollbar-thin">
-          <div className="relative overflow-hidden bg-[#fffdf7] border-2 sm:border-4 border-double border-[#00995d] rounded-lg p-3 sm:p-6 shadow-inner text-slate-900">
+          <div className="relative overflow-hidden bg-[#fffdf7] border-2 sm:border-4 border-double border-[#00995d] rounded p-3 sm:p-6 shadow-inner text-slate-900">
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0" aria-hidden="true">
               <AltCoatOfArmsIcon outlineOnly={true} className="w-44 h-[21rem] sm:w-64 sm:h-[31rem] opacity-[0.14] sm:opacity-[0.22] diploma-watermark" />
             </div>

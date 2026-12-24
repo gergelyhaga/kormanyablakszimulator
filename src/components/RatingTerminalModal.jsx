@@ -1,12 +1,12 @@
 import { memo } from 'react';
 
-export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClose, onSubmitRating, onOpenPassport, onNextTicket, onExitToMenu, onOpenStoryCard }) => {
+export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClose, onSubmitRating, onOpenPassport, onNextTicket, onExitToMenu, onOpenStoryCard, onStartClerk, onStartCareer }) => {
   if (!data) return null;
   const d = data;
   const isChainFinished = Array.isArray(d.chainSteps) && d.chainSteps.length >= 2;
   return (
     <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-2 sm:p-4 z-[60] animate-fade-in">
-      <div className="modal-panel kiosk-bezel w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl p-2 sm:p-3 text-slate-100 shadow-2xl">
+      <div className="modal-panel kiosk-bezel w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded p-2 sm:p-3 text-slate-100 shadow-2xl">
         <div className="flex items-center justify-between pb-2 px-1">
           <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-300 truncate">
             KORMÁNYABLAK • ÜGYFÉL-ELÉGEDETTSÉGI TERMINÁL
@@ -20,7 +20,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
           </button>
         </div>
 
-        <div className="bg-white text-slate-800 rounded-xl border-2 border-slate-900 overflow-hidden">
+        <div className="bg-white text-slate-800 rounded border-2 border-slate-900 overflow-hidden">
           <div className="bg-gradient-to-r from-mo-blue to-sky-700 text-white px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="text-xs font-extrabold uppercase tracking-wide">
@@ -37,7 +37,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
 
           <div className="p-3 sm:p-4 space-y-3 sm:space-y-4">
             {(d.newStamps?.length > 0 || d.newTrophies?.length > 0) && (
-              <div className="bg-amber-50 border border-amber-300 rounded-lg p-3 space-y-1.5 text-xs">
+              <div className="bg-amber-50 border border-amber-300 rounded p-3 space-y-1.5 text-xs">
                 <div className="font-extrabold text-amber-950 flex items-center gap-1.5">
                   <i className="fa-solid fa-passport text-red-700"></i>
                   <span>Új bejegyzések az Állampolgári Útlevélbe!</span>
@@ -77,7 +77,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                 <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-1">
                   <button
                     onClick={() => onSubmitRating('happy')}
-                    className="rating-dome-btn bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-emerald-700"
+                    className="rating-dome-btn bg-emerald-500 hover:bg-emerald-600 text-white rounded p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-emerald-700"
                   >
                     <i className="fa-regular fa-face-smile text-2xl sm:text-4xl"></i>
                     <span className="text-[11px] sm:text-xs font-extrabold">Elégedett</span>
@@ -86,7 +86,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
 
                   <button
                     onClick={() => onSubmitRating('neutral')}
-                    className="rating-dome-btn bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-xl p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-amber-600"
+                    className="rating-dome-btn bg-amber-400 hover:bg-amber-500 text-slate-950 rounded p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-amber-600"
                   >
                     <i className="fa-regular fa-face-meh text-2xl sm:text-4xl"></i>
                     <span className="text-[11px] sm:text-xs font-extrabold">Semleges</span>
@@ -95,7 +95,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
 
                   <button
                     onClick={() => onSubmitRating('sad')}
-                    className="rating-dome-btn bg-red-600 hover:bg-red-700 text-white rounded-xl p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-red-800"
+                    className="rating-dome-btn bg-red-600 hover:bg-red-700 text-white rounded p-2 sm:p-3 flex flex-col items-center gap-1 sm:gap-1.5 border-2 border-red-800"
                   >
                     <i className="fa-regular fa-face-frown text-2xl sm:text-4xl"></i>
                     <span className="text-[11px] sm:text-xs font-extrabold">Elégedetlen</span>
@@ -107,7 +107,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                   <button
                     type="button"
                     onClick={onOpenStoryCard}
-                    className="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300 font-bold text-[11px] py-2 px-3 rounded-lg flex items-center justify-center gap-1.5"
+                    className="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300 font-bold text-[11px] py-2 px-3 rounded flex items-center justify-center gap-1.5"
                   >
                     <i className="fa-solid fa-mobile-screen-button text-indigo-700"></i>
                     <span>Megosztás (9:16 Full HD PNG) • tipp: előbb értékelhetsz is!</span>
@@ -116,7 +116,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
               </div>
             ) : (
               <div className="space-y-3 text-center animate-fade-in">
-                <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-3">
+                <div className="bg-emerald-50 border border-emerald-300 rounded p-3">
                   <div className="text-xs font-extrabold uppercase text-emerald-900">
                     <i className="fa-solid fa-check-circle mr-1.5"></i>Köszönjük állampolgári visszajelzését!
                   </div>
@@ -132,7 +132,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                   <button
                     type="button"
                     onClick={onOpenStoryCard}
-                    className="w-full bg-gradient-to-r from-indigo-600 via-mo-blue to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-lg shadow flex items-center justify-center gap-2"
+                    className="w-full bg-gradient-to-r from-indigo-600 via-mo-blue to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-extrabold text-xs py-2.5 px-3 rounded shadow flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-share-nodes"></i>
                     <span>Megosztás (9:16 Full HD PNG)</span>
@@ -160,6 +160,36 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                     <i className="fa-solid fa-door-open mr-1"></i> Kilépés
                   </button>
                 </div>
+
+                {(onStartClerk || onStartCareer) && (
+                  <div className="pt-2 border-t border-slate-200 space-y-1.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Próbálja ki a pult másik oldalát is:
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {onStartClerk && (
+                        <button
+                          type="button"
+                          onClick={onStartClerk}
+                          className="bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 font-bold text-[11px] py-1.5 px-3 rounded flex items-center justify-center gap-1.5"
+                        >
+                          <i className="fa-solid fa-stamp"></i>
+                          <span>Ügyintézői Szolgálat →</span>
+                        </button>
+                      )}
+                      {onStartCareer && (
+                        <button
+                          type="button"
+                          onClick={onStartCareer}
+                          className="bg-blue-50 hover:bg-blue-100 text-mo-blue border border-mo-blue/40 font-bold text-[11px] py-1.5 px-3 rounded flex items-center justify-center gap-1.5"
+                        >
+                          <i className="fa-solid fa-briefcase"></i>
+                          <span>Hivatalvezetői Karrier →</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>

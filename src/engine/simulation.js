@@ -544,6 +544,33 @@ export const buildClerkEvaluation = (cStats) => {
   return { served, perfect, mistakes, commission, bestStreak, accuracy, rankTitle, verdict };
 };
 
+export const adaptClerkShiftToHours = (clerk, nextOpen, nextClose, prevOpen = null, prevClose = null) => {
+  if (!clerk) return clerk;
+  const safeOpen = Number.isFinite(nextOpen) ? Math.floor(nextOpen) : 8;
+  const safeClose = Number.isFinite(nextClose) ? Math.max(safeOpen + 1, Math.floor(nextClose)) : Math.max(safeOpen + 1, 16);
+  const rawStart = Number.isFinite(clerk.shiftStart) ? Math.floor(clerk.shiftStart) : safeOpen;
+  const rawEnd = Number.isFinite(clerk.shiftEnd) ? Math.floor(clerk.shiftEnd) : safeClose;
+  const oldOpen = Number.isFinite(prevOpen) ? Math.floor(prevOpen) : null;
+  const oldClose = Number.isFinite(prevClose) ? Math.floor(prevClose) : null;
+
+  const wasFullShift = oldOpen !== null && oldClose !== null && rawStart <= oldOpen && rawEnd >= oldClose;
+  let start;
+  let end;
+  if (wasFullShift) {
+    start = safeOpen;
+    end = safeClose;
+  } else {
+    start = (oldOpen !== null && rawStart === oldOpen) ? safeOpen : rawStart;
+    end = (oldClose !== null && rawEnd === oldClose) ? safeClose : rawEnd;
+  }
+
+  start = Math.max(safeOpen, Math.min(start, safeClose - 1));
+  end = Math.min(safeClose, Math.max(end, start + 1));
+
+  if (start === clerk.shiftStart && end === clerk.shiftEnd) return clerk;
+  return { ...clerk, shiftStart: start, shiftEnd: end };
+};
+
 export const getUncoveredOfficeIntervals = (desks = [], openHour = 8, closeHour = 16) => {
   const safeOpen = Number.isFinite(openHour) ? Math.floor(openHour) : 8;
   const safeClose = Number.isFinite(closeHour) ? Math.floor(closeHour) : 16;
@@ -559,8 +586,9 @@ export const getUncoveredOfficeIntervals = (desks = [], openHour = 8, closeHour 
       if (!d || !d.clerk) return false;
       const cond = d.condition ?? 100;
       if (cond <= 0) return false;
-      const effStart = Math.max(safeOpen, Math.min(d.clerk.shiftStart, safeClose - 1));
-      const effEnd = Math.min(safeClose, Math.max(d.clerk.shiftEnd, safeOpen + 1));
+      const norm = adaptClerkShiftToHours(d.clerk, safeOpen, safeClose);
+      const effStart = norm.shiftStart;
+      const effEnd = norm.shiftEnd;
       return effStart < effEnd && effStart <= h && effEnd > h;
     });
     if (!covered) uncoveredHours.push(h);
