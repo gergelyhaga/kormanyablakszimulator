@@ -694,12 +694,23 @@ html.modal-scroll-locked body {
 }
 .waiting-stat-pulse { animation: waiting-stat-pulse 0.7s ease-out; }
 
+@keyframes closing-countdown-drain {
+    0% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+}
+.closing-countdown-bar {
+    transform-origin: left center;
+    animation: closing-countdown-drain 4500ms linear forwards;
+    will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .desk-float-chip,
     .desk-flash-success,
     .desk-flash-warning,
     .desk-flash-error,
-    .waiting-stat-pulse {
+    .waiting-stat-pulse,
+    .closing-countdown-bar {
         animation: none !important;
     }
 }

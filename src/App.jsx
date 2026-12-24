@@ -390,26 +390,22 @@ function App() {
     if (typeof pendingFn === 'function') pendingFn();
   }, []);
 
-  const triggerOpeningTransition = useCallback((payload, durationMs = 1050) => {
+  const triggerOpeningTransition = useCallback((payload) => {
     if (dayTransitionTimerRef.current) {
       clearTimeout(dayTransitionTimerRef.current);
       dayTransitionTimerRef.current = null;
     }
     pendingDayEndFnRef.current = null;
     setDayTransition({ type: 'opening', ...payload });
-    dayTransitionTimerRef.current = setTimeout(() => {
-      dayTransitionTimerRef.current = null;
-      setDayTransition(null);
-    }, durationMs);
   }, []);
 
-  const triggerClosingTransition = useCallback((payload, onComplete, durationMs = 900) => {
+  const triggerClosingTransition = useCallback((payload, onComplete, durationMs = 4500) => {
     if (dayTransitionTimerRef.current) {
       clearTimeout(dayTransitionTimerRef.current);
       dayTransitionTimerRef.current = null;
     }
     pendingDayEndFnRef.current = typeof onComplete === 'function' ? onComplete : null;
-    setDayTransition({ type: 'closing', ...payload });
+    setDayTransition({ type: 'closing', durationMs, ...payload });
     dayTransitionTimerRef.current = setTimeout(() => {
       dayTransitionTimerRef.current = null;
       const fn = pendingDayEndFnRef.current;
@@ -562,9 +558,12 @@ function App() {
         st.dayTransition || st.pmLivePrompt || st.pmLiveGameOver
       );
 
-      if (st.dayTransition && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        actionsRef.current.dismissDayTransition?.();
+      if (st.dayTransition) {
+        const isModifierOnly = e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta';
+        if (!isModifierOnly && !e.repeat) {
+          e.preventDefault();
+          actionsRef.current.dismissDayTransition?.();
+        }
         return;
       }
 
@@ -4173,7 +4172,7 @@ function App() {
               closeHour: cfgSnap.closeHour || 16
             },
             finalizeDayEnd,
-            900
+            4500
           );
         }
       } else if (ev.type === 'allBroken') {
@@ -4189,7 +4188,7 @@ function App() {
   }, [simState]);
 
   useEffect(() => {
-    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || pmLivePrompt || pmLiveGameOver) return;
+    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || pmLivePrompt || pmLiveGameOver || dayTransition) return;
 
     const tickIntervalMs = gameMode === 'clerk' ? 1000 : 333;
     const gameSecondsPerTick = gameMode === 'clerk'
@@ -7405,9 +7404,20 @@ function App() {
                 <p className="text-[11px] text-slate-500 leading-snug">{dayTransition.subtitle}</p>
               )}
               <div className="pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Kattintson bárhova az azonnali folytatáshoz
+                {dayTransition.type === 'closing'
+                  ? 'Kattintson vagy nyomjon meg egy gombot az azonnali folytatáshoz'
+                  : 'Kattintson vagy nyomjon meg bármilyen gombot a kezdéshez'}
               </div>
             </div>
+            {dayTransition.type === 'closing' && (
+              <div className="h-1 bg-amber-100 overflow-hidden" aria-hidden="true">
+                <div
+                  key={`${dayTransition.day}-closing-bar`}
+                  className="h-full bg-amber-600 closing-countdown-bar"
+                  style={{ animationDuration: `${dayTransition.durationMs || 4500}ms` }}
+                ></div>
+              </div>
+            )}
           </div>
         </div>
       )}
