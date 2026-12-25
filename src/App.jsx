@@ -6222,7 +6222,7 @@ function App() {
       } else {
         setSystemAlert({
           title: 'Hivatalvezetői Oklevél',
-          message: 'A névre szóló, PNG/PDF-ben letölthető Hivatalvezetői Oklevél az Oktatási Központ Betanulás (Tutorial) módjának teljesítése után válik elérhetővé! Kattints a BEJELENTKEZÉS gombra, és indítsd el a Betanulást.',
+          message: 'A névre szóló, PNG/PDF-ben letölthető Hivatalvezetői Oklevél az Oktatási Központ Betanulás (Tutorial) módjának teljesítése után válik elérhetővé! Kattints a JÁTÉK INDÍTÁSA gombra, és indítsd el a Betanulást.',
           type: 'info'
         });
       }
@@ -6254,8 +6254,8 @@ function App() {
           <button
             type="button"
             onClick={handleSidebarHomeOrLogin}
-            title={gameState === 'menu' ? 'Bejelentkezés és játékmód választása' : 'Vissza a főoldalra'}
-            aria-label={gameState === 'menu' ? 'Bejelentkezés és játékmód választása' : 'Vissza a főoldalra'}
+            title={gameState === 'menu' ? 'Játék indítása és játékmód választása' : 'Vissza a főoldalra'}
+            aria-label={gameState === 'menu' ? 'Játék indítása és játékmód választása' : 'Vissza a főoldalra'}
             className={greyBtnClass(false)}
           >
             <i className={`fa-solid ${gameState === 'menu' ? 'fa-right-to-bracket' : 'fa-house'} text-xs`}></i>
@@ -6988,7 +6988,7 @@ function App() {
                       className="bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-900 font-bold text-xs py-2 px-4 rounded-[2px] flex items-center gap-1.5"
                     >
                       <i className="fa-solid fa-right-to-bracket"></i>
-                      <span>{isKauAuthenticated ? 'JÁTÉKMÓDOK MEGNYITÁSA' : 'BEJELENTKEZÉS ÉS INDÍTÁS'}</span>
+                      <span>{isKauAuthenticated ? 'JÁTÉKMÓDOK MEGNYITÁSA' : 'JÁTÉK INDÍTÁSA'}</span>
                     </button>
                   )}
                   {showCodexShortcut && (

@@ -95,7 +95,7 @@ export default function MenuView({
             onClick={openKauLogin}
             className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-[11px] py-2 px-7 rounded-[3px] shadow-sm transition-colors active:scale-95 tracking-wider uppercase"
           >
-            {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
+            {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'JÁTÉK INDÍTÁSA'}
           </button>
 
           {isKauAuthenticated && (
@@ -189,9 +189,9 @@ export default function MenuView({
               <button
                 type="button"
                 onClick={openKauLogin}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3.5 rounded-[3px] shadow-sm shrink-0"
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3.5 rounded-[3px] shadow-sm shrink-0 whitespace-nowrap"
               >
-                {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
+                {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'JÁTÉK INDÍTÁSA'}
               </button>
               {renderMobileMenuButton()}
             </div>
