@@ -2121,6 +2121,18 @@ function App() {
               <strong>Jóhiszemű együttműködés:</strong> bármely jogosult vagy hatóság észrevétele esetén a fenti e-mail-címen keresztül gyorsan és együttműködően reagálok.
             </p>
           </div>
+          <p className="text-[11px] text-slate-700 bg-slate-50 border border-slate-200 rounded p-2.5 leading-relaxed">
+            <strong>Forráskód és licenc:</strong> A szimulátor saját forráskódját és egyedi grafikáit a{' '}
+            <a
+              href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
+            >
+              PolyForm Noncommercial License 1.0.0
+            </a>{' '}
+            feltételei mellett teszem közzé (kizárólag nem kereskedelmi felhasználásra).
+          </p>
           <p className="text-[10px] text-slate-500 border-t border-slate-200 pt-2 leading-relaxed">
             Ikonok: Font Awesome 6 Free (
             <a

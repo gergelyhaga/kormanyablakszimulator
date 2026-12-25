@@ -204,6 +204,13 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
             </div>
             <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-700">
               <li>
+                <strong>A projekt forráskódja (Kormányablak Szimulátor):</strong>{' '}
+                <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
+                  PolyForm Noncommercial License 1.0.0
+                </a>{' '}
+                (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">PolyForm-Noncommercial-1.0.0</code>) — személyes, oktatási és nem kereskedelmi célra szabadon használható; kereskedelmi felhasználás Haga Gergely külön engedélye nélkül tilos.
+              </li>
+              <li>
                 <strong>Háttérzene:</strong>{' '}
                 <a href="https://pixabay.com/music/beats-lofi-study-calm-peaceful-chill-hop-112191/" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
                   Lofi Study — Calm Peaceful Chill Hop (Pixabay)
