@@ -2115,10 +2115,10 @@ function App() {
               A <strong>Kormányablak Szimulátor</strong> független, ingyenes, non-profit és reklámmentes, szatirikus böngészős játék (paródia). Nem áll kapcsolatban a magyar államigazgatási szervekkel, hivatalos hatósági ügyintézésre nem alkalmas, és valódi személyazonosítást vagy adatgyűjtést nem végez.
             </p>
             <p>
-              <strong>Valós elnevezések — valódi állami jelképek nélkül:</strong> álláspontunk szerint a közismert közigazgatási elnevezések (pl. Kormányablak, KEK KH, hazai hivatali helyszínek) szatirikus, nem kereskedelmi és megtévesztést kizáró megidézése a paródia és stílusutánzat szabadsága (<em>1999. évi LXXVI. törvény (Szjt.) 34/A. §</em>) mentén elfogadható. Ugyanakkor <strong>Magyarország hivatalos címerét, zászlaját és eredeti állami logóit tudatosan mellőzzük</strong>: a megjelenő embléma egyedi, szatirikus paródia-grafika (pecsétnyomó, dossziék, iratköteges csiga), tiszteletben tartva a <em>2011. évi CCII. törvény</em> rendelkezéseit.
+              <strong>Valós elnevezések — valódi állami jelképek nélkül:</strong> álláspontom szerint a közismert közigazgatási elnevezések (pl. Kormányablak, KEK KH, hazai hivatali helyszínek) szatirikus, nem kereskedelmi és megtévesztést kizáró megidézése a paródia és stílusutánzat szabadsága (<em>1999. évi LXXVI. törvény (Szjt.) 34/A. §</em>) mentén elfogadható. Ugyanakkor <strong>Magyarország hivatalos címerét, zászlaját és eredeti állami logóit tudatosan mellőzöm</strong>: a megjelenő embléma egyedi, szatirikus paródia-grafika (pecsétnyomó, dossziék, iratköteges csiga), tiszteletben tartva a <em>2011. évi CCII. törvény</em> rendelkezéseit.
             </p>
             <p>
-              <strong>Jóhiszemű együttműködés:</strong> bármely jogosult vagy hatóság észrevétele esetén a fenti e-mail-címen keresztül gyorsan és együttműködően reagálunk.
+              <strong>Jóhiszemű együttműködés:</strong> bármely jogosult vagy hatóság észrevétele esetén a fenti e-mail-címen keresztül gyorsan és együttműködően reagálok.
             </p>
           </div>
           <p className="text-[10px] text-slate-500 border-t border-slate-200 pt-2 leading-relaxed">

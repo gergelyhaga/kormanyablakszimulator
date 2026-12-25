@@ -83,7 +83,7 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
               A szimulált KAÜ-bejelentkezés (DÁP / Ügyfélkapu+) aktív állapota (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_session_v1</code>) az ideiglenes munkamenet-tárhelyen (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) él, amíg be nem zárod a böngészőlapot (vagy rá nem nyomsz a „Kijelentkezés” gombra).
             </p>
             <p>
-              A kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok is végig a saját gépeden vagy telefonodon maradnak, mi nem látunk rájuk. <strong>Jogalap:</strong> mindez kizárólag a saját eszközödön tárolódik, és az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a játék működéséhez és az általad kért mentésekhez feltétlenül szükséges — ezért nem jelenítünk meg felugró süti-elfogadó ablakot.
+              A kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok is végig a saját gépeden vagy telefonodon maradnak, én nem látok rájuk. <strong>Jogalap:</strong> mindez kizárólag a saját eszközödön tárolódik, és az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a játék működéséhez és az általad kért mentésekhez feltétlenül szükséges — ezért nem jelenítek meg felugró süti-elfogadó ablakot.
             </p>
           </div>
 
@@ -173,7 +173,7 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
               A beépített KAÜ / DÁP belépés és az Állampolgári Útlevél csak szatirikus játék és szimuláció: valódi azonosítás vagy hatósági adatkezelés nem történik. A böngészőben tárolt mentéseket bármikor egy kattintással törölheted a böngésző oldaladatainak (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">localStorage</code> és <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) kiürítésével, vagy inkognitó módban játszva.
             </p>
             <p>
-              <strong>Jogaid és panasztétel (GDPR 13. cikk (2), 77. cikk):</strong> mivel szerveroldalon nem tárolunk rólad látogatói adatokat, a saját mentéseid felett közvetlenül te rendelkezel. Ha e-mailben írsz nekünk (<a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a>), a levelezéseddel kapcsolatban kérhetsz tájékoztatást, törlést vagy tiltakozhatsz az adatkezelés ellen. Panasz esetén a <strong>Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH)</strong> fordulhatsz (1055 Budapest, Falk Miksa utca 9–11. • e-mail:{' '}
+              <strong>Jogaid és panasztétel (GDPR 13. cikk (2), 77. cikk):</strong> mivel szerveroldalon nem tárolok rólad látogatói adatokat, a saját mentéseid felett közvetlenül te rendelkezel. Ha e-mailben írsz nekem (<a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a>), a levelezéseddel kapcsolatban kérhetsz tájékoztatást, törlést vagy tiltakozhatsz az adatkezelés ellen. Panasz esetén a <strong>Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH)</strong> fordulhatsz (1055 Budapest, Falk Miksa utca 9–11. • e-mail:{' '}
               <a href="mailto:ugyfelszolgalat@naih.hu" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">ugyfelszolgalat@naih.hu</a> • web:{' '}
               <a href="https://www.naih.hu" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">www.naih.hu</a>), illetve bírósághoz is fordulhatsz.
             </p>
@@ -188,12 +188,12 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
               A <strong>Kormányablak Szimulátor</strong> nem hivatalos, ingyenes, non-profit és reklámmentes szatirikus játék (paródia). A főoldal felső tájékoztató sávja és a <strong>JÁTÉK INDÍTÁSA</strong> felirat első pillantásra egyértelművé teszi a játék jelleget, valódi ügyintézés vagy adatgyűjtés pedig nem történik.
             </p>
             <p>
-              <strong>Álláspontunk a valós közigazgatási nevek (és a valódi állami szimbólumok mellőzésének) jogszerűségéről:</strong> a közismert intézmény- és rendszermegnevezésekre való hivatkozás megtévesztést kizáró, nem kereskedelmi paródia és stílusutánzat céljából történik (<em>1999. évi LXXVI. törvény (Szjt.) 34/A. §</em>). Ezzel szemben <strong>Magyarország hivatalos címere és eredeti állami logói egyáltalán nem szerepelnek az oldalon</strong> — minden grafika saját készítésű paródia-alkotás (pecsétnyomó, dosszié-korona, iratköteges csiga), így a <em>2011. évi CCII. törvény</em> rendelkezései tiszteletben maradnak.
+              <strong>Álláspontom a valós közigazgatási nevek (és a valódi állami szimbólumok mellőzésének) jogszerűségéről:</strong> a közismert intézmény- és rendszermegnevezésekre való hivatkozás megtévesztést kizáró, nem kereskedelmi paródia és stílusutánzat céljából történik (<em>1999. évi LXXVI. törvény (Szjt.) 34/A. §</em>). Ezzel szemben <strong>Magyarország hivatalos címere és eredeti állami logói egyáltalán nem szerepelnek az oldalon</strong> — minden grafika saját készítésű paródia-alkotás (pecsétnyomó, dosszié-korona, iratköteges csiga), így a <em>2011. évi CCII. törvény</em> rendelkezései tiszteletben maradnak.
             </p>
             <p>
               <strong>Jóhiszemű kapcsolatfelvétel:</strong> bármely jogosult észrevétele, kérdése vagy kifogása esetén a{' '}
               <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a>{' '}
-              címen gyorsan és együttműködően intézkedünk.
+              címen gyorsan és együttműködően intézkedem.
             </p>
           </div>
 
