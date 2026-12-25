@@ -2106,9 +2106,21 @@ function App() {
               </a>
             </div>
           </div>
-          <p className="text-[11px] text-slate-600 leading-relaxed">
-            A Kormányablak Szimulátor független, oktatási és szimulációs célú webalkalmazás. Nem áll kapcsolatban a magyar államigazgatási szervekkel, hivatalos hatósági ügyintézésre nem alkalmas, és valódi személyazonosítást nem végez.
-          </p>
+          <div className="bg-blue-50/70 border border-blue-200 rounded p-3 space-y-1.5 text-[11px] text-slate-700 leading-relaxed">
+            <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i className="fa-solid fa-gavel text-mo-blue shrink-0" aria-hidden="true"></i>
+              <span>Paródia jelleg és jogi álláspont</span>
+            </div>
+            <p>
+              A <strong>Kormányablak Szimulátor</strong> független, ingyenes, non-profit és reklámmentes, szatirikus böngészős játék (paródia). Nem áll kapcsolatban a magyar államigazgatási szervekkel, hivatalos hatósági ügyintézésre nem alkalmas, és valódi személyazonosítást vagy adatgyűjtést nem végez.
+            </p>
+            <p>
+              <strong>Valós elnevezések — valódi állami jelképek nélkül:</strong> álláspontunk szerint a közismert közigazgatási elnevezések (pl. Kormányablak, KEK KH, hazai hivatali helyszínek) szatirikus, nem kereskedelmi és megtévesztést kizáró megidézése a paródia és stílusutánzat szabadsága (<em>1999. évi LXXVI. törvény (Szjt.) 34/A. §</em>) mentén elfogadható. Ugyanakkor <strong>Magyarország hivatalos címerét, zászlaját és eredeti állami logóit tudatosan mellőzzük</strong>: a megjelenő embléma egyedi, szatirikus paródia-grafika (pecsétnyomó, dossziék, iratköteges csiga), tiszteletben tartva a <em>2011. évi CCII. törvény</em> rendelkezéseit.
+            </p>
+            <p>
+              <strong>Jóhiszemű együttműködés:</strong> bármely jogosult vagy hatóság észrevétele esetén a fenti e-mail-címen keresztül gyorsan és együttműködően reagálunk.
+            </p>
+          </div>
           <p className="text-[10px] text-slate-500 border-t border-slate-200 pt-2 leading-relaxed">
             Ikonok: Font Awesome 6 Free (
             <a
@@ -6222,7 +6234,7 @@ function App() {
       } else {
         setSystemAlert({
           title: 'Hivatalvezetői Oklevél',
-          message: 'A névre szóló, PNG/PDF-ben letölthető Hivatalvezetői Oklevél az Oktatási Központ Betanulás (Tutorial) módjának teljesítése után válik elérhetővé! Kattints a BEJELENTKEZÉS gombra, és indítsd el a Betanulást.',
+          message: 'A névre szóló, PNG/PDF-ben letölthető Hivatalvezetői Oklevél az Oktatási Központ Betanulás (Tutorial) módjának teljesítése után válik elérhetővé! Kattints a JÁTÉK INDÍTÁSA gombra, és indítsd el a Betanulást.',
           type: 'info'
         });
       }
@@ -6254,8 +6266,8 @@ function App() {
           <button
             type="button"
             onClick={handleSidebarHomeOrLogin}
-            title={gameState === 'menu' ? 'Bejelentkezés és játékmód választása' : 'Vissza a főoldalra'}
-            aria-label={gameState === 'menu' ? 'Bejelentkezés és játékmód választása' : 'Vissza a főoldalra'}
+            title={gameState === 'menu' ? 'Játék indítása és játékmód választása' : 'Vissza a főoldalra'}
+            aria-label={gameState === 'menu' ? 'Játék indítása és játékmód választása' : 'Vissza a főoldalra'}
             className={greyBtnClass(false)}
           >
             <i className={`fa-solid ${gameState === 'menu' ? 'fa-right-to-bracket' : 'fa-house'} text-xs`}></i>
@@ -6988,7 +7000,7 @@ function App() {
                       className="bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-900 font-bold text-xs py-2 px-4 rounded-[2px] flex items-center gap-1.5"
                     >
                       <i className="fa-solid fa-right-to-bracket"></i>
-                      <span>{isKauAuthenticated ? 'JÁTÉKMÓDOK MEGNYITÁSA' : 'BEJELENTKEZÉS ÉS INDÍTÁS'}</span>
+                      <span>{isKauAuthenticated ? 'JÁTÉKMÓDOK MEGNYITÁSA' : 'JÁTÉK INDÍTÁSA'}</span>
                     </button>
                   )}
                   {showCodexShortcut && (

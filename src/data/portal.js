@@ -120,12 +120,12 @@ export const PORTAL_NEWS = [
         ]
       },
       {
-        heading: "2. Első lépés: Lépj be a BEJELENTKEZÉS gombbal!",
+        heading: "2. Első lépés: Indítsd el a játékot a JÁTÉK INDÍTÁSA gombbal!",
         icon: "fa-right-to-bracket",
         iconColor: "text-mo-blue",
         borderClass: "border-l-mo-blue",
         badge: "1. Lépés",
-        text: "A kezdéshez kattints a bal felső sarokban (mobilon a fejlécben) található kék BEJELENTKEZÉS gombra — vagy használd alul a BEJELENTKEZÉS ÉS INDÍTÁS gombot! A felugró szimulált beléptető nem kér valódi adatot, viszont két vicces módon is átjuthatsz rajta:",
+        text: "A kezdéshez kattints a bal felső sarokban (mobilon a fejlécben) található kék JÁTÉK INDÍTÁSA gombra — vagy használd alul is a JÁTÉK INDÍTÁSA gombot! A felugró szimulált beléptető nem kér valódi adatot, viszont két vicces módon is átjuthatsz rajta:",
         bullets: [
           { icon: "fa-qrcode", label: "DÁP mobilalkalmazás:", detail: "Egy kattintásra előugrik a stilizált QR-kód, amelyet a beépített virtuális kéz másodpercek alatt automatikusan beolvas helyetted." },
           { icon: "fa-shield-halved", label: "Ügyfélkapu+ minijáték (kihívás):", detail: "Ha szereted az adrenalint, az alulról felbukkanó telefonról kell beírnod a gyorsan lejáró 6 jegyű kódokat — vigyázat, korlátozott próbálkozásod van!" },
@@ -174,7 +174,7 @@ export const PORTAL_NEWS = [
         iconColor: "text-mo-blue",
         borderClass: "border-l-mo-blue",
         badge: "Belépés & Módok",
-        text: "A főoldali BEJELENTKEZÉS gomb a Központi Azonosítási Ügynök szimulált beléptetőjén vezet keresztül. Sikeres azonosítás után a böngésző nyitva tartása alatt aktív marad a munkamenet (sessionStorage), így nem kell újból bejelentkeznie; a gomb ekkor már JÁTÉKMÓDOK felirattal közvetlenül a módválasztót nyitja.",
+        text: "A főoldali JÁTÉK INDÍTÁSA gomb a Központi Azonosítási Ügynök szimulált beléptetőjén vezet keresztül. Sikeres azonosítás után a böngésző nyitva tartása alatt aktív marad a munkamenet (sessionStorage), így nem kell újból bejelentkeznie; a gomb ekkor már JÁTÉKMÓDOK felirattal közvetlenül a módválasztót nyitja.",
         bullets: [
           { icon: "fa-qrcode", label: "DÁP mobilalkalmazás:", detail: "Egy kattintással megnyitja a stilizált QR-kódot, amelyet egy virtuális kéz automatikusan beolvas; az aktív munkamenet bármikor lezárható a „Kijelentkezés” gombbal." },
           { icon: "fa-shield-halved", label: "Ügyfélkapu+ alternatíva:", detail: "Pörgős kétfaktoros minijáték — egy alulról felbukkanó telefonról kell beírnia az időre cserélődő 6 jegyű kódokat; ha túl sokszor lejár, a belépés sikertelenül megszakad." },
@@ -497,7 +497,7 @@ export const PORTAL_NEWS = [
         iconColor: "text-mo-blue",
         borderClass: "border-l-mo-cyan",
         badge: "E-Ügyintézés",
-        text: "A BEJELENTKEZÉS után 100%-ban szimulált beléptetőben választhatsz azonnali DÁP QR-olvasás vagy pörgős Ügyfélkapu+ kódgenerátoros minijáték között. Hivatalvezetőként pedig figyelj az E-xxx sorszámokra!",
+        text: "A JÁTÉK INDÍTÁSA gomb után 100%-ban szimulált beléptetőben választhatsz azonnali DÁP QR-olvasás vagy pörgős Ügyfélkapu+ kódgenerátoros minijáték között. Hivatalvezetőként pedig figyelj az E-xxx sorszámokra!",
         bullets: [
           { icon: "fa-bolt", label: "+35% elsőbbségi illeték:", detail: "Az E-xxx sorszámmal érkező állampolgárok a sor elejére kerülnek és bőkezűbb díjat fizetnek, viszont gyorsabban elfogy a türelmük." },
           { icon: "fa-handshake", label: "2:1 igazságossági garancia:", detail: "Két egymást követő E-xxx ügyfél behívása után a rendszer automatikusan behív egy hagyományos sorszámot is, hogy ne akadjon el a váróterem." }
@@ -623,7 +623,7 @@ export const PORTAL_NEWS = [
     title: "Az 5 játékmód bemutatása: Betanulástól az Ügyintézői Szolgálatig",
     category: "OKTATÁS, KUTATÁS",
     desc: "Prioritási áttekintő a három fő élményről (Betanulás, Karrier, Állampolgári Vizit) és a két kiegészítő módról.",
-    body: "A BEJELENTKEZÉS után megjelenő módválasztóban az első sorban a három teljes értékű fő játékmód fogad, alattuk pedig két ráadás játékmód ad gyors kikapcsolódást vagy kísérletezést.",
+    body: "A JÁTÉK INDÍTÁSA gomb után megjelenő módválasztóban az első sorban a három teljes értékű fő játékmód fogad, alattuk pedig két ráadás játékmód ad gyors kikapcsolódást vagy kísérletezést.",
     icon: "fa-book-open",
     color: "from-mo-blue to-sky-700",
     sections: [

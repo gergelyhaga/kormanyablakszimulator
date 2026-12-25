@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AltCoatOfArmsIcon } from '../components/BrandIcons';
+import logoHorizontalImg from '../../assets/images/logo_horizontal.png';
 import logoVerticalSvg from '../../assets/images/logo_vertical.svg';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
@@ -57,6 +58,7 @@ export default function MenuView({
 }) {
   const [nameDraft, setNameDraft] = useState(playerName || '');
   const [editingPlayerName, setEditingPlayerName] = useState(!playerName);
+  const [parodyBannerDismissed, setParodyBannerDismissed] = useState(false);
 
   useEffect(() => {
     setNameDraft(playerName || '');
@@ -73,7 +75,34 @@ export default function MenuView({
   };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-white text-slate-800 relative">
+    <div className="min-h-screen flex flex-col bg-white text-slate-800 relative">
+      {!parodyBannerDismissed && (
+        <div
+          data-parody-banner="true"
+          className="bg-[#eef3f8] border-b border-slate-300 px-3 sm:px-5 py-1.5 text-[11px] sm:text-xs text-slate-700 flex items-center justify-between gap-2 shrink-0 z-30"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <i className="fa-solid fa-gamepad text-mo-blue shrink-0" aria-hidden="true"></i>
+            <span className="leading-snug">
+              <strong className="text-slate-900">Szatirikus böngészős játék (paródia)</strong>
+              <span className="hidden sm:inline"> — Független szimulátor, nem hivatalos állami portál; valódi ügyintézésre nem alkalmas.</span>
+              <span className="sm:hidden"> — Nem hivatalos állami portál.</span>
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setParodyBannerDismissed(true)}
+            data-dismiss-parody-banner="true"
+            aria-label="Tájékoztató sáv bezárása"
+            title="Bezárás"
+            className="w-6 h-6 rounded-[2px] hover:bg-slate-200/80 text-slate-600 hover:text-slate-900 flex items-center justify-center shrink-0 transition-colors"
+          >
+            <i className="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      )}
+
+      <div className="flex-1 flex flex-col md:flex-row min-w-0">
       {renderHiddenFileInput()}
       {renderLeftIconStrip()}
 
@@ -95,7 +124,7 @@ export default function MenuView({
             onClick={openKauLogin}
             className="bg-mo-blue hover:bg-mo-blue-dark text-white font-bold text-[11px] py-2 px-7 rounded-[3px] shadow-sm transition-colors active:scale-95 tracking-wider uppercase"
           >
-            {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
+            {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'JÁTÉK INDÍTÁSA'}
           </button>
 
           {isKauAuthenticated && (
@@ -178,23 +207,23 @@ export default function MenuView({
       <div className="flex-1 flex flex-col min-w-0">
         {/* FELSŐ KERESŐ ÉS NYELVVÁLASZTÓ SÁV */}
         <header className="bg-white border-b border-mo-border lg:border-b-0 px-3 sm:px-4 md:px-8 lg:px-10 pt-3 lg:pt-6 pb-2.5 lg:pb-3 flex flex-col gap-2.5">
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden w-full justify-between pb-1.5 border-b border-slate-100">
-            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-              <AltCoatOfArmsIcon className="w-3.5 h-6 sm:w-4 sm:h-7 inline-block shrink-0" />
-              <span data-mobile-brand-title="true" className="font-extrabold text-mo-blue text-[12px] min-[390px]:text-[13px] sm:text-sm leading-tight">
-                Kormányablak Szimulátor
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={openKauLogin}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3.5 rounded-[3px] shadow-sm shrink-0"
-              >
-                {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'BEJELENTKEZÉS'}
-              </button>
+          <div className="lg:hidden w-full space-y-2 pb-2 border-b border-slate-100">
+            <div className="flex items-center justify-between gap-2 w-full">
+              <img
+                src={logoHorizontalImg}
+                alt="Kormányablak Szimulátor"
+                data-mobile-brand-logo="true"
+                className="menu-desktop-logo h-11 min-[390px]:h-12 sm:h-14 w-auto max-w-[265px] sm:max-w-[320px] object-contain object-left select-none"
+              />
               {renderMobileMenuButton()}
             </div>
+            <button
+              type="button"
+              onClick={openKauLogin}
+              className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2 px-4 rounded-[3px] shadow-sm tracking-wider uppercase whitespace-nowrap"
+            >
+              {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'JÁTÉK INDÍTÁSA'}
+            </button>
           </div>
 
           <div className="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-4">
@@ -388,6 +417,7 @@ export default function MenuView({
             </button>
           </div>
         </footer>
+      </div>
       </div>
 
       {renderNewsArticleModal()}
