@@ -83,10 +83,10 @@ export default function MenuView({
         >
           <div className="flex items-center gap-2 min-w-0">
             <i className="fa-solid fa-gamepad text-mo-blue shrink-0" aria-hidden="true"></i>
-            <span className="leading-snug">
-              <strong className="text-slate-900">Szatirikus böngészős játék (paródia)</strong>
-              <span className="hidden sm:inline"> — Független szimulátor, nem hivatalos állami portál; valódi ügyintézésre nem alkalmas.</span>
-              <span className="sm:hidden"> — Nem hivatalos állami portál.</span>
+            <span className="leading-tight truncate">
+              <strong className="text-slate-900">Szatirikus játék (paródia)</strong>
+              <span className="hidden sm:inline"> — Független böngészős szimulátor, nem hivatalos állami portál; valódi ügyintézésre nem alkalmas.</span>
+              <span className="sm:hidden"> — Nem hivatalos oldal</span>
             </span>
           </div>
           <button
@@ -207,23 +207,23 @@ export default function MenuView({
       <div className="flex-1 flex flex-col min-w-0">
         {/* FELSŐ KERESŐ ÉS NYELVVÁLASZTÓ SÁV */}
         <header className="bg-white border-b border-mo-border lg:border-b-0 px-3 sm:px-4 md:px-8 lg:px-10 pt-3 lg:pt-6 pb-2.5 lg:pb-3 flex flex-col gap-2.5">
-          <div className="lg:hidden w-full space-y-2 pb-2 border-b border-slate-100">
-            <div className="flex items-center justify-between gap-2 w-full">
-              <img
-                src={logoHorizontalImg}
-                alt="Kormányablak Szimulátor"
-                data-mobile-brand-logo="true"
-                className="menu-desktop-logo h-11 min-[390px]:h-12 sm:h-14 w-auto max-w-[265px] sm:max-w-[320px] object-contain object-left select-none"
-              />
+          <div className="flex items-center justify-between gap-1.5 sm:gap-2 lg:hidden w-full pb-1.5 border-b border-slate-100">
+            <img
+              src={logoHorizontalImg}
+              alt="Kormányablak Szimulátor"
+              data-mobile-brand-logo="true"
+              className="menu-desktop-logo h-10 min-[390px]:h-11 sm:h-12 w-auto max-w-[172px] min-[390px]:max-w-[200px] sm:max-w-[260px] object-contain object-left select-none shrink min-w-0"
+            />
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={openKauLogin}
+                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-[10.5px] min-[390px]:text-[11px] sm:text-xs py-1.5 px-2 min-[390px]:px-2.5 sm:px-3.5 rounded-[3px] shadow-sm shrink-0 whitespace-nowrap"
+              >
+                {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'JÁTÉK INDÍTÁSA'}
+              </button>
               {renderMobileMenuButton()}
             </div>
-            <button
-              type="button"
-              onClick={openKauLogin}
-              className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2 px-4 rounded-[3px] shadow-sm tracking-wider uppercase whitespace-nowrap"
-            >
-              {isKauAuthenticated ? 'JÁTÉKMÓDOK' : 'JÁTÉK INDÍTÁSA'}
-            </button>
           </div>
 
           <div className="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-4">
