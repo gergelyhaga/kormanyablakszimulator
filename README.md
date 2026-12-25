@@ -68,6 +68,10 @@ A játék Google Geminivel lett fejlesztve az én ötleteim alapján
 
 Találtál egy hibát, vagy van egy jó ötleted új ügytípusra, poénra vagy mechanikára? Nyiss egy **[Issue](https://github.com/gergelyhaga/kormanyablakszimulator/issues)**-t a repóban, és írd meg a javaslatodat!
 
+## Licenc
+
+A projekt saját forráskódja és egyedi grafikai elemei a **[PolyForm Noncommercial License 1.0.0](LICENSE)** (`PolyForm-Noncommercial-1.0.0`) feltételei szerint érhetők el: személyes, oktatási és nem kereskedelmi célra szabadon használhatók és módosíthatók a licencszöveg és a forrásmegjelölés megtartásával; kereskedelmi felhasználás kizárólag Haga Gergely külön írásos engedélyével lehetséges.
+
 <p align="center">
   <img src="docs/screenshots/promo6.png" alt="Játékmenet" width="100%">
 </p>
