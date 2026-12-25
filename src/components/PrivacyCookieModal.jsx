@@ -179,10 +179,28 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
             </p>
           </div>
 
+          <div className="bg-white border border-slate-200 border-l-4 border-l-amber-600 rounded p-3.5 space-y-1.5 shadow-sm">
+            <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i className="fa-solid fa-gavel text-amber-700"></i>
+              <span>5. Paródia jelleg, állami jelképek mellőzése és jogi álláspont</span>
+            </div>
+            <p>
+              A <strong>Kormányablak Szimulátor</strong> nem hivatalos, ingyenes, non-profit és reklámmentes szatirikus játék (paródia). A főoldal felső tájékoztató sávja és a <strong>JÁTÉK INDÍTÁSA</strong> felirat első pillantásra egyértelművé teszi a játék jelleget, valódi ügyintézés vagy adatgyűjtés pedig nem történik.
+            </p>
+            <p>
+              <strong>Álláspontunk a valós közigazgatási nevek (és a valódi állami szimbólumok mellőzésének) jogszerűségéről:</strong> a közismert intézmény- és rendszermegnevezésekre való hivatkozás megtévesztést kizáró, nem kereskedelmi paródia és stílusutánzat céljából történik (<em>1999. évi LXXVI. törvény (Szjt.) 34/A. §</em>). Ezzel szemben <strong>Magyarország hivatalos címere és eredeti állami logói egyáltalán nem szerepelnek az oldalon</strong> — minden grafika saját készítésű paródia-alkotás (pecsétnyomó, dosszié-korona, iratköteges csiga), így a <em>2011. évi CCII. törvény</em> rendelkezései tiszteletben maradnak.
+            </p>
+            <p>
+              <strong>Jóhiszemű kapcsolatfelvétel:</strong> bármely jogosult észrevétele, kérdése vagy kifogása esetén a{' '}
+              <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a>{' '}
+              címen gyorsan és együttműködően intézkedünk.
+            </p>
+          </div>
+
           <div className="bg-white border border-slate-200 border-l-4 border-l-indigo-600 rounded p-3.5 space-y-1.5 shadow-sm">
             <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
               <i className="fa-solid fa-scale-balanced text-indigo-600"></i>
-              <span>5. Licencek, források és háttérzene</span>
+              <span>6. Licencek, források és háttérzene</span>
             </div>
             <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-700">
               <li>
