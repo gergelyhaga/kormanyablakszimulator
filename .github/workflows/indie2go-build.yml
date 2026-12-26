@@ -24,7 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build production bundle
+      - name: Build production bundle (Indie 2 Go)
+        env:
+          VITE_DEPLOY_TARGET: indie2go
         run: npm run build
 
       - name: Package dist/ contents into ZIP
