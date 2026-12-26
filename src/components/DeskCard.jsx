@@ -206,9 +206,14 @@ export const DeskCard = memo(({
                 <i className="fa-solid fa-circle-question text-orange-600"></i>
                 <span>„Csak kérdezni jöttem!”</span>
               </span>
-              <span className="text-[9.5px] font-mono font-bold bg-white border border-orange-300 text-orange-800 px-1.5 py-0.5 rounded-[2px] shrink-0">
-                {Math.floor((desk.interruption.remainingSec || 0) / 60)}:{String(Math.floor((desk.interruption.remainingSec || 0) % 60)).padStart(2, '0')}
-              </span>
+              {gameMode !== 'tutorial' && (
+                <span
+                  data-interruption-timer="true"
+                  className="text-[9.5px] font-mono font-bold bg-white border border-orange-300 text-orange-800 px-1.5 py-0.5 rounded-[2px] shrink-0"
+                >
+                  {Math.floor((desk.interruption.remainingSec || 0) / 60)}:{String(Math.floor((desk.interruption.remainingSec || 0) % 60)).padStart(2, '0')}
+                </span>
+              )}
             </div>
             <p className="text-[10px] text-orange-900 italic leading-snug line-clamp-2">
               „{desk.interruption.quote}”

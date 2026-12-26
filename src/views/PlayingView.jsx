@@ -159,15 +159,23 @@ export default function PlayingView({
   sfxVolume = 80,
   onChangeMusicVolume,
   onChangeSfxVolume,
+  loadingSecretUnlocked = false,
+  loadingScreensDisabled = false,
+  onToggleLoadingScreensDisabled,
 }) {
   const [mobileToastDismissedId, setMobileToastDismissedId] = useState(null);
   const [mobileChallengeGoalOpen, setMobileChallengeGoalOpen] = useState(false);
   const [mobileLiveOpen, setMobileLiveOpen] = useState(false);
   const [tvCollapsed, setTvCollapsed] = useState(false);
   const [eventDetailOpen, setEventDetailOpen] = useState(false);
+  const [inGameAudioOpen, setInGameAudioOpen] = useState(false);
   const toggleTvCollapsedCb = useCallback(() => setTvCollapsed(prev => !prev), []);
   const latestNoticeId = notifications[0]?.id || null;
   const latestNoticeType = notifications[0]?.type || 'info';
+
+  useEffect(() => {
+    if (!gameMenuOpen) setInGameAudioOpen(false);
+  }, [gameMenuOpen]);
 
   useEffect(() => {
     setEventDetailOpen(false);
@@ -312,58 +320,93 @@ export default function PlayingView({
                     Megjelenítés és Hang
                   </div>
                   <button
-                    onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
-                    className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
+                    type="button"
+                    data-ingame-audio-toggle="true"
+                    aria-expanded={inGameAudioOpen}
+                    onClick={() => setInGameAudioOpen(prev => !prev)}
+                    className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
                   >
-                    <span className="flex items-center gap-2">
-                      <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-700' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
-                      <span>Háttérzene</span>
+                    <span className="flex items-center gap-2 min-w-0">
+                      <i className={`fa-solid ${(!audioEnabled && !sfxEnabled) ? 'fa-volume-xmark text-slate-500' : 'fa-volume-high text-mo-blue'} w-4 text-center shrink-0`}></i>
+                      <span className="truncate">Hangbeállítások</span>
                     </span>
-                    <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${audioEnabled ? 'bg-emerald-700 text-white border-emerald-800 a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
-                      {audioEnabled ? 'BE' : 'KI'}
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[9.5px] font-bold border whitespace-nowrap ${
+                        (!audioEnabled && !sfxEnabled)
+                          ? 'bg-slate-100 text-slate-600 border-slate-300'
+                          : 'bg-sky-50 text-mo-blue-dark border-sky-300'
+                      }`}>
+                        {(!audioEnabled && !sfxEnabled)
+                          ? 'Némítva'
+                          : `Zene ${audioEnabled ? `${musicVolume}%` : 'KI'} • SFX ${sfxEnabled ? `${sfxVolume}%` : 'KI'}`}
+                      </span>
+                      <i className={`fa-solid ${inGameAudioOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px] text-slate-500`}></i>
                     </span>
                   </button>
-                  <div className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-[2px] flex items-center gap-2">
-                    <span className="text-[10px] font-bold text-slate-600 shrink-0 w-20 whitespace-nowrap">Zene hangerő</span>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      step="1"
-                      data-music-volume-slider="ingame"
-                      value={musicVolume}
-                      onChange={(e) => onChangeMusicVolume?.(e.target.value)}
-                      className="flex-1 accent-mo-blue cursor-pointer"
-                    />
-                    <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{musicVolume}%</span>
-                  </div>
+                  {inGameAudioOpen && (
+                    <div
+                      data-ingame-audio-panel="true"
+                      className="bg-slate-50 border border-slate-200 rounded-[2px] p-2 space-y-2"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                            <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-700' : 'fa-volume-xmark text-slate-500'} w-3.5 text-center`}></i>
+                            <span>Háttérzene</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
+                            className={`px-2 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${audioEnabled ? 'bg-emerald-700 text-white border-emerald-800 a11y-invert' : 'bg-white text-slate-600 border-slate-300'}`}
+                          >
+                            {audioEnabled ? 'BE' : 'KI'}
+                          </button>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="1"
+                            data-music-volume-slider="ingame"
+                            value={musicVolume}
+                            onChange={(e) => onChangeMusicVolume?.(e.target.value)}
+                            className="flex-1 accent-mo-blue cursor-pointer"
+                          />
+                          <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{musicVolume}%</span>
+                        </div>
+                      </div>
 
-                  <button
-                    onClick={toggleSfxEnabled}
-                    className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
-                  >
-                    <span className="flex items-center gap-2">
-                      <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
-                      <span>Hangeffektek (ding-dong, pecsét)</span>
-                    </span>
-                    <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${sfxEnabled ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
-                      {sfxEnabled ? 'BE' : 'KI'}
-                    </span>
-                  </button>
-                  <div className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-[2px] flex items-center gap-2">
-                    <span className="text-[10px] font-bold text-slate-600 shrink-0 w-20 whitespace-nowrap">SFX hangerő</span>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      step="1"
-                      data-sfx-volume-slider="ingame"
-                      value={sfxVolume}
-                      onChange={(e) => onChangeSfxVolume?.(e.target.value)}
-                      className="flex-1 accent-mo-blue cursor-pointer"
-                    />
-                    <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{sfxVolume}%</span>
-                  </div>
+                      <div className="space-y-1 border-t border-slate-200 pt-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                            <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-xmark text-slate-500'} w-3.5 text-center`}></i>
+                            <span>Hangeffektek</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={toggleSfxEnabled}
+                            className={`px-2 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${sfxEnabled ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert' : 'bg-white text-slate-600 border-slate-300'}`}
+                          >
+                            {sfxEnabled ? 'BE' : 'KI'}
+                          </button>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="1"
+                            data-sfx-volume-slider="ingame"
+                            value={sfxVolume}
+                            onChange={(e) => onChangeSfxVolume?.(e.target.value)}
+                            className="flex-1 accent-mo-blue cursor-pointer"
+                          />
+                          <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{sfxVolume}%</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   <button
                     onClick={() => setA11yMode(prev => !prev)}
@@ -390,6 +433,23 @@ export default function PlayingView({
                       {szechenyiDismissed ? 'Rejtett' : 'Látható'}
                     </span>
                   </button>
+
+                  {loadingSecretUnlocked && (
+                    <button
+                      type="button"
+                      data-toggle-loading-screens="ingame"
+                      onClick={() => onToggleLoadingScreensDisabled?.()}
+                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
+                    >
+                      <span className="flex items-center gap-2">
+                        <i className="fa-solid fa-image text-mo-blue w-4 text-center"></i>
+                        <span>Humoros betöltőképernyők</span>
+                      </span>
+                      <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${loadingScreensDisabled ? 'bg-slate-100 text-slate-600 border-slate-300' : 'bg-emerald-700 text-white border-emerald-800 a11y-invert'}`}>
+                        {loadingScreensDisabled ? 'KI' : 'BE'}
+                      </span>
+                    </button>
+                  )}
                 </div>
 
                 {gameMode !== 'customer' && gameMode !== 'clerk' && (

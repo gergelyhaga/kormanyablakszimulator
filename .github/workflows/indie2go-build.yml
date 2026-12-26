@@ -1,0 +1,50 @@
+name: Build Indie2Go ZIP (main)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-indie2go:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Package dist/ contents into ZIP
+        run: |
+          cd dist
+          zip -r ../kormanyablakszimulator-indie2go.zip .
+
+      - name: Upload Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kormanyablakszimulator-indie2go
+          path: kormanyablakszimulator-indie2go.zip
+
+      - name: Update rolling GitHub Release (latest-build)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest-build >/dev/null 2>&1; then
+            gh release upload latest-build kormanyablakszimulator-indie2go.zip --clobber
+            gh release edit latest-build --target main --title "Legfrissebb Indie2Go / böngészős build" --notes "Készre fordított, azonnal feltölthető HTML5/Vite build (dist/ tartalom, gyökérben az index.html, base: './')."
+          else
+            gh release create latest-build kormanyablakszimulator-indie2go.zip --target main --title "Legfrissebb Indie2Go / böngészős build" --notes "Készre fordított, azonnal feltölthető HTML5/Vite build (dist/ tartalom, gyökérben az index.html, base: './')."
+          fi
