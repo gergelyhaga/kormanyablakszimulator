@@ -321,6 +321,13 @@ export const ACHIEVEMENTS = [
     desc: '0%-os Elégedettségi Indexet is túlélt egy munkanapon — innen már csak felfelé vezet az út!',
     icon: 'fa-face-dizzy',
     secret: true
+  },
+  {
+    id: 'loading_secret_finder',
+    title: 'Plakát-leleplező',
+    desc: 'Hosszan megnyomott egy betöltőképernyő-plakátot, megnyerte a titkos aktavizsgálat minijátékot, és leleplezte a humoros töltőképernyőket!',
+    icon: 'fa-user-secret',
+    secret: true
   }
 ];
 

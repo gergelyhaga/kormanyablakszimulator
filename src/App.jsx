@@ -5,6 +5,7 @@ import { CareerFinaleModal } from './components/CareerFinaleModal';
 import { ModeLoadingScreen } from './components/ModeLoadingScreen';
 import { OfficeProfileModal } from './components/OfficeProfileModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
+import { TutorialInactivityOverlay } from './components/TutorialPanel';
 import { ALL_CATEGORY_IDS, CATEGORIES, SPECIAL_CASES } from './data/categories';
 import { CHALLENGE_SCENARIOS, evaluateChallengeProgress, getChallengeById } from './data/challenges';
 import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_STAMP_META, CITIZEN_TROPHIES, CITIZEN_WAIT_EVENTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from './data/citizenMode';
@@ -17,7 +18,7 @@ import { getTutorialStepIndex, TUTORIAL_STEPS } from './data/tutorial';
 import { playAchievementFanfare, playClosingBell, playCoffeeSteam, playDingDong, playKeyClick, playPurchaseChime, playServerAlarm, playServerOk, playStampThud, playWalkoutSad, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
 import { adaptClerkShiftToHours, buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, getUncoveredOfficeIntervals, samplePoisson } from './engine/simulation';
-import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, isGenericPlayerName, loadAudioPrefs, loadCareerAutosave, loadCareerDiploma, loadClerkRecord, loadCompletedChallenges, loadKauSession, loadPlayerName, mergeClerkRecord, mergeCompletedChallenges, mergeOfficeRatings, saveAudioPrefs, saveCareerAutosave, saveCareerDiploma, saveClerkRecord, saveCompletedChallenge, saveKauSession, saveOfficeReputation, savePlayerName } from './engine/storage';
+import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, isGenericPlayerName, loadAudioPrefs, loadCareerAutosave, loadCareerDiploma, loadClerkRecord, loadCompletedChallenges, loadKauSession, loadLoadingPrefs, loadPlayerName, mergeClerkRecord, mergeCompletedChallenges, mergeOfficeRatings, saveAudioPrefs, saveCareerAutosave, saveCareerDiploma, saveClerkRecord, saveCompletedChallenge, saveKauSession, saveLoadingPrefs, saveOfficeReputation, savePlayerName } from './engine/storage';
 import { buildStoryCardSvgString, isStoryMilestoneDay, renderStoryCardToCanvas } from './engine/storyCard';
 import { KauDapLoginView } from './views/KauDapLoginView';
 import MenuView from './views/MenuView';
@@ -36,6 +37,10 @@ function App() {
   const [musicVolume, setMusicVolume] = useState(initialAudioPrefs.musicVolume);
   const [sfxVolume, setSfxVolume] = useState(initialAudioPrefs.sfxVolume);
   const [audioMixerOpen, setAudioMixerOpen] = useState(false);
+  const [mobileMenuAudioOpen, setMobileMenuAudioOpen] = useState(false);
+  const [initialLoadingPrefs] = useState(() => loadLoadingPrefs());
+  const [loadingSecretUnlocked, setLoadingSecretUnlocked] = useState(initialLoadingPrefs.secretUnlocked);
+  const [loadingScreensDisabled, setLoadingScreensDisabled] = useState(initialLoadingPrefs.disabled);
   const [playerName, setPlayerName] = useState(() => loadPlayerName());
   const [deskFeedbackMap, setDeskFeedbackMap] = useState({});
   const [dayTransition, setDayTransition] = useState(null);
@@ -68,6 +73,8 @@ function App() {
   const [tutorialStep, setTutorialStep] = useState(0);
   const [tutorialCollapsed, setTutorialCollapsed] = useState(false);
   const [tutorialBriefingOpen, setTutorialBriefingOpen] = useState(false);
+  const [tutorialInactivityReminderOpen, setTutorialInactivityReminderOpen] = useState(false);
+  const [tutorialReminderFocusNonce, setTutorialReminderFocusNonce] = useState(0);
   const [eodNoticesCollapsed, setEodNoticesCollapsed] = useState(false);
   const [szechenyiDismissed, setSzechenyiDismissed] = useState(false);
   const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
@@ -272,6 +279,7 @@ function App() {
   const pendingModeStartRef = useRef(null);
   const recentLoadingPostersRef = useRef([]);
   const modeLoadingRef = useRef(modeLoading);
+  const loadingScreensDisabledRef = useRef(loadingScreensDisabled);
   const sfxThrottleRef = useRef({});
   const a11yModeRef = useRef(a11yMode);
   const clerkActionLockRef = useRef(false);
@@ -308,12 +316,15 @@ function App() {
   pmLivePromptRef.current = pmLivePrompt;
   pmLiveGameOverRef.current = pmLiveGameOver;
   modeLoadingRef.current = modeLoading;
+  loadingScreensDisabledRef.current = loadingScreensDisabled;
+  const effectiveLoadingSecretUnlocked = loadingSecretUnlocked || unlockedAchievements.includes('loading_secret_finder');
   escapeStateRef.current = {
     gameState,
     gameMode,
     systemAlert,
     storyCardModalData,
     tutorialBriefingOpen,
+    tutorialInactivityReminderOpen,
     ratingTerminalData,
     careerFinaleModalOpen,
     diplomaModalOpen,
@@ -336,6 +347,14 @@ function App() {
   useEffect(() => {
     saveAudioPrefs({ audioEnabled, sfxEnabled, musicVolume, sfxVolume });
   }, [audioEnabled, sfxEnabled, musicVolume, sfxVolume]);
+
+  useEffect(() => {
+    saveLoadingPrefs({ secretUnlocked: effectiveLoadingSecretUnlocked, disabled: loadingScreensDisabled });
+  }, [effectiveLoadingSecretUnlocked, loadingScreensDisabled]);
+
+  useEffect(() => {
+    if (!mobileGreyMenuOpen) setMobileMenuAudioOpen(false);
+  }, [mobileGreyMenuOpen]);
 
   useEffect(() => {
     if (bgmGainRef.current && audioCtxRef.current) {
@@ -508,7 +527,95 @@ function App() {
 
   useEffect(() => {
     setTutorialCollapsed(false);
-  }, [tutorialStep]);
+    setTutorialInactivityReminderOpen(false);
+  }, [tutorialStep, gameMode, gameState]);
+
+  useEffect(() => {
+    const isTutorialAllowedState =
+      gameMode === 'tutorial' &&
+      (gameState === 'setup' || gameState === 'playing' || (gameState === 'endOfDay' && simState.day === 1));
+    const step = isTutorialAllowedState ? TUTORIAL_STEPS[tutorialStep] : null;
+    const isMatchingStep = Boolean(
+      step &&
+      step.phase === gameState &&
+      (step.phase === 'setup' || !step.day || step.day === simState.day)
+    );
+    const isWaitingForAction = Boolean(
+      isMatchingStep &&
+      (step.id === 'day1_wrapping_up' || step.id === 'day2_wrapping_up'
+        ? speed !== 60
+        : step.id === 'server_outage'
+        ? simState.serverStatus === 'offline'
+        : true)
+    );
+    const hasBlockingOverlay = Boolean(
+      tutorialBriefingOpen || tutorialInactivityReminderOpen || modeLoading || dayTransition ||
+      gameMenuOpen || inGameGuideOpen || diplomaModalOpen || officeProfileOpen ||
+      exitModalOpen || privacyModalOpen || systemAlert || englishModalOpen ||
+      selectedNewsArticle || mobileGreyMenuOpen
+    );
+
+    if (!isWaitingForAction || hasBlockingOverlay) return;
+
+    const delayMs =
+      typeof window !== 'undefined' && Number(window.__TUTORIAL_INACTIVITY_MS__) > 0
+        ? Number(window.__TUTORIAL_INACTIVITY_MS__)
+        : 15000;
+
+    let timerId = null;
+    const scheduleTimer = () => {
+      if (timerId !== null) clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        timerId = null;
+        if (step.id === 'missing_doc' || step.id === 'just_asking') {
+          setActiveTab('desks');
+        }
+        if (gameState === 'endOfDay') {
+          setTutorialReminderFocusNonce((n) => n + 1);
+        }
+        setTutorialInactivityReminderOpen(true);
+      }, delayMs);
+    };
+
+    const onActivity = () => {
+      scheduleTimer();
+    };
+
+    scheduleTimer();
+    window.addEventListener('pointerdown', onActivity, { passive: true });
+    window.addEventListener('keydown', onActivity, { passive: true });
+    window.addEventListener('touchstart', onActivity, { passive: true });
+    window.addEventListener('wheel', onActivity, { passive: true });
+
+    return () => {
+      if (timerId !== null) clearTimeout(timerId);
+      window.removeEventListener('pointerdown', onActivity);
+      window.removeEventListener('keydown', onActivity);
+      window.removeEventListener('touchstart', onActivity);
+      window.removeEventListener('wheel', onActivity);
+    };
+  }, [
+    gameMode,
+    gameState,
+    simState.day,
+    simState.serverStatus,
+    tutorialStep,
+    speed,
+    tutorialBriefingOpen,
+    tutorialInactivityReminderOpen,
+    modeLoading,
+    dayTransition,
+    gameMenuOpen,
+    inGameGuideOpen,
+    diplomaModalOpen,
+    officeProfileOpen,
+    exitModalOpen,
+    privacyModalOpen,
+    systemAlert,
+    englishModalOpen,
+    selectedNewsArticle,
+    mobileGreyMenuOpen
+  ]);
 
   useEffect(() => {
     if (gameMode === 'tutorial' && gameState === 'endOfDay' && simState.day === 1) {
@@ -560,6 +667,7 @@ function App() {
       const isTyping = targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select' || Boolean(e.target?.isContentEditable);
       const hasOpenModal = Boolean(
         st.systemAlert || st.englishModalOpen || st.storyCardModalData || st.tutorialBriefingOpen ||
+        st.tutorialInactivityReminderOpen ||
         st.ratingTerminalData || st.privacyModalOpen || st.careerFinaleModalOpen ||
         st.diplomaModalOpen || st.officeProfileOpen || st.selectedNewsArticle || st.loginModalOpen ||
         st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen ||
@@ -606,6 +714,7 @@ function App() {
       }
       if (st.englishModalOpen) { setEnglishModalOpen(false); return; }
       if (st.storyCardModalData) { setStoryCardModalData(null); return; }
+      if (st.tutorialInactivityReminderOpen) { setTutorialInactivityReminderOpen(false); return; }
       if (st.tutorialBriefingOpen) { actionsRef.current.closeTutorialBriefing?.(); return; }
       if (st.ratingTerminalData) { setRatingTerminalData(null); setSpeed(60); return; }
       if (st.privacyModalOpen) { setPrivacyModalOpen(false); return; }
@@ -1761,10 +1870,39 @@ function App() {
     }
   };
 
+  const handleUnlockLoadingSecret = useCallback(() => {
+    setLoadingSecretUnlocked(true);
+    unlockAchievement('loading_secret_finder');
+  }, []);
+
+  const toggleLoadingScreensDisabled = useCallback(() => {
+    setLoadingScreensDisabled((prev) => {
+      const next = !prev;
+      addNotification(
+        next
+          ? 'Humoros betöltőképernyők kikapcsolva (azonnali indítás).'
+          : 'Humoros betöltőképernyők visszakapcsolva.',
+        'info'
+      );
+      return next;
+    });
+  }, []);
+
+  const handleLoadingMinigameSfx = useCallback((kind) => {
+    if (kind === 'stamp') playSfx('stamp');
+    else if (kind === 'error') playSfx('serverAlarm');
+    else if (kind === 'win') playSfx('purchase');
+    else if (kind === 'click') playSfx('keyClick');
+  }, []);
+
   const launchWithLoadingScreen = ({ mode, officeName, challengeTitle = null }, onFinish) => {
     if (modeLoadingRef.current) return;
     initAudio();
     cancelDayTransition();
+    if (loadingScreensDisabledRef.current) {
+      onFinish?.();
+      return;
+    }
     const session = createLoadingSessionConfig(
       mode,
       officeName || 'Kormányablak Ügyfélszolgálat',
@@ -4282,17 +4420,21 @@ function App() {
               setStoryCardModalData(buildOfficeStoryPayload(daySnap, cfgSnap, modeSnap));
             }
           };
-          triggerClosingTransition(
-            {
-              day: daySnap.day,
-              officeName: cfgSnap.selectedOffice?.name || 'Kormányablak',
-              served: daySnap.stats?.dailyServed || 0,
-              income: daySnap.stats?.dailyIncome || 0,
-              closeHour: cfgSnap.closeHour || 16
-            },
-            finalizeDayEnd,
-            4500
-          );
+          if (modeSnap === 'tutorial') {
+            finalizeDayEnd();
+          } else {
+            triggerClosingTransition(
+              {
+                day: daySnap.day,
+                officeName: cfgSnap.selectedOffice?.name || 'Kormányablak',
+                served: daySnap.stats?.dailyServed || 0,
+                income: daySnap.stats?.dailyIncome || 0,
+                closeHour: cfgSnap.closeHour || 16
+              },
+              finalizeDayEnd,
+              4500
+            );
+          }
         }
       } else if (ev.type === 'allBroken') {
         setSpeed(0);
@@ -4307,7 +4449,7 @@ function App() {
   }, [simState]);
 
   useEffect(() => {
-    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || pmLivePrompt || pmLiveGameOver || dayTransition || modeLoading) return;
+    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || tutorialInactivityReminderOpen || pmLivePrompt || pmLiveGameOver || dayTransition || modeLoading) return;
 
     const tickIntervalMs = gameMode === 'clerk' ? 1000 : 333;
     const gameSecondsPerTick = gameMode === 'clerk'
@@ -5518,7 +5660,7 @@ function App() {
     }, tickIntervalMs);
 
     return () => clearInterval(interval);
-  }, [gameState, speed, gameMode, tutorialBriefingOpen, pmLivePrompt, pmLiveGameOver, dayTransition, modeLoading]);
+  }, [gameState, speed, gameMode, tutorialBriefingOpen, tutorialInactivityReminderOpen, pmLivePrompt, pmLiveGameOver, dayTransition, modeLoading]);
 
   const getExpectedDailySalaries = (desks) => {
     return desks.reduce((sum, desk) => {
@@ -5937,7 +6079,7 @@ function App() {
       unlockAchievement('survived_bankruptcy');
     }
     clearAllDeskFeedback();
-    if (gameMode === 'normal' || gameMode === 'challenge' || gameMode === 'sandbox' || (gameMode === 'tutorial' && nextDay >= 2)) {
+    if (gameMode === 'normal' || gameMode === 'challenge' || gameMode === 'sandbox') {
       triggerOpeningTransition({
         day: nextDay,
         officeName: setupConfig.selectedOffice?.name || 'Kormányablak',
@@ -6351,90 +6493,122 @@ function App() {
           </button>
         </div>
         <div className="flex flex-col items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
-            title={audioEnabled ? "Háttérzene némítása" : "Háttérzene bekapcsolása"}
-            aria-label={audioEnabled ? "Háttérzene némítása" : "Háttérzene bekapcsolása"}
-            className="w-8 h-8 rounded flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent transition-colors"
-          >
-            <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-300' : 'fa-volume-xmark text-slate-300'}`}></i>
-          </button>
-          <button
-            type="button"
-            onClick={toggleSfxEnabled}
-            title={sfxEnabled ? "Hangeffektek némítása (ding-dong, pecsét, kávé)" : "Hangeffektek bekapcsolása"}
-            aria-label={sfxEnabled ? "Hangeffektek némítása" : "Hangeffektek bekapcsolása"}
-            className="w-8 h-8 rounded flex items-center justify-center bg-white/[0.06] hover:bg-white/20 border border-transparent transition-colors"
-          >
-            <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-sky-300' : 'fa-volume-off text-slate-400'}`}></i>
-          </button>
           <div className="relative">
             <button
               type="button"
               data-audio-mixer-btn="true"
               onClick={() => setAudioMixerOpen(prev => !prev)}
-              title="Hangerő beállítása (Zene / Hangeffektek)"
-              aria-label="Hangerő beállítása"
+              title="Hangbeállítások (Zene és hangeffektek)"
+              aria-label="Hangbeállítások"
+              aria-expanded={audioMixerOpen}
               className={greyBtnClass(audioMixerOpen)}
             >
-              <i className="fa-solid fa-sliders text-xs"></i>
+              <i className={`fa-solid ${
+                (!audioEnabled && !sfxEnabled)
+                  ? 'fa-volume-xmark text-slate-400'
+                  : audioEnabled
+                  ? 'fa-volume-high text-emerald-300'
+                  : 'fa-volume-low text-sky-300'
+              } text-sm`}></i>
             </button>
             {audioMixerOpen && (
-              <div
-                data-audio-mixer-popover="true"
-                className="fixed bottom-12 left-12 z-50 w-60 bg-white text-slate-800 border border-slate-300 border-t-4 border-t-mo-blue rounded-[2px] shadow-xl p-3 space-y-2.5 text-xs"
-              >
-                <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                  <span className="font-extrabold text-[11px] uppercase tracking-wider text-mo-blue-dark">
-                    <i className="fa-solid fa-sliders mr-1.5 text-mo-blue"></i>Hangerő-szabályozó
-                  </span>
+              <>
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setAudioMixerOpen(false)}
+                  aria-hidden="true"
+                />
+                <div
+                  data-audio-mixer-popover="true"
+                  className="fixed bottom-12 left-12 z-50 w-64 bg-white text-slate-800 border border-slate-300 border-t-4 border-t-mo-blue rounded-[2px] shadow-xl p-3 space-y-2.5 text-xs"
+                >
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                    <span className="font-extrabold text-[11px] uppercase tracking-wider text-mo-blue-dark">
+                      <i className="fa-solid fa-sliders mr-1.5 text-mo-blue"></i>Hangbeállítások
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setAudioMixerOpen(false)}
+                      aria-label="Hangbeállítások bezárása"
+                      className="w-5 h-5 rounded-[2px] hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center"
+                    >
+                      <i className="fa-solid fa-xmark text-[11px]"></i>
+                    </button>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-bold">
+                      <span className="flex items-center gap-1.5 text-slate-700">
+                        <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-700' : 'fa-volume-xmark text-slate-400'} w-3.5 text-center`}></i>
+                        <span>Háttérzene</span>
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono text-[10px] text-slate-600">{audioEnabled ? `${musicVolume}%` : 'KI'}</span>
+                        <button
+                          type="button"
+                          onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
+                          className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${audioEnabled ? 'bg-emerald-700 text-white border-emerald-800 a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}
+                        >
+                          {audioEnabled ? 'BE' : 'KI'}
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      data-music-volume-slider="sidebar"
+                      value={musicVolume}
+                      onChange={(e) => handleMusicVolumeChange(e.target.value)}
+                      className="w-full accent-mo-blue cursor-pointer"
+                    />
+                  </div>
+
+                  <div className="space-y-1 border-t border-slate-100 pt-2">
+                    <div className="flex items-center justify-between text-[11px] font-bold">
+                      <span className="flex items-center gap-1.5 text-slate-700">
+                        <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-off text-slate-400'} w-3.5 text-center`}></i>
+                        <span>Hangeffektek</span>
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono text-[10px] text-slate-600">{sfxEnabled ? `${sfxVolume}%` : 'KI'}</span>
+                        <button
+                          type="button"
+                          onClick={toggleSfxEnabled}
+                          className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${sfxEnabled ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}
+                        >
+                          {sfxEnabled ? 'BE' : 'KI'}
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      data-sfx-volume-slider="sidebar"
+                      value={sfxVolume}
+                      onChange={(e) => handleSfxVolumeChange(e.target.value)}
+                      className="w-full accent-mo-blue cursor-pointer"
+                    />
+                  </div>
+
                   <button
                     type="button"
-                    onClick={() => setAudioMixerOpen(false)}
-                    aria-label="Hangerő-szabályozó bezárása"
-                    className="w-5 h-5 rounded-[2px] hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center"
+                    onClick={() => {
+                      const shouldUnmute = !audioEnabled && !sfxEnabled;
+                      setAudioEnabled(shouldUnmute);
+                      setSfxEnabled(shouldUnmute);
+                      if (shouldUnmute) initAudio();
+                    }}
+                    className="w-full pt-1.5 border-t border-slate-200 text-center text-[10.5px] font-extrabold text-mo-blue hover:text-mo-blue-dark flex items-center justify-center gap-1.5 py-1 hover:bg-slate-50 rounded-[2px]"
                   >
-                    <i className="fa-solid fa-xmark text-[11px]"></i>
+                    <i className={`fa-solid ${(!audioEnabled && !sfxEnabled) ? 'fa-volume-high' : 'fa-volume-xmark'}`}></i>
+                    <span>{(!audioEnabled && !sfxEnabled) ? 'Összes hang bekapcsolása' : 'Mind némítása'}</span>
                   </button>
                 </div>
-                <label className="block space-y-1">
-                  <div className="flex items-center justify-between text-[11px] font-bold">
-                    <span className="flex items-center gap-1.5 text-slate-700">
-                      <i className="fa-solid fa-music text-emerald-700 w-3.5 text-center"></i>Háttérzene
-                    </span>
-                    <span className="font-mono text-slate-600">{audioEnabled ? `${musicVolume}%` : 'Némítva'}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="1"
-                    data-music-volume-slider="sidebar"
-                    value={musicVolume}
-                    onChange={(e) => handleMusicVolumeChange(e.target.value)}
-                    className="w-full accent-mo-blue cursor-pointer"
-                  />
-                </label>
-                <label className="block space-y-1">
-                  <div className="flex items-center justify-between text-[11px] font-bold">
-                    <span className="flex items-center gap-1.5 text-slate-700">
-                      <i className="fa-solid fa-volume-high text-mo-blue w-3.5 text-center"></i>Hangeffektek
-                    </span>
-                    <span className="font-mono text-slate-600">{sfxEnabled ? `${sfxVolume}%` : 'Némítva'}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="1"
-                    data-sfx-volume-slider="sidebar"
-                    value={sfxVolume}
-                    onChange={(e) => handleSfxVolumeChange(e.target.value)}
-                    className="w-full accent-mo-blue cursor-pointer"
-                  />
-                </label>
-              </div>
+              </>
             )}
           </div>
           <button
@@ -6617,59 +6791,92 @@ function App() {
               </div>
               <button
                 type="button"
-                onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
-                className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 font-bold"
+                data-mobile-audio-toggle="true"
+                aria-expanded={mobileMenuAudioOpen}
+                onClick={() => setMobileMenuAudioOpen(prev => !prev)}
+                className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 font-bold"
               >
-                <span className="flex items-center gap-2 text-slate-800">
-                  <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-700' : 'fa-volume-xmark text-slate-500'} w-4 text-center`}></i>
-                  <span>Háttérzene</span>
+                <span className="flex items-center gap-2 text-slate-800 min-w-0">
+                  <i className={`fa-solid ${(!audioEnabled && !sfxEnabled) ? 'fa-volume-xmark text-slate-500' : 'fa-volume-high text-mo-blue'} w-4 text-center shrink-0`}></i>
+                  <span className="truncate">Hangbeállítások</span>
                 </span>
-                <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${audioEnabled ? 'bg-emerald-700 text-white border-emerald-800 a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
-                  {audioEnabled ? 'BE' : 'KI'}
+                <span className="flex items-center gap-1.5 shrink-0">
+                  <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[9.5px] font-bold border whitespace-nowrap ${
+                    (!audioEnabled && !sfxEnabled)
+                      ? 'bg-slate-100 text-slate-600 border-slate-300'
+                      : 'bg-sky-50 text-mo-blue-dark border-sky-300'
+                  }`}>
+                    {(!audioEnabled && !sfxEnabled)
+                      ? 'Némítva'
+                      : `Zene ${audioEnabled ? `${musicVolume}%` : 'KI'} • SFX ${sfxEnabled ? `${sfxVolume}%` : 'KI'}`}
+                  </span>
+                  <i className={`fa-solid ${mobileMenuAudioOpen ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px] text-slate-500`}></i>
                 </span>
               </button>
-              <div className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-[2px] flex items-center gap-2">
-                <span className="text-[10px] font-bold text-slate-600 shrink-0 w-20 whitespace-nowrap">Zene hangerő</span>
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  step="1"
-                  data-music-volume-slider="mobile"
-                  value={musicVolume}
-                  onChange={(e) => handleMusicVolumeChange(e.target.value)}
-                  className="flex-1 accent-mo-blue cursor-pointer"
-                />
-                <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{musicVolume}%</span>
-              </div>
+              {mobileMenuAudioOpen && (
+                <div
+                  data-mobile-audio-panel="true"
+                  className="bg-slate-50 border border-slate-200 rounded-[2px] p-2 space-y-2"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                        <i className={`fa-solid ${audioEnabled ? 'fa-music text-emerald-700' : 'fa-volume-xmark text-slate-500'} w-3.5 text-center`}></i>
+                        <span>Háttérzene</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => { setAudioEnabled(!audioEnabled); initAudio(); }}
+                        className={`px-2 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${audioEnabled ? 'bg-emerald-700 text-white border-emerald-800 a11y-invert' : 'bg-white text-slate-600 border-slate-300'}`}
+                      >
+                        {audioEnabled ? 'BE' : 'KI'}
+                      </button>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="1"
+                        data-music-volume-slider="mobile"
+                        value={musicVolume}
+                        onChange={(e) => handleMusicVolumeChange(e.target.value)}
+                        className="flex-1 accent-mo-blue cursor-pointer"
+                      />
+                      <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{musicVolume}%</span>
+                    </div>
+                  </div>
 
-              <button
-                type="button"
-                onClick={toggleSfxEnabled}
-                className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 font-bold"
-              >
-                <span className="flex items-center gap-2 text-slate-800">
-                  <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-off text-slate-500'} w-4 text-center`}></i>
-                  <span>Hangeffektek (ding-dong, pecsét)</span>
-                </span>
-                <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${sfxEnabled ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
-                  {sfxEnabled ? 'BE' : 'KI'}
-                </span>
-              </button>
-              <div className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-[2px] flex items-center gap-2">
-                <span className="text-[10px] font-bold text-slate-600 shrink-0 w-20 whitespace-nowrap">SFX hangerő</span>
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  step="1"
-                  data-sfx-volume-slider="mobile"
-                  value={sfxVolume}
-                  onChange={(e) => handleSfxVolumeChange(e.target.value)}
-                  className="flex-1 accent-mo-blue cursor-pointer"
-                />
-                <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{sfxVolume}%</span>
-              </div>
+                  <div className="space-y-1 border-t border-slate-200 pt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                        <i className={`fa-solid ${sfxEnabled ? 'fa-volume-high text-mo-blue' : 'fa-volume-off text-slate-500'} w-3.5 text-center`}></i>
+                        <span>Hangeffektek</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={toggleSfxEnabled}
+                        className={`px-2 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${sfxEnabled ? 'bg-mo-blue text-white border-mo-blue-dark a11y-invert' : 'bg-white text-slate-600 border-slate-300'}`}
+                      >
+                        {sfxEnabled ? 'BE' : 'KI'}
+                      </button>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="1"
+                        data-sfx-volume-slider="mobile"
+                        value={sfxVolume}
+                        onChange={(e) => handleSfxVolumeChange(e.target.value)}
+                        className="flex-1 accent-mo-blue cursor-pointer"
+                      />
+                      <span className="font-mono text-[10px] font-bold text-slate-700 w-8 text-right">{sfxVolume}%</span>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <button
                 type="button"
@@ -6684,6 +6891,23 @@ function App() {
                   {a11yMode ? 'AKTÍV' : 'KI'}
                 </span>
               </button>
+
+              {effectiveLoadingSecretUnlocked && (
+                <button
+                  type="button"
+                  data-toggle-loading-screens="mobile"
+                  onClick={toggleLoadingScreensDisabled}
+                  className="w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 font-bold"
+                >
+                  <span className="flex items-center gap-2 text-slate-800">
+                    <i className="fa-solid fa-image text-mo-blue w-4 text-center"></i>
+                    <span>Humoros betöltőképernyők</span>
+                  </span>
+                  <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${loadingScreensDisabled ? 'bg-slate-100 text-slate-600 border-slate-300' : 'bg-emerald-700 text-white border-emerald-800 a11y-invert'}`}>
+                    {loadingScreensDisabled ? 'KI' : 'BE'}
+                  </span>
+                </button>
+              )}
             </div>
 
             <div className="bg-white border border-slate-300 rounded-[2px] p-2.5 space-y-1.5">
@@ -7260,6 +7484,7 @@ function App() {
         triggerFileLoadDialog={triggerFileLoadDialog}
         tutorialBriefingOpen={tutorialBriefingOpen}
         tutorialCollapsed={tutorialCollapsed}
+        tutorialReminderFocusNonce={tutorialReminderFocusNonce}
         tutorialStep={tutorialStep}
         buyWaitingRoomUpgrade={buyWaitingRoomUpgrade}
         completedChallenges={completedChallenges}
@@ -7446,6 +7671,9 @@ function App() {
       onChangeSfxVolume={handleSfxVolumeChange}
       onStartClerkFromCitizen={handleStartClerkFromCitizen}
       onStartCareerFromCitizen={handleStartCareerFromCitizen}
+      loadingSecretUnlocked={effectiveLoadingSecretUnlocked}
+      loadingScreensDisabled={loadingScreensDisabled}
+      onToggleLoadingScreensDisabled={toggleLoadingScreensDisabled}
     />
     );
   };
@@ -7481,10 +7709,23 @@ function App() {
         onExportPassportJson={handleExportFullProfileJsonCb}
         onTriggerPassportImport={triggerFileLoadDialogCb}
       />
+      <TutorialInactivityOverlay
+        isOpen={tutorialInactivityReminderOpen}
+        step={gameMode === 'tutorial' ? TUTORIAL_STEPS[tutorialStep] : null}
+        speed={speed}
+        serverOffline={simState.serverStatus === 'offline'}
+        onDismiss={() => setTutorialInactivityReminderOpen(false)}
+        onOpenBriefing={openTutorialBriefingCb}
+      />
       {modeLoading && (
         <ModeLoadingScreen
           session={modeLoading}
           onComplete={handleModeLoadingComplete}
+          loadingSecretUnlocked={effectiveLoadingSecretUnlocked}
+          loadingScreensDisabled={loadingScreensDisabled}
+          onUnlockLoadingSecret={handleUnlockLoadingSecret}
+          onToggleLoadingScreensDisabled={toggleLoadingScreensDisabled}
+          onPlayMinigameSfx={handleLoadingMinigameSfx}
         />
       )}
       {dayTransition && (

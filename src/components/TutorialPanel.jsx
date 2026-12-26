@@ -646,3 +646,244 @@ export const TutorialBriefingModal = memo(({ isOpen, step, day, onClose }) => {
     </div>
   );
 });
+
+const findVisibleTutorialSpotlight = () => {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return null;
+  const candidates = Array.from(document.querySelectorAll('.tutorial-spotlight'));
+  for (const el of candidates) {
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) continue;
+    const style = window.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+    return el;
+  }
+  return null;
+};
+
+export const TutorialInactivityOverlay = memo(({
+  isOpen,
+  step,
+  speed,
+  serverOffline,
+  onDismiss,
+  onOpenBriefing
+}) => {
+  const [targetRect, setTargetRect] = useState(null);
+
+  useEffect(() => {
+    if (!isOpen || !step) {
+      setTargetRect(null);
+      return;
+    }
+
+    let rafId = null;
+    let scrolledOnce = false;
+
+    const measure = () => {
+      const el = findVisibleTutorialSpotlight();
+      if (!el) {
+        setTargetRect(null);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 640;
+      if (!scrolledOnce && (rect.top < 12 || rect.bottom > vh - 12)) {
+        scrolledOnce = true;
+        try {
+          el.scrollIntoView({ behavior: 'auto', block: 'center' });
+        } catch (_) {}
+        rafId = requestAnimationFrame(() => {
+          const el2 = findVisibleTutorialSpotlight();
+          if (!el2) {
+            setTargetRect(null);
+            return;
+          }
+          const r2 = el2.getBoundingClientRect();
+          setTargetRect({
+            top: r2.top,
+            left: r2.left,
+            bottom: r2.bottom,
+            right: r2.right,
+            width: r2.width,
+            height: r2.height
+          });
+        });
+        return;
+      }
+      setTargetRect({
+        top: rect.top,
+        left: rect.left,
+        bottom: rect.bottom,
+        right: rect.right,
+        width: rect.width,
+        height: rect.height
+      });
+    };
+
+    measure();
+    const timer = setTimeout(measure, 120);
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', measure, true);
+    return () => {
+      clearTimeout(timer);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', measure, true);
+    };
+  }, [isOpen, step?.id]);
+
+  if (!isOpen || !step) return null;
+
+  const vw = typeof window !== 'undefined' ? (window.innerWidth || 360) : 1280;
+  const vh = typeof window !== 'undefined' ? (window.innerHeight || 640) : 720;
+
+  let reminderTaskText = step.shortTask || step.task || 'Folytassa a kijelölt művelettel.';
+  if ((step.id === 'day1_wrapping_up' || step.id === 'day2_wrapping_up') && speed !== 60) {
+    reminderTaskText = 'Állítsa vissza az órát a „⏩ 60×” gombra kattintva!';
+  } else if (step.id === 'server_outage' && serverOffline) {
+    reminderTaskText = 'Kattintson a villogó piros „Szerver hiba!” gombra!';
+  }
+
+  let cardAlignClass = 'items-center';
+  if (targetRect) {
+    const overlapsMiddle = targetRect.top < vh * 0.65 && targetRect.bottom > vh * 0.35;
+    if (overlapsMiddle) {
+      const targetCenterY = targetRect.top + targetRect.height / 2;
+      cardAlignClass = targetCenterY < vh / 2 ? 'items-end pb-6' : 'items-start pt-6';
+    }
+  }
+
+  let tagStyle = null;
+  let tagAbove = false;
+  if (targetRect) {
+    const tagLeft = Math.max(12, Math.min(vw - 180, targetRect.left + targetRect.width / 2 - 84));
+    const roomBelow = vh - targetRect.bottom;
+    if (roomBelow >= 44) {
+      tagStyle = { left: tagLeft, top: Math.min(vh - 36, targetRect.bottom + 12) };
+      tagAbove = false;
+    } else {
+      tagStyle = { left: tagLeft, top: Math.max(8, targetRect.top - 36) };
+      tagAbove = true;
+    }
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Oktatói emlékeztető"
+      className="fixed inset-0 z-[71]"
+    >
+      {/* Háttér elsötétítés + célzott spotlight kivágás */}
+      {targetRect ? (
+        <>
+          <div
+            onClick={onDismiss}
+            className="fixed inset-0 bg-transparent cursor-pointer"
+            aria-hidden="true"
+          />
+          <div
+            data-tutorial-spotlight-cutout="true"
+            className="fixed pointer-events-none border-[3px] border-amber-400 rounded-[4px]"
+            style={{
+              left: Math.max(0, targetRect.left - 6),
+              top: Math.max(0, targetRect.top - 6),
+              width: targetRect.width + 12,
+              height: targetRect.height + 12,
+              boxShadow: '0 0 0 9999px rgba(15, 23, 42, 0.78)'
+            }}
+            aria-hidden="true"
+          />
+          {tagStyle && (
+            <div
+              className="fixed pointer-events-none bg-amber-400 text-slate-950 border border-amber-600 font-black text-[11px] px-2.5 py-1 rounded-[2px] shadow-lg whitespace-nowrap"
+              style={tagStyle}
+              aria-hidden="true"
+            >
+              {tagAbove ? '👇 Itt található a gomb!' : '👆 Itt található a gomb!'}
+            </div>
+          )}
+        </>
+      ) : (
+        <div
+          onClick={onDismiss}
+          className="fixed inset-0 bg-slate-900/80 cursor-pointer"
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Emlékeztető kártya */}
+      <div className={`fixed inset-0 pointer-events-none flex justify-center p-3 ${cardAlignClass}`}>
+        <div
+          data-tutorial-inactivity-reminder="true"
+          className="pointer-events-auto modal-panel bg-white border-2 border-[#00995d] border-t-4 rounded-[2px] shadow-2xl max-w-md w-full overflow-hidden text-slate-800"
+        >
+          <div className="bg-[#00995d] text-white px-3.5 py-2 flex items-center justify-between gap-2 border-b border-[#006d42]">
+            <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider min-w-0">
+              <i className="fa-solid fa-lightbulb text-amber-300 shrink-0"></i>
+              <span className="truncate">Oktatási Központ • Emlékeztető</span>
+            </div>
+            <button
+              type="button"
+              onClick={onDismiss}
+              aria-label="Emlékeztető bezárása"
+              className="w-6 h-6 rounded-[2px] border border-white/40 bg-black/15 hover:bg-black/30 text-white flex items-center justify-center shrink-0"
+            >
+              <i className="fa-solid fa-xmark text-xs"></i>
+            </button>
+          </div>
+
+          <div className="p-3.5 space-y-2.5 bg-[#f4f8f5]">
+            <div className="flex items-start gap-2.5">
+              <BureaucratAvatar mood="explaining" size="sm" />
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="text-xs sm:text-sm font-black text-slate-900 leading-tight">
+                  Elakadt? Mutatom, merre keresse!
+                </div>
+                <p className="text-[11.5px] sm:text-xs font-semibold text-slate-700 leading-snug">
+                  {reminderTaskText}
+                </p>
+              </div>
+            </div>
+
+            {(step.whereMobile || step.whereDesktop) && (
+              <div className="bg-white border border-[#b5cbbd] border-l-4 border-l-amber-500 rounded-[2px] px-2.5 py-2 text-[11px] text-slate-700 leading-snug">
+                <div className="md:hidden">
+                  <strong className="text-slate-900">Hol találja: </strong>
+                  {step.whereMobile || step.whereDesktop}
+                </div>
+                <div className="hidden md:block">
+                  <strong className="text-slate-900">Hol találja: </strong>
+                  {step.whereDesktop || step.whereMobile}
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-col sm:flex-row gap-2 pt-0.5">
+              <button
+                type="button"
+                data-tutorial-inactivity-dismiss="true"
+                onClick={onDismiss}
+                className="flex-1 bg-[#00995d] hover:bg-[#007c4b] text-white border border-[#00643d] font-extrabold text-xs py-2 px-3 rounded-[2px] a11y-invert"
+              >
+                Értem, megvan! →
+              </button>
+              {onOpenBriefing && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onDismiss?.();
+                    onOpenBriefing();
+                  }}
+                  className="bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] font-bold text-xs py-2 px-3 rounded-[2px] whitespace-nowrap"
+                >
+                  Dr. Pecséthy magyarázata
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+});

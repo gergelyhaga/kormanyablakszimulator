@@ -81,6 +81,7 @@ export default function EndOfDayView({
   triggerFileLoadDialog,
   tutorialBriefingOpen,
   tutorialCollapsed,
+  tutorialReminderFocusNonce = 0,
   tutorialStep,
   unlockCategory,
   unlockedAchievements,
@@ -169,6 +170,13 @@ export default function EndOfDayView({
     }
     setTimeout(() => scrollToTutorialAnchor?.(elementId), 70);
   };
+
+  useEffect(() => {
+    if (!tutorialReminderFocusNonce) return;
+    if (gameMode !== 'tutorial' || simState.day !== 1) return;
+    const activeTarget = TUTORIAL_STEPS[tutorialStep]?.scrollTarget;
+    if (activeTarget) handleTabbedScrollToTarget(activeTarget);
+  }, [tutorialReminderFocusNonce]);
 
   const coverageCheck = gameMode !== 'tutorial'
     ? getUncoveredOfficeIntervals(simState.desks, setupConfig.openHour, setupConfig.closeHour)

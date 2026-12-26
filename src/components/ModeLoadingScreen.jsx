@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AltCoatOfArmsIcon } from './BrandIcons';
 import { evaluateLoadingProgress, EXIT_LOADING_STATUS_MESSAGES, LOADING_STATUS_MESSAGES } from '../data/loadingPosters';
 
@@ -303,7 +303,7 @@ function NewsMemePoster({ poster }) {
           <img
             src={poster.image}
             alt={poster.imageAlt}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-center pointer-events-none"
             draggable="false"
           />
         </div>
@@ -322,7 +322,7 @@ function CaptionMemePoster({ poster }) {
       <img
         src={poster.image}
         alt={poster.imageAlt}
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-center pointer-events-none"
         draggable="false"
       />
       <div className="absolute top-[3.5%] right-[3%] bg-[#0f172a] border border-white/60 text-[#facc15] font-mono font-bold tracking-[0.14em] px-2 py-0.5 text-[clamp(7px,1.25vw,11px)] shadow">
@@ -350,7 +350,7 @@ function MunkaugyekPoster({ poster }) {
       <img
         src={poster.image}
         alt={poster.imageAlt}
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-center pointer-events-none"
         draggable="false"
       />
       {/* Csak cím és sorozatfelirat — semmilyen csatorna-, időpont- vagy korhatár-jelölés nincs */}
@@ -381,7 +381,7 @@ function MunkaugyekOfficePoster({ poster }) {
       <img
         src={poster.image}
         alt={poster.imageAlt}
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-center pointer-events-none"
         draggable="false"
       />
       <div
@@ -399,7 +399,7 @@ function Comic2PanelPoster({ poster }) {
       <img
         src={poster.image}
         alt={poster.imageAlt}
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-center pointer-events-none"
         draggable="false"
       />
       {/* Bal panel buborékok — a felső 42% tiszta fehér sávban */}
@@ -443,7 +443,7 @@ function ArtFullPoster({ poster }) {
       <img
         src={poster.image}
         alt={poster.imageAlt}
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-center pointer-events-none"
         draggable="false"
       />
       {poster.captionTag && (
@@ -477,11 +477,120 @@ function renderPosterContent(poster) {
   }
 }
 
-export function ModeLoadingScreen({ session, onComplete }) {
+const MINIGAME_TARGET_SCORE = 6;
+const MINIGAME_MAX_MISTAKES = 3;
+const MINIGAME_DURATION_SEC = 20;
+const MINIGAME_SLOTS = 9;
+
+function getMinigameTheme(poster) {
+  if (poster?.type === 'blue_billboard') {
+    return {
+      title: 'Plakát-átvilágítási Osztály',
+      flavor: 'Pecsételd le a 6 valódi aktát, de kerüld el a kamu kék plakátokat!',
+      validLabel: 'Valódi akta',
+      validIcon: 'fa-file-circle-check',
+      trapLabel: 'Kamu plakát',
+      trapIcon: 'fa-rectangle-xmark',
+      accentClass: 'border-t-mo-blue'
+    };
+  }
+  if (poster?.type === 'munkaugyek_poster' || poster?.type === 'munkaugyek_office') {
+    return {
+      title: 'Munkaügyi Belső Ellenőrzés',
+      flavor: 'Hitelesítsd a 6 aláírt határozatot, de ne kattints a kávészüneti kifogásokra!',
+      validLabel: 'Aláírt határozat',
+      validIcon: 'fa-stamp',
+      trapLabel: 'Kifogás',
+      trapIcon: 'fa-mug-hot',
+      accentClass: 'border-t-[#c81e1e]'
+    };
+  }
+  if (poster?.id === 'meme_sloth_counter') {
+    return {
+      title: 'Villámgyors Pecsétpróba',
+      flavor: 'Pecsételj le 6 sürgős okmányt, mielőtt az alvó lajhárok lelassítanak!',
+      validLabel: 'Sürgős okmány',
+      validIcon: 'fa-bolt',
+      trapLabel: 'Alvó lajhár',
+      trapIcon: 'fa-bed',
+      accentClass: 'border-t-emerald-700'
+    };
+  }
+  if (poster?.id === 'meme_eu_flag') {
+    return {
+      title: 'EU-szabvány Hitelesítő',
+      flavor: 'Iktasd a 6 égésgátló jegyzőkönyvet, de kerüld az öngyújtós ügyfeleket!',
+      validLabel: 'Jegyzőkönyv',
+      validIcon: 'fa-shield-halved',
+      trapLabel: 'Öngyújtó',
+      trapIcon: 'fa-fire',
+      accentClass: 'border-t-[#003399]'
+    };
+  }
+  return {
+    title: 'Titkos Iktatói Gyorsteszt',
+    flavor: 'Hitelesítsd a 6 valódi űrlapot, de kerüld a papírelakadást!',
+    validLabel: 'Hiteles űrlap',
+    validIcon: 'fa-file-signature',
+    trapLabel: 'Papírelakadás',
+    trapIcon: 'fa-triangle-exclamation',
+    accentClass: 'border-t-amber-600'
+  };
+}
+
+export function ModeLoadingScreen({
+  session,
+  onComplete,
+  loadingSecretUnlocked = false,
+  loadingScreensDisabled = false,
+  onUnlockLoadingSecret,
+  onToggleLoadingScreensDisabled,
+  onPlayMinigameSfx
+}) {
   const [progressPct, setProgressPct] = useState(0);
+  const [isHoldingPoster, setIsHoldingPoster] = useState(false);
+  const [holdProgress, setHoldProgress] = useState(0);
+  const [secretPhase, setSecretPhase] = useState('none'); // 'none' | 'minigame' | 'revealed'
+
+  // Minigame state
+  const [mgSlots, setMgSlots] = useState(() => Array(MINIGAME_SLOTS).fill(null));
+  const [mgScore, setMgScore] = useState(0);
+  const [mgMistakes, setMgMistakes] = useState(0);
+  const [mgTimeLeft, setMgTimeLeft] = useState(MINIGAME_DURATION_SEC);
+  const [mgLostReason, setMgLostReason] = useState(null); // null | 'time' | 'mistakes'
+  const [mgRoundId, setMgRoundId] = useState(0);
+
   const completedRef = useRef(false);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
+  const effectiveStartMsRef = useRef(0);
+  const pauseStartedAtRef = useRef(null);
+  const maxSeenRef = useRef(0);
+  const isPaused = isHoldingPoster || secretPhase !== 'none';
+  const pausedRef = useRef(false);
+  pausedRef.current = isPaused;
+
+  useEffect(() => {
+    const now = performance.now();
+    if (isPaused) {
+      if (pauseStartedAtRef.current === null) {
+        pauseStartedAtRef.current = now;
+      }
+    } else if (pauseStartedAtRef.current !== null) {
+      effectiveStartMsRef.current += (now - pauseStartedAtRef.current);
+      pauseStartedAtRef.current = null;
+    }
+  }, [isPaused]);
+
+  const holdRafRef = useRef(null);
+  const holdStartMsRef = useRef(0);
+  const holdingRef = useRef(false);
+  const secretUnlockedRef = useRef(loadingSecretUnlocked);
+  secretUnlockedRef.current = loadingSecretUnlocked;
+  const onUnlockSecretRef = useRef(onUnlockLoadingSecret);
+  onUnlockSecretRef.current = onUnlockLoadingSecret;
+  const onPlaySfxRef = useRef(onPlayMinigameSfx);
+  onPlaySfxRef.current = onPlayMinigameSfx;
 
   const statusSequence = useMemo(() => {
     const source = session?.isExit ? EXIT_LOADING_STATUS_MESSAGES : LOADING_STATUS_MESSAGES;
@@ -493,29 +602,62 @@ export function ModeLoadingScreen({ session, onComplete }) {
     return shuffled.slice(0, 6);
   }, [session?.id, session?.isExit]);
 
+  const minigameTheme = useMemo(() => getMinigameTheme(session?.poster), [session?.poster]);
+
+  const cancelHold = useCallback(() => {
+    holdingRef.current = false;
+    setIsHoldingPoster(false);
+    setHoldProgress(0);
+    if (holdRafRef.current !== null) {
+      cancelAnimationFrame(holdRafRef.current);
+      holdRafRef.current = null;
+    }
+  }, []);
+
+  const startMinigameRound = useCallback(() => {
+    setMgSlots(Array(MINIGAME_SLOTS).fill(null));
+    setMgScore(0);
+    setMgMistakes(0);
+    setMgTimeLeft(MINIGAME_DURATION_SEC);
+    setMgLostReason(null);
+    setMgRoundId((prev) => prev + 1);
+    setSecretPhase('minigame');
+  }, []);
+
+  // Reset state whenever a new loading session begins
   useEffect(() => {
     if (!session) return;
+    cancelHold();
     completedRef.current = false;
+    effectiveStartMsRef.current = performance.now();
+    pauseStartedAtRef.current = null;
+    maxSeenRef.current = 0;
     setProgressPct(0);
+    setSecretPhase('none');
+    setMgLostReason(null);
 
-    const startMs = performance.now();
     const durationMs = Math.max(8000, Math.min(15000, Number(session.durationMs) || 10000));
     const profile = session.pacingProfile || 'steady';
     let rafId = null;
     let finishTimer = null;
-    let maxSeen = 0;
 
     const tick = (now) => {
-      const elapsed = now - startMs;
+      const elapsed = Math.max(
+        0,
+        pauseStartedAtRef.current !== null
+          ? (pauseStartedAtRef.current - effectiveStartMsRef.current)
+          : (now - effectiveStartMsRef.current)
+      );
+
       const t = Math.min(1, elapsed / durationMs);
       const rawProgress = evaluateLoadingProgress(t, profile);
-      const pct = Math.min(100, Math.max(maxSeen, Math.floor(rawProgress * 100)));
-      if (pct !== maxSeen) {
-        maxSeen = pct;
+      const pct = Math.min(100, Math.max(maxSeenRef.current, Math.floor(rawProgress * 100)));
+      if (pct !== maxSeenRef.current) {
+        maxSeenRef.current = pct;
         setProgressPct(pct);
       }
 
-      if (t >= 1) {
+      if (t >= 1 && !pausedRef.current) {
         if (!completedRef.current) {
           completedRef.current = true;
           setProgressPct(100);
@@ -530,10 +672,150 @@ export function ModeLoadingScreen({ session, onComplete }) {
 
     rafId = requestAnimationFrame(tick);
     return () => {
+      cancelHold();
       if (rafId !== null) cancelAnimationFrame(rafId);
       if (finishTimer !== null) clearTimeout(finishTimer);
     };
-  }, [session]);
+  }, [session, cancelHold]);
+
+  // Minigame spawn & countdown loop
+  useEffect(() => {
+    if (secretPhase !== 'minigame' || mgLostReason) return;
+
+    const spawnBatch = () => {
+      const now = Date.now();
+      setMgSlots((prev) => {
+        const next = prev.map((item) => (item && item.expiresAt <= now ? null : item));
+        const emptyIndices = [];
+        for (let i = 0; i < next.length; i++) {
+          if (!next[i]) emptyIndices.push(i);
+        }
+        if (emptyIndices.length === 0) return next;
+        const activeCount = next.filter((it) => it && !it.hit).length;
+        const toSpawn = activeCount < 2 && emptyIndices.length >= 2 ? 2 : 1;
+        for (let k = 0; k < toSpawn && emptyIndices.length > 0; k++) {
+          const pickIdx = Math.floor(Math.random() * emptyIndices.length);
+          const slotIdx = emptyIndices.splice(pickIdx, 1)[0];
+          const isValid = Math.random() < 0.7;
+          next[slotIdx] = {
+            id: `${now}_${slotIdx}_${Math.random().toString(36).slice(2, 6)}`,
+            kind: isValid ? 'valid' : 'trap',
+            expiresAt: now + 2200,
+            hit: null
+          };
+        }
+        return next;
+      });
+    };
+
+    spawnBatch();
+    const spawnTimer = setInterval(spawnBatch, 850);
+    const clockTimer = setInterval(() => {
+      setMgTimeLeft((prev) => {
+        const next = prev - 1;
+        if (next <= 0) {
+          setMgLostReason('time');
+          return 0;
+        }
+        return next;
+      });
+    }, 1000);
+
+    return () => {
+      clearInterval(spawnTimer);
+      clearInterval(clockTimer);
+    };
+  }, [secretPhase, mgLostReason, mgRoundId]);
+
+  const handlePosterPointerDown = (e) => {
+    if (secretPhase !== 'none') return;
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    cancelHold();
+    holdingRef.current = true;
+    setIsHoldingPoster(true);
+    holdStartMsRef.current = performance.now();
+    const holdThreshold =
+      typeof window !== 'undefined' && Number(window.__LOADING_HOLD_MS__) > 0
+        ? Number(window.__LOADING_HOLD_MS__)
+        : 1200;
+
+    const step = (now) => {
+      if (!holdingRef.current) return;
+      const elapsed = now - holdStartMsRef.current;
+      const pct = Math.min(100, (elapsed / holdThreshold) * 100);
+      setHoldProgress(pct);
+      if (elapsed >= holdThreshold) {
+        cancelHold();
+        if (typeof navigator !== 'undefined' && navigator.vibrate) {
+          try { navigator.vibrate(25); } catch (_) {}
+        }
+        onPlaySfxRef.current?.('click');
+        if (secretUnlockedRef.current) {
+          setSecretPhase('revealed');
+        } else {
+          startMinigameRound();
+        }
+        return;
+      }
+      holdRafRef.current = requestAnimationFrame(step);
+    };
+    holdRafRef.current = requestAnimationFrame(step);
+  };
+
+  const handleTileClick = (slotIndex) => {
+    if (secretPhase !== 'minigame' || mgLostReason) return;
+    const item = mgSlots[slotIndex];
+    if (!item || item.hit) return;
+
+    if (item.kind === 'valid') {
+      onPlaySfxRef.current?.('stamp');
+      setMgSlots((prev) =>
+        prev.map((it, idx) =>
+          idx === slotIndex && it && it.id === item.id
+            ? { ...it, hit: 'stamped', expiresAt: Date.now() + 320 }
+            : it
+        )
+      );
+      setMgScore((prev) => {
+        const next = prev + 1;
+        if (next >= MINIGAME_TARGET_SCORE) {
+          setTimeout(() => {
+            onPlaySfxRef.current?.('win');
+            onUnlockSecretRef.current?.();
+            setSecretPhase('revealed');
+          }, 120);
+        }
+        return next;
+      });
+    } else {
+      onPlaySfxRef.current?.('error');
+      setMgSlots((prev) =>
+        prev.map((it, idx) =>
+          idx === slotIndex && it && it.id === item.id
+            ? { ...it, hit: 'trap', expiresAt: Date.now() + 380 }
+            : it
+        )
+      );
+      setMgMistakes((prev) => {
+        const next = prev + 1;
+        if (next >= MINIGAME_MAX_MISTAKES) {
+          setMgLostReason('mistakes');
+        }
+        return next;
+      });
+    }
+  };
+
+  const handleCloseSecret = () => {
+    setSecretPhase('none');
+    setMgLostReason(null);
+  };
+
+  const handleContinueImmediately = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    onCompleteRef.current?.();
+  };
 
   if (!session || !session.poster) return null;
 
@@ -586,11 +868,11 @@ export function ModeLoadingScreen({ session, onComplete }) {
         </div>
         <div className="hidden sm:flex items-center gap-2 shrink-0 px-2.5 py-1 border border-[#2c5282] bg-[#102a49] rounded-[2px] text-[10px] font-mono font-bold uppercase tracking-wider text-sky-200">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-          <span>Kapcsolódás</span>
+          <span>{secretPhase !== 'none' ? 'Ellenőrzés' : 'Kapcsolódás'}</span>
         </div>
       </header>
 
-      {/* Középső plakátkeret — minden plakátnál azonos 16:9 méret */}
+      {/* Középső plakátkeret — minden plakátnál azonos 16:9 méret, hosszan nyomható */}
       <main className="relative z-10 flex-1 min-h-0 w-full flex flex-col items-center justify-center py-3 sm:py-5">
         <div
           className="mx-auto"
@@ -598,9 +880,33 @@ export function ModeLoadingScreen({ session, onComplete }) {
         >
           <div
             data-loading-poster="true"
-            className="relative w-full aspect-[16/9] overflow-hidden border-2 border-[#325b88] bg-slate-950 shadow-[0_14px_38px_rgba(0,0,0,0.55)] rounded-[2px]"
+            onPointerDown={handlePosterPointerDown}
+            onPointerUp={cancelHold}
+            onPointerLeave={cancelHold}
+            onPointerCancel={cancelHold}
+            onContextMenu={(e) => e.preventDefault()}
+            className={`relative w-full aspect-[16/9] overflow-hidden border-2 bg-slate-950 shadow-[0_14px_38px_rgba(0,0,0,0.55)] rounded-[2px] touch-none select-none cursor-pointer ${
+              holdProgress > 18 ? 'border-amber-400' : 'border-[#325b88]'
+            }`}
           >
             {renderPosterContent(session.poster)}
+            {isHoldingPoster && holdProgress > 18 && (
+              <div
+                data-poster-hold-indicator="true"
+                className="absolute bottom-2.5 right-2.5 z-20 bg-[#0f172a]/90 border border-amber-400 text-amber-200 rounded-[2px] px-2.5 py-1.5 shadow-lg pointer-events-none min-w-[148px]"
+              >
+                <div className="text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                  <i className="fa-solid fa-magnifying-glass text-amber-400"></i>
+                  <span>Akták vizsgálata...</span>
+                </div>
+                <div className="w-full h-1.5 bg-slate-700 rounded-[1px] overflow-hidden">
+                  <div
+                    className="h-full bg-amber-400"
+                    style={{ width: `${Math.round(holdProgress)}%` }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </main>
@@ -632,6 +938,216 @@ export function ModeLoadingScreen({ session, onComplete }) {
           <span className="font-mono shrink-0 ml-2">KEK KH</span>
         </div>
       </footer>
+
+      {/* TITKOS MINIJÁTÉK ÉS LELEPLEZŐ MODAL */}
+      {secretPhase === 'minigame' && (
+        <div className="fixed inset-0 z-[95] bg-slate-950/85 flex items-center justify-center p-2.5 sm:p-4">
+          <div
+            data-loading-minigame="true"
+            className={`w-full max-w-md bg-white text-slate-800 border-2 border-slate-500 border-t-4 ${minigameTheme.accentClass} rounded-[2px] shadow-2xl overflow-hidden flex flex-col max-h-[94dvh]`}
+          >
+            <div className="px-3.5 py-2.5 bg-[#eef2f6] border-b border-slate-300 flex items-center justify-between gap-2 shrink-0">
+              <div className="min-w-0">
+                <div className="text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                  Titkos Rendkívüli Ellenőrzés
+                </div>
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 truncate">
+                  {minigameTheme.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={handleCloseSecret}
+                aria-label="Minijáték bezárása"
+                className="w-7 h-7 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0"
+              >
+                <i className="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div className="p-3 sm:p-4 space-y-3 overflow-y-auto">
+              <p className="text-[11px] sm:text-xs font-semibold text-slate-700 leading-snug">
+                {minigameTheme.flavor}
+              </p>
+
+              {/* Állapotsor */}
+              <div className="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
+                <div className="bg-emerald-50 border border-emerald-300 rounded-[2px] py-1.5 px-1">
+                  <div className="text-[9px] font-bold uppercase text-emerald-700">Hitelesítve</div>
+                  <div className="font-black text-emerald-900">{mgScore} / {MINIGAME_TARGET_SCORE}</div>
+                </div>
+                <div className="bg-rose-50 border border-rose-300 rounded-[2px] py-1.5 px-1">
+                  <div className="text-[9px] font-bold uppercase text-rose-700">Hiba</div>
+                  <div className="font-black text-rose-900">{mgMistakes} / {MINIGAME_MAX_MISTAKES}</div>
+                </div>
+                <div className="bg-slate-100 border border-slate-300 rounded-[2px] py-1.5 px-1">
+                  <div className="text-[9px] font-bold uppercase text-slate-600">Idő</div>
+                  <div className="font-black text-slate-900">{mgTimeLeft} mp</div>
+                </div>
+              </div>
+
+              {mgLostReason ? (
+                <div className="bg-rose-50 border border-rose-300 rounded-[2px] p-4 text-center space-y-2.5">
+                  <i className="fa-solid fa-circle-xmark text-2xl text-rose-600"></i>
+                  <div className="text-sm font-black text-rose-950">
+                    {mgLostReason === 'time' ? 'Lejárt az idő!' : 'Túl sok hiba csúszott be!'}
+                  </div>
+                  <p className="text-[11px] text-rose-800">
+                    A belső ellenőrzés még egy esélyt ad — próbáld újra!
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-2 justify-center pt-1">
+                    <button
+                      type="button"
+                      onClick={startMinigameRound}
+                      className="bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-extrabold text-xs py-2 px-4 rounded-[2px]"
+                    >
+                      Újrapróbálom
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCloseSecret}
+                      className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded-[2px]"
+                    >
+                      Vissza a betöltéshez
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-3 gap-2">
+                  {mgSlots.map((item, idx) => {
+                    if (!item) {
+                      return (
+                        <div
+                          key={idx}
+                          className="h-[74px] sm:h-[82px] rounded-[2px] border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-slate-300 text-[10px] font-mono"
+                        >
+                          {idx + 1}. pult
+                        </div>
+                      );
+                    }
+                    const isValid = item.kind === 'valid';
+                    const cls = item.hit === 'stamped'
+                      ? 'bg-emerald-600 text-white border-emerald-800 scale-95'
+                      : item.hit === 'trap'
+                      ? 'bg-red-700 text-white border-red-900 scale-95'
+                      : isValid
+                      ? 'bg-sky-50 hover:bg-emerald-50 text-mo-blue-dark border-mo-blue active:scale-95'
+                      : 'bg-rose-50 hover:bg-rose-100 text-rose-900 border-rose-500 active:scale-95';
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        data-minigame-tile={item.kind}
+                        onClick={() => handleTileClick(idx)}
+                        className={`h-[74px] sm:h-[82px] rounded-[2px] border-2 px-1.5 py-2 flex flex-col items-center justify-center gap-1 text-center cursor-pointer transition-transform ${cls}`}
+                      >
+                        <i className={`fa-solid ${item.hit === 'stamped' ? 'fa-check' : item.hit === 'trap' ? 'fa-xmark' : (isValid ? minigameTheme.validIcon : minigameTheme.trapIcon)} text-base sm:text-lg`}></i>
+                        <span className="text-[9.5px] sm:text-[10.5px] font-extrabold leading-tight">
+                          {item.hit === 'stamped'
+                            ? 'HITELESÍTVE!'
+                            : item.hit === 'trap'
+                            ? 'HIBA!'
+                            : (isValid ? minigameTheme.validLabel : minigameTheme.trapLabel)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {secretPhase === 'revealed' && (
+        <div className="fixed inset-0 z-[95] bg-slate-950/85 flex items-center justify-center p-2.5 sm:p-4">
+          <div
+            data-loading-secret-reveal="true"
+            className="w-full max-w-md bg-white text-slate-800 border-2 border-amber-500 border-t-4 border-t-emerald-700 rounded-[2px] shadow-2xl overflow-hidden flex flex-col max-h-[94dvh]"
+          >
+            <div className="px-4 py-3 bg-emerald-700 text-white border-b border-emerald-800 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <i className="fa-solid fa-trophy text-amber-300 shrink-0"></i>
+                <div className="min-w-0">
+                  <div className="text-[9.5px] font-mono font-bold uppercase tracking-wider text-emerald-100">
+                    Titkos kitüntetés feloldva
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-black uppercase truncate">
+                    Plakát-leleplező
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleCloseSecret}
+                aria-label="Ablak bezárása"
+                className="w-7 h-7 rounded-[2px] border border-white/30 hover:bg-emerald-800 text-white flex items-center justify-center shrink-0"
+              >
+                <i className="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div className="p-4 space-y-3 overflow-y-auto">
+              <div className="bg-amber-50 border border-amber-300 border-l-4 border-l-amber-500 rounded-[2px] p-3 text-xs text-slate-800 leading-relaxed space-y-1.5">
+                <div className="font-black text-amber-950 flex items-center gap-1.5">
+                  <i className="fa-solid fa-user-secret text-amber-700"></i>
+                  <span>Lebuktunk!</span>
+                </div>
+                <p>
+                  Ezek a betöltőképernyők <strong>valójában semmit sem töltenek</strong> — kizárólag a játék humorát és a magyar bürokrácia életérzését növelő extrák!
+                </p>
+                <p className="text-[11px] text-slate-600">
+                  Szép találat: ezzel feloldottad a titkos <strong>Plakát-leleplező</strong> kitüntetést is!
+                </p>
+              </div>
+
+              <div className="bg-slate-50 border border-slate-300 rounded-[2px] p-3 space-y-1.5">
+                <button
+                  type="button"
+                  data-toggle-loading-screens="reveal"
+                  onClick={() => onToggleLoadingScreensDisabled?.()}
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
+                >
+                  <span className="flex items-center gap-2 text-left">
+                    <i className="fa-solid fa-image text-mo-blue w-4 text-center shrink-0"></i>
+                    <span>Humoros betöltőképernyők (plakátok)</span>
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border shrink-0 whitespace-nowrap ${
+                      loadingScreensDisabled
+                        ? 'bg-slate-100 text-slate-600 border-slate-300'
+                        : 'bg-emerald-700 text-white border-emerald-800 a11y-invert'
+                    }`}
+                  >
+                    {loadingScreensDisabled ? 'KI (Azonnali)' : 'BE (Aktív)'}
+                  </span>
+                </button>
+                <p className="text-[10.5px] text-slate-500 leading-snug px-0.5">
+                  Később a Hivatali Menüben és a Portál Menüben is bármikor visszakapcsolhatod.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2 pt-0.5">
+                <button
+                  type="button"
+                  data-loading-secret-continue="true"
+                  onClick={handleContinueImmediately}
+                  className="flex-1 bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-extrabold text-xs py-2.5 px-4 rounded-[2px]"
+                >
+                  Tovább a játékba →
+                </button>
+                <button
+                  type="button"
+                  onClick={startMinigameRound}
+                  className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2.5 px-3 rounded-[2px] whitespace-nowrap"
+                >
+                  Minijáték újrajátszása
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

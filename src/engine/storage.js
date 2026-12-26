@@ -373,3 +373,32 @@ export const saveAudioPrefs = (prefs) => {
   } catch (err) {}
   return normalized;
 };
+
+export const LOADING_PREFS_KEY = 'kormanyablak_loading_prefs_v1';
+
+export const loadLoadingPrefs = () => {
+  const defaults = { secretUnlocked: false, disabled: false };
+  try {
+    const raw = localStorage.getItem(LOADING_PREFS_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return defaults;
+    return {
+      secretUnlocked: Boolean(parsed.secretUnlocked),
+      disabled: Boolean(parsed.disabled)
+    };
+  } catch (err) {
+    return defaults;
+  }
+};
+
+export const saveLoadingPrefs = (prefs) => {
+  const normalized = {
+    secretUnlocked: Boolean(prefs?.secretUnlocked),
+    disabled: Boolean(prefs?.disabled)
+  };
+  try {
+    localStorage.setItem(LOADING_PREFS_KEY, JSON.stringify(normalized));
+  } catch (err) {}
+  return normalized;
+};
