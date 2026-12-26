@@ -1,9 +1,11 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { PRIVACY_EXTERNAL_PROVIDERS } from '../data/portal';
+import { isIndie2GoHost, PRIVACY_EXTERNAL_PROVIDERS, PRIVACY_EXTERNAL_PROVIDERS_INDIE2GO } from '../data/portal';
 
 export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked = false, onMarkRead }) => {
   const bodyRef = useRef(null);
   const [scrolledToBottom, setScrolledToBottom] = useState(false);
+  const isIndie2Go = isIndie2GoHost();
+  const providers = isIndie2Go ? PRIVACY_EXTERNAL_PROVIDERS_INDIE2GO : PRIVACY_EXTERNAL_PROVIDERS;
 
   const checkScrollBottom = useCallback(() => {
     const el = bodyRef.current;
@@ -24,7 +26,13 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
 
   if (!isOpen) return null;
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[70] animate-fade-in">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacy-modal-title"
+      data-deploy-target={isIndie2Go ? 'indie2go' : 'web'}
+      className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-[70] animate-fade-in"
+    >
       <div className="modal-panel bg-white border-t-4 border-mo-blue rounded w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
         <div className="p-3.5 sm:p-4 bg-mo-blue text-white flex justify-between items-center gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -34,7 +42,7 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
                 Cookie- és helyi adattárolási tájékoztató
               </h3>
               <p className="text-[11px] text-blue-100 truncate">
-                Kormányablak Szimulátor
+                Kormányablak Szimulátor{isIndie2Go ? ' • Indie 2 Go kiadás' : ''}
               </p>
             </div>
           </div>
@@ -56,19 +64,32 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
           <div className="bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded p-3.5 space-y-1.5 shadow-sm">
             <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
               <i className="fa-solid fa-server text-emerald-700"></i>
-              <span>1. Adatkezelő, tárhely és sütik hiánya</span>
+              <span>{isIndie2Go ? '1. Adatkezelő, tárhely (Indie 2 Go) és sütik' : '1. Adatkezelő, tárhely és sütik hiánya'}</span>
             </div>
             <p>
               <span className="font-bold text-slate-900">Adatkezelő / Üzemeltető (GDPR 13. cikk (1) a)):</span> <strong>Haga Gergely</strong> (magánszemély) • E-mail:{' '}
               <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">hagagergo@gmail.com</a> • Forráskód:{' '}
               <a href="https://github.com/gergelyhaga/kormanyablakszimulator" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold break-all">github.com/gergelyhaga/kormanyablakszimulator</a>.
             </p>
-            <p>
-              A <strong>Kormányablak Szimulátor</strong> éles főoldala (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablakszimulator.hu</code>) teljes mértékben a <strong>Cloudflare Pages</strong> infrastruktúráján fut előfordított, csomagolt (Vite + React + Tailwind) statikus webalkalmazásként, amely a saját csomagjából szolgálja ki a böngészőfül-ikont (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logopic.png</code>) és bekapcsolt hangnál a háttérzene MP3 fájlját is. A fejlesztői (<strong>dev</strong>) előnézeti verzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">*.github.io</code>)</strong> felületén érhető el.
-            </p>
-            <p>
-              Az oldal egyáltalán <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), nincs rajta analitika, hirdetés vagy követőkód, és az üzemeltető a játékmenet során semmilyen személyes vagy játékbeli adatot nem gyűjt és nem ment el külső szerverre.
-            </p>
+            {isIndie2Go ? (
+              <>
+                <p>
+                  Ez a kiadás az <strong>Indie 2 Go (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">indie2go.com</code>)</strong> játékportál infrastruktúráján fut csomagolt, statikus (Vite + React + Tailwind) böngészős játékként — <strong>nem</strong> a Cloudflare Pages-en futó önálló weboldalon. A játék a saját csomagjából szolgálja ki a képeket, a böngészőfül-ikont (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logopic.png</code>) és bekapcsolt hangnál a háttérzene MP3 fájlját is.
+                </p>
+                <p>
+                  <strong>Sütik és adatkezelés különválasztása:</strong> maga a játék forráskódja <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), nem tartalmaz hirdetést vagy saját követőkódot, és én mint fejlesztő nem gyűjtök rólad személyes vagy játékbeli adatot külső szerverre. Ugyanakkor a játékot befogadó <strong>Indie 2 Go portál</strong> a saját működéséhez (például bejelentkezés, munkamenet, portálszintű statisztikák vagy fiókfunkciók) <strong>saját sütiket alkalmazhat és adatokat kezelhet</strong> az Indie 2 Go saját adatvédelmi és süti-szabályzata szerint — ezekre nekem nincs ráhatásom.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  A <strong>Kormányablak Szimulátor</strong> éles főoldala (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablakszimulator.hu</code>) teljes mértékben a <strong>Cloudflare Pages</strong> infrastruktúráján fut előfordított, csomagolt (Vite + React + Tailwind) statikus webalkalmazásként, amely a saját csomagjából szolgálja ki a böngészőfül-ikont (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logopic.png</code>) és bekapcsolt hangnál a háttérzene MP3 fájlját is. A fejlesztői (<strong>dev</strong>) előnézeti verzió a <strong>GitHub Pages (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">*.github.io</code>)</strong> felületén érhető el.
+                </p>
+                <p>
+                  Az oldal egyáltalán <strong>nem használ</strong> HTTP-sütiket (a kód nem ír a <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">document.cookie</code> tárolóba), nincs rajta analitika, hirdetés vagy követőkód, és az üzemeltető a játékmenet során semmilyen személyes vagy játékbeli adatot nem gyűjt és nem ment el külső szerverre.
+                </p>
+              </>
+            )}
           </div>
 
           <div className="bg-white border border-slate-200 border-l-4 border-l-mo-blue rounded p-3.5 space-y-1.5 shadow-sm">
@@ -82,8 +103,13 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
             <p>
               A szimulált KAÜ-bejelentkezés (DÁP / Ügyfélkapu+) aktív állapota (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">kormanyablak_kau_session_v1</code>) az ideiglenes munkamenet-tárhelyen (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">sessionStorage</code>) él, amíg be nem zárod a böngészőlapot (vagy rá nem nyomsz a „Kijelentkezés” gombra).
             </p>
+            {isIndie2Go && (
+              <p>
+                Az Indie 2 Go portálon ezek a böngészőbeli mentések a játékkeret (iframe) saját tárhelyén tárolódnak, és a <strong>.json</strong> export/import segítségével bármikor áthelyezhetők vagy biztonsági másolatként lementhetők.
+              </p>
+            )}
             <p>
-              A kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok is végig a saját gépeden vagy telefonodon maradnak, én nem látok rájuk. <strong>Jogalap:</strong> mindez kizárólag a saját eszközödön tárolódik, és az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a játék működéséhez és az általad kért mentésekhez feltétlenül szükséges — ezért nem jelenítek meg felugró süti-elfogadó ablakot.
+              A kézzel letöltött és visszatöltött <strong>.json</strong> mentésfájlok is végig a saját gépeden vagy telefonodon maradnak, én nem látok rájuk. <strong>Jogalap:</strong> mindez kizárólag a saját eszközödön tárolódik, és az elektronikus hírközlésről szóló <strong>2003. évi C. törvény (Eht.) 155. § (4)</strong> bekezdése szerint a játék működéséhez és az általad kért mentésekhez feltétlenül szükséges — ezért {isIndie2Go ? 'a játék saját felületén nem jelenítek meg külön süti-elfogadó ablakot (a befogadó portál süti-beállításait maga az Indie 2 Go kezeli).' : 'nem jelenítek meg felugró süti-elfogadó ablakot.'}
             </p>
           </div>
 
@@ -97,20 +123,33 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
                 <i className="fa-solid fa-circle-info"></i>
                 <span>Mit töltenek be a külső szerverek — és mihez nem férnek hozzá?</span>
               </div>
-              <p>
-                A játék keretrendszere, a logók és a háttérzene közvetlenül a tárhelyszolgáltatótól (Cloudflare Pages, illetve fejlesztői módban GitHub Pages) töltődnek be. Külső CDN-ről csupán a betűtípusok és az ikonok érkeznek — <strong>ezek a szolgáltatók nem férnek hozzá a játékállapothoz, a mentéseidhez vagy a belső játékbeli eseményeidhez.</strong> A csengők, hangeffektek és a díjátadó fanfár a saját böngésződben generálódnak (Web Audio API). A külső erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím, böngészőadatok és a kért erőforrás címe) jutnak el, de nem látják a kattintásaidat, az útleveledet, a mentéseidet vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaidat.
-              </p>
-              <p>
-                <strong>Jogalap és adattovábbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a statikus fájlok kézbesítése az üzemeltető jogos érdekén alapul, hogy az oldal gyorsan és hibátlanul jelenjen meg. A betűtípusokat az EU-s (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> adja. Az USA-beli tárhely- és CDN-szolgáltatóknál (Cloudflare Pages/cdnjs, GitHub Pages) a technikai adatátvitel védelmét az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános szerződési feltételei (<strong>SCC</strong>) biztosítják.
-              </p>
+              {isIndie2Go ? (
+                <>
+                  <p>
+                    A játék keretrendszere, a logók és a háttérzene közvetlenül az <strong>Indie 2 Go</strong> játékportál szervereiről töltődnek be. Külső CDN-ről csupán a betűtípusok (Bunny Fonts) és az ikonok (cdnjs) érkeznek — <strong>ezek a CDN-szolgáltatók nem férnek hozzá a játékállapothoz, a mentéseidhez vagy a belső játékbeli eseményeidhez.</strong> A csengők, hangeffektek és a díjátadó fanfár a saját böngésződben generálódnak (Web Audio API). A külső erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím, böngészőadatok és a kért erőforrás címe) jutnak el.
+                  </p>
+                  <p>
+                    <strong>Jogalap és adattovábbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a statikus fájlok kézbesítése a zavartalan megjelenítés érdekében történik. A betűtípusokat az EU-s (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> adja. Az Indie 2 Go portál szintjén használt sütikre és adatkezelésre az Indie 2 Go saját adatvédelmi tájékoztatója vonatkozik; az USA-beli CDN-szolgáltatóknál (cdnjs, GitHub forráskód-tárhely) a technikai adatátvitel védelmét az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános szerződési feltételei (<strong>SCC</strong>) biztosítják.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    A játék keretrendszere, a logók és a háttérzene közvetlenül a tárhelyszolgáltatótól (Cloudflare Pages, illetve fejlesztői módban GitHub Pages) töltődnek be. Külső CDN-ről csupán a betűtípusok és az ikonok érkeznek — <strong>ezek a szolgáltatók nem férnek hozzá a játékállapothoz, a mentéseidhez vagy a belső játékbeli eseményeidhez.</strong> A csengők, hangeffektek és a díjátadó fanfár a saját böngésződben generálódnak (Web Audio API). A külső erőforrásokat adó szolgáltatókhoz csak a hálózati kézbesítéshez szükséges alap technikai adatok (például IP-cím, böngészőadatok és a kért erőforrás címe) jutnak el, de nem látják a kattintásaidat, az útleveledet, a mentéseidet vagy a <code className="font-mono text-[11px] bg-white px-1 rounded">.json</code> fájljaidat.
+                  </p>
+                  <p>
+                    <strong>Jogalap és adattovábbítás (GDPR 6. cikk (1) f), 13. cikk (1) f)):</strong> a statikus fájlok kézbesítése az üzemeltető jogos érdekén alapul, hogy az oldal gyorsan és hibátlanul jelenjen meg. A betűtípusokat az EU-s (szlovéniai), IP-naplózás nélkül működő <strong>Bunny Fonts</strong> adja. Az USA-beli tárhely- és CDN-szolgáltatóknál (Cloudflare Pages/cdnjs, GitHub Pages) a technikai adatátvitel védelmét az <strong>EU–USA Adatvédelmi Keretrendszer (Data Privacy Framework)</strong> és/vagy az Európai Bizottság általános szerződési feltételei (<strong>SCC</strong>) biztosítják.
+                  </p>
+                </>
+              )}
             </div>
             <div className="space-y-2">
-              {PRIVACY_EXTERNAL_PROVIDERS.map((prov, idx) => (
+              {providers.map((prov, idx) => (
                 <div key={idx} className="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="font-extrabold text-slate-900">{prov.name}</span>
                     <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${
-                      prov.kind === 'Éles tárhely'
+                      prov.kind.startsWith('Éles')
                         ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                         : prov.kind.startsWith('EU')
                         ? 'bg-teal-100 text-teal-800 border-teal-300'

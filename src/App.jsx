@@ -12,7 +12,7 @@ import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_STAMP_META, C
 import { ACHIEVEMENTS, BGM_URL, COMPLAINT_QUOTES, COSTS, DAILY_EVENTS, IMPATIENT_QUOTES, JUST_ASKING_QUOTES, MAX_DESKS, TRAFFIC_WAVES, WAITING_ROOM_UPGRADES } from './data/gameplay';
 import { createLoadingSessionConfig } from './data/loadingPosters';
 import { CAREER_FINALE_CONFIG, REAL_OFFICES } from './data/offices';
-import { PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
+import { isIndie2GoHost, PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
 import { createInitialPmLiveState, pickPmLiveScenario, PM_LIVE_REACTIONS } from './data/pmLive';
 import { getTutorialStepIndex, TUTORIAL_STEPS } from './data/tutorial';
 import { playAchievementFanfare, playClosingBell, playCoffeeSteam, playDingDong, playKeyClick, playPurchaseChime, playServerAlarm, playServerOk, playStampThud, playWalkoutSad, startCeremonyAnthem } from './engine/audio';
@@ -2226,6 +2226,23 @@ function App() {
               <span className="font-bold text-slate-600">Üzemeltető és alkotó: </span>
               <strong className="text-slate-900">Haga Gergely</strong>
             </div>
+            {isIndie2GoHost() && (
+              <div>
+                <span className="font-bold text-slate-600">Kiadás és tárhely: </span>
+                <span className="text-slate-800">
+                  <strong>Indie 2 Go</strong> portálkiadás (a portál saját sütijeire és adatkezelésére az{' '}
+                  <a
+                    href="https://indie2go.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline text-mo-blue hover:text-mo-blue-dark font-bold"
+                  >
+                    indie2go.com
+                  </a>{' '}
+                  szabályzata irányadó)
+                </span>
+              </div>
+            )}
             <div>
               <span className="font-bold text-slate-600">Kapcsolattartási e-mail: </span>
               <a href="mailto:hagagergo@gmail.com" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">

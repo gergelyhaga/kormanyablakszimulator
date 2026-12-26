@@ -7,10 +7,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 const indexHtml = path.join(distDir, 'index.html');
+const viteBin = path.join(rootDir, 'node_modules', 'vite', 'bin', 'vite.js');
 const outZip = path.join(rootDir, 'kormanyablakszimulator-indie2go.zip');
 
+execFileSync(process.execPath, [viteBin, 'build'], {
+  cwd: rootDir,
+  env: { ...process.env, VITE_DEPLOY_TARGET: 'indie2go' },
+  stdio: 'inherit'
+});
+
 if (!fs.existsSync(indexHtml)) {
-  console.error('Hiba: hiányzik a dist/index.html — először futtasd a "npm run build" parancsot.');
+  console.error('Hiba: hiányzik a dist/index.html a build után.');
   process.exit(1);
 }
 

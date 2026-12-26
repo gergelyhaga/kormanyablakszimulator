@@ -771,6 +771,16 @@ export const DAP_QR_RECTS = [
   [46.5, 46.5, 7, '#0f172a']
 ];
 
+export const isIndie2GoHost = () => {
+  if (import.meta.env.VITE_DEPLOY_TARGET === 'indie2go') return true;
+  if (typeof window !== 'undefined') {
+    const host = (window.location?.hostname || '').toLowerCase();
+    const ref = (typeof document !== 'undefined' ? document.referrer || '' : '').toLowerCase();
+    if (host.includes('indie2go') || ref.includes('indie2go')) return true;
+  }
+  return false;
+};
+
 export const PRIVACY_EXTERNAL_PROVIDERS = [
   {
     name: 'Cloudflare, Inc. (Cloudflare Pages)',
@@ -786,6 +796,43 @@ export const PRIVACY_EXTERNAL_PROVIDERS = [
     role: 'A projekt nyilvános forráskódja és a fejlesztői (dev) verzió hosztolása (GitHub Pages / *.github.io)',
     note: 'Az éles főoldalt a Cloudflare Pages szolgálja ki; a GitHub Pages a fejlesztői (dev) előnézeti verzió tárhelye.',
     contact: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA • https://pages.github.com • E-mail: privacy@github.com',
+    privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement',
+    privacyLabel: 'GitHub Privacy Statement'
+  },
+  {
+    name: 'Bunny Fonts (BunnyWay d.o.o.)',
+    kind: 'EU külső erőforrás',
+    role: 'Open Sans és Roboto Mono betűtípusok betöltése (fonts.bunny.net)',
+    note: 'Európai uniós (szlovéniai) székhelyű, adatvédelem-központú betűtípus-szolgáltató: zero-logging elven működik, nem tárolja és nem naplózza a látogatók IP-címét, nem helyez el sütiket és nem továbbít adatot harmadik félnek.',
+    contact: 'Dunajska cesta 165, 1000 Ljubljana, Szlovénia (EU) • https://fonts.bunny.net • E-mail: support@bunny.net',
+    privacyUrl: 'https://bunny.net/privacy/',
+    privacyLabel: 'bunny.net/privacy'
+  },
+  {
+    name: 'Cloudflare, Inc. (cdnjs)',
+    kind: 'Külső erőforrás',
+    role: 'Font Awesome 6.4.0 ikonkönyvtár és vektoros ikon-betűkészletek (cdnjs.cloudflare.com)',
+    contact: '101 Townsend Street, San Francisco, CA 94107, USA • https://cdnjs.com • E-mail: privacyquestions@cloudflare.com',
+    privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
+    privacyLabel: 'cloudflare.com/privacypolicy'
+  }
+];
+
+export const PRIVACY_EXTERNAL_PROVIDERS_INDIE2GO = [
+  {
+    name: 'Indie 2 Go (indie2go.com / play.indie2go.com)',
+    kind: 'Éles játékportál (tárhely)',
+    role: 'A játék statikus fájljainak (HTML, JS, CSS, képek, háttérzene) kiszolgálása és böngészős futtatása az Indie 2 Go felületén',
+    note: 'A játék saját kódja nem helyez el sütiket és nem gyűjt adatot, ugyanakkor a befogadó Indie 2 Go portál a saját működéséhez és funkcióihoz saját sütiket és adatkezelést alkalmazhat a saját tájékoztatója alapján.',
+    contact: 'https://indie2go.com • Független játékportál (adatvédelmi és süti-tájékoztató a portál láblécében)',
+    privacyUrl: 'https://indie2go.com/',
+    privacyLabel: 'indie2go.com (Adatvédelem a láblécben)'
+  },
+  {
+    name: 'GitHub, Inc.',
+    kind: 'Forráskód-tárhely',
+    role: 'A projekt nyilvános forráskódjának és kiadásainak tárolása (github.com/gergelyhaga/kormanyablakszimulator)',
+    contact: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA • https://github.com • E-mail: privacy@github.com',
     privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement',
     privacyLabel: 'GitHub Privacy Statement'
   },
