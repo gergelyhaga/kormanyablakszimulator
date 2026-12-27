@@ -562,6 +562,27 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
   }, [task?.citizenName, task?.idDoc?.docNumber]);
 
   useEffect(() => {
+    const docOrder = ['id', ...(task?.addressCard ? ['address'] : []), 'paper'];
+    const onShortcut = (e) => {
+      const k = e.detail?.key;
+      if (!task || !task.idDoc || !task.casePaper) return;
+      if (k === 'i') {
+        setInspectedDoc(prev => {
+          if (!prev) return docOrder[0];
+          const idx = docOrder.indexOf(prev);
+          if (idx === -1 || idx + 1 >= docOrder.length) return null;
+          return docOrder[idx + 1];
+        });
+      } else if (inspectedDoc && (k === '1' || k === '2' || k === '3')) {
+        const target = docOrder[Number(k) - 1];
+        if (target) setInspectedDoc(target);
+      }
+    };
+    window.addEventListener('kormanyablak-clerk-shortcut', onShortcut);
+    return () => window.removeEventListener('kormanyablak-clerk-shortcut', onShortcut);
+  }, [task, inspectedDoc]);
+
+  useEffect(() => {
     if (!inspectedDoc) return;
     const onKey = (e) => {
       if (e.key === 'Escape') {

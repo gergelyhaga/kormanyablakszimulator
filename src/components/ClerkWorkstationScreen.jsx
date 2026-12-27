@@ -1,4 +1,5 @@
 import { memo, useEffect, useState } from 'react';
+import { InteractiveKeyboardGuide } from './InteractiveKeyboardGuide';
 
 const MONITOR_TABS = [
   { id: 'queue', label: 'Sorszámhívó', shortLabel: 'Hívó', icon: 'fa-bell' },
@@ -92,9 +93,91 @@ export const ClerkWorkstationScreen = memo(({
   );
   const isAddrStatusBad = reg && reg.addressStatus.includes('FIKTIVÁLT');
 
+  useEffect(() => {
+    const onShortcut = (e) => {
+      const k = e.detail?.key;
+      if (!k || clerkActionsBlocked) return;
+
+      if (k === 'space' || k === 'enter') {
+        if (!activeCust || !pTask) {
+          if (queueLen > 0) onCallNext?.();
+          return;
+        }
+        if (k === 'enter') {
+          if (pTask.step === 'docCheck' && !registryQueried) {
+            onUiClickSound?.();
+            setRegistryQueried(true);
+            return;
+          }
+          if (pTask.step === 'stamp' && selectedCatId && selectedFormCode) {
+            onClerkAction?.('stamp', { categoryId: selectedCatId, formCode: selectedFormCode });
+            return;
+          }
+        }
+        return;
+      }
+
+      if (!activeCust || !pTask) return;
+
+      if (k === 'a' || k === 's' || k === 'd') {
+        if (pTask.step === 'docCheck' && registryQueried) {
+          if (k === 'a') onClerkAction?.('approve');
+          else if (k === 's') onClerkAction?.('assist');
+          else if (k === 'd') {
+            onUiClickSound?.();
+            setRejectPanelOpen(prev => !prev);
+          }
+        } else if (pTask.step === 'conflict') {
+          if (k === 'a') onClerkAction?.('guard');
+          else onClerkAction?.('calm');
+        } else if (pTask.step === 'stamp') {
+          const idx = k === 'a' ? 0 : (k === 's' ? 1 : 2);
+          const code = pTask.formCodeChoices?.[idx];
+          if (code) {
+            onUiClickSound?.();
+            setSelectedFormCode(code);
+          }
+        }
+        return;
+      }
+
+      if (k === 'q' || k === 'w' || k === 'e' || k === '1' || k === '2' || k === '3') {
+        const idx = (k === 'q' || k === '1') ? 0 : ((k === 'w' || k === '2') ? 1 : 2);
+        if (pTask.step === 'stamp') {
+          const choice = pTask.stampChoices?.[idx];
+          if (choice) {
+            onUiClickSound?.();
+            setSelectedCatId(choice.id);
+          }
+        } else if (pTask.step === 'docCheck' && rejectPanelOpen && registryQueried) {
+          const ground = REJECT_GROUNDS[idx];
+          if (ground) {
+            onClerkAction?.('reject', { defectCode: ground.code });
+          }
+        }
+      }
+    };
+    window.addEventListener('kormanyablak-clerk-shortcut', onShortcut);
+    return () => window.removeEventListener('kormanyablak-clerk-shortcut', onShortcut);
+  }, [
+    activeCust,
+    pTask,
+    queueLen,
+    clerkActionsBlocked,
+    registryQueried,
+    rejectPanelOpen,
+    selectedCatId,
+    selectedFormCode,
+    onCallNext,
+    onClerkAction,
+    onUiClickSound
+  ]);
+
   return (
     <div
       data-clerk-monitor="true"
+      data-clerk-filing-active={pTask?.step === 'stamp' && activeTab === 'filing' ? 'true' : undefined}
+      data-clerk-reject-open={rejectPanelOpen && registryQueried && pTask?.step === 'docCheck' ? 'true' : undefined}
       className="rounded border-4 border-slate-800 bg-slate-900 shadow-lg overflow-hidden animate-fade-in"
     >
       {/* Monitor felső káva / állapotsáv */}
@@ -449,6 +532,7 @@ export const ClerkWorkstationScreen = memo(({
                     >
                       <i className="fa-solid fa-check"></i>
                       <span>Adatok rendben → E-Iktató</span>
+                      <kbd className="hidden sm:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">A</kbd>
                     </button>
                     <button
                       type="button"
@@ -459,6 +543,7 @@ export const ClerkWorkstationScreen = memo(({
                     >
                       <i className="fa-solid fa-pen-to-square"></i>
                       <span>Hiánypótlási végzés (+1 500 Ft)</span>
+                      <kbd className="hidden sm:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">S</kbd>
                     </button>
                     <button
                       type="button"
@@ -472,6 +557,7 @@ export const ClerkWorkstationScreen = memo(({
                     >
                       <i className="fa-solid fa-ban"></i>
                       <span>Elutasító határozat</span>
+                      <kbd className="hidden sm:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">D</kbd>
                     </button>
                   </div>
 
@@ -579,8 +665,9 @@ export const ClerkWorkstationScreen = memo(({
                   <span>Válassza ki a helyes ügykört (hatósági pecsét):</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {(pTask.stampChoices || []).map((choice) => {
+                  {(pTask.stampChoices || []).map((choice, sIdx) => {
                     const selected = selectedCatId === choice.id;
+                    const keyHint = ['Q', 'W', 'E'][sIdx];
                     return (
                       <button
                         key={choice.id}
@@ -600,10 +687,15 @@ export const ClerkWorkstationScreen = memo(({
                         <div className={`w-7 h-7 rounded border flex items-center justify-center shrink-0 ${selected ? 'bg-mo-blue text-white border-mo-blue' : 'bg-blue-50 text-mo-blue border-blue-200'}`}>
                           <i className="fa-solid fa-stamp text-xs"></i>
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <div className="text-[11px] font-extrabold leading-tight truncate">{choice.name}</div>
                           <div className="text-[9px] font-mono text-slate-500">Ügykód: {choice.code}</div>
                         </div>
+                        {keyHint && (
+                          <kbd className="hidden sm:inline px-1.5 py-0.5 text-[9px] font-mono font-bold bg-slate-100 border border-slate-300 text-slate-600 rounded shrink-0">
+                            {keyHint}
+                          </kbd>
+                        )}
                       </button>
                     );
                   })}
@@ -679,9 +771,10 @@ export const ClerkWorkstationScreen = memo(({
               </div>
               <div className="bg-slate-50 border border-slate-200 rounded p-2.5 space-y-1">
                 <div className="font-extrabold text-slate-900">4. Energia &amp; Tempó</div>
-                <p>20% alatt fáradtság (-25% jutalék), 0%-nál kényszer-kávészünet lép életbe. Az <strong>1, 2, 3</strong> gyorsbillentyűkkel szabályozhatja a szimuláció sebességét.</p>
+                <p>20% alatt fáradtság (-25% jutalék), 0%-nál kényszer-kávészünet lép életbe. A <strong>K</strong> gyorsbillentyűvel kávét ihat, az <strong>1, 2, 3</strong> gombokkal pedig a szimuláció sebességét szabályozhatja.</p>
               </div>
             </div>
+            <InteractiveKeyboardGuide defaultMode="clerk" compact={true} />
           </div>
         )}
       </div>

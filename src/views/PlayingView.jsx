@@ -3,6 +3,7 @@ import { AltCoatOfArmsIcon } from '../components/BrandIcons';
 import { ClerkDocumentDesk } from '../components/ClerkDocumentDesk';
 import { ClerkWorkstationScreen } from '../components/ClerkWorkstationScreen';
 import { DeskCard } from '../components/DeskCard';
+import { InteractiveKeyboardGuide } from '../components/InteractiveKeyboardGuide';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PmLiveBroadcastWidget, PmLiveMobileBottomSlot, PmLiveMobilePopover } from '../components/PmLiveBroadcastWidget';
 import { PmLiveInterruptionModal } from '../components/PmLiveInterruptionModal';
@@ -301,6 +302,7 @@ export default function PlayingView({
                 >
                   <i className="fa-solid fa-arrow-left"></i> Vissza a menübe
                 </button>
+                <InteractiveKeyboardGuide defaultMode={gameMode} compact={true} />
                 {ICON_GUIDE_ITEMS.map((g, idx) => (
                   <div key={idx} className="bg-white border border-slate-300 rounded-[2px] p-2.5 flex items-start gap-2.5">
                     <div className="w-8 h-8 rounded-[2px] bg-[#f4f6f8] border border-slate-300 flex items-center justify-center shrink-0">

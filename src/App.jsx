@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AchievementUnlockToast } from './components/AchievementUnlockToast';
 import { AltCoatOfArmsIcon } from './components/BrandIcons';
 import { CareerFinaleModal } from './components/CareerFinaleModal';
+import { InteractiveKeyboardGuide } from './components/InteractiveKeyboardGuide';
 import { ModeLoadingScreen } from './components/ModeLoadingScreen';
 import { OfficeProfileModal } from './components/OfficeProfileModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
@@ -265,6 +266,7 @@ function App() {
   const actionsRef = useRef({});
   const escapeStateRef = useRef({});
   const speedRef = useRef(speed);
+  const lastActiveSpeedRef = useRef(60);
   const lastChimeAtRef = useRef(0);
   const gameModeRef = useRef(gameMode);
   const gameStateRef = useRef(gameState);
@@ -305,6 +307,7 @@ function App() {
   tutorialStepRef.current = tutorialStep;
   setupConfigRef.current = setupConfig;
   speedRef.current = speed;
+  if (speed > 0) lastActiveSpeedRef.current = speed;
   gameModeRef.current = gameMode;
   gameStateRef.current = gameState;
   audioEnabledRef.current = audioEnabled;
@@ -321,6 +324,8 @@ function App() {
   escapeStateRef.current = {
     gameState,
     gameMode,
+    speed,
+    myActiveTicket,
     systemAlert,
     storyCardModalData,
     tutorialBriefingOpen,
@@ -695,8 +700,41 @@ function App() {
         return;
       }
 
-      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === '1' || e.key === '2' || e.key === '3')) {
-        if (st.gameState === 'playing' && !hasOpenModal && !document.querySelector('[data-clerk-doc-modal="true"]')) {
+      if (st.ratingTerminalData && !isTyping && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (!st.ratingTerminalData.submitted && ['1', '2', '3', '4', '5'].includes(e.key)) {
+          e.preventDefault();
+          const ratingKind = (e.key === '1' || e.key === '2') ? 'sad' : (e.key === '3' ? 'neutral' : 'happy');
+          actionsRef.current.submitOfficeRating?.(ratingKind);
+          return;
+        }
+        if (st.ratingTerminalData.submitted && (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') && !e.repeat) {
+          e.preventDefault();
+          actionsRef.current.citizenRatingNextOrClose?.();
+          return;
+        }
+      }
+
+      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && st.gameState === 'playing' && !hasOpenModal) {
+        const lowerKey = (e.key || '').toLowerCase();
+        const isClerkDocModalOpen = Boolean(document.querySelector('[data-clerk-doc-modal="true"]'));
+        const isClerkChoiceActive = st.gameMode === 'clerk' && (
+          isClerkDocModalOpen ||
+          Boolean(document.querySelector('[data-clerk-filing-active="true"]')) ||
+          Boolean(document.querySelector('[data-clerk-reject-open="true"]'))
+        );
+
+        if (lowerKey === 'm' && !e.repeat && !isClerkDocModalOpen) {
+          e.preventDefault();
+          actionsRef.current.toggleMuteShortcut?.();
+          return;
+        }
+
+        if (e.key === '1' || e.key === '2' || e.key === '3') {
+          if (isClerkChoiceActive) {
+            e.preventDefault();
+            window.dispatchEvent(new CustomEvent('kormanyablak-clerk-shortcut', { detail: { key: e.key, code: e.code } }));
+            return;
+          }
           const nextSpeed = e.key === '1'
             ? 0
             : e.key === '2'
@@ -704,8 +742,56 @@ function App() {
             : (st.gameMode === 'clerk' ? 2 : 60);
           e.preventDefault();
           actionsRef.current.handleSetSpeed?.(nextSpeed);
+          return;
         }
-        return;
+
+        if (st.gameMode === 'clerk') {
+          if (isClerkDocModalOpen && lowerKey !== 'i' && e.key !== 'Escape') {
+            return;
+          }
+          if (
+            !e.repeat &&
+            (e.key === ' ' || e.code === 'Space' || e.key === 'Enter' || ['i', 'a', 's', 'd', 'q', 'w', 'e', 'k'].includes(lowerKey))
+          ) {
+            e.preventDefault();
+            if (lowerKey === 'k') {
+              actionsRef.current.handleClerkDrinkCoffee?.();
+            } else {
+              window.dispatchEvent(new CustomEvent('kormanyablak-clerk-shortcut', { detail: { key: lowerKey === ' ' ? 'space' : lowerKey, code: e.code } }));
+            }
+            return;
+          }
+        } else if (st.gameMode === 'customer') {
+          if (!e.repeat && (e.key === ' ' || e.code === 'Space' || e.key === 'Enter')) {
+            if (!st.myActiveTicket || st.myActiveTicket.status === 'finished') {
+              e.preventDefault();
+              actionsRef.current.openKioskShortcut?.();
+              return;
+            }
+          }
+        } else {
+          if (!e.repeat && (e.key === ' ' || e.code === 'Space')) {
+            e.preventDefault();
+            const resumeSpd = lastActiveSpeedRef.current > 0 ? lastActiveSpeedRef.current : (st.gameMode === 'tutorial' ? 15 : 60);
+            actionsRef.current.handleSetSpeed?.(st.speed === 0 ? resumeSpd : 0);
+            return;
+          }
+          if (!e.repeat && lowerKey === 'k') {
+            e.preventDefault();
+            actionsRef.current.handleCoffeeBoost?.();
+            return;
+          }
+          if (!e.repeat && lowerKey === 'r') {
+            e.preventDefault();
+            actionsRef.current.handleManualServerReboot?.();
+            return;
+          }
+          if (!e.repeat && lowerKey === 'j') {
+            e.preventDefault();
+            actionsRef.current.handleRepairDamagedDesksShortcut?.();
+            return;
+          }
+        }
       }
 
       if (e.key !== 'Escape') return;
@@ -4064,6 +4150,50 @@ function App() {
     warnIfOverspendingAfterPurchase(remainingMoney);
   };
 
+  const handleRepairDamagedDesksShortcut = () => {
+    const damaged = simState.desks
+      .filter(d => d.condition < 100)
+      .sort((a, b) => a.condition - b.condition);
+    if (damaged.length === 0) {
+      addNotification("Minden ablak 100%-os állapotban van.", "info");
+      return;
+    }
+    const brokenOnly = damaged.filter(d => d.condition <= 0);
+    const targets = brokenOnly.length > 0 ? brokenOnly : damaged;
+    let availableMoney = simState.money;
+    let totalCost = 0;
+    const repairedIds = [];
+    for (const d of targets) {
+      const cost = getDeskRepairCost(d);
+      if (gameMode === 'sandbox' || availableMoney >= cost) {
+        if (gameMode !== 'sandbox') availableMoney -= cost;
+        totalCost += cost;
+        repairedIds.push(d.id);
+      }
+    }
+    if (repairedIds.length === 0) {
+      const firstCost = getDeskRepairCost(targets[0]);
+      addNotification(`Nincs elegendő tőke a javításhoz (${firstCost.toLocaleString()} Ft szükséges).`, "error");
+      return;
+    }
+    const repairedSet = new Set(repairedIds);
+    const remainingMoney = gameMode === 'sandbox' ? simState.money : simState.money - totalCost;
+    setSimState(prev => ({
+      ...prev,
+      money: remainingMoney,
+      desks: prev.desks.map(d => repairedSet.has(d.id) ? { ...d, condition: 100 } : d),
+      pmLive: prev.pmLive ? applyPmLiveDelta(prev.pmLive, 1.5, { forcePulse: true }) : prev.pmLive
+    }));
+    playSfx('purchase');
+    addNotification(
+      repairedIds.length === 1
+        ? `${repairedIds[0]}. sz. ablak restaurálva (${totalCost.toLocaleString()} Ft).`
+        : `${repairedIds.length} elromlott ablak javítva (${totalCost.toLocaleString()} Ft).`,
+      "success"
+    );
+    warnIfOverspendingAfterPurchase(remainingMoney);
+  };
+
   const buyAutoCoffeeMachine = () => {
     if (gameMode === 'normal' && gameState !== 'endOfDay') {
       addNotification("Karrier módban a Hivatali Gyakornok felvétele csak a munkanap végén érhető el!", "info");
@@ -6363,7 +6493,27 @@ function App() {
       setCareerFinaleModalOpen(false);
     },
     handleSetSpeed,
-    handleOpenGameMenu
+    handleOpenGameMenu,
+    handleCoffeeBoost,
+    handleManualServerReboot,
+    handleRepairDamagedDesksShortcut,
+    handleClerkDrinkCoffee,
+    openKioskShortcut: () => openKiosk('home'),
+    toggleMuteShortcut: () => {
+      const shouldUnmute = !audioEnabledRef.current && !sfxEnabledRef.current;
+      setAudioEnabled(shouldUnmute);
+      setSfxEnabled(shouldUnmute);
+      if (shouldUnmute) initAudio();
+      addNotification(shouldUnmute ? "Hang és zene visszakapcsolva (M)." : "Hang és zene elnémítva (M).", "info");
+    },
+    citizenRatingNextOrClose: () => {
+      const officeClosed = simState.time >= setupConfig.closeHour * 3600;
+      if (!officeClosed) {
+        actionsRef.current.openNextTicketFromRating?.();
+      } else {
+        actionsRef.current.closeRatingTerminal?.();
+      }
+    }
   };
 
   const renderCareerFinaleModal = () => (
@@ -7236,18 +7386,21 @@ function App() {
             )}
 
             {selectedNewsArticle.iconGuide && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {selectedNewsArticle.iconGuide.map((g, gIdx) => (
-                  <div key={gIdx} className="bg-white border border-slate-300 rounded-[2px] p-2.5 flex items-start gap-2.5">
-                    <div className="w-8 h-8 rounded-[2px] bg-[#f4f6f8] border border-slate-300 flex items-center justify-center shrink-0">
-                      <i className={`fa-solid ${g.icon} ${g.color} text-sm`}></i>
+              <div className="space-y-3 pt-1">
+                <InteractiveKeyboardGuide defaultMode={gameMode} />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {selectedNewsArticle.iconGuide.map((g, gIdx) => (
+                    <div key={gIdx} className="bg-white border border-slate-300 rounded-[2px] p-2.5 flex items-start gap-2.5">
+                      <div className="w-8 h-8 rounded-[2px] bg-[#f4f6f8] border border-slate-300 flex items-center justify-center shrink-0">
+                        <i className={`fa-solid ${g.icon} ${g.color} text-sm`}></i>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-800">{g.title}</div>
+                        <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">{g.desc}</p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-slate-800">{g.title}</div>
-                      <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">{g.desc}</p>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             )}
 
