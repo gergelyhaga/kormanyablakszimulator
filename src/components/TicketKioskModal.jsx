@@ -570,6 +570,7 @@ export const TicketKioskModal = memo(({
                 >
                   <i className="fa-solid fa-hand-holding-hand"></i>
                   <span>Sorszám eltépése és várakozás →</span>
+                  <kbd className="hidden md:inline px-1.5 py-0.5 text-[9px] font-mono bg-black/20 rounded">Enter</kbd>
                 </button>
               </div>
             )}

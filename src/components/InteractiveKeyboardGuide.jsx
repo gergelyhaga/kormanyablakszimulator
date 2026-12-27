@@ -360,7 +360,7 @@ export const InteractiveKeyboardGuide = memo(({ defaultMode = 'manager', compact
   return (
     <div
       data-interactive-keyboard-guide="true"
-      className="bg-white border border-slate-300 rounded-[2px] p-2.5 sm:p-3 space-y-2.5"
+      className="hidden md:block bg-white border border-slate-300 rounded-[2px] p-2.5 sm:p-3 space-y-2.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
         <div className="flex items-center gap-1.5 text-xs font-extrabold text-slate-800">

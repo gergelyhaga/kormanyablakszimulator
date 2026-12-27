@@ -6634,6 +6634,18 @@ function App() {
             </button>
           )}
 
+          {iconGuideArticle && (
+            <button
+              type="button"
+              onClick={() => setSelectedNewsArticle(iconGuideArticle)}
+              title="Billentyűparancsok (PC) — Interaktív billentyűzet"
+              aria-label="Billentyűparancsok (PC)"
+              className={greyBtnClass(Boolean(selectedNewsArticle && selectedNewsArticle === iconGuideArticle))}
+            >
+              <i className="fa-solid fa-keyboard text-xs"></i>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={handleSidebarDiploma}
@@ -7390,7 +7402,12 @@ function App() {
                 <InteractiveKeyboardGuide defaultMode={gameMode} />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {selectedNewsArticle.iconGuide.map((g, gIdx) => (
-                    <div key={gIdx} className="bg-white border border-slate-300 rounded-[2px] p-2.5 flex items-start gap-2.5">
+                    <div
+                      key={gIdx}
+                      className={`bg-white border border-slate-300 rounded-[2px] p-2.5 items-start gap-2.5 ${
+                        g.title?.includes('Billentyűparancs') ? 'hidden md:flex' : 'flex'
+                      }`}
+                    >
                       <div className="w-8 h-8 rounded-[2px] bg-[#f4f6f8] border border-slate-300 flex items-center justify-center shrink-0">
                         <i className={`fa-solid ${g.icon} ${g.color} text-sm`}></i>
                       </div>

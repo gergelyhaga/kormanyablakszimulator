@@ -339,6 +339,7 @@ export const ClerkWorkstationScreen = memo(({
                     ? 'Kimerült — lassított iktatás...'
                     : `Következő sorszám behívása! (${queueLen} várakozik)`}
                 </span>
+                <kbd className="hidden md:inline px-1.5 py-0.5 text-[9px] font-mono bg-black/20 rounded">Szóköz / Enter</kbd>
               </button>
             </div>
           ) : pTask.step === 'conflict' ? (
@@ -443,6 +444,7 @@ export const ClerkWorkstationScreen = memo(({
                     >
                       <i className="fa-solid fa-magnifying-glass"></i>
                       <span>KEK KH Lekérdezés indítása ({pTask.citizenName})</span>
+                      <kbd className="hidden md:inline px-1.5 py-0.5 text-[9px] font-mono bg-black/20 rounded">Enter</kbd>
                     </button>
                   </div>
                 ) : reg ? (
@@ -532,7 +534,7 @@ export const ClerkWorkstationScreen = memo(({
                     >
                       <i className="fa-solid fa-check"></i>
                       <span>Adatok rendben → E-Iktató</span>
-                      <kbd className="hidden sm:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">A</kbd>
+                      <kbd className="hidden md:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">A</kbd>
                     </button>
                     <button
                       type="button"
@@ -543,7 +545,7 @@ export const ClerkWorkstationScreen = memo(({
                     >
                       <i className="fa-solid fa-pen-to-square"></i>
                       <span>Hiánypótlási végzés (+1 500 Ft)</span>
-                      <kbd className="hidden sm:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">S</kbd>
+                      <kbd className="hidden md:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">S</kbd>
                     </button>
                     <button
                       type="button"
@@ -557,7 +559,7 @@ export const ClerkWorkstationScreen = memo(({
                     >
                       <i className="fa-solid fa-ban"></i>
                       <span>Elutasító határozat</span>
-                      <kbd className="hidden sm:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">D</kbd>
+                      <kbd className="hidden md:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">D</kbd>
                     </button>
                   </div>
 
@@ -580,7 +582,7 @@ export const ClerkWorkstationScreen = memo(({
                         </button>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {REJECT_GROUNDS.map((g) => (
+                        {REJECT_GROUNDS.map((g, gIdx) => (
                           <button
                             key={g.code}
                             type="button"
@@ -589,9 +591,14 @@ export const ClerkWorkstationScreen = memo(({
                             onClick={() => onClerkAction('reject', { defectCode: g.code })}
                             className="bg-white hover:bg-red-100 disabled:opacity-60 border border-red-300 hover:border-red-500 rounded p-2.5 text-left space-y-1 shadow-2xs"
                           >
-                            <div className="text-[11px] font-extrabold text-red-900 flex items-center gap-1.5">
-                              <i className={`fa-solid ${g.icon} text-red-600`}></i>
-                              <span>{g.title}</span>
+                            <div className="text-[11px] font-extrabold text-red-900 flex items-center justify-between gap-1.5">
+                              <span className="flex items-center gap-1.5 min-w-0">
+                                <i className={`fa-solid ${g.icon} text-red-600`}></i>
+                                <span className="truncate">{g.title}</span>
+                              </span>
+                              <kbd className="hidden md:inline px-1 py-0 text-[9px] font-mono bg-red-50 border border-red-300 text-red-700 rounded shrink-0">
+                                {['Q', 'W', 'E'][gIdx]}
+                              </kbd>
                             </div>
                             <div className="text-[10px] text-slate-600 leading-snug">{g.detail}</div>
                           </button>
@@ -692,7 +699,7 @@ export const ClerkWorkstationScreen = memo(({
                           <div className="text-[9px] font-mono text-slate-500">Ügykód: {choice.code}</div>
                         </div>
                         {keyHint && (
-                          <kbd className="hidden sm:inline px-1.5 py-0.5 text-[9px] font-mono font-bold bg-slate-100 border border-slate-300 text-slate-600 rounded shrink-0">
+                          <kbd className="hidden md:inline px-1.5 py-0.5 text-[9px] font-mono font-bold bg-slate-100 border border-slate-300 text-slate-600 rounded shrink-0">
                             {keyHint}
                           </kbd>
                         )}
@@ -708,8 +715,9 @@ export const ClerkWorkstationScreen = memo(({
                   <span>Egyeztesse a pulton lévő kéremlap jobb felső űrlapkódját (+500 Ft bónusz):</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {(pTask.formCodeChoices || []).map((code) => {
+                  {(pTask.formCodeChoices || []).map((code, fIdx) => {
                     const selected = selectedFormCode === code;
+                    const formKey = ['A', 'S', 'D'][fIdx];
                     return (
                       <button
                         key={code}
@@ -720,13 +728,18 @@ export const ClerkWorkstationScreen = memo(({
                           onUiClickSound?.();
                           setSelectedFormCode(code);
                         }}
-                        className={`border-2 rounded px-3 py-2 font-mono text-xs font-extrabold text-center transition-colors ${
+                        className={`border-2 rounded px-3 py-2 font-mono text-xs font-extrabold flex items-center justify-center gap-2 transition-colors ${
                           selected
                             ? 'bg-emerald-50 border-emerald-600 text-emerald-900'
                             : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800'
                         }`}
                       >
-                        {code}
+                        <span>{code}</span>
+                        {formKey && (
+                          <kbd className="hidden md:inline px-1 py-0 text-[9px] font-mono bg-slate-100 border border-slate-300 text-slate-600 rounded">
+                            {formKey}
+                          </kbd>
+                        )}
                       </button>
                     );
                   })}
@@ -743,6 +756,7 @@ export const ClerkWorkstationScreen = memo(({
                 >
                   <i className="fa-solid fa-file-circle-check"></i>
                   <span>E-Iktató &amp; Pecsét véglegesítése</span>
+                  <kbd className="hidden md:inline px-1.5 py-0.5 text-[9px] font-mono bg-black/20 rounded">Enter</kbd>
                 </button>
               </div>
             </div>
