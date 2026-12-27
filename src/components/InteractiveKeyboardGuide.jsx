@@ -322,6 +322,27 @@ export const InteractiveKeyboardGuide = memo(({ defaultMode = 'manager', compact
   const boundKeys = Object.keys(modeMap);
   const [selectedKey, setSelectedKey] = useState(() => boundKeys[0] || 'SPACE');
   const [pressedKey, setPressedKey] = useState(null);
+  const [showShortcutHints, setShowShortcutHints] = useState(() => {
+    try { return localStorage.getItem('ka_szim_shortcut_hints_v1') === '1'; } catch { return false; }
+  });
+
+  useEffect(() => {
+    const syncHints = () => {
+      try { setShowShortcutHints(localStorage.getItem('ka_szim_shortcut_hints_v1') === '1'); } catch {}
+    };
+    window.addEventListener('kormanyablak-shortcuts-toggle', syncHints);
+    return () => window.removeEventListener('kormanyablak-shortcuts-toggle', syncHints);
+  }, []);
+
+  const toggleShortcutHints = () => {
+    const next = !showShortcutHints;
+    setShowShortcutHints(next);
+    try { localStorage.setItem('ka_szim_shortcut_hints_v1', next ? '1' : '0'); } catch {}
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('show-desktop-shortcuts', next);
+    }
+    window.dispatchEvent(new Event('kormanyablak-shortcuts-toggle'));
+  };
 
   useEffect(() => {
     const nextMap = SHORTCUTS_BY_MODE[selectedMode] || SHORTCUTS_BY_MODE.manager;
@@ -367,9 +388,20 @@ export const InteractiveKeyboardGuide = memo(({ defaultMode = 'manager', compact
           <i className="fa-solid fa-keyboard text-mo-blue"></i>
           <span>Interaktív Billentyűzet-útmutató</span>
         </div>
-        <span className="text-[10px] text-slate-500 font-medium">
-          Kattints bármely kiemelt gombra vagy nyomd le!
-        </span>
+        <button
+          type="button"
+          data-toggle-shortcut-hints="guide"
+          onClick={toggleShortcutHints}
+          className={`px-2 py-1 rounded-[2px] border text-[10.5px] font-bold flex items-center gap-1.5 transition-colors ${
+            showShortcutHints
+              ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+              : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'
+          }`}
+          title="Billentyűparancs-jelvények megjelenítése vagy elrejtése a játék felületén (csak gépen)"
+        >
+          <i className={`fa-solid ${showShortcutHints ? 'fa-eye' : 'fa-eye-slash'} text-[10px]`}></i>
+          <span>Gombok a felületen: <strong>{showShortcutHints ? 'AKTÍV' : 'KI'}</strong></span>
+        </button>
       </div>
 
       {/* Mód választó fülek */}

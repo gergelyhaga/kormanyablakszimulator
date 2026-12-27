@@ -360,6 +360,10 @@ function App() {
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.documentElement.classList.toggle('indie2go-embed', isIndie2GoHost());
+    try {
+      const savedHints = localStorage.getItem('ka_szim_shortcut_hints_v1') === '1';
+      document.documentElement.classList.toggle('show-desktop-shortcuts', savedHints);
+    } catch {}
     return () => {
       document.documentElement.classList.remove('indie2go-embed');
     };

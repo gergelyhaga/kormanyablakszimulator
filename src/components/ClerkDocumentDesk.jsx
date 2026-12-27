@@ -615,7 +615,7 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
           Ellenőrizze az adatokat, a nevet és a lejáratot — kattintson bármely iratra a nagyításhoz:
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-bold bg-slate-100 border border-slate-300 text-slate-700 px-1.5 py-0.5 rounded">
+          <span className="desktop-shortcut-hint hidden md:inline-flex items-center gap-1 text-[10px] font-bold bg-slate-100 border border-slate-300 text-slate-700 px-1.5 py-0.5 rounded">
             <span>Iratok:</span>
             <kbd className="px-1 py-0 bg-white border border-slate-300 rounded font-mono text-[9px]">I</kbd>
           </span>

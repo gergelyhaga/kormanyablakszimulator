@@ -81,7 +81,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                   >
                     <i className="fa-regular fa-face-smile text-2xl sm:text-4xl"></i>
                     <span className="text-[11px] sm:text-xs font-extrabold">Elégedett</span>
-                    <span className="text-[9px] sm:text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">+4% hírnév <span className="hidden md:inline">[4–5]</span></span>
+                    <span className="text-[9px] sm:text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">+4% hírnév <span className="desktop-shortcut-hint hidden md:inline">[4–5]</span></span>
                   </button>
 
                   <button
@@ -90,7 +90,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                   >
                     <i className="fa-regular fa-face-meh text-2xl sm:text-4xl"></i>
                     <span className="text-[11px] sm:text-xs font-extrabold">Semleges</span>
-                    <span className="text-[9px] sm:text-[10px] font-mono bg-black/15 px-1.5 py-0.5 rounded">0% / +1% <span className="hidden md:inline">[3]</span></span>
+                    <span className="text-[9px] sm:text-[10px] font-mono bg-black/15 px-1.5 py-0.5 rounded">0% / +1% <span className="desktop-shortcut-hint hidden md:inline">[3]</span></span>
                   </button>
 
                   <button
@@ -99,7 +99,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                   >
                     <i className="fa-regular fa-face-frown text-2xl sm:text-4xl"></i>
                     <span className="text-[11px] sm:text-xs font-extrabold">Elégedetlen</span>
-                    <span className="text-[9px] sm:text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">-6% hírnév <span className="hidden md:inline">[1–2]</span></span>
+                    <span className="text-[9px] sm:text-[10px] font-mono bg-black/20 px-1.5 py-0.5 rounded">-6% hírnév <span className="desktop-shortcut-hint hidden md:inline">[1–2]</span></span>
                   </button>
                 </div>
 
@@ -153,7 +153,7 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                   >
                     <i className="fa-solid fa-ticket mr-0.5"></i>
                     <span>{officeClosed ? 'A hivatal bezárt' : 'Újabb ügy'}</span>
-                    {!officeClosed && <kbd className="hidden md:inline px-1 py-0 text-[8.5px] font-mono bg-black/20 rounded">Enter</kbd>}
+                    {!officeClosed && <kbd className="desktop-shortcut-hint hidden md:inline px-1 py-0 text-[8.5px] font-mono bg-black/20 rounded">Enter</kbd>}
                   </button>
                   <button
                     onClick={onExitToMenu}
