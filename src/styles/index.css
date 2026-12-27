@@ -649,6 +649,27 @@ html.modal-scroll-locked body {
 [role="dialog"][aria-modal="true"] .overflow-y-auto {
     overscroll-behavior: contain;
 }
+html.indie2go-embed,
+html.indie2go-embed body {
+    height: 100% !important;
+    width: 100% !important;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important;
+}
+html.indie2go-embed #root {
+    height: 100% !important;
+    width: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+}
+html.indie2go-embed.modal-scroll-locked #root {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+}
 
 @keyframes desk-float-up {
     0% {
