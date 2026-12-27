@@ -5,7 +5,7 @@ import logoVerticalSvg from '../../assets/images/logo_vertical.svg';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { CATEGORIES } from '../data/categories';
-import { PORTAL_HIGHLIGHTS } from '../data/portal';
+import { isIndie2GoHost, PORTAL_HIGHLIGHTS } from '../data/portal';
 
 export default function MenuView({
   acknowledgePrivacyCb,
@@ -285,6 +285,50 @@ export default function MenuView({
 
         {/* HÍREK ÉS KIEMELT SÁV */}
         <div className="flex-1 overflow-y-auto px-4 md:px-8 lg:px-10 pt-4 pb-40">
+          {isIndie2GoHost() && (
+            <div className="max-w-6xl mx-auto mb-5">
+              <a
+                href="https://kormanyablakszimulator.hu"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-indie2go-promo="true"
+                className="group block rounded-[3px] border-2 border-mo-blue bg-gradient-to-r from-[#0d47a1] via-[#1565c0] to-[#0284c7] text-white shadow-md hover:shadow-lg transition-shadow overflow-hidden"
+              >
+                <div className="h-1 w-full flex" aria-hidden="true">
+                  <span className="flex-1 bg-red-600"></span>
+                  <span className="flex-1 bg-white"></span>
+                  <span className="flex-1 bg-emerald-600"></span>
+                </div>
+                <div className="px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-[3px] bg-white/95 border border-amber-300 flex items-center justify-center shrink-0 shadow-sm">
+                      <AltCoatOfArmsIcon className="w-7 h-7" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
+                        <span className="bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-[2px]">
+                          Hivatalos Portál
+                        </span>
+                        <span className="text-[10px] font-mono text-sky-200 truncate">
+                          kormanyablakszimulator.hu
+                        </span>
+                      </div>
+                      <div className="text-xs sm:text-sm font-extrabold leading-snug text-white">
+                        Próbáld ki az önálló főoldalon is: teljes képernyőn, külső sütik nélkül!
+                      </div>
+                      <div className="text-[11px] text-blue-100 leading-snug mt-0.5">
+                        Mindig a legfrissebb frissítésekkel, asztali és telefonos nézettel a Cloudflare Pages-en.
+                      </div>
+                    </div>
+                  </div>
+                  <span className="self-start sm:self-center shrink-0 bg-amber-400 group-hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-[2px] shadow-sm inline-flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                    <span>Megnyitás</span>
+                    <i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </span>
+                </div>
+              </a>
+            </div>
+          )}
           <div className="max-w-6xl mx-auto grid grid-cols-1 xl:grid-cols-4 gap-8">
             {/* HÍREK RÁCS */}
             <div className="xl:col-span-3">
@@ -407,13 +451,6 @@ export default function MenuView({
               className="hover:text-mo-blue"
             >
               Impresszum
-            </button>
-            <button
-              type="button"
-              onClick={() => setSystemAlert({ title: 'ÁSZF', message: 'A szimulátor ingyenesen, szórakoztató céllal használható; valós hatósági ügyintézésre nem alkalmas.', type: 'info' })}
-              className="hover:text-mo-blue"
-            >
-              ÁSZF
             </button>
           </div>
         </footer>
