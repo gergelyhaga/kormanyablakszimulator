@@ -3,6 +3,7 @@ import { AltCoatOfArmsIcon } from '../components/BrandIcons';
 import { ClerkDocumentDesk } from '../components/ClerkDocumentDesk';
 import { ClerkWorkstationScreen } from '../components/ClerkWorkstationScreen';
 import { DeskCard } from '../components/DeskCard';
+import { InteractiveKeyboardGuide } from '../components/InteractiveKeyboardGuide';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PmLiveBroadcastWidget, PmLiveMobileBottomSlot, PmLiveMobilePopover } from '../components/PmLiveBroadcastWidget';
 import { PmLiveInterruptionModal } from '../components/PmLiveInterruptionModal';
@@ -169,7 +170,30 @@ export default function PlayingView({
   const [tvCollapsed, setTvCollapsed] = useState(false);
   const [eventDetailOpen, setEventDetailOpen] = useState(false);
   const [inGameAudioOpen, setInGameAudioOpen] = useState(false);
+  const [showShortcutHints, setShowShortcutHints] = useState(() => {
+    try { return localStorage.getItem('ka_szim_shortcut_hints_v1') === '1'; } catch { return false; }
+  });
   const toggleTvCollapsedCb = useCallback(() => setTvCollapsed(prev => !prev), []);
+
+  useEffect(() => {
+    const syncHints = () => {
+      try { setShowShortcutHints(localStorage.getItem('ka_szim_shortcut_hints_v1') === '1'); } catch {}
+    };
+    window.addEventListener('kormanyablak-shortcuts-toggle', syncHints);
+    return () => window.removeEventListener('kormanyablak-shortcuts-toggle', syncHints);
+  }, []);
+
+  const toggleShortcutHints = useCallback(() => {
+    setShowShortcutHints(prev => {
+      const next = !prev;
+      try { localStorage.setItem('ka_szim_shortcut_hints_v1', next ? '1' : '0'); } catch {}
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.toggle('show-desktop-shortcuts', next);
+      }
+      window.dispatchEvent(new Event('kormanyablak-shortcuts-toggle'));
+      return next;
+    });
+  }, []);
   const latestNoticeId = notifications[0]?.id || null;
   const latestNoticeType = notifications[0]?.type || 'info';
 
@@ -301,8 +325,14 @@ export default function PlayingView({
                 >
                   <i className="fa-solid fa-arrow-left"></i> Vissza a menübe
                 </button>
+                <InteractiveKeyboardGuide defaultMode={gameMode} compact={true} />
                 {ICON_GUIDE_ITEMS.map((g, idx) => (
-                  <div key={idx} className="bg-white border border-slate-300 rounded-[2px] p-2.5 flex items-start gap-2.5">
+                  <div
+                    key={idx}
+                    className={`bg-white border border-slate-300 rounded-[2px] p-2.5 items-start gap-2.5 ${
+                      g.title?.includes('Billentyűparancs') ? 'hidden md:flex' : 'flex'
+                    }`}
+                  >
                     <div className="w-8 h-8 rounded-[2px] bg-[#f4f6f8] border border-slate-300 flex items-center justify-center shrink-0">
                       <i className={`fa-solid ${g.icon} ${g.color} text-sm`}></i>
                     </div>
@@ -418,6 +448,21 @@ export default function PlayingView({
                     </span>
                     <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${a11yMode ? 'bg-yellow-400 text-black border-yellow-600 a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
                       {a11yMode ? 'AKTÍV' : 'KI'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-toggle-shortcut-hints="menu"
+                    onClick={toggleShortcutHints}
+                    className="hidden md:flex w-full items-center justify-between px-2.5 py-2 rounded-[2px] border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800"
+                  >
+                    <span className="flex items-center gap-2">
+                      <i className="fa-solid fa-keyboard text-mo-blue w-4 text-center"></i>
+                      <span>Billentyűparancsok a felületen</span>
+                    </span>
+                    <span className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border ${showShortcutHints ? 'bg-emerald-700 text-white border-emerald-800 a11y-invert' : 'bg-slate-100 text-slate-600 border-slate-300'}`}>
+                      {showShortcutHints ? 'AKTÍV' : 'KI'}
                     </span>
                   </button>
 
@@ -852,15 +897,20 @@ export default function PlayingView({
                     <span className="hidden lg:inline">
                       {simState.serverStatus === 'online' ? 'KEK KH: Online' : 'SZERVER HIBA!'}
                     </span>
-                    {simState.serverStatus !== 'online' && <span className="lg:hidden text-[10px]">HIBA!</span>}
+                    {simState.serverStatus !== 'online' && (
+                      <>
+                        <span className="lg:hidden text-[10px]">HIBA!</span>
+                        <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0.5 text-[9px] font-mono bg-black/25 rounded">R</kbd>
+                      </>
+                    )}
                   </button>
 
                   <button
                     onClick={handleCoffeeBoost}
                     disabled={simState.coffeeBoostLeft > 0}
                     title={simState.autoCoffeeUnlocked
-                      ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért visz kávét az asztalokhoz (+40% sebesség 30 percre).`
-                      : `Friss presszókávé az asztalokhoz (${COSTS.COFFEE_BREW.toLocaleString()} Ft) — 30 percre +40% sebesség`}
+                      ? `Hivatali Gyakornok aktív: roham esetén magától, kézi indítással ${COSTS.INTERN_COFFEE_BREW.toLocaleString()} Ft-ért visz kávét az asztalokhoz (+40% sebesség 30 percre). [Billentyű: K]`
+                      : `Friss presszókávé az asztalokhoz (${COSTS.COFFEE_BREW.toLocaleString()} Ft) — 30 percre +40% sebesség [Billentyű: K]`}
                     className={`px-2.5 py-1 rounded text-[11px] font-bold border flex items-center gap-1 transition-colors whitespace-nowrap ${
                       simState.coffeeBoostLeft > 0
                         ? 'bg-amber-100 text-amber-900 border-amber-400'
@@ -873,6 +923,9 @@ export default function PlayingView({
                         ? `${simState.autoCoffeeUnlocked ? 'Gyakornok' : 'Kávé'} (+40%): ${Math.ceil(simState.coffeeBoostLeft / 60)}p`
                         : (simState.autoCoffeeUnlocked ? 'Gyakornok (4.5e Ft)' : 'Kávé (12e Ft)')}
                     </span>
+                    {simState.coffeeBoostLeft <= 0 && (
+                      <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0.5 text-[9px] font-mono bg-slate-100 border border-slate-300 text-slate-600 rounded">K</kbd>
+                    )}
                     {simState.coffeeBoostLeft > 0 && <span className="lg:hidden text-[10px]">{Math.ceil(simState.coffeeBoostLeft / 60)}p</span>}
                   </button>
                 </>
@@ -888,27 +941,32 @@ export default function PlayingView({
 
               {gameMode === 'clerk' ? (
                 <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5 gap-0.5">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Szünet (⏸) [Billentyű: 1]">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs inline-flex items-center gap-1 ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Szünet (⏸) [Billentyű: 1]">
                     <i className="fa-solid fa-pause"></i>
+                    <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0 text-[8.5px] font-mono bg-black/15 rounded">1</kbd>
                   </button>
                   <button onClick={() => handleSetSpeed(1)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 1 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Lassított műszak (30×) [Billentyű: 2]">
                     <i className="fa-solid fa-play text-[10px]"></i>
                     <span>30×</span>
+                    <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0 text-[8.5px] font-mono bg-black/15 rounded">2</kbd>
                   </button>
                   <button onClick={() => handleSetSpeed(2)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 2 ? 'bg-mo-cyan text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'}`} title="Hivatali műszaktempó (60×) [Billentyű: 3]">
                     <i className="fa-solid fa-forward-fast text-[10px]"></i>
                     <span>60×</span>
+                    <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0 text-[8.5px] font-mono bg-black/15 rounded">3</kbd>
                   </button>
                 </div>
               ) : (
                 <div className="flex bg-slate-100 rounded border border-slate-300 p-0.5 gap-0.5">
-                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs inline-flex items-center ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸) [Billentyű: 1]">
+                  <button onClick={() => handleSetSpeed(0)} className={`px-2 py-1 rounded text-xs inline-flex items-center gap-1 ${speed === 0 ? 'bg-red-600 text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPause ? 'tutorial-spotlight' : ''}`} title="Szünet (⏸) [Billentyű: 1 vagy Szóköz]">
                     <i className="fa-solid fa-pause"></i>
                     {tutSpotPause && <span className="ml-1 font-extrabold">Szünet</span>}
+                    <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0 text-[8.5px] font-mono bg-black/15 rounded">1</kbd>
                   </button>
                   <button onClick={() => handleSetSpeed(15)} className={`px-2 py-1 rounded text-xs font-extrabold inline-flex items-center gap-1 ${speed === 15 ? 'bg-mo-blue text-white a11y-invert' : 'text-slate-600 hover:bg-slate-200'} ${tutSpotPlay ? 'tutorial-spotlight' : ''}`} title="Lassított / Taktikai tempó (15×) [Billentyű: 2]">
                     <i className="fa-solid fa-play text-[10px]"></i>
                     <span>15×</span>
+                    <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0 text-[8.5px] font-mono bg-black/15 rounded">2</kbd>
                   </button>
                   <button
                     onClick={() => handleSetSpeed(60)}
@@ -917,6 +975,7 @@ export default function PlayingView({
                   >
                     <i className="fa-solid fa-forward-fast text-[10px]"></i>
                     <span>60×</span>
+                    <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0 text-[8.5px] font-mono bg-black/15 rounded">3</kbd>
                   </button>
                 </div>
               )}
@@ -928,6 +987,7 @@ export default function PlayingView({
               >
                 <i className="fa-solid fa-bars"></i>
                 <span>Menü</span>
+                <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0.5 text-[9px] font-mono bg-slate-200 text-slate-600 rounded">Esc</kbd>
               </button>
             </div>
           </div>
@@ -1366,10 +1426,11 @@ export default function PlayingView({
                         onClick={handleClerkDrinkCoffee}
                         disabled={cStats.energy >= 95 || isClerkPaused}
                         className="bg-amber-700 hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold px-2.5 py-1 rounded flex items-center gap-1 shadow-sm"
-                        title="Ingyenes szolgálati termoszkávé (+50% energia, +5 perc szünet)"
+                        title="Ingyenes szolgálati termoszkávé (+50% energia, +5 perc szünet) [Billentyű: K]"
                       >
                         <i className="fa-solid fa-mug-hot"></i>
                         <span>Kávé (+50%)</span>
+                        <kbd className="desktop-shortcut-hint hidden md:inline px-1 py-0.5 text-[9px] font-mono bg-black/25 rounded">K</kbd>
                       </button>
                     </div>
                   </div>
@@ -1720,8 +1781,8 @@ export default function PlayingView({
         })()}
 
         {/* ASZTALI ALSÓ ÁLLAPOTSOR */}
-        <footer className="hidden md:flex bg-white border-t border-slate-300 px-5 py-2 justify-between items-center text-xs shrink-0 z-20 gap-4">
-          <div className="text-slate-600 flex items-center gap-2 min-w-0 text-left truncate">
+        <footer className="hidden md:flex bg-white border-t border-slate-300 px-5 py-2 justify-between items-center text-xs shrink-0 z-20 gap-3">
+          <div className="text-slate-600 flex items-center gap-2 min-w-0 flex-1 text-left truncate">
             <span className={`w-2 h-2 rounded-full shrink-0 ${notifications[0]?.type === 'error' ? 'bg-red-600' : notifications[0]?.type === 'success' ? 'bg-emerald-600' : 'bg-mo-blue'}`}></span>
             <span className="truncate">
               {notifications[0] ? (
@@ -1736,18 +1797,59 @@ export default function PlayingView({
               )}
             </span>
           </div>
-          {(gameMode === 'customer' || gameMode === 'sandbox') && (
-            <div className="flex items-center gap-2 mr-48 shrink-0">
+          <div className={`flex items-center gap-2 shrink-0 ${(gameMode === 'customer' || gameMode === 'sandbox') ? '' : 'mr-48'}`}>
+            <div
+              data-desktop-shortcut-bar="true"
+              className="desktop-shortcut-hint hidden lg:flex items-center gap-1.5 text-[10px] text-slate-600 bg-slate-50 border border-slate-200 rounded px-2 py-1"
+            >
+              {gameMode === 'clerk' ? (
+                <>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">Szóköz</kbd> Behív</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">I</kbd> Iratok</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">A/S/D</kbd> Döntés</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">Q/W/E</kbd> Pecsét</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">K</kbd> Kávé</span>
+                </>
+              ) : gameMode === 'customer' ? (
+                <>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">Enter/Szóköz</kbd> Kioszk</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">1–5</kbd> Értékelés</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">M</kbd> Némít</span>
+                </>
+              ) : (
+                <>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">Szóköz</kbd> Szünet</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">1/2/3</kbd> Tempó</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">K</kbd> Kávé</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">R</kbd> Szerver</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">J</kbd> Javít</span>
+                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">M</kbd> Némít</span>
+                </>
+              )}
               <button
-                onClick={() => openKiosk('home')}
-                disabled={myActiveTicket && myActiveTicket.status !== 'finished'}
-                className={`${activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'bg-indigo-700 hover:bg-indigo-800 ring-2 ring-indigo-300' : 'bg-mo-blue hover:bg-mo-blue-dark'} disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold py-1.5 px-4 rounded flex items-center gap-1.5 shadow-sm text-xs`}
+                type="button"
+                onClick={() => { handleOpenGameMenu(); setInGameGuideOpen(true); }}
+                className="ml-1 pl-1.5 border-l border-slate-300 text-mo-blue hover:underline font-bold inline-flex items-center gap-1"
+                title="Interaktív billentyűzet-útmutató megnyitása"
               >
-                <i className="fa-solid fa-ticket"></i>
-                <span>{activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'Kioszk (Következő lépés)' : 'Sorszámhúzás (Kioszk)'}</span>
+                <i className="fa-solid fa-keyboard"></i>
+                <span className="hidden xl:inline">Útmutató</span>
               </button>
             </div>
-          )}
+            {(gameMode === 'customer' || gameMode === 'sandbox') && (
+              <div className="flex items-center gap-2 mr-48 shrink-0">
+                <button
+                  onClick={() => openKiosk('home')}
+                  disabled={myActiveTicket && myActiveTicket.status !== 'finished'}
+                  className={`${activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'bg-indigo-700 hover:bg-indigo-800 ring-2 ring-indigo-300' : 'bg-mo-blue hover:bg-mo-blue-dark'} disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold py-1.5 px-4 rounded flex items-center gap-1.5 shadow-sm text-xs`}
+                >
+                  <i className="fa-solid fa-ticket"></i>
+                  <span>{activeCitizenChain && (!myActiveTicket || myActiveTicket.status === 'finished') ? 'Kioszk (Következő lépés)' : 'Sorszámhúzás (Kioszk)'}</span>
+                  <kbd className="desktop-shortcut-hint hidden lg:inline px-1 py-0.5 text-[9px] font-mono bg-black/20 rounded">Enter</kbd>
+                </button>
+              </div>
+            )}
+          </div>
         </footer>
       </div>
 

@@ -162,7 +162,7 @@ export const DeskCard = memo(({
             <i className="fa-solid fa-triangle-exclamation text-xl mb-1"></i>
             <span className="font-extrabold text-xs">TERMINÁL HIBA</span>
             {gameMode === 'sandbox' && (
-              <button onClick={() => onRepairDesk(desk.id)} className="mt-1 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded font-bold">Azonnali javítás</button>
+              <button onClick={() => onRepairDesk(desk.id)} className="mt-1 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded font-bold inline-flex items-center gap-1"><span>Azonnali javítás</span><kbd className="desktop-shortcut-hint hidden md:inline px-1 py-0 text-[8.5px] font-mono bg-black/25 rounded">J</kbd></button>
             )}
           </div>
         ) : !isHired ? (

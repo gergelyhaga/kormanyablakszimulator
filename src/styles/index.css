@@ -757,3 +757,12 @@ html.indie2go-embed.modal-scroll-locked #root {
     }
 }
 
+html:not(.show-desktop-shortcuts) .desktop-shortcut-hint {
+    display: none !important;
+}
+@media (max-width: 767px) {
+    .desktop-shortcut-hint {
+        display: none !important;
+    }
+}
+

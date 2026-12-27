@@ -109,6 +109,36 @@ export const TicketKioskModal = memo(({
     return () => window.removeEventListener('keydown', handlePinKeyDown);
   }, [isOpen, kioskView, blockedByOverlay]);
 
+  useEffect(() => {
+    if (!isOpen || blockedByOverlay || kioskView === 'eAppointment') return;
+    const handleKioskActionKey = (e) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key !== 'Enter' && e.key !== ' ' && e.code !== 'Space') return;
+
+      if (kioskView === 'printing') {
+        e.preventDefault();
+        onClose?.();
+        if (window.innerWidth < 768) onSwitchMobileTicketTab?.();
+        return;
+      }
+      const hasPendingChain = activeCitizenChain && !hasActiveUnfinishedTicket
+        ? CITIZEN_CASE_CHAINS.find(c => c.id === activeCitizenChain.chainId)
+        : null;
+      if (hasPendingChain && hasPendingChain.steps[activeCitizenChain.stepIndex || 0]) {
+        e.preventDefault();
+        const res = onContinueChain?.();
+        if (res) {
+          setPrintedTicketPreview(res);
+          setKioskView('printing');
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKioskActionKey);
+    return () => window.removeEventListener('keydown', handleKioskActionKey);
+  }, [isOpen, blockedByOverlay, kioskView, activeCitizenChain, hasActiveUnfinishedTicket, onClose, onSwitchMobileTicketTab, onContinueChain]);
+
   if (!isOpen) return null;
 
   const rawDigits = (kioskPinInput || '').replace(/\D/g, '').slice(0, 6);
@@ -540,6 +570,7 @@ export const TicketKioskModal = memo(({
                 >
                   <i className="fa-solid fa-hand-holding-hand"></i>
                   <span>Sorszám eltépése és várakozás →</span>
+                  <kbd className="desktop-shortcut-hint hidden md:inline px-1.5 py-0.5 text-[9px] font-mono bg-black/20 rounded">Enter</kbd>
                 </button>
               </div>
             )}

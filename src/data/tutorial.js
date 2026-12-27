@@ -86,7 +86,7 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'smug',
         speakerTag: 'Vezérlőközpont',
-        text: 'Első gyakorlatként nyissa meg a <strong>Hivatali Menüt (☰)</strong> — ott lakik a .json mentés, a külön zene/SFX kapcsoló (ding-dong, pecsétcsattanás!), az akadálymentes nézet és a <strong>Díszterem</strong> (kitüntetések, oklevelek, útlevél). PC-n az <strong>Esc</strong> billentyű is azonnal nyitja! Ha körülnézett, <strong>zárja is be a „✕” gombbal (vagy Esc-cel)</strong>, és már ugrunk is a következő leckére!'
+        text: 'Első gyakorlatként nyissa meg a <strong>Hivatali Menüt (☰)</strong> — ott lakik a .json mentés, a külön zene/SFX kapcsoló (PC-n az <strong>M</strong> azonnal némítja!), az akadálymentes nézet és a <strong>Díszterem</strong> (kitüntetések, oklevelek, útlevél). PC-n az <strong>Esc</strong> billentyű is azonnal nyitja! Ha körülnézett, <strong>zárja is be a „✕” gombbal (vagy Esc-cel)</strong>, és már ugrunk is a következő leckére!'
       }
     ]
   },
@@ -101,10 +101,10 @@ export const TUTORIAL_STEPS = [
     mood: 'explaining',
     title: '3. LECKE — IDŐVEZÉRLÉS: SZÜNET (⏸)',
     shortTask: 'Állítsa meg az időt a felső „⏸ Szünet” gombbal!',
-    task: 'Állítsa meg a hivatali időt a „⏸ Szünet” gombra kattintva (PC-n az „1” billentyű)!',
-    detail: 'Szünet alatt az ügyfelek türelme nem fogy tovább, és nyugodtan átnézheti, melyik ablakban mi zajlik.',
+    task: 'Állítsa meg a hivatali időt a „⏸ Szünet” gombra kattintva (PC-n „Szóköz” vagy „1”)!',
+    detail: 'Szünet alatt az ügyfelek türelme nem fogy tovább, és nyugodtan átnézheti, melyik ablakban mi zajlik. PC-n a Szóköz a leggyorsabb szünet/folytatás vészfék.',
     whereMobile: 'A felső fejléc 2. sorának bal szélén keresse a villogó „⏸ Szünet” gombot.',
-    whereDesktop: 'A sebességválasztó bal szélső „⏸ Szünet” gombjára kattintson (vagy nyomja meg az „1” billentyűt).',
+    whereDesktop: 'A sebességválasztó bal szélső „⏸ Szünet” gombjára kattintson (vagy nyomja meg a „Szóköz” / „1” billentyűt).',
     ctaLabel: 'Értem, megállítom az időt! →',
     buttonPreviews: [
       { variant: 'pause', icon: 'fa-pause', label: 'Szünet' }
@@ -119,7 +119,7 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'smug',
         speakerTag: 'Feladat',
-        text: 'Próbálja ki most: kattintson a bal szélső <strong>⏸ Szünet</strong> gombra (vagy üsse le PC-n az <strong>1</strong> billentyűt)! Szünet alatt is nyugodtan szemlélheti a fikuszokat és az ablakokat.'
+        text: 'Próbálja ki most: kattintson a bal szélső <strong>⏸ Szünet</strong> gombra (vagy üsse le PC-n a <strong>Szóköz</strong> / <strong>1</strong> billentyűt)! Szünet alatt is nyugodtan szemlélheti a fikuszokat és az ablakokat.'
       }
     ]
   },
@@ -135,7 +135,7 @@ export const TUTORIAL_STEPS = [
     title: '4. LECKE — LASSÍTOTT TEMPÓ (▶ 15×)',
     shortTask: 'Indítsa újra az időt a középső „▶ 15×” gombbal!',
     task: 'Indítsa újra a műszakot lassított ütemben: kattintson a középső kék „▶ 15×” gombra (PC-n „2”)!',
-    detail: 'A 3 sebességfokozat (1 = Szünet, 2 = 15×, 3 = 60×) segítségével mindig a saját tempójában irányíthatja a hivatalt.',
+    detail: 'A 3 sebességfokozat (1 = Szünet, 2 = 15×, 3 = 60×, Szóköz = Szünet/Folytatás) segítségével mindig a saját tempójában irányíthatja a hivatalt.',
     whereMobile: 'A felső fejléc 2. sorában, a piros Szünet mellett középen találja a „▶ 15×” gombot.',
     whereDesktop: 'A sebességválasztó középső „▶ 15×” gombjára kattintson (PC-n a „2” billentyű).',
     ctaLabel: 'Értem, indulunk 15×-ös tempóval! →',
@@ -167,10 +167,10 @@ export const TUTORIAL_STEPS = [
     mood: 'coffee',
     title: '5. LECKE — FRISS KÁVÉ AZ ASZTALOKHOZ (+40%)',
     shortTask: 'Főzzön presszókávét a barna „☕ Kávé (12e Ft)” gombbal!',
-    task: 'Vigyen friss presszókávét az ügyintézők asztalához a „☕ Kávé (12e Ft)” gombra kattintva!',
+    task: 'Vigyen friss presszókávét az ügyintézők asztalához a „☕ Kávé (12e Ft)” gombra kattintva (PC-n „K”)!',
     detail: 'A 4. naptól a nap végén Hivatali Gyakornokot is felvehet, aki roham esetén magától, mindössze 4 500 Ft-ért főzi le ugyanezt a csodaitalt.',
     whereMobile: 'A felső fejléc 2. sorának jobb oldalán találja a barna „☕ Kávé” gombot.',
-    whereDesktop: 'A felső fejlécben az óra bal oldalán találja a bögrés „☕ Kávé (12e Ft)” gombot.',
+    whereDesktop: 'A felső fejlécben az óra bal oldalán találja a bögrés „☕ Kávé (12e Ft)” gombot (PC-n a „K” billentyű is lefőzi).',
     ctaLabel: 'Értem, főzök egy kávét! →',
     buttonPreviews: [
       { variant: 'coffee', icon: 'fa-mug-hot', label: 'Kávé (12e Ft)' }
@@ -185,7 +185,7 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'smug',
         speakerTag: 'Bennfentes tipp',
-        text: 'Később, a 4. naptól felvehet egy <strong>Hivatali Gyakornokot</strong> is, aki rohamnál magától lefőzi 4 500 Ft-ért. Hát igen, az a kotyogós a végén magától megtérül! Kattintson most a barna <strong>☕ Kávé</strong> gombra!'
+        text: 'Később, a 4. naptól felvehet egy <strong>Hivatali Gyakornokot</strong> is, aki rohamnál magától lefőzi 4 500 Ft-ért. PC-n a <strong>K</strong> billentyűvel bármikor gyorsan kávét főzhet, a <strong>J</strong> gombbal pedig a sérült ablakokat javíthatja! Kattintson most a barna <strong>☕ Kávé</strong> gombra!'
       }
     ]
   },
@@ -523,10 +523,10 @@ export const TUTORIAL_STEPS = [
     mood: 'shocked',
     title: '13. LECKE — KEK KH KÖZPONTI SZERVERHIBA!',
     shortTask: 'Leállt a központi szerver! Nyomja meg a piros „Szerver hiba!” gombot!',
-    task: 'Indítsa újra kézzel a KEK KH szervert a villogó piros „Szerver hiba!” gombbal!',
+    task: 'Indítsa újra kézzel a KEK KH szervert a villogó piros „Szerver hiba!” gombbal (PC-n „R”)!',
     detail: 'Amint bezárja ezt az ablakot, szándékosan leállítjuk a szervert, hogy élesben gyakorolhassa a vészhelyzeti gombot.',
     whereMobile: 'A felső fejléc 2. sorában fog pirosan villogni a „Szerver hiba!” gomb — nyomjon rá!',
-    whereDesktop: 'A felső fejlécben az óra bal oldalán fog pirosan villogni a „SZERVER HIBA!” gomb!',
+    whereDesktop: 'A felső fejlécben az óra bal oldalán fog pirosan villogni a „SZERVER HIBA!” gomb (PC-n az „R” billentyű is újraindítja).',
     ctaLabel: 'Értem, újraindítom a szervert! →',
     buttonPreviews: [
       { variant: 'redPulse', icon: 'fa-server', label: 'Szerver hiba!' }
@@ -541,7 +541,7 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'explaining',
         speakerTag: 'Azonnali elhárítás',
-        text: 'Karrierben az IT Rendszergazda elintézi ön helyett, de egy igazi főnök tudja, hol van a vörös gomb. Zárom a tájékoztatót — kattintson a villogó piros <strong>Szerver hiba!</strong> gombra!'
+        text: 'Karrierben az IT Rendszergazda elintézi ön helyett, de egy igazi főnök tudja, hol van a vörös gomb. Zárom a tájékoztatót — kattintson a villogó piros <strong>Szerver hiba!</strong> gombra (vagy üsse le PC-n az <strong>R</strong> billentyűt)!'
       }
     ]
   },

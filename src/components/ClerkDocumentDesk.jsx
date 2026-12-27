@@ -562,6 +562,27 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
   }, [task?.citizenName, task?.idDoc?.docNumber]);
 
   useEffect(() => {
+    const docOrder = ['id', ...(task?.addressCard ? ['address'] : []), 'paper'];
+    const onShortcut = (e) => {
+      const k = e.detail?.key;
+      if (!task || !task.idDoc || !task.casePaper) return;
+      if (k === 'i') {
+        setInspectedDoc(prev => {
+          if (!prev) return docOrder[0];
+          const idx = docOrder.indexOf(prev);
+          if (idx === -1 || idx + 1 >= docOrder.length) return null;
+          return docOrder[idx + 1];
+        });
+      } else if (inspectedDoc && (k === '1' || k === '2' || k === '3')) {
+        const target = docOrder[Number(k) - 1];
+        if (target) setInspectedDoc(target);
+      }
+    };
+    window.addEventListener('kormanyablak-clerk-shortcut', onShortcut);
+    return () => window.removeEventListener('kormanyablak-clerk-shortcut', onShortcut);
+  }, [task, inspectedDoc]);
+
+  useEffect(() => {
     if (!inspectedDoc) return;
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -594,6 +615,10 @@ export const ClerkDocumentDesk = memo(({ task, refDateLabel }) => {
           Ellenőrizze az adatokat, a nevet és a lejáratot — kattintson bármely iratra a nagyításhoz:
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
+          <span className="desktop-shortcut-hint hidden md:inline-flex items-center gap-1 text-[10px] font-bold bg-slate-100 border border-slate-300 text-slate-700 px-1.5 py-0.5 rounded">
+            <span>Iratok:</span>
+            <kbd className="px-1 py-0 bg-white border border-slate-300 rounded font-mono text-[9px]">I</kbd>
+          </span>
           {!task.addressCard && (
             <span className="text-[10px] font-semibold bg-blue-50 border border-blue-200 text-mo-blue px-2 py-0.5 rounded">
               Ehhez az ügyhöz nem kell lakcímkártya
