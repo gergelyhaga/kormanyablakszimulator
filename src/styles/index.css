@@ -610,12 +610,20 @@ html.a11y-mode .diploma-watermark { opacity: 0.12 !important; }
     padding: 14px 18px;
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
+.szechenyi-corner.szechenyi-menu {
+    height: 210px;
+    padding-bottom: 46px;
+}
 @media (max-width: 640px) {
     .szechenyi-corner {
         width: 240px;
         height: 140px;
         border-top-left-radius: 140px;
         padding: 10px 14px;
+    }
+    .szechenyi-corner.szechenyi-menu {
+        height: 184px;
+        padding-bottom: 54px;
     }
 }
 @media (max-width: 767px) {
