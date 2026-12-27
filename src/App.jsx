@@ -353,6 +353,14 @@ function App() {
   }, [effectiveLoadingSecretUnlocked, loadingScreensDisabled]);
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.classList.toggle('indie2go-embed', isIndie2GoHost());
+    return () => {
+      document.documentElement.classList.remove('indie2go-embed');
+    };
+  }, []);
+
+  useEffect(() => {
     if (!mobileGreyMenuOpen) setMobileMenuAudioOpen(false);
   }, [mobileGreyMenuOpen]);
 
