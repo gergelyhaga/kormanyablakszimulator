@@ -2377,7 +2377,7 @@ function App() {
           <p className="text-[11px] text-slate-700 bg-slate-50 border border-slate-200 rounded p-2.5 leading-relaxed">
             <strong>Forráskód és licenc:</strong> A szimulátor saját forráskódját és egyedi grafikáit a{' '}
             <a
-              href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
+              href="https://polyformproject.org/licenses/noncommercial/1.0.0"
               target="_blank"
               rel="noopener noreferrer"
               className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
