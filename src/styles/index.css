@@ -5,6 +5,7 @@
 html,
 body {
     overflow-x: clip;
+    overscroll-behavior-y: none;
 }
 body {
     font-family: 'Open Sans', sans-serif;
@@ -663,7 +664,7 @@ html.indie2go-embed #root {
     overflow-y: auto !important;
     overflow-x: hidden !important;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: none;
     touch-action: pan-y;
 }
 html.indie2go-embed.modal-scroll-locked #root {
