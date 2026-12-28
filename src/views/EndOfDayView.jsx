@@ -610,7 +610,7 @@ export default function EndOfDayView({
                           </strong>
                         </div>
                         <div className="flex justify-between gap-2"><span>Tisztviselői alapbér:</span><strong className="font-mono text-red-600 shrink-0">-{projectedSalaries.toLocaleString()} Ft</strong></div>
-                        {overtimePay > 0 && <div className="flex justify-between gap-2"><span>Rendkívüli túlóra:</span><strong className="font-mono text-red-600 shrink-0">-{overtimePay.toLocaleString()} Ft</strong></div>}
+                        {overtimePay > 0 && <div className="flex justify-between gap-2"><span>Túlóra:</span><strong className="font-mono text-red-600 shrink-0">-{overtimePay.toLocaleString()} Ft</strong></div>}
                         <div className="flex justify-between gap-2"><span>Őrség és IT díj:</span><strong className="font-mono text-red-600 shrink-0">-{(guardCosts + itCosts).toLocaleString()} Ft</strong></div>
                         {overheadCost > 0 && (
                           <div className="flex justify-between gap-2">

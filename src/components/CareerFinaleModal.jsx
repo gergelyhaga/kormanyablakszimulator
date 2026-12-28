@@ -235,10 +235,10 @@ export const CareerFinaleModal = memo(({
                   <button
                     type="button"
                     onClick={onContinueEndless}
-                    className="w-full sm:w-auto justify-center px-3.5 py-2.5 sm:py-2 rounded border border-blue-400/60 text-blue-100 hover:bg-white/10 font-bold text-xs flex items-center gap-1.5 transition-colors"
+                    className="w-full sm:w-auto h-9 justify-center px-3.5 rounded border border-blue-400/60 text-blue-100 hover:bg-white/10 font-bold text-xs inline-flex items-center gap-1.5 whitespace-nowrap leading-none transition-colors"
                   >
-                    <i className="fa-solid fa-infinity"></i>
-                    <span>Folytatás Végtelen Üzemmódban</span>
+                    <i className="fa-solid fa-infinity text-xs leading-none shrink-0"></i>
+                    <span>Végtelen mód</span>
                   </button>
                 )}
               </div>
@@ -246,13 +246,13 @@ export const CareerFinaleModal = memo(({
                 type="button"
                 disabled={ceremonyStage < 3}
                 onClick={() => setAct('diploma')}
-                className={`w-full sm:w-auto sm:ml-auto justify-center px-4 sm:px-5 py-2.5 rounded font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-2 transition-colors a11y-invert ${
+                className={`w-full sm:w-auto sm:ml-auto h-9 justify-center px-4 sm:px-5 rounded font-black text-xs uppercase tracking-wide shadow-lg inline-flex items-center gap-2 whitespace-nowrap leading-none transition-colors a11y-invert ${
                   ceremonyStage < 3
                     ? 'bg-amber-400/50 text-slate-900/70 cursor-not-allowed'
                     : 'bg-amber-400 hover:bg-amber-300 text-slate-950'
                 }`}
               >
-                <i className="fa-solid fa-scroll"></i>
+                <i className="fa-solid fa-scroll text-xs leading-none shrink-0"></i>
                 <span>{ceremonyStage < 3 ? 'Díjátadó folyamatban...' : 'Kormányablak Oklevél átvétele →'}</span>
               </button>
             </div>
@@ -377,44 +377,44 @@ export const CareerFinaleModal = memo(({
               </div>
             </div>
 
-            <div className="p-2.5 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0">
-              <div className="grid grid-cols-2 sm:flex items-center gap-2">
+            <div className="p-2.5 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 shrink-0">
+              <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={onDownloadPng}
-                  className="bg-white hover:bg-blue-50 text-slate-800 border border-mo-blue font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5 transition-colors"
+                  className="h-9 bg-white hover:bg-blue-50 text-slate-800 border border-mo-blue font-bold text-xs px-3 rounded inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors"
                 >
-                  <i className="fa-solid fa-image text-mo-blue"></i>
+                  <i className="fa-solid fa-image text-mo-blue text-xs leading-none shrink-0"></i>
                   <span>PNG letöltése</span>
                 </button>
                 <button
                   type="button"
                   onClick={onDownloadPdf}
-                  className="bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5 transition-colors"
+                  className="h-9 bg-white hover:bg-red-50 text-slate-800 border border-red-400 font-bold text-xs px-3 rounded inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors"
                 >
-                  <i className="fa-solid fa-file-pdf text-[#cc1635]"></i>
+                  <i className="fa-solid fa-file-pdf text-[#cc1635] text-xs leading-none shrink-0"></i>
                   <span>PDF letöltése</span>
                 </button>
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2 sm:ml-auto">
+              <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:ml-auto">
                 {!isReplayOnly && onContinueEndless && (
                   <button
                     type="button"
                     onClick={onContinueEndless}
-                    className="px-3.5 py-2.5 sm:py-2 rounded border-2 border-mo-blue text-mo-blue hover:bg-blue-50 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                    className="h-9 px-3 rounded border-2 border-mo-blue text-mo-blue hover:bg-blue-50 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors"
                   >
-                    <i className="fa-solid fa-infinity"></i>
-                    <span>Folytatás Végtelen Üzemmódban</span>
+                    <i className="fa-solid fa-infinity text-xs leading-none shrink-0"></i>
+                    <span>Végtelen mód</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => setAct('credits')}
-                  className="px-4 py-2.5 sm:py-2 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-1.5 transition-colors a11y-invert"
+                  className="h-9 px-4 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
                 >
-                  <i className="fa-solid fa-award"></i>
-                  <span>{isReplayOnly ? 'Fejlesztői üzenet megtekintése →' : 'Díj átvétele és Befejezés →'}</span>
+                  <i className="fa-solid fa-award text-xs leading-none shrink-0"></i>
+                  <span>{isReplayOnly ? 'Fejlesztői üzenet →' : 'Díj átvétele →'}</span>
                 </button>
               </div>
             </div>
@@ -442,7 +442,7 @@ export const CareerFinaleModal = memo(({
                     Tisztelt Főigazgató Úr! Kedves Játékos!
                   </p>
                   <p>
-                    Hálásan köszönöm, hogy időt szántál a játékra, és ebben a hivatalban (<strong>{officeName}</strong>) végigvitted a teljes hivatali utat — az első két ablakos naptól egészen az <strong>Országos Mintahivatal</strong> rangig. Több, mint {daysCompleted} napot dolgoztál és {totalServed.toLocaleString('hu-HU')} ügyirat kezeléséről gondoskodtál.
+                    Hálásan köszönöm, hogy időt szántál a játékra, és ebben a hivatalban (<strong>{officeName}</strong>) végigvitted a teljes hivatali utat — az első két ablakos naptól egészen az <strong>Országos Mintahivatal</strong> rangig. Több mint {daysCompleted} napot dolgoztál és {totalServed.toLocaleString('hu-HU')} ügyirat kezeléséről gondoskodtál.
                   </p>
                   <p>
                     Remélem, legalább annyira élvezted a torlódási hullámok, a távolsági buszok, a KEK KH szerverhibák, a hiánypótlások és a napi költségvetés zsonglőrködését, mint amennyi örömöm nekem telt ennek a szimulátornak az elkészítésében 😊.
@@ -463,35 +463,36 @@ export const CareerFinaleModal = memo(({
               </div>
             </div>
 
-            <div className="p-3 sm:p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0">
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <div className="p-3 sm:p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setAct('diploma')}
-                  className="text-xs font-bold text-slate-600 hover:text-mo-blue underline px-2 py-1"
+                  className="h-9 px-3 rounded border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 hover:text-mo-blue inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors"
                 >
-                  ← Vissza az oklevélhez
+                  <i className="fa-solid fa-arrow-left text-[11px] leading-none shrink-0"></i>
+                  <span>Oklevél</span>
                 </button>
                 {onOpenProfile && (
                   <button
                     type="button"
                     onClick={onOpenProfile}
-                    className="text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-[2px] flex items-center gap-1.5"
+                    className="h-9 px-3 rounded border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800 inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors"
                   >
-                    <i className="fa-solid fa-landmark text-slate-600"></i>
+                    <i className="fa-solid fa-landmark text-slate-600 text-xs leading-none shrink-0"></i>
                     <span>Díszterem</span>
                   </button>
                 )}
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 sm:ml-auto">
+              <div className="grid grid-cols-1 sm:flex sm:flex-row items-stretch sm:items-center gap-2 sm:ml-auto">
                 {onStartChallenges && (
                   <button
                     type="button"
                     onClick={onStartChallenges}
-                    className="px-4 py-2.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-colors a11y-invert"
+                    className="h-9 px-3.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
                   >
-                    <i className="fa-solid fa-trophy"></i>
+                    <i className="fa-solid fa-trophy text-xs leading-none shrink-0"></i>
                     <span>Küldetések →</span>
                   </button>
                 )}
@@ -499,17 +500,17 @@ export const CareerFinaleModal = memo(({
                   href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-colors a11y-invert"
+                  className="h-9 px-3.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
                 >
-                  <i className="fa-brands fa-github text-base"></i>
+                  <i className="fa-brands fa-github text-sm leading-none shrink-0"></i>
                   <span>GitHub projekt</span>
                 </a>
                 <button
                   type="button"
                   onClick={onFinishToMenu}
-                  className="px-5 py-2.5 rounded bg-mo-blue hover:bg-mo-blue-dark text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 transition-colors a11y-invert"
+                  className="h-9 px-4 rounded bg-mo-blue hover:bg-mo-blue-dark text-white font-black text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
                 >
-                  <i className="fa-solid fa-house"></i>
+                  <i className="fa-solid fa-house text-xs leading-none shrink-0"></i>
                   <span>Főmenü</span>
                 </button>
               </div>

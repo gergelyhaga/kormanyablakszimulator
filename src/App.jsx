@@ -1954,6 +1954,7 @@ function App() {
     const curGameMode = overrides.gameMode || gameModeRef.current;
     const curGameState = overrides.gameState || gameStateRef.current;
     const hasActiveSession = overrides.hasActiveSession !== false;
+    const includeCareerAutosave = overrides.includeCareerAutosave !== false;
     return {
       type: 'kormanyablak_unified_save',
       version: 7,
@@ -1967,7 +1968,7 @@ function App() {
       sandboxSpawnMultiplier,
       setupConfig: hasActiveSession ? cfgSnapshot : null,
       simState: hasActiveSession ? stateSnapshot : null,
-      careerAutosave: loadCareerAutosave(),
+      ...(includeCareerAutosave ? { careerAutosave: loadCareerAutosave() } : {}),
       clerkRecord: loadClerkRecord(),
       careerRecords: loadCareerRecords(),
       unlockedAchievements: unlockedAchRef.current,
@@ -2434,7 +2435,7 @@ function App() {
   };
 
   const handleResumeCareerAutosave = () => {
-    const saved = careerAutosave || loadCareerAutosave();
+    const saved = loadCareerAutosave() || careerAutosave;
     if (!saved) {
       addNotification("Nem található betölthető automatikus Karrier-mentés.", "info");
       return;
@@ -2458,10 +2459,14 @@ function App() {
     addNotification("Automatikus Karrier-mentés törölve.", "info");
   };
 
-  // Automatikus Karrier-mentés: napindításkor, napzáráskor (bármilyen EOD változásnál), 15mp-enként játék közben és lap elhagyásakor
+  // Automatikus Karrier-mentés: napindításkor, napzáráskor (bármilyen EOD változásnál), 5mp-enként játék közben és lap elhagyásakor
   useEffect(() => {
-    if (gameMode !== 'normal' || (gameState !== 'playing' && gameState !== 'endOfDay')) return;
-    const saved = saveCareerAutosave(buildSavePayload(simState, setupConfig, { gameMode, gameState }));
+    if (modeLoadingRef.current || gameMode !== 'normal' || (gameState !== 'playing' && gameState !== 'endOfDay')) return;
+    const saved = saveCareerAutosave(buildSavePayload(simState, setupConfig, {
+      gameMode,
+      gameState,
+      includeCareerAutosave: false
+    }));
     if (saved) setCareerAutosave(saved);
   }, [
     gameMode,
@@ -2472,25 +2477,32 @@ function App() {
 
   useEffect(() => {
     const flushAutosave = (updateState = true) => {
-      if (gameModeRef.current !== 'normal') return;
+      if (modeLoadingRef.current || gameModeRef.current !== 'normal') return;
       const gs = gameStateRef.current;
       if (gs !== 'playing' && gs !== 'endOfDay') return;
-      const saved = saveCareerAutosave(buildSavePayload(simStateRef.current, setupConfigRef.current));
+      const saved = saveCareerAutosave(buildSavePayload(simStateRef.current, setupConfigRef.current, {
+        gameMode: gameModeRef.current,
+        gameState: gs,
+        includeCareerAutosave: false
+      }));
       if (saved && updateState) setCareerAutosave(saved);
     };
     const timer = setInterval(() => {
       if (gameModeRef.current === 'normal' && gameStateRef.current === 'playing') {
-        flushAutosave(false);
+        flushAutosave(true);
       }
-    }, 15000);
+    }, 5000);
+    const onUnload = () => flushAutosave(false);
     const onVisibility = () => {
-      if (document.visibilityState === 'hidden') flushAutosave();
+      if (document.visibilityState === 'hidden') flushAutosave(false);
     };
-    window.addEventListener('beforeunload', flushAutosave);
+    window.addEventListener('beforeunload', onUnload);
+    window.addEventListener('pagehide', onUnload);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
       clearInterval(timer);
-      window.removeEventListener('beforeunload', flushAutosave);
+      window.removeEventListener('beforeunload', onUnload);
+      window.removeEventListener('pagehide', onUnload);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
@@ -3264,12 +3276,17 @@ function App() {
     }
     if (modeLoadingRef.current) return;
     if (gameModeRef.current === 'normal' && (gs === 'playing' || gs === 'endOfDay')) {
-      const saved = saveCareerAutosave(buildSavePayload(simStateRef.current, setupConfigRef.current));
+      const saved = saveCareerAutosave(buildSavePayload(simStateRef.current, setupConfigRef.current, {
+        gameMode: gameModeRef.current,
+        gameState: gs,
+        includeCareerAutosave: false
+      }));
       if (saved) setCareerAutosave(saved);
     }
     cancelDayTransition();
     setSpeed(0);
     stopOfficeBgm();
+    stopPartyBgm();
     setExitModalOpen(false);
     setGameMenuOpen(false);
     setInGameGuideOpen(false);
@@ -4884,7 +4901,15 @@ function App() {
   }, [simState]);
 
   useEffect(() => {
-    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || tutorialInactivityReminderOpen || pmLivePrompt || pmLiveGameOver || activeDilemmaModal || activeStaffEventModal || bonusTaskOfferModal || weeklyEvalModal || dayTransition || modeLoading) return;
+    const isPausedByOverlay = Boolean(
+      gameMenuOpen || mobileGreyMenuOpen || inGameGuideOpen || officeProfileOpen ||
+      diplomaModalOpen || privacyModalOpen || exitModalOpen || selectedNewsArticle ||
+      systemAlert || careerFinaleModalOpen || englishModalOpen || storyCardModalData ||
+      tutorialBriefingOpen || tutorialInactivityReminderOpen || pmLivePrompt ||
+      pmLiveGameOver || activeDilemmaModal || activeStaffEventModal || activeMoraleEvent ||
+      bonusTaskOfferModal || weeklyEvalModal || dayTransition || modeLoading
+    );
+    if (gameState !== 'playing' || speed === 0 || isPausedByOverlay) return;
 
     const tickIntervalMs = gameMode === 'clerk' ? 1000 : 333;
     const gameSecondsPerTick = gameMode === 'clerk'
@@ -4946,7 +4971,8 @@ function App() {
             const salaries = Math.round(getExpectedDailySalaries(state.desks) * (eodPolicyMods.salaryMult || 1));
             const guardCosts = Math.round(state.guards * COSTS.GUARD_HIRE * (eodPolicyMods.guardItCostMult || 1));
             const itCosts = Math.round(state.itAdmins * COSTS.IT_ADMIN_HIRE * (eodPolicyMods.guardItCostMult || 1));
-            const overtimeSeconds = Math.max(0, state.time - cfg.closeHour * 3600);
+            const rawOvertimeSeconds = Math.max(0, state.time - cfg.closeHour * 3600);
+            const overtimeSeconds = rawOvertimeSeconds > 1800 ? rawOvertimeSeconds : 0;
             const overtimeHours = overtimeSeconds / 3600;
             const eligibleClerks = state.desks.filter(d => d.clerk && !d.clerk.sickToday && d.clerk.shiftEnd === cfg.closeHour).length;
             const overtimePay = Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
@@ -6266,7 +6292,15 @@ function App() {
     }, tickIntervalMs);
 
     return () => clearInterval(interval);
-  }, [gameState, speed, gameMode, tutorialBriefingOpen, tutorialInactivityReminderOpen, pmLivePrompt, pmLiveGameOver, activeDilemmaModal, activeStaffEventModal, bonusTaskOfferModal, weeklyEvalModal, dayTransition, modeLoading]);
+  }, [
+    gameState, speed, gameMode,
+    gameMenuOpen, mobileGreyMenuOpen, inGameGuideOpen, officeProfileOpen,
+    diplomaModalOpen, privacyModalOpen, exitModalOpen, selectedNewsArticle,
+    systemAlert, careerFinaleModalOpen, englishModalOpen, storyCardModalData,
+    tutorialBriefingOpen, tutorialInactivityReminderOpen, pmLivePrompt,
+    pmLiveGameOver, activeDilemmaModal, activeStaffEventModal, activeMoraleEvent,
+    bonusTaskOfferModal, weeklyEvalModal, dayTransition, modeLoading
+  ]);
 
   const getExpectedDailySalaries = (desks) => {
     return desks.reduce((sum, desk) => {
@@ -6280,22 +6314,25 @@ function App() {
     const pMods = (gameMode === 'normal' || gameMode === 'sandbox')
       ? getEffectivePolicyModifiers(state.officePolicies)
       : getEffectivePolicyModifiers({});
-    const salaries = summary
+    const salaries = (summary && Number.isFinite(summary.salaries))
       ? summary.salaries
       : Math.round(getExpectedDailySalaries(state.desks) * (pMods.salaryMult || 1));
-    const guardCosts = summary
+    const guardCosts = (summary && Number.isFinite(summary.guardCosts))
       ? summary.guardCosts
       : Math.round(state.guards * COSTS.GUARD_HIRE * (pMods.guardItCostMult || 1));
-    const itCosts = summary
+    const itCosts = (summary && Number.isFinite(summary.itCosts))
       ? summary.itCosts
       : Math.round(state.itAdmins * COSTS.IT_ADMIN_HIRE * (pMods.guardItCostMult || 1));
-    const overtimePay = summary ? summary.overtimePay : (() => {
-      const overtimeSeconds = Math.max(0, state.time - cfg.closeHour * 3600);
-      const overtimeHours = overtimeSeconds / 3600;
-      const eligibleClerks = state.desks.filter(d => d.clerk && !d.clerk.sickToday && d.clerk.shiftEnd === cfg.closeHour).length;
-      return Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
-    })();
-    const overheadCost = summary && typeof summary.overheadCost === 'number'
+    const overtimePay = (summary && Number.isFinite(summary.overtimePay))
+      ? summary.overtimePay
+      : (() => {
+          const rawOvertimeSeconds = Math.max(0, state.time - cfg.closeHour * 3600);
+          const overtimeSeconds = rawOvertimeSeconds > 1800 ? rawOvertimeSeconds : 0;
+          const overtimeHours = overtimeSeconds / 3600;
+          const eligibleClerks = state.desks.filter(d => d.clerk && !d.clerk.sickToday && d.clerk.shiftEnd === cfg.closeHour).length;
+          return Math.round(eligibleClerks * overtimeHours * (COSTS.CLERK_HOURLY_WAGE * 2));
+        })();
+    const overheadCost = (summary && Number.isFinite(summary.overheadCost))
       ? summary.overheadCost
       : getDailyOverheadCost(state, cfg, gameMode);
     const totalCosts = salaries + guardCosts + itCosts + overtimePay + overheadCost;

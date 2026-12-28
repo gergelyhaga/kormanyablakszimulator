@@ -257,7 +257,7 @@ export const PORTAL_NEWS = [
         text: "Minden kirendelt tisztviselő saját névvel, testreszabható munkarenddel (kezdés/vége csúszkával nap végén) és egyedi személyiségjeggyel dolgozik.",
         bullets: [
           { icon: "fa-desktop", label: "Ablakok, bővítés és szakvizsga:", detail: "2 ablakkal indul, maximum 20 ablakig bővíthető (új ablak: 145 000 Ft). Az ablakok Szakvizsgája (45 000 Ft/szint, max. 3. szint) szintenként +20% sebességet ad." },
-          { icon: "fa-clock-rotate-left", label: "Órabér és túlóra:", detail: "A tisztviselők alapbére 3 500 Ft/óra; aki a záróra után is bent maradt ügyfelet szolgál ki, arra 2× túlórapótlék számolódik el." },
+          { icon: "fa-clock-rotate-left", label: "Órabér és túlóra:", detail: "A tisztviselők alapbére 3 500 Ft/óra; aki a záróra után több mint fél órával is ügyfelet szolgál ki, arra 2× túlóra számolódik el." },
           { icon: "fa-bed-pulse", label: "Reggeli betegszabadság és Beugró (36 000 Ft):", detail: "Ritkán előfordulhat, hogy valamelyik ügyintéző reggel lebetegszik — ilyenkor nem kerül bérbe, az ablaka zárva marad, vagy aznapra drágább Beugrót hívhatsz az ablak kártyájáról!" },
           { icon: "fa-screwdriver-wrench", label: "Terminál állapot és Hivatali Őrség:", detail: "A használattól kopó gépek 0%-nál leállnak (javítás 5 000 Ft-tól; 5 ablak felett a munkanap végén – Sandboxban napközben is – elérhető az Összes javítása 15 000 Ft alapdíjjal). A Hivatali Őrség (22 000 Ft/nap) megelőzi a randalírozást és kiszűri a „Csak kérdezni jöttem!” kérdezősködőket." },
           { icon: "fa-keyboard", label: "Gyorsgépelő:", detail: "+10% állandó ügyintézési sebesség minden ügynél." },
@@ -430,7 +430,7 @@ export const PORTAL_NEWS = [
         badge: "100–199",
         text: "Az OKMÁNYOK ügykör alapbevételei megbízhatóan 1 000 Ft (elkészült okmány átvétele, 60–140s) és 4 200 Ft (elveszett/lopott útlevél pótlása, 380–750s) között mozognak — így az első műszakon az ügyfelek gyors átengedése a kulcs.",
         bullets: [
-          { icon: "fa-desktop", label: "2 induló ablak:", detail: "Alapból mindkét nyitott ablak azonnal fogadja a 100-as sorszámokat; záróra után 2× túlórapótlék ketyeg, ezért az első napon ne vegyél fel felesleges túlórákat." },
+          { icon: "fa-desktop", label: "2 induló ablak:", detail: "Alapból mindkét nyitott ablak azonnal fogadja a 100-as sorszámokat; fél óránál hosszabb túlóra esetén 2× túlóradíj ketyeg, ezért az első napon ne vegyél fel felesleges túlórákat." },
           { icon: "fa-face-smile", label: "85%+ Elégedettségi Index:", detail: "Ha az elégedettség 85% vagy feletti, az állam minden lezárt ügyirat után +15% extra jutalékot utal." }
         ],
         tip: "Az 1. munkanap az alapdíjakból való tőkegyűjtésről szól: érdemes kávé nélkül takarékoskodni a zárás utáni első fejlesztésekre."
@@ -611,7 +611,7 @@ export const PORTAL_NEWS = [
         iconColor: "text-emerald-700",
         borderClass: "border-l-emerald-600",
         badge: "Kincstár",
-        text: "A tisztviselők órabére 3 500 Ft/óra, a zárás után bent ragadt ügyfél kiszolgálása viszont 2× túlórapótlékba kerül. Ha mégis mínuszba fordulna a nap végi zárás:",
+        text: "A tisztviselők órabére 3 500 Ft/óra; fél óránál hosszabb túlóra esetén 2× túlóradíj számítódik fel. Ha mégis mínuszba fordulna a nap végi zárás:",
         bullets: [
           { icon: "fa-life-ring", label: "3 lépcsős csődvédelem:", detail: "Az 1. hiányos napnál csak figyelmeztetést (1/2) kapsz, a 2. sorozatos mínusznál (2/2 CSŐDVESZÉLY!) csődbiztos érkezik, és csak a 3. egymást követő mínuszos zárás zárja be a hivatalt. Pozitívba térve azonnal nullázódik!" }
         ],

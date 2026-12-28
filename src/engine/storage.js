@@ -106,6 +106,13 @@ export const loadCareerAutosave = () => {
     const parsed = JSON.parse(raw);
     if (!parsed || parsed.gameMode !== 'normal' || !parsed.simState || !parsed.setupConfig) return null;
     if (!Array.isArray(parsed.simState.desks) || !Array.isArray(parsed.simState.queue)) return null;
+    if ('careerAutosave' in parsed) {
+      const { careerAutosave: _nested, ...clean } = parsed;
+      try {
+        localStorage.setItem(CAREER_AUTOSAVE_KEY, JSON.stringify(clean));
+      } catch (err) {}
+      return clean;
+    }
     return parsed;
   } catch (err) {
     return null;
@@ -115,7 +122,8 @@ export const loadCareerAutosave = () => {
 export const saveCareerAutosave = (payload) => {
   if (!payload || payload.gameMode !== 'normal' || !payload.simState || !payload.setupConfig) return null;
   try {
-    const record = { ...payload, savedAt: new Date().toISOString() };
+    const { careerAutosave: _nested, ...clean } = payload;
+    const record = { ...clean, savedAt: new Date().toISOString() };
     localStorage.setItem(CAREER_AUTOSAVE_KEY, JSON.stringify(record));
     return record;
   } catch (err) {
