@@ -854,21 +854,13 @@ export default function EndOfDayView({
 
                     {eodNoticeCount > 0 && (
                       <div className="bg-white border border-slate-300 rounded-[3px] overflow-hidden">
-                        <div className={`px-3 py-2 bg-slate-50 flex items-center justify-between gap-2 text-[11px] ${eodNoticesCollapsed ? '' : 'border-b border-slate-200'}`}>
+                        <div className="px-3 py-2 bg-slate-50 flex items-center justify-between gap-2 text-[11px] border-b border-slate-200">
                           <span className="font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
                             <i className="fa-solid fa-bell text-mo-blue shrink-0"></i>
                             <span>Napi események és elismerések ({eodNoticeCount})</span>
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => setEodNoticesCollapsed(prev => !prev)}
-                            className="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-[10px] px-2 py-0.5 rounded shrink-0"
-                          >
-                            {eodNoticesCollapsed ? 'Mutat ▼' : 'Elrejt ▲'}
-                          </button>
                         </div>
-                        {!eodNoticesCollapsed && (
-                          <div className="p-2.5 space-y-2">
+                        <div className="p-2.5 space-y-2">
                             {hasEmp && (
                               <div className="rounded-[2px] border border-amber-300 bg-gradient-to-r from-amber-50 to-yellow-50 p-2.5 flex items-center gap-2.5 text-xs">
                                 <div className="w-7 h-7 rounded bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold shrink-0 text-[11px]">
@@ -968,8 +960,7 @@ export default function EndOfDayView({
                                 </button>
                               </div>
                             )}
-                          </div>
-                        )}
+                        </div>
                       </div>
                     )}
 
@@ -1104,7 +1095,7 @@ export default function EndOfDayView({
                                   {opt.morale > 0 ? '+' : ''}{opt.morale} morál
                                 </span>
                               ) : null}
-                              {opt.xp ? <span className="text-indigo-700">+{opt.xp} XP</span> : null}
+                              {opt.xp ? <span className="text-indigo-700">+Tapasztalat</span> : null}
                               {opt.rep ? (
                                 <span className={opt.rep > 0 ? 'text-sky-700' : 'text-rose-700'}>
                                   {opt.rep > 0 ? '+' : ''}{opt.rep}% hírnév
@@ -1254,7 +1245,7 @@ export default function EndOfDayView({
                                     <div className="pt-1 border-t border-slate-100 space-y-1">
                                       <div className="flex flex-wrap items-center justify-between gap-1 text-[9.5px]">
                                         <span className={`font-extrabold px-1.5 py-0.5 rounded border ${clerkRank.badge}`}>
-                                          {clerkRank.title} ({clerkRank.xp} XP)
+                                          {clerkRank.title}
                                         </span>
                                         <div className="flex items-center gap-1">
                                           {mentorAura > 0 && (

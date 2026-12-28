@@ -59,7 +59,7 @@ export function StaffEventModal({ staffEvent, money, gameMode, onChoose }) {
                             {opt.morale > 0 ? '+' : ''}{opt.morale} morál
                           </span>
                         ) : null}
-                        {opt.xp ? <span className="text-indigo-700">+{opt.xp} XP</span> : null}
+                        {opt.xp ? <span className="text-indigo-700">+Tapasztalat</span> : null}
                         {opt.rep ? (
                           <span className={opt.rep > 0 ? 'text-sky-700' : 'text-rose-700'}>
                             {opt.rep > 0 ? '+' : ''}{opt.rep}% hírnév

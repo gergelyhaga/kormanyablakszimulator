@@ -3041,6 +3041,7 @@ function App() {
         openHour: effectiveOpen,
         closeHour: effectiveClose,
         eventTitle: challengeScenario ? challengeScenario.title : (initialDailyEvent?.title || 'Átlagos ügyfélforgalom'),
+        eventDesc: challengeScenario ? '' : (initialDailyEvent?.desc || ''),
         eventIcon: challengeScenario ? (challengeScenario.icon || 'fa-flag') : (initialDailyEvent?.icon || 'fa-calendar-day'),
         subtitle: challengeScenario
           ? challengeScenario.goalSummary
@@ -6645,6 +6646,7 @@ function App() {
         openHour: nextOpen,
         closeHour: nextClose,
         eventTitle: nextDailyEvent?.title || 'Átlagos ügyfélforgalom',
+        eventDesc: nextDailyEvent?.desc || '',
         eventIcon: nextDailyEvent?.icon || 'fa-calendar-day',
         subtitle: rolledSickDeskName
           ? `Betegszabadság: ${rolledSickDeskName} (${rolledSickDeskId}. ablak)`
@@ -8513,9 +8515,16 @@ function App() {
                   </span>
                 </div>
               ) : (
-                <div className="bg-slate-50 border border-slate-200 rounded-[2px] px-3 py-2 text-xs text-slate-700 inline-flex items-center justify-center gap-2 max-w-full">
-                  <i className={`fa-solid ${dayTransition.eventIcon || 'fa-calendar-day'} text-mo-blue shrink-0`}></i>
-                  <span className="font-bold truncate">{dayTransition.eventTitle}</span>
+                <div data-day-transition-event="true" className="bg-slate-50 border border-slate-200 rounded-[2px] px-3.5 py-2.5 text-xs text-slate-700 w-full space-y-1">
+                  <div className="inline-flex items-center justify-center gap-2 font-extrabold text-slate-900 leading-snug">
+                    <i className={`fa-solid ${dayTransition.eventIcon || 'fa-calendar-day'} text-mo-blue shrink-0`}></i>
+                    <span>{dayTransition.eventTitle}</span>
+                  </div>
+                  {dayTransition.eventDesc && (
+                    <p data-day-transition-event-desc="true" className="text-[11.5px] text-slate-600 leading-relaxed font-normal">
+                      {dayTransition.eventDesc}
+                    </p>
+                  )}
                 </div>
               )}
               {dayTransition.subtitle && (

@@ -21,7 +21,7 @@ export const TUTORIAL_STEPS = [
     title: '1. LECKE — KÖSZÖNTÉS ÉS HIVATALVÁLASZTÁS',
     shortTask: 'Válasszon ki egy Kormányablakot, majd kattintson a „Hivatal Megnyitása →” gombra!',
     task: 'Válassza ki a kedvenc magyarországi Kormányablakát (vagy hagyja az alapértelmezettet), majd nyissa meg a „Hivatal Megnyitása →” gombbal!',
-    detail: 'A szűrőben vármegye, város, irányítószám és utcanév alapján is kereshet. A betanulás két rövid (13:00–14:00) műszakban fut, bőven van tőke mindenhez!',
+    detail: 'A szűrőben vármegye, város, irányítószám és utcanév alapján is kereshet. Karrier és Szabadjáték módban a 10:00–14:00 nyitvatartás ajánlott; a Karrier hétfőtől péntekig tartó munkanap-ciklusban fut!',
     whereMobile: 'A lista alján keresse a villogó kék „Hivatal Megnyitása →” gombot.',
     whereDesktop: 'A jobb alsó sarokban találja a villogó kék „Hivatal Megnyitása →” gombot.',
     ctaLabel: 'Értem, kiválasztom a hivatalt! →',
@@ -37,8 +37,8 @@ export const TUTORIAL_STEPS = [
       },
       {
         mood: 'explaining',
-        speakerTag: 'Hivatalválasztás',
-        text: 'Mielőtt még egyetlen sorszámot kiadnánk, válasszon helyszínt: <strong>322 valódi magyar Kormányablak</strong> közül böngészhet vármegye, település vagy irányítószám szerint. Karrier módban a kisebb város nyugisabb, a főváros viszont pörgős — és a rezsije is borsos!'
+        speakerTag: 'Hivatalválasztás és munkahét',
+        text: 'Mielőtt még egyetlen sorszámot kiadnánk, válasszon helyszínt: <strong>322 valódi magyar Kormányablak</strong> közül böngészhet vármegye, település vagy irányítószám szerint. Karrier és Szabadjáték módban a <strong>10:00–14:00</strong> nyitvatartást ajánljuk (kötetlenül módosítható), a Karrier pedig <strong>Hétfőtől Péntekig</strong> tartó ciklusban fut — péntek délután jön a látványos <strong>Heti Minisztériumi Értékelés</strong>!'
       },
       {
         mood: 'smug',
@@ -76,7 +76,12 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'explaining',
         speakerTag: 'Felső műszerfal',
-        text: 'Felül figyelje a költségvetést, a forgalmi hullámot és az elégedettséget: ha <strong>85% felett</strong> tartja, minden lezárt ügy után <strong>+15% állami jutalék</strong> üti a markát!'
+        text: 'Felül látja a munkahét napját (<strong>Hét • Nap</strong>), a <strong>Nyitvatartást</strong>, a <strong>Napi bevételt</strong>, a forgalmi hullámot és az elégedettséget: ha <strong>85% felett</strong> tartja, minden lezárt ügy után <strong>+15% állami jutalék</strong> üti a markát!'
+      },
+      {
+        mood: 'shocked',
+        speakerTag: 'Váratlan fordulatok napközben',
+        text: 'Reggelente önkéntes <strong>Napi Különfeladatot</strong> vállalhat extra pénzért és hírnévért. Napközben pedig <strong>Minisztériumi körlevelek</strong> (vezetői dilemmák) és <strong>csapat-események</strong> is megszakíthatják a műszakot — és vigyázat: egy-egy döntés akár <strong>1–3 nap múlva</strong> üthet vissza!'
       },
       {
         mood: 'explaining',
@@ -185,7 +190,7 @@ export const TUTORIAL_STEPS = [
       {
         mood: 'smug',
         speakerTag: 'Bennfentes tipp',
-        text: 'Később, a 4. naptól felvehet egy <strong>Hivatali Gyakornokot</strong> is, aki rohamnál magától lefőzi 4 500 Ft-ért. PC-n a <strong>K</strong> billentyűvel bármikor gyorsan kávét főzhet, a <strong>J</strong> gombbal pedig a sérült ablakokat javíthatja! Kattintson most a barna <strong>☕ Kávé</strong> gombra!'
+        text: 'Később, a 4. naptól felvehet egy <strong>Hivatali Gyakornokot</strong> is, aki rohamnál magától lefőzi 4 500 Ft-ért. PC-n a <strong>K</strong> billentyűvel bármikor gyorsan kávét főzhet (a sérült ablakok <strong>J</strong> gyorsjavítása csak Szabadjátékban él, Karrierben a nap végén javítunk!). Kattintson most a barna <strong>☕ Kávé</strong> gombra!'
       }
     ]
   },
@@ -268,7 +273,7 @@ export const TUTORIAL_STEPS = [
     title: '8. LECKE — 60× FŐ TEMPÓ ÉS 1. MŰSZAK ZÁRÁSA',
     shortTask: 'Kapcsoljon fő játéktempóra (⏩ 60×) a 14:00-s napzárásig!',
     task: 'Kapcsoljon át 60× fő játéktempóra a „⏩ 60×” gombra kattintva (PC-n „3”)!',
-    detail: 'A teljes Kormányablak Szimulátor erre a sebességre van hangolva (1 valós másodperc = 1 játékperc). 14:00-kor megnyílik a Nap Végi Irányítópult!',
+    detail: 'A teljes Kormányablak Szimulátor erre a sebességre van hangolva (1 valós másodperc = 1 játékperc). Karrier/Szabadjáték módban zárás előtt is beeshetnek ügyfelek, így reális túlóra alakulhat ki, amíg ki nem szolgáljuk a sort!',
     whereMobile: 'A felső fejléc 2. sorában, a sebességválasztó jobb szélén van a „⏩ 60×” gomb.',
     whereDesktop: 'A sebességválasztó jobb szélén kattintson a „⏩ 60×” gombra (PC-n a „3” billentyű).',
     ctaLabel: 'Értem, felpörgetem 60×-ra! →',
@@ -333,7 +338,7 @@ export const TUTORIAL_STEPS = [
     task: 'Kattintson a „TULAJDON, LAKCÍM” kártyán a kék „Engedély kiváltása (35 000 Ft)” gombra!',
     detail: 'Karrier módban miniszteri rendeletekkel nyílnak meg újabb ügykörök (és az 5. naptól minden 3. fejlesztés K-9xx szakrendszert is felold!).',
     whereMobile: 'A gombra nyomva odagörgetünk — keresse a zöld keretes kártyában a kék „Engedély kiváltása” gombot.',
-    whereDesktop: 'A jobb oszlop alján, az „Állami Ügykör-engedélyek” dobozban találja a kék gombot.',
+    whereDesktop: 'A „Hivatal fejlesztése” fülön, az „Állami Ügykör-engedélyek” dobozban találja a kék gombot.',
     ctaLabel: 'Értem, ugrás az engedélyhez! ↓',
     buttonPreviews: [
       { variant: 'blue', label: 'Engedély kiváltása (35 000 Ft)' }
@@ -342,13 +347,18 @@ export const TUTORIAL_STEPS = [
     dialogue: [
       {
         mood: 'proud',
-        speakerTag: 'Nap végi mérleg',
-        text: 'Szép műszak volt! Minden nap végén itt látja a bevételt, a levonásra kerülő béreket és rezsit — valamint itt költheti el a megmaradt tőkét okos fejlesztésekre.'
+        speakerTag: '3 füles Nap végi központ',
+        text: 'Szép műszak volt! A Nap végi képernyő <strong>3 tiszta fülre</strong> oszlik: <strong>Napi mérleg</strong>, <strong>Ablakok és személyzet</strong>, valamint <strong>Hivatal fejlesztése</strong>. Az első fülön a kiemelt <strong>Felhasználható egyenleg</strong> és a <strong>Hivatali Teljesítménypont</strong> mutatja, mennyiből gazdálkodhat.'
+      },
+      {
+        mood: 'explaining',
+        speakerTag: 'Heti állás és 3 napos Naptár',
+        text: 'Ugyanitt a bal oszlopban követheti a <strong>Hét állását (H–P)</strong>, és a <strong>3 napos Hivatali Naptár</strong> előre súgja a várható eseményeket (pl. hőhullám, ellenőrzés), hogy már este taktikázhasson!'
       },
       {
         mood: 'explaining',
         speakerTag: 'Hatáskör-bővítés',
-        text: 'Az alap Okmányirodai ügyek sajnos szerény illetéket hoznak. A nagyobb bevételhez váltsa ki a <strong>TULAJDON, LAKCÍM</strong> engedélyt — holnaptól máris kövérebb díjakat szedhetünk be!'
+        text: 'Az alap Okmányirodai ügyek sajnos szerény illetéket hoznak. A nagyobb bevételhez a <strong>Hivatal fejlesztése</strong> fülön váltsa ki a <strong>TULAJDON, LAKCÍM</strong> engedélyt — holnaptól máris kövérebb díjakat szedhetünk be!'
       },
       {
         mood: 'smug',
@@ -413,7 +423,7 @@ export const TUTORIAL_STEPS = [
     task: 'Kattintson valamelyik ablak kártyáján a világoskék „Szakvizsga (45 000 Ft)” gombra!',
     detail: 'Az ablakoknál lévő csúszkával a műszakidőket is állíthatja — ha a nap bármely részében 0 működő ablak marad nyitva, a játék indulás előtt figyelmeztet!',
     whereMobile: 'Az ablakok kártyáihoz görgetünk — bármelyik alján nyomja meg a világoskék „Szakvizsga” gombot.',
-    whereDesktop: 'A jobb oszlopban, a „Munkaállomások és Beosztások” egyik kártyáján kattintson a „Szakvizsga” gombra.',
+    whereDesktop: 'Az „Ablakok és személyzet” fülön, az egyik munkaállomás kártyáján kattintson a „Szakvizsga” gombra.',
     ctaLabel: 'Értem, ugrás a Szakvizsgához! ↓',
     buttonPreviews: [
       { variant: 'sky', label: 'Szakvizsga (45 000 Ft)' }
@@ -424,6 +434,11 @@ export const TUTORIAL_STEPS = [
         mood: 'explaining',
         speakerTag: 'Gyorsabb tisztviselő',
         text: 'A <strong>Szakvizsga</strong> egyszeri befektetés: örökre <strong>+20%-kal</strong> gyorsítja az adott ablak munkáját (max. 3. szintig), miközben a kolléga bére egy forinttal sem nő. Ilyet szeret a pénzügy!'
+      },
+      {
+        mood: 'proud',
+        speakerTag: 'Rangok, morál és csapat-események',
+        text: 'A kollégák a munkájukkal fejlődnek és rangot lépnek: <strong>Újonc → Gyakorlott → Tapasztalt → Veterán Csoportvezető</strong>! A Veterán Csoportvezető ráadásul <strong>+8% mentor-aurát</strong> ad a szomszédos ablakokra. Figyelje a <strong>moráljukat</strong> is — napközben néha apró <strong>csapat-események</strong> (szabadságkérés, kávéfőző-vita, évforduló) is előfordulnak!'
       },
       {
         mood: 'shocked',
@@ -453,7 +468,7 @@ export const TUTORIAL_STEPS = [
     task: 'A „Hivatali Háttérszolgálat” dobozban vegyen fel 1 fő Hivatali Őrt vagy IT Rendszergazdát!',
     detail: 'Bennfentes tipp: Karrierben 1 őrnél több felesleges, és 3 IT-snál több sem gyorsít már. Reggelente ritkán betegszabadság is jöhet — beugró hívható!',
     whereMobile: 'A gombra nyomva odagörgetünk — nyomja meg valamelyik villogó zöld „+ Felvesz” gombot!',
-    whereDesktop: 'A bal oszlop közepén, a „Hivatali Háttérszolgálat” dobozban kattintson a zöld „+ Felvesz” gombra.',
+    whereDesktop: 'A „Hivatal fejlesztése” fülön, a „Hivatali Háttérszolgálat” dobozban kattintson a zöld „+ Felvesz” gombra.',
     ctaLabel: 'Értem, felveszek háttérembert! ↓',
     buttonPreviews: [
       { variant: 'emerald', label: '+ Felvesz' }
@@ -493,7 +508,7 @@ export const TUTORIAL_STEPS = [
     task: 'Kattintson a zöld „Következő Munkanap Indítása →” gombra a záró gyakorló műszakhoz!',
     detail: 'Már csak egy vészhelyzet-gyakorlat és a kék E-Időpontos VIP ügyfelek maradtak — utána öné a Hivatalvezetői Oklevél!',
     whereMobile: 'Rögtön odagörgetünk — nyomja meg a zöld „Következő Munkanap Indítása →” gombot!',
-    whereDesktop: 'A bal oszlop alján kattintson a zöld „Következő Munkanap Indítása →” gombra.',
+    whereDesktop: 'A jobb felső sávban (vagy alul a rögzített sávban) kattintson a zöld „Következő Munkanap Indítása →” gombra.',
     ctaLabel: 'Értem, indulhat a 2. nap! ↓',
     buttonPreviews: [
       { variant: 'emerald', label: 'Következő Munkanap Indítása →' }
@@ -570,6 +585,11 @@ export const TUTORIAL_STEPS = [
         mood: 'proud',
         speakerTag: 'Hősies újraindítás',
         text: 'Visszatért a KEK KH! Közben befutott egy kék <strong>E-xxx időpontos VIP ügyfél</strong> is: ők online foglaltak, így a sor elejére kerülnek és <strong>+35% extra illetéket</strong> fizetnek.'
+      },
+      {
+        mood: 'explaining',
+        speakerTag: 'Mit hoz a Karrier?',
+        text: 'Az éles Karrierben várja a <strong>H–P heti ciklus</strong> pénteki értékeléssel, a <strong>3 napos Hivatali Naptár</strong>, a reggeli önkéntes <strong>Napi Különfeladatok</strong>, valamint a késleltetett következményű <strong>Minisztériumi körlevelek</strong> és <strong>csapat-események</strong>!'
       },
       {
         mood: 'celebrate',
