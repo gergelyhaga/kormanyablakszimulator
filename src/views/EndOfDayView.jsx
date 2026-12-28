@@ -56,10 +56,12 @@ export default function EndOfDayView({
   handleSelectOfficePolicy,
   handleStartCareerFromTutorial,
   handleStartChallengesFromMode,
+  handleStartMoraleEvent,
   hireClerk,
   hireGuard,
   hireItAdmin,
   managerDiploma,
+  moraleMinigamesPlayed = 0,
   openAchievementsFromDiplomaCb,
   openCareerFinaleModal,
   openDiplomaModal,
@@ -1141,6 +1143,98 @@ export default function EndOfDayView({
                   </div>
                 </div>
               )}
+
+              {(gameMode === 'normal' || gameMode === 'sandbox') && hiredClerksCount > 0 && (() => {
+                const hiredClerks = simState.desks.filter(d => !!d.clerk);
+                const avgMorale = hiredClerks.length > 0
+                  ? Math.round(hiredClerks.reduce((acc, d) => acc + (d.clerk.morale ?? 75), 0) / hiredClerks.length)
+                  : 75;
+                const doneToday = Boolean(simState.moraleEventDoneToday);
+                const tbCost = 20000;
+                const partyCost = 200000;
+                const canAffordTb = gameMode === 'sandbox' || simState.money >= tbCost;
+                const canAffordParty = gameMode === 'sandbox' || simState.money >= partyCost;
+                return (
+                  <div
+                    data-morale-events-panel="true"
+                    className="bg-white border border-slate-300 border-t-4 border-t-fuchsia-700 rounded shadow p-3 sm:p-4 space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-extrabold text-fuchsia-900 uppercase flex items-center gap-1.5">
+                          <i className="fa-solid fa-champagne-glasses text-fuchsia-700"></i>
+                          <span>Csapatmorál és Hivatali Rendezvények</span>
+                        </h3>
+                        <p className="text-[10.5px] text-slate-500 mt-0.5">
+                          Naponta egy rendezvény indítható — siker esetén nő a morál, kudarc esetén <strong>-5%</strong>-kal csökken!
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                        <span className={`font-extrabold px-2 py-0.5 rounded border ${
+                          avgMorale >= 70
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                            : avgMorale >= 45
+                            ? 'bg-amber-50 text-amber-900 border-amber-300'
+                            : 'bg-rose-50 text-rose-900 border-rose-300'
+                        }`}>
+                          Átlagos morál: {avgMorale}%
+                        </span>
+                        <span className="font-bold px-2 py-0.5 rounded border bg-slate-50 text-slate-600 border-slate-300">
+                          {moraleMinigamesPlayed >= 3 ? 'Kihagyás feloldva ✓' : `${moraleMinigamesPlayed}/3 játék a kihagyásig`}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        data-morale-event="teambuilding"
+                        disabled={doneToday || !canAffordTb}
+                        onClick={() => handleStartMoraleEvent?.('teambuilding')}
+                        className="text-left p-3 rounded border-2 border-amber-400 bg-amber-50/70 hover:bg-amber-100/80 disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-1.5">
+                            <i className="fa-solid fa-cookie-bite text-amber-700"></i>
+                            <span>Csapatépítő (Sajtos pogácsa)</span>
+                          </span>
+                          <span className="font-mono text-[10.5px] font-black bg-white border border-amber-300 text-amber-950 px-1.5 py-0.5 rounded shrink-0">
+                            {gameMode === 'sandbox' ? 'Ingyenes' : '20 000 Ft'}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-amber-900/90 leading-snug">
+                          {doneToday
+                            ? 'Mai rendezvény lebonyolítva ✓'
+                            : 'Sajtos pogácsa-kiosztó minijáték • Siker: +12% morál / Kudarc: -5% morál'}
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        data-morale-event="party"
+                        disabled={doneToday || !canAffordParty}
+                        onClick={() => handleStartMoraleEvent?.('party')}
+                        className="text-left p-3 rounded border-2 border-fuchsia-500 bg-fuchsia-50/70 hover:bg-fuchsia-100/80 disabled:opacity-55 disabled:cursor-not-allowed transition-colors cursor-pointer space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs sm:text-sm font-black text-fuchsia-950 flex items-center gap-1.5">
+                            <i className="fa-solid fa-champagne-glasses text-fuchsia-700"></i>
+                            <span>Céges buli (Papírpohár-gála)</span>
+                          </span>
+                          <span className="font-mono text-[10.5px] font-black bg-white border border-fuchsia-300 text-fuchsia-950 px-1.5 py-0.5 rounded shrink-0">
+                            {gameMode === 'sandbox' ? 'Ingyenes' : '200 000 Ft'}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-fuchsia-900/90 leading-snug">
+                          {doneToday
+                            ? 'Mai rendezvény lebonyolítva ✓'
+                            : 'Nehezebb papírpoharas minijáték bulizenével • Siker: +30% morál / Kudarc: -5% morál'}
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
 
               <div id="tutorial-eod-desks" className={`bg-white border rounded shadow p-3 sm:p-4 flex flex-col ${currentTutId === 'eod_upgrade_desk' ? 'ring-2 ring-[#00995d] border-[#00995d]' : 'border-slate-300'}`}>
                 {currentTutId === 'eod_upgrade_desk' && (

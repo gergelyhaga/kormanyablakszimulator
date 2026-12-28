@@ -6,6 +6,7 @@ import { DailyBonusTaskModal } from './components/DailyBonusTaskModal';
 import { DilemmaModal } from './components/DilemmaModal';
 import { InteractiveKeyboardGuide } from './components/InteractiveKeyboardGuide';
 import { ModeLoadingScreen } from './components/ModeLoadingScreen';
+import { MoraleEventModal } from './components/MoraleEventModal';
 import { OfficeProfileModal } from './components/OfficeProfileModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
 import { StaffEventModal } from './components/StaffEventModal';
@@ -29,7 +30,7 @@ import {
 } from './data/careerDepth';
 import { CHALLENGE_SCENARIOS, evaluateChallengeProgress, getChallengeById } from './data/challenges';
 import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_STAMP_META, CITIZEN_TROPHIES, CITIZEN_WAIT_EVENTS, CITIZEN_WALKIN_PRESETS, TOTAL_CITIZEN_STAMPS } from './data/citizenMode';
-import { ACHIEVEMENTS, BGM_URL, COMPLAINT_QUOTES, COSTS, DAILY_EVENTS, IMPATIENT_QUOTES, JUST_ASKING_QUOTES, MAX_DESKS, TRAFFIC_WAVES, WAITING_ROOM_UPGRADES } from './data/gameplay';
+import { ACHIEVEMENTS, BGM_URL, COMPLAINT_QUOTES, COSTS, DAILY_EVENTS, IMPATIENT_QUOTES, JUST_ASKING_QUOTES, MAX_DESKS, PARTY_BGM_URL, TRAFFIC_WAVES, WAITING_ROOM_UPGRADES } from './data/gameplay';
 import { createLoadingSessionConfig } from './data/loadingPosters';
 import { CAREER_FINALE_CONFIG, REAL_OFFICES } from './data/offices';
 import { isIndie2GoHost, PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
@@ -38,7 +39,7 @@ import { getTutorialStepIndex, TUTORIAL_STEPS } from './data/tutorial';
 import { playAchievementFanfare, playClosingBell, playCoffeeSteam, playDingDong, playKeyClick, playPurchaseChime, playServerAlarm, playServerOk, playStampThud, playWalkoutSad, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
 import { adaptClerkShiftToHours, buildClerkEvaluation, buildClerkTask, enqueueCustomer, formatTime, generateBookingPin, generateClerkProfile, getDailyOverheadCost, getOfficeCareerProfile, getTimeOfDayTrafficProfile, getUncoveredOfficeIntervals, samplePoisson } from './engine/simulation';
-import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, isGenericPlayerName, loadAudioPrefs, loadCareerAutosave, loadCareerDiploma, loadCareerRecords, loadClerkRecord, loadCompletedChallenges, loadKauSession, loadLoadingPrefs, loadPlayerName, mergeCareerRecords, mergeClerkRecord, mergeCompletedChallenges, mergeOfficeRatings, saveAudioPrefs, saveCampaignScoreRecord, saveCareerAutosave, saveCareerDiploma, saveClerkRecord, saveCompletedChallenge, saveKauSession, saveLoadingPrefs, saveOfficeReputation, savePlayerName, saveWeeklyScoreRecord } from './engine/storage';
+import { clearCareerAutosave, clearKauSession, createDefaultCareerDiploma, createDefaultCitizenPassport, createDefaultManagerDiploma, getOfficeRatingsMap, getSavedOfficeReputation, isGenericPlayerName, loadAudioPrefs, loadCareerAutosave, loadCareerDiploma, loadCareerRecords, loadClerkRecord, loadCompletedChallenges, loadKauSession, loadLoadingPrefs, loadMoraleMinigameCount, loadPlayerName, mergeCareerRecords, mergeClerkRecord, mergeCompletedChallenges, mergeOfficeRatings, saveAudioPrefs, saveCampaignScoreRecord, saveCareerAutosave, saveCareerDiploma, saveClerkRecord, saveCompletedChallenge, saveKauSession, saveLoadingPrefs, saveMoraleMinigameCount, saveOfficeReputation, savePlayerName, saveWeeklyScoreRecord } from './engine/storage';
 import { buildStoryCardSvgString, isStoryMilestoneDay, renderStoryCardToCanvas } from './engine/storyCard';
 import { KauDapLoginView } from './views/KauDapLoginView';
 import MenuView from './views/MenuView';
@@ -127,6 +128,8 @@ function App() {
   const pendingMorningOfferRef = useRef(null);
   const dilemmaPrevSpeedRef = useRef(60);
   const staffEventPrevSpeedRef = useRef(60);
+  const [activeMoraleEvent, setActiveMoraleEvent] = useState(null);
+  const [moraleMinigamesPlayed, setMoraleMinigamesPlayed] = useState(() => loadMoraleMinigameCount());
   const [achievementToastQueue, setAchievementToastQueue] = useState([]);
   const topAchievementToastKey = achievementToastQueue[0]?.key || null;
   useEffect(() => {
@@ -243,6 +246,7 @@ function App() {
     pendingConsequences: [],
     triggeredConsequencesToday: [],
     pendingStaffEvent: null,
+    moraleEventDoneToday: false,
     weeklyStats: { served: 0, left: 0, revenue: 0, netProfit: 0, bonusTasksDone: 0, dilemmasDone: 0, days: [] },
     weeklyHistory: [],
     lastWeeklyEval: null,
@@ -307,6 +311,11 @@ function App() {
   const bgmOffsetRef = useRef(0);
   const bgmStartedAtRef = useRef(0);
   const bgmShouldPlayRef = useRef(false);
+  const partyBgmBufferRef = useRef(null);
+  const partyBgmLoadingRef = useRef(false);
+  const partyBgmSourceRef = useRef(null);
+  const partyBgmGainRef = useRef(null);
+  const partyBgmShouldPlayRef = useRef(false);
   const ceremonyMusicStopRef = useRef(null);
   const fileInputRef = useRef(null);
   const actionsRef = useRef({});
@@ -395,6 +404,7 @@ function App() {
     pmLiveGameOver,
     activeDilemmaModal,
     activeStaffEventModal,
+    activeMoraleEvent,
     bonusTaskOfferModal,
     weeklyEvalModal
   };
@@ -430,6 +440,14 @@ function App() {
         bgmGainRef.current.gain.setValueAtTime(targetGain, audioCtxRef.current.currentTime || 0);
       } catch (err) {
         bgmGainRef.current.gain.value = targetGain;
+      }
+    }
+    if (partyBgmGainRef.current && audioCtxRef.current) {
+      const partyGain = (Math.max(0, Math.min(100, musicVolume)) / 100) * 0.16;
+      try {
+        partyBgmGainRef.current.gain.setValueAtTime(partyGain, audioCtxRef.current.currentTime || 0);
+      } catch (err) {
+        partyBgmGainRef.current.gain.value = partyGain;
       }
     }
   }, [musicVolume]);
@@ -746,7 +764,7 @@ function App() {
         st.diplomaModalOpen || st.officeProfileOpen || st.selectedNewsArticle || st.loginModalOpen ||
         st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen ||
         st.dayTransition || st.modeLoading || st.pmLivePrompt || st.pmLiveGameOver ||
-        st.activeDilemmaModal || st.activeStaffEventModal || st.bonusTaskOfferModal || st.weeklyEvalModal
+        st.activeDilemmaModal || st.activeStaffEventModal || st.activeMoraleEvent || st.bonusTaskOfferModal || st.weeklyEvalModal
       );
 
       if (st.modeLoading) {
@@ -1060,14 +1078,92 @@ function App() {
       });
   };
 
+  const stopPartyBgm = () => {
+    partyBgmShouldPlayRef.current = false;
+    if (partyBgmSourceRef.current) {
+      try {
+        partyBgmSourceRef.current.stop();
+        partyBgmSourceRef.current.disconnect();
+      } catch (err) {}
+      partyBgmSourceRef.current = null;
+    }
+    clearMediaSession();
+  };
+
+  const startPartyBgmSource = () => {
+    const ctx = audioCtxRef.current;
+    const buffer = partyBgmBufferRef.current;
+    if (!partyBgmShouldPlayRef.current || !ctx || !buffer || partyBgmSourceRef.current) return;
+    try {
+      if (!partyBgmGainRef.current) {
+        const gain = ctx.createGain();
+        gain.gain.value = (Math.max(0, Math.min(100, musicVolumeRef.current)) / 100) * 0.16;
+        gain.connect(ctx.destination);
+        partyBgmGainRef.current = gain;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+      src.connect(partyBgmGainRef.current);
+      src.start(0, 0);
+      partyBgmSourceRef.current = src;
+      clearMediaSession();
+    } catch (err) {
+      partyBgmSourceRef.current = null;
+    }
+  };
+
+  const ensurePartyBgm = () => {
+    partyBgmShouldPlayRef.current = true;
+    initAudio();
+    clearMediaSession();
+    const ctx = audioCtxRef.current;
+    if (!ctx) return;
+    if (partyBgmBufferRef.current) {
+      startPartyBgmSource();
+      return;
+    }
+    if (partyBgmLoadingRef.current) return;
+    partyBgmLoadingRef.current = true;
+    fetch(PARTY_BGM_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error('Party BGM fetch failed');
+        return res.arrayBuffer();
+      })
+      .then((arr) => {
+        const activeCtx = audioCtxRef.current;
+        if (!activeCtx) throw new Error('No AudioContext');
+        return activeCtx.decodeAudioData(arr);
+      })
+      .then((decoded) => {
+        partyBgmBufferRef.current = decoded;
+        partyBgmLoadingRef.current = false;
+        if (partyBgmShouldPlayRef.current) {
+          startPartyBgmSource();
+        }
+      })
+      .catch(() => {
+        partyBgmLoadingRef.current = false;
+      });
+  };
+
   useEffect(() => {
-    const shouldPlay = audioEnabled && !careerFinaleModalOpen && gameState !== 'menu' && gameState !== 'setup' && gameState !== 'kauLogin';
+    const isPartyActive = activeMoraleEvent?.type === 'party';
+    const shouldPlay = audioEnabled && !careerFinaleModalOpen && !isPartyActive && gameState !== 'menu' && gameState !== 'setup' && gameState !== 'kauLogin';
     if (shouldPlay) {
       ensureOfficeBgm();
     } else {
       stopOfficeBgm();
     }
-  }, [audioEnabled, gameState, careerFinaleModalOpen]);
+  }, [audioEnabled, gameState, careerFinaleModalOpen, activeMoraleEvent]);
+
+  useEffect(() => {
+    if (audioEnabled && activeMoraleEvent?.type === 'party') {
+      ensurePartyBgm();
+    } else {
+      stopPartyBgm();
+    }
+  }, [audioEnabled, activeMoraleEvent]);
 
   useEffect(() => {
     const unlockAudioOnGesture = () => {
@@ -1190,6 +1286,12 @@ function App() {
         bgmGainRef.current = null;
       }
       bgmBufferRef.current = null;
+      stopPartyBgm();
+      if (partyBgmGainRef.current) {
+        try { partyBgmGainRef.current.disconnect(); } catch (err) {}
+        partyBgmGainRef.current = null;
+      }
+      partyBgmBufferRef.current = null;
     };
   }, []);
 
@@ -2193,6 +2295,7 @@ function App() {
       pendingConsequences: Array.isArray(s.pendingConsequences) ? s.pendingConsequences : [],
       triggeredConsequencesToday: Array.isArray(s.triggeredConsequencesToday) ? s.triggeredConsequencesToday : [],
       pendingStaffEvent: s.pendingStaffEvent || null,
+      moraleEventDoneToday: !!s.moraleEventDoneToday,
       weeklyStats: (s.weeklyStats && typeof s.weeklyStats === 'object')
         ? {
             served: 0, left: 0, revenue: 0, netProfit: 0, bonusTasksDone: 0, dilemmasDone: 0, days: [],
@@ -2509,7 +2612,25 @@ function App() {
             >
               Lofi Study (Pixabay)
             </a>{' '}
-            • Hangeffektek és fanfár: Web Audio API • Grafikák: egyedi SVG-k.
+            • Céges buli zene:{' '}
+            <a
+              href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200091"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
+            >
+              „Disco con Tutti”
+            </a>{' '}
+            — Kevin MacLeod (incompetech.com,{' '}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
+            >
+              CC BY 4.0
+            </a>
+            ) • Hangeffektek és fanfár: Web Audio API • Grafikák: egyedi SVG-k.
           </p>
         </div>
       )
@@ -2988,6 +3109,7 @@ function App() {
       pendingConsequences: [],
       triggeredConsequencesToday: [],
       pendingStaffEvent: null,
+      moraleEventDoneToday: false,
       weeklyStats: { served: 0, left: 0, revenue: 0, netProfit: 0, bonusTasksDone: 0, dilemmasDone: 0, days: [] },
       weeklyHistory: [],
       lastWeeklyEval: null,
@@ -6576,6 +6698,7 @@ function App() {
         activeBonusTask: null,
         lastBonusTaskOutcome: null,
         pendingStaffEvent: null,
+        moraleEventDoneToday: false,
         weeklyStats: resetWeeklyAfterFriday
           ? { served: 0, left: 0, revenue: 0, netProfit: 0, bonusTasksDone: 0, dilemmasDone: 0, days: [] }
           : (prev.weeklyStats || { served: 0, left: 0, revenue: 0, netProfit: 0, bonusTasksDone: 0, dilemmasDone: 0, days: [] }),
@@ -6787,6 +6910,87 @@ function App() {
       setActiveStaffEventModal(null);
       setSpeed(staffEventPrevSpeedRef.current > 0 ? staffEventPrevSpeedRef.current : 60);
     }
+  };
+
+  const handleStartMoraleEvent = (type) => {
+    if (gameState !== 'endOfDay') return;
+    if (simState.moraleEventDoneToday) {
+      addNotification('Ma már lebonyolított egy hivatali rendezvényt!', 'info');
+      return;
+    }
+    const hiredCount = (simState.desks || []).filter(d => !!d.clerk).length;
+    if (hiredCount === 0) {
+      addNotification('Előbb vegyen fel legalább egy ügyintézőt!', 'error');
+      return;
+    }
+    const isParty = type === 'party';
+    const cost = isParty ? 200000 : 20000;
+    if (gameMode !== 'sandbox' && simState.money < cost) {
+      addNotification(`Nincs elég fedezet (${cost.toLocaleString('hu-HU')} Ft szükséges)!`, 'error');
+      return;
+    }
+    setSimState(prev => ({
+      ...prev,
+      money: gameMode === 'sandbox' ? prev.money : (prev.money - cost),
+      moraleEventDoneToday: true
+    }));
+    playSfx('purchase');
+    setActiveMoraleEvent({ type: isParty ? 'party' : 'teambuilding' });
+  };
+
+  const handleCompleteMoraleEvent = ({ success, skipped, moraleDelta }) => {
+    const type = activeMoraleEvent?.type || 'teambuilding';
+    const isParty = type === 'party';
+    const delta = Number.isFinite(Number(moraleDelta))
+      ? Number(moraleDelta)
+      : (success ? (isParty ? 30 : 12) : -5);
+
+    setSimState(prev => ({
+      ...prev,
+      desks: (prev.desks || []).map(d => {
+        if (!d.clerk) return d;
+        return {
+          ...d,
+          clerk: {
+            ...d.clerk,
+            morale: Math.max(0, Math.min(100, Math.round((d.clerk.morale ?? 75) + delta)))
+          }
+        };
+      })
+    }));
+
+    if (!skipped) {
+      setMoraleMinigamesPlayed(prev => {
+        const next = prev + 1;
+        saveMoraleMinigameCount(next);
+        return next;
+      });
+    }
+
+    playSfx(success ? 'purchase' : 'walkout');
+    const title = isParty ? 'Céges buli' : 'Csapatépítő';
+    addNotification(
+      skipped
+        ? `${title} automatikusan lebonyolítva! Minden ügyintéző morálja +${delta}%.`
+        : success
+        ? `${title} sikeresen lezajlott! Minden ügyintéző morálja +${delta}%.`
+        : `${title} balul sült el… Minden ügyintéző morálja ${delta}%.`,
+      success ? 'success' : 'error'
+    );
+    setActiveMoraleEvent(null);
+  };
+
+  const handleCancelMoraleEvent = () => {
+    const type = activeMoraleEvent?.type;
+    if (type) {
+      const refund = type === 'party' ? 200000 : 20000;
+      setSimState(prev => ({
+        ...prev,
+        money: gameMode === 'sandbox' ? prev.money : (prev.money + refund),
+        moraleEventDoneToday: false
+      }));
+    }
+    setActiveMoraleEvent(null);
   };
 
   const openWeeklyEvalModal = () => {
@@ -8214,6 +8418,8 @@ function App() {
         upgradeDeskLevel={upgradeDeskLevel}
         handleSelectOfficePolicy={handleSelectOfficePolicy}
         handleResolveStaffEvent={handleResolveStaffEvent}
+        handleStartMoraleEvent={handleStartMoraleEvent}
+        moraleMinigamesPlayed={moraleMinigamesPlayed}
         openWeeklyEvalModal={openWeeklyEvalModal}
         careerRecords={careerRecords}
       />
@@ -8444,6 +8650,14 @@ function App() {
         gameMode={gameMode}
         onChoose={handleResolveStaffEvent}
       />
+      {activeMoraleEvent && (
+        <MoraleEventModal
+          eventType={activeMoraleEvent.type}
+          playedCount={moraleMinigamesPlayed}
+          onComplete={handleCompleteMoraleEvent}
+          onCancel={handleCancelMoraleEvent}
+        />
+      )}
       <DailyBonusTaskModal
         task={bonusTaskOfferModal?.task || null}
         day={bonusTaskOfferModal?.day || simState.day}

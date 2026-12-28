@@ -1,4 +1,5 @@
 import bgmAudioUrl from '../../assets/audio/audio_1808fbf07a.mp3';
+import partyBgmAudioUrl from '../../assets/audio/disco_con_tutti.mp3';
 
 export const TRAFFIC_WAVES = {
   LULL: { key: 'LULL', name: 'Ebédidő / Átmeneti szünet', shortName: 'Ebédidő / Szünet', mult: 0.2, badge: 'bg-sky-50 text-sky-800 border-sky-300', icon: 'fa-mug-saucer' },
@@ -367,5 +368,6 @@ export const COSTS = {
 };
 
 export const BGM_URL = bgmAudioUrl;
+export const PARTY_BGM_URL = partyBgmAudioUrl;
 
 export const MAX_DESKS = 20;

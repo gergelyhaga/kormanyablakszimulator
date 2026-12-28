@@ -539,3 +539,22 @@ export const mergeCareerRecords = (incoming) => {
   return merged;
 };
 
+export const MORALE_MINIGAME_COUNT_KEY = 'kormanyablak_morale_minigames_v1';
+
+export const loadMoraleMinigameCount = () => {
+  try {
+    const raw = localStorage.getItem(MORALE_MINIGAME_COUNT_KEY);
+    const n = parseInt(raw, 10);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  } catch (err) {
+    return 0;
+  }
+};
+
+export const saveMoraleMinigameCount = (count) => {
+  const safe = Math.max(0, Math.floor(Number(count) || 0));
+  try {
+    localStorage.setItem(MORALE_MINIGAME_COUNT_KEY, String(safe));
+  } catch (err) {}
+  return safe;
+};
