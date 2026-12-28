@@ -7140,16 +7140,49 @@ function App() {
     );
   };
 
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    if (gameState !== 'menu') {
+      document.documentElement.style.setProperty('--szechenyi-bottom', '0px');
+      return;
+    }
+    let rafId = 0;
+    const updateBottomOffset = () => {
+      rafId = 0;
+      const footer = document.querySelector('[data-portal-footer="true"]');
+      if (!footer) {
+        document.documentElement.style.setProperty('--szechenyi-bottom', '0px');
+        return;
+      }
+      const rect = footer.getBoundingClientRect();
+      const overlap = Math.max(0, Math.round(window.innerHeight - rect.top));
+      document.documentElement.style.setProperty('--szechenyi-bottom', `${overlap}px`);
+    };
+    const scheduleUpdate = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateBottomOffset);
+    };
+    updateBottomOffset();
+    window.addEventListener('scroll', scheduleUpdate, { capture: true, passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate, { capture: true });
+      window.removeEventListener('resize', scheduleUpdate);
+      document.documentElement.style.setProperty('--szechenyi-bottom', '0px');
+    };
+  }, [gameState, szechenyiDismissed]);
+
   const renderSzechenyiBadge = () => {
     if (gameState === 'playing' && gameMode === 'challenge' && simState.challengeId === 'tv_marathon') {
       return null;
     }
     const hideBadgeOnMobile = gameState === 'playing' || gameState === 'endOfDay';
-    const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : gameState === 'endOfDay' ? 'bottom-16 md:bottom-2' : 'bottom-12 sm:bottom-10';
+    const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : gameState === 'endOfDay' ? 'bottom-16 md:bottom-2' : 'bottom-2';
     if (szechenyiDismissed) {
       return (
         <button
           onClick={() => setSzechenyiDismissed(false)}
+          style={gameState === 'menu' ? { bottom: 'calc(var(--szechenyi-bottom, 0px) + 8px)' } : undefined}
           className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 items-center gap-1 ${hideBadgeOnMobile ? 'hidden md:flex' : 'flex'}`}
         >
           <span>SZÉCHENYI 3000</span>

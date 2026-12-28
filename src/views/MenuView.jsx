@@ -414,7 +414,7 @@ export default function MenuView({
         </div>
 
         {/* ALSÓ PORTÁL LÁBLÉC AZ APRÓ ALTERNATÍV CÍMERREL */}
-        <footer className="bg-white border-t border-mo-border px-3 sm:px-4 md:pl-6 md:pr-[325px] py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0 relative z-40">
+        <footer data-portal-footer="true" className="bg-white border-t border-mo-border px-3 sm:px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0 relative z-40">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
             <span className="font-semibold truncate">© Kormányablak Szimulátor</span>
             <span className="sm:hidden text-slate-300" aria-hidden="true">|</span>
