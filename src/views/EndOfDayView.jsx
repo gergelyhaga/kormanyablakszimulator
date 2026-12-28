@@ -1179,9 +1179,6 @@ export default function EndOfDayView({
                         }`}>
                           Átlagos morál: {avgMorale}%
                         </span>
-                        <span className="font-bold px-2 py-0.5 rounded border bg-slate-50 text-slate-600 border-slate-300">
-                          {moraleMinigamesPlayed >= 3 ? 'Kihagyás feloldva ✓' : `${moraleMinigamesPlayed}/3 játék a kihagyásig`}
-                        </span>
                       </div>
                     </div>
 

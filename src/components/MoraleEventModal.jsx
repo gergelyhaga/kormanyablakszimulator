@@ -416,12 +416,6 @@ export function MoraleEventModal({ eventType, playedCount = 0, onComplete, onCan
                   </button>
                 )}
               </div>
-
-              {!canSkip && (
-                <div className="text-center text-[10.5px] text-slate-500">
-                  Kihagyás feloldása: <strong>{playedCount}/3</strong> lejátszott minijáték után
-                </div>
-              )}
             </div>
           )}
 
@@ -585,31 +579,6 @@ export function MoraleEventModal({ eventType, playedCount = 0, onComplete, onCan
                   Rendben
                 </button>
               </div>
-            </div>
-          )}
-
-          {/* CC BY 4.0 Music Attribution for Party Event */}
-          {isParty && (
-            <div className="pt-2 border-t border-slate-200 text-[10px] text-slate-500 text-center leading-snug">
-              <i className="fa-solid fa-music mr-1 text-fuchsia-600"></i>
-              Zene:{' '}
-              <a
-                href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200091"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
-              >
-                „Disco con Tutti”
-              </a>{' '}
-              — Kevin MacLeod (incompetech.com) •{' '}
-              <a
-                href="https://creativecommons.org/licenses/by/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline text-mo-blue hover:text-mo-blue-dark font-semibold"
-              >
-                CC BY 4.0
-              </a>
             </div>
           )}
         </div>
