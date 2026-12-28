@@ -63,11 +63,6 @@ export function DilemmaModal({ dilemma, day, onChoose }) {
                       <span className="text-emerald-800">
                         <i className="fa-solid fa-bolt mr-1"></i>{opt.immediateSummary}
                       </span>
-                      {opt.delayHint && (
-                        <span className="text-slate-500 italic">
-                          <i className="fa-solid fa-hourglass-half mr-1"></i>{opt.delayHint}
-                        </span>
-                      )}
                     </div>
                   </div>
                 </div>

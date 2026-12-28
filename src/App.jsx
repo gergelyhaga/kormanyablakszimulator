@@ -235,6 +235,7 @@ function App() {
     lastBonusTaskOutcome: null,
     resolvedDilemmaIds: [],
     lastDilemmaDay: 0,
+    nextDilemmaDay: 0,
     dilemmaShownToday: false,
     pendingConsequences: [],
     triggeredConsequencesToday: [],
@@ -2183,6 +2184,7 @@ function App() {
       lastBonusTaskOutcome: s.lastBonusTaskOutcome || null,
       resolvedDilemmaIds: Array.isArray(s.resolvedDilemmaIds) ? s.resolvedDilemmaIds : [],
       lastDilemmaDay: typeof s.lastDilemmaDay === 'number' ? s.lastDilemmaDay : 0,
+      nextDilemmaDay: typeof s.nextDilemmaDay === 'number' ? s.nextDilemmaDay : ((s.lastDilemmaDay || 0) + 1 + Math.floor(Math.random() * 3)),
       dilemmaShownToday: !!s.dilemmaShownToday,
       pendingConsequences: Array.isArray(s.pendingConsequences) ? s.pendingConsequences : [],
       triggeredConsequencesToday: Array.isArray(s.triggeredConsequencesToday) ? s.triggeredConsequencesToday : [],
@@ -5169,8 +5171,7 @@ function App() {
         if (
           gameMode === 'normal' &&
           !newState.dilemmaShownToday &&
-          newState.day >= 2 &&
-          (newState.day - (newState.lastDilemmaDay || 0)) >= 2 &&
+          newState.day >= Math.max(2, newState.nextDilemmaDay || 2) &&
           newState.time >= (9 * 3600 + 45 * 60) &&
           newState.time <= (10 * 3600 + 30 * 60) &&
           !isAfterClose
@@ -5179,6 +5180,7 @@ function App() {
           if (nextDilemma) {
             newState.dilemmaShownToday = true;
             newState.lastDilemmaDay = newState.day;
+            newState.nextDilemmaDay = newState.day + 1 + Math.floor(Math.random() * 3);
             tickEventsRef.current.push({ type: 'dilemma', dilemma: nextDilemma });
           }
         }

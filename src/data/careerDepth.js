@@ -20,7 +20,7 @@ export const WEEKDAYS = [
   {
     index: 1,
     name: 'Kedd',
-    shortName: 'Ked',
+    shortName: 'Kedd',
     icon: 'fa-briefcase',
     quirkTitle: 'Szokásos hivatali ügymenet',
     quirkDesc: 'Kiegyensúlyozott forgalom, ideális nap a bővítésre és az ablakok karbantartására.',
@@ -35,7 +35,7 @@ export const WEEKDAYS = [
   {
     index: 2,
     name: 'Szerda',
-    shortName: 'Sze',
+    shortName: 'Szer',
     icon: 'fa-screwdriver-wrench',
     quirkTitle: 'Szerdai rendszerkarbantartás',
     quirkDesc: 'A központi szervereken délelőtt frissítést futtatnak: +20% szerverhiba-esély.',
@@ -50,7 +50,7 @@ export const WEEKDAYS = [
   {
     index: 3,
     name: 'Csütörtök',
-    shortName: 'Csü',
+    shortName: 'Csüt',
     icon: 'fa-file-signature',
     quirkTitle: 'Ügyintézési csúcsnap',
     quirkDesc: 'Beérett a heti rutin: +6% pultsebesség, de sokan még péntek előtt mindent el akarnak intézni (+8% forgalom).',

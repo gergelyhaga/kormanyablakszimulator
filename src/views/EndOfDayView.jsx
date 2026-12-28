@@ -268,21 +268,14 @@ export default function EndOfDayView({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <h2
+                      data-eod-weekday-pill="true"
                       className="text-sm sm:text-base font-extrabold text-mo-blue uppercase truncate"
-                      title="A nap végi záráson 3 fülön tekintheti át a napi mérleget, a beosztásokat és a hivatali fejlesztéseket."
+                      title={weekdayInfo ? `${weekdayInfo.name} (${weekdayInfo.weekNumber}. hét) — ${weekdayInfo.quirkDesc}` : 'A nap végi záráson 3 fülön tekintheti át a napi mérleget, a beosztásokat és a hivatali fejlesztéseket.'}
                     >
-                      {simState.day}. Munkanap Zárása
+                      {weekdayInfo
+                        ? `${weekdayInfo.weekNumber}. hét, ${weekdayInfo.shortName} • ${simState.day}. Munkanap Zárása`
+                        : `${simState.day}. Munkanap Zárása`}
                     </h2>
-                    {weekdayInfo && (
-                      <span
-                        data-eod-weekday-pill="true"
-                        className={`text-[10px] font-extrabold px-2 py-0.5 rounded border whitespace-nowrap ${weekdayInfo.badgeClass}`}
-                        title={weekdayInfo.quirkDesc}
-                      >
-                        <i className={`fa-solid ${weekdayInfo.icon} mr-1 text-[9px]`}></i>
-                        {weekdayInfo.name} • {weekdayInfo.weekNumber}. hét
-                      </span>
-                    )}
                     {liveCampaignScore && (
                       <span
                         className={`text-[10px] font-black px-2 py-0.5 rounded border whitespace-nowrap ${liveCampaignScore.rankBadge}`}
@@ -949,7 +942,7 @@ export default function EndOfDayView({
                           )}
                         </div>
                         <div className="grid grid-cols-5 gap-1.5 text-center">
-                          {['Hét', 'Ked', 'Sze', 'Csü', 'Pén'].map((label, idx) => {
+                          {['Hét', 'Kedd', 'Szer', 'Csüt', 'Pén'].map((label, idx) => {
                             const doneEntry = (simState.weeklyStats?.days || []).find(d => ((d.day - 1) % 5) === idx);
                             const isToday = weekdayInfo.dayInWeek === idx;
                             return (

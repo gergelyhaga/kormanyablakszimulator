@@ -14,7 +14,7 @@ import { TicketKioskModal } from '../components/TicketKioskModal';
 import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { TvDisplayPanel } from '../components/TvDisplayPanel';
 import { CATEGORIES } from '../data/categories';
-import { getDeskMentorBonus, getWeekdayInfo } from '../data/careerDepth';
+import { getWeekdayInfo } from '../data/careerDepth';
 import { evaluateChallengeProgress, getChallengeById } from '../data/challenges';
 import { CITIZEN_CASE_CHAINS } from '../data/citizenMode';
 import { CLERK_REF_DATE_LABEL } from '../data/clerkMode';
@@ -797,8 +797,22 @@ export default function PlayingView({
               </div>
             ) : gameMode !== 'customer' ? (
               <div className="flex flex-wrap items-center gap-1.5 min-w-0 shrink">
-                <div className="bg-slate-100 px-2.5 py-1 rounded text-xs border border-slate-300 font-semibold whitespace-nowrap">
-                  <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
+                <div
+                  className="bg-slate-100 px-2.5 py-1 rounded text-xs border border-slate-300 font-semibold whitespace-nowrap"
+                  title={gameMode === 'normal' ? (() => { const wk = getWeekdayInfo(simState.day); return `${wk.name} (${wk.weekNumber}. hét) — ${wk.quirkTitle}: ${wk.quirkDesc}`; })() : undefined}
+                >
+                  {gameMode === 'normal' ? (() => {
+                    const wk = getWeekdayInfo(simState.day);
+                    return (
+                      <>
+                        <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap <span className="text-slate-500">({wk.weekNumber}. hét, {wk.shortName})</span>
+                      </>
+                    );
+                  })() : (
+                    <>
+                      <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
+                    </>
+                  )}
                 </div>
 
                 <div className={`px-2.5 py-1 rounded text-xs border flex items-center justify-end gap-1 whitespace-nowrap min-w-[88px] ${
@@ -1015,7 +1029,7 @@ export default function PlayingView({
                 {/* MOBIL KPI SOR */}
                 <div className="flex md:hidden items-center justify-between gap-2 text-[10.5px]">
                   <span className="font-extrabold whitespace-nowrap">
-                    {simState.day}. nap{weekdayTag ? <span className="ml-1 text-[9.5px] font-bold text-amber-200">{weekdayTag.shortName}</span> : null}
+                    {weekdayTag ? `${simState.day}. nap (${weekdayTag.weekNumber}.h, ${weekdayTag.shortName})` : `${simState.day}. nap`}
                   </span>
                   <span
                     className={`font-mono font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap ${
@@ -1038,14 +1052,6 @@ export default function PlayingView({
 
                 {/* ASZTALI KPI SOR */}
                 <div className="hidden md:flex items-center gap-3 overflow-x-auto no-scrollbar whitespace-nowrap min-w-0 text-[11px]">
-                  {weekdayTag && (
-                    <span
-                      className="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-amber-200 font-extrabold text-[10px]"
-                      title={`${weekdayTag.name} (${weekdayTag.weekNumber}. hét) — ${weekdayTag.quirkTitle}: ${weekdayTag.quirkDesc}`}
-                    >
-                      {weekdayTag.shortName} • {weekdayTag.weekNumber}. hét
-                    </span>
-                  )}
                   <span><i className="fa-solid fa-folder-open text-mo-cyan mr-1"></i>Lezárt: <strong>{simState.stats.dailyServed}</strong></span>
                   {(gameMode === 'normal' || gameMode === 'sandbox') && (
                     <span className="hidden lg:inline">
@@ -1528,7 +1534,6 @@ export default function PlayingView({
                     progressTransitionMs={speed === 0 ? 0 : (gameMode === 'clerk' ? 950 : 333)}
                     assistReward={simState.dailyEvent?.id === 'PAPER_SHORTAGE' ? 2500 : 1500}
                     feedback={deskFeedbackMap?.[desk.id] || null}
-                    hasMentorAura={getDeskMentorBonus(simState.desks, desk.id) > 0}
                   />
                 );
               })}
