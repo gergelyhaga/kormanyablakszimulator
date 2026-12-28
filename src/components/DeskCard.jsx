@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { SPECIAL_CASES } from '../data/categories';
 import { CLERK_TRAITS, COSTS } from '../data/gameplay';
+import { getClerkRankInfo } from '../data/careerDepth';
 import { formatTime } from '../engine/simulation';
 
 export const DeskCard = memo(({
@@ -21,12 +22,15 @@ export const DeskCard = memo(({
   highlightInterruption = false,
   progressTransitionMs = 0,
   assistReward = 1500,
-  feedback = null
+  feedback = null,
+  hasMentorAura = false
 }) => {
   const isHired = !!desk.clerk;
   const isDoingOvertime = isClerkOnShift && isOvertimeNow;
   const deskTrainings = desk.specialTrainings || [];
   const clerkTrait = desk.clerk?.traitId ? CLERK_TRAITS[desk.clerk.traitId] : null;
+  const clerkRank = isHired ? getClerkRankInfo(desk.clerk?.xp || 0) : null;
+  const clerkMorale = isHired ? Math.round(desk.clerk?.morale ?? 75) : 75;
   const activeSpec = desk.activeCustomer?.isSpecial
     ? SPECIAL_CASES.find(s => s.id === desk.activeCustomer.specialId)
     : null;
@@ -139,6 +143,26 @@ export const DeskCard = memo(({
             <span className="font-bold text-slate-600 truncate">
               {desk.clerk.substituteActive ? (desk.clerk.substituteName || desk.clerk.name) : desk.clerk.name}
             </span>
+            {clerkRank && clerkRank.level > 0 && (
+              <span
+                className={`text-[8.5px] font-extrabold px-1 rounded border shrink-0 select-none ${clerkRank.badge}`}
+                title={`${clerkRank.title} (${clerkRank.xp} XP, +${Math.round(clerkRank.speedBonus * 100)}% tempó${clerkRank.mentorAura > 0 ? ', +8% szomszéd aura' : ''})`}
+              >
+                {clerkRank.shortTitle}
+              </span>
+            )}
+            {hasMentorAura && (
+              <span
+                className="text-[8.5px] font-extrabold px-1 rounded bg-amber-100 text-amber-900 border border-amber-300 shrink-0 select-none"
+                title="Szomszédos Veterán Csoportvezető mentor-bónusza: +8% tempó"
+              >
+                +8%
+              </span>
+            )}
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${clerkMorale >= 70 ? 'bg-emerald-500' : clerkMorale >= 45 ? 'bg-amber-400' : 'bg-rose-500'}`}
+              title={`Ügyintézői morál: ${clerkMorale}%`}
+            ></span>
             {desk.clerk.substituteActive && (
               <span className="text-[8.5px] font-extrabold px-1 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 shrink-0">
                 Beugró

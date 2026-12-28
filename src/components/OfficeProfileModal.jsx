@@ -23,6 +23,7 @@ export const OfficeProfileModal = memo(({
   careerDiploma = null,
   citizenPassport = null,
   clerkRecord = null,
+  careerRecords = null,
   careerAutosave = null,
   completedChallenges = [],
   liveSimState = null,
@@ -758,6 +759,46 @@ export const OfficeProfileModal = memo(({
                       </div>
                     );
                   })}
+                </div>
+              </div>
+
+              {/* Hivatali Teljesítményrekordok */}
+              <div className="bg-white border border-slate-300 rounded-[2px] p-3.5 space-y-2.5">
+                <div className="border-b border-slate-200 pb-2">
+                  <div className="text-xs font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
+                    <i className="fa-solid fa-chart-line text-emerald-600"></i> Hivatali Teljesítményrekordok
+                  </div>
+                  <p className="text-[11px] text-slate-500">
+                    Heti pénteki értékelések és kampányzárások legjobb eredményei (helyi böngészőrekord).
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                  <div className="bg-blue-50/60 border border-mo-blue/30 rounded px-3 py-2">
+                    <div className="text-[10px] font-bold uppercase text-mo-blue">Legjobb heti értékelés</div>
+                    {careerRecords && careerRecords.bestWeeklyScore > 0 ? (
+                      <div className="mt-0.5 flex items-baseline justify-between gap-2">
+                        <strong className="text-base font-black text-slate-900 tabular-nums">
+                          {careerRecords.bestWeeklyScore}/100 ({careerRecords.bestWeeklyRank})
+                        </strong>
+                        <span className="text-[10px] text-slate-500 truncate">{careerRecords.weeksCompleted} hét</span>
+                      </div>
+                    ) : (
+                      <div className="text-slate-500 mt-0.5">Még nincs lezárt munkahét (Péntek).</div>
+                    )}
+                  </div>
+                  <div className="bg-amber-50/60 border border-amber-300 rounded px-3 py-2">
+                    <div className="text-[10px] font-bold uppercase text-amber-800">Legjobb kampánypont</div>
+                    {careerRecords && careerRecords.bestCampaignScore > 0 ? (
+                      <div className="mt-0.5 flex items-baseline justify-between gap-2">
+                        <strong className="text-base font-black text-slate-900 tabular-nums">
+                          {careerRecords.bestCampaignScore}/100 ({careerRecords.bestCampaignRank})
+                        </strong>
+                        <span className="text-[10px] text-slate-500 truncate">{careerRecords.campaignsCompleted}× kész</span>
+                      </div>
+                    ) : (
+                      <div className="text-slate-500 mt-0.5">Még nincs befejezett kampányzárás.</div>
+                    )}
+                  </div>
                 </div>
               </div>
 

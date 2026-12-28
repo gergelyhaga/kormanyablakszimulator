@@ -32,7 +32,15 @@ export const getDailyOverheadCost = (state, cfg, mode = 'normal') => {
   const activeDeskCount = desksList.filter(d => !!d.clerk && !(d.clerk.sickToday && !d.clerk.substituteActive)).length;
   const extraCats = Math.max(0, ((state.unlockedCategories || [1]).length) - 1);
   const unlockedSpecials = (state.unlockedSpecialDevs || []).length;
-  return prof.baseRent + (activeDeskCount * prof.deskOverhead) + (extraCats * prof.catLicenceFee) + (unlockedSpecials * 2500);
+  const base = prof.baseRent + (activeDeskCount * prof.deskOverhead) + (extraCats * prof.catLicenceFee) + (unlockedSpecials * 2500);
+  const policies = state.officePolicies || {};
+  let overheadMult = 1;
+  let flatAdd = 0;
+  if (policies.service_budget === 'smile_program') flatAdd += 18000;
+  else if (policies.service_budget === 'austerity') overheadMult *= 0.80;
+  if (policies.channel === 'digital_first') flatAdd += 6000;
+  else if (policies.channel === 'paper_traditional') overheadMult *= 0.94;
+  return Math.max(0, Math.round(base * overheadMult + flatAdd));
 };
 
 export const generateClerkProfile = (usedNames = []) => {
@@ -41,7 +49,7 @@ export const generateClerkProfile = (usedNames = []) => {
   const name = pool[Math.floor(Math.random() * pool.length)];
   const traitKeys = Object.keys(CLERK_TRAITS);
   const traitId = traitKeys[Math.floor(Math.random() * traitKeys.length)];
-  return { name, traitId, dailyServed: 0 };
+  return { name, traitId, dailyServed: 0, xp: 0, totalServed: 0, daysWorked: 0, morale: 75 };
 };
 
 const pickFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];

@@ -71,6 +71,27 @@ export const DAILY_EVENTS = [
     desc: 'Napi minikihívás! Szolgáljon ki legalább 18 ügyfelet legfeljebb 1 távozóval a műszakban: jutalom +18 000 Ft gyorsasági prémium és +4% hírnév!',
     icon: 'fa-user-secret',
     badge: 'bg-indigo-50 text-indigo-950 border-indigo-400'
+  },
+  {
+    id: 'DIGITAL_CAMPAIGN',
+    title: 'Digitális Ügyintézési Kampánynap',
+    desc: 'Országos DÁP- és e-ügyintézési kampány: ma -12% a személyes érkezők száma, viszont az önkiszolgáló terminál és a gyorsított ügymenet extra elismerést hoz (+3% hírnév 80%+ elégedettségnél)!',
+    icon: 'fa-mobile-screen-button',
+    badge: 'bg-sky-50 text-sky-950 border-sky-400'
+  },
+  {
+    id: 'POSTAL_STRIKE',
+    title: 'Postai kézbesítési fennakadás',
+    desc: 'Átmeneti fennakadás miatt senki nem kapta meg az értesítőjét: ma +18% extra ügyfélforgalom és +12% esély hiányzó mellékletre, de minden lezárt ügy +8% sürgősségi illetéket hoz!',
+    icon: 'fa-envelopes-bulk',
+    badge: 'bg-amber-50 text-amber-950 border-amber-400'
+  },
+  {
+    id: 'STUDENT_INTERNSHIP_DAY',
+    title: 'Egyetemi Gyakornoki Nyílt Nap',
+    desc: 'Államigazgatási hallgatók látogatnak a hivatalba: minden ügyintéző +15% gyorsabban és lelkesebben dolgozik, de több kérdéssel terhelik a pultot!',
+    icon: 'fa-user-graduate',
+    badge: 'bg-emerald-50 text-emerald-950 border-emerald-400'
   }
 ];
 

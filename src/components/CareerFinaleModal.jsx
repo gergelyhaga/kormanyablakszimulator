@@ -2,6 +2,7 @@ import { memo, useEffect, useState } from 'react';
 import logoVerticalSvg from '../../assets/images/logo_vertical.svg';
 import { AltCoatOfArmsIcon } from './BrandIcons';
 import { CAREER_FINALE_CONFIG } from '../data/offices';
+import { calculateCampaignScore } from '../data/careerDepth';
 import { CEREMONY_CONFETTI, GITHUB_REPO_URL } from '../data/portal';
 import { getOfficeCareerProfile } from '../engine/simulation';
 
@@ -12,6 +13,7 @@ export const CareerFinaleModal = memo(({
   office,
   simState,
   diploma,
+  careerRecords = null,
   unlockedCount,
   totalAchievements,
   audioEnabled,
@@ -63,6 +65,10 @@ export const CareerFinaleModal = memo(({
   const desksCount = diploma?.desksCount || simState?.desks?.length || 6;
   const issuedAt = diploma?.issuedAt || new Date().toLocaleDateString('hu-HU');
   const serial = diploma?.serial || 'KA-MH-ARANY';
+  const computedScore = calculateCampaignScore(simState || {});
+  const displayScore = typeof diploma?.campaignScore === 'number' ? diploma.campaignScore : computedScore.score;
+  const displayRank = diploma?.campaignRank || computedScore.rank;
+  const displayRankTitle = diploma?.campaignRankTitle || computedScore.rankTitle;
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="career-finale-title" className="fixed inset-0 bg-slate-950/90 flex items-center justify-center p-0 sm:p-4 z-[65] animate-fade-in">
@@ -335,6 +341,15 @@ export const CareerFinaleModal = memo(({
                     <span className="font-black text-amber-950 uppercase tracking-wide">
                       Elnyert Főkitüntetés: Országos Mintahivatal — Az Év Kormányablaka
                     </span>
+                    <span className="inline-flex items-center gap-1.5 bg-mo-blue text-white px-2.5 py-0.5 rounded font-black text-[11px]">
+                      <span>{displayScore}/100 pont</span>
+                      <span className="bg-amber-400 text-slate-950 px-1.5 rounded text-[10px]">{displayRank}</span>
+                    </span>
+                    {careerRecords?.bestCampaignScore > 0 && (
+                      <span className="text-[10px] font-bold text-amber-900">
+                        ({displayRankTitle} • Rekord: {careerRecords.bestCampaignScore}/100)
+                      </span>
+                    )}
                   </div>
 
                   <div className="pt-2 border-t border-slate-200 grid grid-cols-2 sm:flex sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-center text-[10px] sm:text-[11px]">
