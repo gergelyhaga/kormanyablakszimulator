@@ -106,6 +106,13 @@ export const loadCareerAutosave = () => {
     const parsed = JSON.parse(raw);
     if (!parsed || parsed.gameMode !== 'normal' || !parsed.simState || !parsed.setupConfig) return null;
     if (!Array.isArray(parsed.simState.desks) || !Array.isArray(parsed.simState.queue)) return null;
+    if ('careerAutosave' in parsed) {
+      const { careerAutosave: _nested, ...clean } = parsed;
+      try {
+        localStorage.setItem(CAREER_AUTOSAVE_KEY, JSON.stringify(clean));
+      } catch (err) {}
+      return clean;
+    }
     return parsed;
   } catch (err) {
     return null;
@@ -115,7 +122,8 @@ export const loadCareerAutosave = () => {
 export const saveCareerAutosave = (payload) => {
   if (!payload || payload.gameMode !== 'normal' || !payload.simState || !payload.setupConfig) return null;
   try {
-    const record = { ...payload, savedAt: new Date().toISOString() };
+    const { careerAutosave: _nested, ...clean } = payload;
+    const record = { ...clean, savedAt: new Date().toISOString() };
     localStorage.setItem(CAREER_AUTOSAVE_KEY, JSON.stringify(record));
     return record;
   } catch (err) {
@@ -401,4 +409,160 @@ export const saveLoadingPrefs = (prefs) => {
     localStorage.setItem(LOADING_PREFS_KEY, JSON.stringify(normalized));
   } catch (err) {}
   return normalized;
+};
+
+export const CAREER_RECORDS_KEY = 'kormanyablak_career_records_v1';
+
+const defaultCareerRecords = () => ({
+  bestWeeklyScore: 0,
+  bestWeeklyRank: '',
+  bestWeeklyOffice: '',
+  bestWeeklyNumber: 0,
+  weeksCompleted: 0,
+  bestCampaignScore: 0,
+  bestCampaignRank: '',
+  bestCampaignOffice: '',
+  bestCampaignDay: 0,
+  campaignsCompleted: 0,
+  history: [],
+  updatedAt: null
+});
+
+export const loadCareerRecords = () => {
+  try {
+    const raw = localStorage.getItem(CAREER_RECORDS_KEY);
+    if (!raw) return defaultCareerRecords();
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return defaultCareerRecords();
+    return {
+      bestWeeklyScore: Math.max(0, Number(parsed.bestWeeklyScore) || 0),
+      bestWeeklyRank: typeof parsed.bestWeeklyRank === 'string' ? parsed.bestWeeklyRank : '',
+      bestWeeklyOffice: typeof parsed.bestWeeklyOffice === 'string' ? parsed.bestWeeklyOffice : '',
+      bestWeeklyNumber: Math.max(0, Number(parsed.bestWeeklyNumber) || 0),
+      weeksCompleted: Math.max(0, Number(parsed.weeksCompleted) || 0),
+      bestCampaignScore: Math.max(0, Number(parsed.bestCampaignScore) || 0),
+      bestCampaignRank: typeof parsed.bestCampaignRank === 'string' ? parsed.bestCampaignRank : '',
+      bestCampaignOffice: typeof parsed.bestCampaignOffice === 'string' ? parsed.bestCampaignOffice : '',
+      bestCampaignDay: Math.max(0, Number(parsed.bestCampaignDay) || 0),
+      campaignsCompleted: Math.max(0, Number(parsed.campaignsCompleted) || 0),
+      history: Array.isArray(parsed.history) ? parsed.history.slice(-12) : [],
+      updatedAt: parsed.updatedAt || null
+    };
+  } catch (err) {
+    return defaultCareerRecords();
+  }
+};
+
+export const saveWeeklyScoreRecord = (evalData, officeName = 'Kormányablak') => {
+  if (!evalData || typeof evalData !== 'object') return loadCareerRecords();
+  const prev = loadCareerRecords();
+  const score = Math.max(0, Math.round(Number(evalData.score) || 0));
+  const rank = typeof evalData.rank === 'string' ? evalData.rank : 'C';
+  const weekNumber = Math.max(1, Number(evalData.weekNumber) || 1);
+  const isNewBest = score > prev.bestWeeklyScore;
+  const entry = {
+    type: 'weekly',
+    weekNumber,
+    score,
+    rank,
+    rankTitle: evalData.rankTitle || '',
+    officeName: officeName || 'Kormányablak',
+    served: Math.max(0, Number(evalData.served) || 0),
+    left: Math.max(0, Number(evalData.left) || 0),
+    at: new Date().toISOString()
+  };
+  const next = {
+    ...prev,
+    bestWeeklyScore: isNewBest ? score : prev.bestWeeklyScore,
+    bestWeeklyRank: isNewBest ? rank : prev.bestWeeklyRank,
+    bestWeeklyOffice: isNewBest ? (officeName || 'Kormányablak') : prev.bestWeeklyOffice,
+    bestWeeklyNumber: isNewBest ? weekNumber : prev.bestWeeklyNumber,
+    weeksCompleted: prev.weeksCompleted + 1,
+    history: [...prev.history, entry].slice(-12),
+    updatedAt: entry.at
+  };
+  try {
+    localStorage.setItem(CAREER_RECORDS_KEY, JSON.stringify(next));
+  } catch (err) {}
+  return next;
+};
+
+export const saveCampaignScoreRecord = (scoreData, officeName = 'Kormányablak', day = 12) => {
+  if (!scoreData || typeof scoreData !== 'object') return loadCareerRecords();
+  const prev = loadCareerRecords();
+  const score = Math.max(0, Math.round(Number(scoreData.score) || 0));
+  const rank = typeof scoreData.rank === 'string' ? scoreData.rank : 'A';
+  const isNewBest = score > prev.bestCampaignScore;
+  const entry = {
+    type: 'campaign',
+    day: Math.max(1, Number(day) || 1),
+    score,
+    rank,
+    rankTitle: scoreData.rankTitle || '',
+    officeName: officeName || 'Kormányablak',
+    at: new Date().toISOString()
+  };
+  const next = {
+    ...prev,
+    bestCampaignScore: isNewBest ? score : prev.bestCampaignScore,
+    bestCampaignRank: isNewBest ? rank : prev.bestCampaignRank,
+    bestCampaignOffice: isNewBest ? (officeName || 'Kormányablak') : prev.bestCampaignOffice,
+    bestCampaignDay: isNewBest ? entry.day : prev.bestCampaignDay,
+    campaignsCompleted: prev.campaignsCompleted + 1,
+    history: [...prev.history, entry].slice(-12),
+    updatedAt: entry.at
+  };
+  try {
+    localStorage.setItem(CAREER_RECORDS_KEY, JSON.stringify(next));
+  } catch (err) {}
+  return next;
+};
+
+export const mergeCareerRecords = (incoming) => {
+  if (!incoming || typeof incoming !== 'object') return loadCareerRecords();
+  const prev = loadCareerRecords();
+  const incW = Math.max(0, Number(incoming.bestWeeklyScore) || 0);
+  const incC = Math.max(0, Number(incoming.bestCampaignScore) || 0);
+  const takeW = incW > prev.bestWeeklyScore;
+  const takeC = incC > prev.bestCampaignScore;
+  const merged = {
+    bestWeeklyScore: takeW ? incW : prev.bestWeeklyScore,
+    bestWeeklyRank: takeW ? (incoming.bestWeeklyRank || prev.bestWeeklyRank) : prev.bestWeeklyRank,
+    bestWeeklyOffice: takeW ? (incoming.bestWeeklyOffice || prev.bestWeeklyOffice) : prev.bestWeeklyOffice,
+    bestWeeklyNumber: takeW ? (Number(incoming.bestWeeklyNumber) || prev.bestWeeklyNumber) : prev.bestWeeklyNumber,
+    weeksCompleted: Math.max(prev.weeksCompleted, Math.max(0, Number(incoming.weeksCompleted) || 0)),
+    bestCampaignScore: takeC ? incC : prev.bestCampaignScore,
+    bestCampaignRank: takeC ? (incoming.bestCampaignRank || prev.bestCampaignRank) : prev.bestCampaignRank,
+    bestCampaignOffice: takeC ? (incoming.bestCampaignOffice || prev.bestCampaignOffice) : prev.bestCampaignOffice,
+    bestCampaignDay: takeC ? (Number(incoming.bestCampaignDay) || prev.bestCampaignDay) : prev.bestCampaignDay,
+    campaignsCompleted: Math.max(prev.campaignsCompleted, Math.max(0, Number(incoming.campaignsCompleted) || 0)),
+    history: prev.history.length >= (Array.isArray(incoming.history) ? incoming.history.length : 0)
+      ? prev.history
+      : (incoming.history || []).slice(-12),
+    updatedAt: incoming.updatedAt || prev.updatedAt
+  };
+  try {
+    localStorage.setItem(CAREER_RECORDS_KEY, JSON.stringify(merged));
+  } catch (err) {}
+  return merged;
+};
+
+export const MORALE_MINIGAME_COUNT_KEY = 'kormanyablak_morale_minigames_v1';
+
+export const loadMoraleMinigameCount = () => {
+  try {
+    const raw = localStorage.getItem(MORALE_MINIGAME_COUNT_KEY);
+    const n = parseInt(raw, 10);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  } catch (err) {
+    return 0;
+  }
+};
+
+export const saveMoraleMinigameCount = (count) => {
+  const safe = Math.max(0, Math.floor(Number(count) || 0));
+  try {
+    localStorage.setItem(MORALE_MINIGAME_COUNT_KEY, String(safe));
+  } catch (err) {}
+  return safe;
 };

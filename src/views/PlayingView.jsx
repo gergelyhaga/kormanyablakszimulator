@@ -14,6 +14,7 @@ import { TicketKioskModal } from '../components/TicketKioskModal';
 import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { TvDisplayPanel } from '../components/TvDisplayPanel';
 import { CATEGORIES } from '../data/categories';
+import { getWeekdayInfo } from '../data/careerDepth';
 import { evaluateChallengeProgress, getChallengeById } from '../data/challenges';
 import { CITIZEN_CASE_CHAINS } from '../data/citizenMode';
 import { CLERK_REF_DATE_LABEL } from '../data/clerkMode';
@@ -169,6 +170,7 @@ export default function PlayingView({
   const [mobileLiveOpen, setMobileLiveOpen] = useState(false);
   const [tvCollapsed, setTvCollapsed] = useState(false);
   const [eventDetailOpen, setEventDetailOpen] = useState(false);
+  const [bonusTaskDetailOpen, setBonusTaskDetailOpen] = useState(false);
   const [inGameAudioOpen, setInGameAudioOpen] = useState(false);
   const [showShortcutHints, setShowShortcutHints] = useState(() => {
     try { return localStorage.getItem('ka_szim_shortcut_hints_v1') === '1'; } catch { return false; }
@@ -287,7 +289,7 @@ export default function PlayingView({
         const isTutorialMenuClosePrompt = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.id === 'pause_sim';
         return (
         <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50">
-          <div className="modal-panel bg-white border-2 border-slate-500 border-t-4 border-t-mo-blue rounded-[2px] w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden">
+          <div className={`modal-panel bg-white border-2 border-slate-500 border-t-4 border-t-mo-blue rounded-[2px] w-full ${inGameGuideOpen ? 'max-w-2xl' : 'max-w-md'} max-h-[90dvh] flex flex-col overflow-hidden`}>
             <div className="px-4 py-3 bg-mo-blue text-white border-b border-mo-blue-dark flex justify-between items-center shrink-0">
               <div className="flex items-center gap-2.5">
                 <i className="fa-solid fa-bars text-blue-200"></i>
@@ -795,8 +797,22 @@ export default function PlayingView({
               </div>
             ) : gameMode !== 'customer' ? (
               <div className="flex flex-wrap items-center gap-1.5 min-w-0 shrink">
-                <div className="bg-slate-100 px-2.5 py-1 rounded text-xs border border-slate-300 font-semibold whitespace-nowrap">
-                  <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
+                <div
+                  className="bg-slate-100 px-2.5 py-1 rounded text-xs border border-slate-300 font-semibold whitespace-nowrap"
+                  title={gameMode === 'normal' ? (() => { const wk = getWeekdayInfo(simState.day); return `${wk.name} (${wk.weekNumber}. hét) — ${wk.quirkTitle}: ${wk.quirkDesc}`; })() : undefined}
+                >
+                  {gameMode === 'normal' ? (() => {
+                    const wk = getWeekdayInfo(simState.day);
+                    return (
+                      <>
+                        <span className="font-extrabold text-mo-blue">{wk.weekNumber}. hét</span> • {wk.name}
+                      </>
+                    );
+                  })() : (
+                    <>
+                      <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap
+                    </>
+                  )}
                 </div>
 
                 <div className={`px-2.5 py-1 rounded text-xs border flex items-center justify-end gap-1 whitespace-nowrap min-w-[88px] ${
@@ -1000,7 +1016,9 @@ export default function PlayingView({
           const sickDesks = simState.desks.filter(d => d.clerk?.sickToday && !d.clerk.substituteActive);
           const hasDailyEvent = (gameMode === 'normal' || gameMode === 'challenge') && simState.dailyEvent && !dailyEventBannerDismissed;
           const hasMobileInsolvency = (gameMode === 'normal' || gameMode === 'challenge') && (simState.insolvencyDays || 0) > 0;
-          const hasAnyChip = Boolean(challengeSc || sickDesks.length > 0 || hasDailyEvent || hasMobileInsolvency);
+          const activeBonusTask = gameMode === 'normal' ? simState.activeBonusTask : null;
+          const weekdayTag = gameMode === 'normal' ? getWeekdayInfo(simState.day) : null;
+          const hasAnyChip = Boolean(challengeSc || sickDesks.length > 0 || hasDailyEvent || hasMobileInsolvency || activeBonusTask);
           return (
             <div
               data-playing-top-bar="secondary"
@@ -1010,7 +1028,9 @@ export default function PlayingView({
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-2 min-w-0">
                 {/* MOBIL KPI SOR */}
                 <div className="flex md:hidden items-center justify-between gap-2 text-[10.5px]">
-                  <span className="font-extrabold whitespace-nowrap">{simState.day}. nap</span>
+                  <span className="font-extrabold whitespace-nowrap">
+                    {weekdayTag ? `${weekdayTag.weekNumber}. hét • ${weekdayTag.shortName}` : `${simState.day}. nap`}
+                  </span>
                   <span
                     className={`font-mono font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap ${
                       gameMode !== 'sandbox' && (simState.money < 0 || (simState.insolvencyDays || 0) > 0)
@@ -1041,10 +1061,11 @@ export default function PlayingView({
                   )}
                   <span className="hidden xl:inline"><i className="fa-solid fa-calendar-check text-mo-cyan mr-1"></i>E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
                   <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i>Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
-                  <span className="hidden xl:inline"><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i>Ügykör: <strong>{(simState.unlockedCategories || [1]).length >= CATEGORIES.length ? 'Összes megvan' : 'Bővíthető'}</strong></span>
                   <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i>Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
-                  <span className="font-mono text-blue-100 hidden lg:inline">
-                    {setupConfig.openHour}:00–{setupConfig.closeHour}:00 • <strong className="text-white">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong>
+                  <span className="text-blue-100 hidden lg:inline-flex items-center gap-1.5">
+                    <span><i className="fa-solid fa-door-open text-mo-cyan mr-1"></i>Nyitvatartás: <strong className="font-mono text-white">{String(setupConfig.openHour).padStart(2, '0')}:00–{String(setupConfig.closeHour).padStart(2, '0')}:00</strong></span>
+                    <span className="text-white/40">•</span>
+                    <span><i className="fa-solid fa-sack-dollar text-emerald-300 mr-1"></i>Napi bevétel: <strong className="font-mono text-white">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong></span>
                   </span>
                 </div>
 
@@ -1139,6 +1160,19 @@ export default function PlayingView({
                       </div>
                     )}
 
+                    {activeBonusTask && (
+                      <button
+                        type="button"
+                        data-bonus-task-chip="true"
+                        onClick={() => setBonusTaskDetailOpen(prev => !prev)}
+                        title={activeBonusTask.desc}
+                        className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-500/90 hover:bg-indigo-600 text-white border border-indigo-200 font-extrabold text-[10px] whitespace-nowrap cursor-pointer"
+                      >
+                        <i className="fa-solid fa-star text-amber-300 text-[9px]"></i>
+                        <span className="truncate max-w-[120px] sm:max-w-[180px]">{activeBonusTask.title}</span>
+                      </button>
+                    )}
+
                     {(gameMode === 'normal' || gameMode === 'challenge') && (simState.insolvencyDays || 0) > 0 && (
                       <span className={`md:hidden shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-black border whitespace-nowrap ${
                         simState.insolvencyDays >= 2 ? 'bg-red-600 text-white border-red-200 animate-pulse' : 'bg-amber-400 text-slate-950 border-amber-200'
@@ -1149,6 +1183,17 @@ export default function PlayingView({
                   </div>
                 )}
               </div>
+
+              {/* LENYITHATÓ KÜLÖNFELADAT RÉSZLETEK */}
+              {activeBonusTask && bonusTaskDetailOpen && (
+                <div className="mt-1.5 bg-indigo-50 text-indigo-950 border border-indigo-300 rounded px-2.5 py-2 text-[11px] leading-snug flex items-start justify-between gap-2 shadow-md">
+                  <span>
+                    <strong className="text-indigo-800 uppercase mr-1">Napi különfeladat ({activeBonusTask.title}):</strong>
+                    {activeBonusTask.desc} <strong className="text-emerald-800 ml-1">(Jutalom: +{activeBonusTask.rewardMoney.toLocaleString('hu-HU')} Ft{activeBonusTask.rewardRep > 0 ? `, +${activeBonusTask.rewardRep}%` : ''})</strong>
+                  </span>
+                  <button type="button" onClick={() => setBonusTaskDetailOpen(false)} className="text-indigo-700 hover:text-indigo-950 font-bold shrink-0">✕</button>
+                </div>
+              )}
 
               {/* LENYITHATÓ KÜLDETÉS RÉSZLETEK */}
               {challengeSc && mobileChallengeGoalOpen && (
@@ -1822,7 +1867,9 @@ export default function PlayingView({
                   <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">1/2/3</kbd> Tempó</span>
                   <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">K</kbd> Kávé</span>
                   <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">R</kbd> Szerver</span>
-                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">J</kbd> Javít</span>
+                  {gameMode !== 'normal' && (
+                    <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">J</kbd> Javít</span>
+                  )}
                   <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">M</kbd> Némít</span>
                 </>
               )}

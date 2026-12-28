@@ -257,6 +257,17 @@ export const PrivacyCookieModal = memo(({ isOpen, onClose, privacyReadUnlocked =
                 (Pixabay Content License — a projekt saját tárhelyéről, helyi assetként kiszolgálva).
               </li>
               <li>
+                <strong>Céges buli minijáték zene (CC BY 4.0):</strong>{' '}
+                <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200091" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
+                  „Disco con Tutti”
+                </a>{' '}
+                — Kevin MacLeod (incompetech.com), Licensed under Creative Commons:{' '}
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline text-mo-blue hover:text-mo-blue-dark font-bold">
+                  By Attribution 4.0 License (CC BY 4.0)
+                </a>
+                .
+              </li>
+              <li>
                 <strong>Hangeffektek, díjátadó fanfár és grafikák:</strong> a csengők, hangeffektek és a díjátadó fanfár beépített Web Audio API hangok; a szatirikus paródia-címer és a logók (<code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logo_vertical.svg</code>, <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logo_horizontal.png</code>, <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logocimer.png</code>, <code className="font-mono text-[11px] bg-slate-100 px-1 rounded">logopic.png</code>) saját készítésű alkotások.
               </li>
               <li>

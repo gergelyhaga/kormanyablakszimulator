@@ -41,7 +41,7 @@ export const generateClerkProfile = (usedNames = []) => {
   const name = pool[Math.floor(Math.random() * pool.length)];
   const traitKeys = Object.keys(CLERK_TRAITS);
   const traitId = traitKeys[Math.floor(Math.random() * traitKeys.length)];
-  return { name, traitId, dailyServed: 0 };
+  return { name, traitId, dailyServed: 0, xp: 0, totalServed: 0, daysWorked: 0, morale: 75 };
 };
 
 const pickFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
