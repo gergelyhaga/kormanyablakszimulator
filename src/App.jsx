@@ -7145,7 +7145,6 @@ function App() {
       return null;
     }
     const hideBadgeOnMobile = gameState === 'playing' || gameState === 'endOfDay';
-    const isMenuState = gameState === 'menu';
     const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : gameState === 'endOfDay' ? 'bottom-16 md:bottom-2' : 'bottom-12 sm:bottom-10';
     if (szechenyiDismissed) {
       return (
@@ -7159,7 +7158,7 @@ function App() {
       );
     }
     return (
-      <div className={`szechenyi-corner ${hideBadgeOnMobile ? 'szechenyi-playing' : ''} ${isMenuState ? 'szechenyi-menu' : ''}`}>
+      <div className={`szechenyi-corner ${hideBadgeOnMobile ? 'szechenyi-playing' : ''}`}>
         <button
           onClick={() => setSzechenyiDismissed(true)}
           className="absolute top-3 right-3 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-700 border border-slate-300 rounded-full px-2 py-0.5 text-[10px] font-extrabold shadow-sm"
