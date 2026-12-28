@@ -32,15 +32,7 @@ export const getDailyOverheadCost = (state, cfg, mode = 'normal') => {
   const activeDeskCount = desksList.filter(d => !!d.clerk && !(d.clerk.sickToday && !d.clerk.substituteActive)).length;
   const extraCats = Math.max(0, ((state.unlockedCategories || [1]).length) - 1);
   const unlockedSpecials = (state.unlockedSpecialDevs || []).length;
-  const base = prof.baseRent + (activeDeskCount * prof.deskOverhead) + (extraCats * prof.catLicenceFee) + (unlockedSpecials * 2500);
-  const policies = state.officePolicies || {};
-  let overheadMult = 1;
-  let flatAdd = 0;
-  if (policies.service_budget === 'smile_program') flatAdd += 18000;
-  else if (policies.service_budget === 'austerity') overheadMult *= 0.80;
-  if (policies.channel === 'digital_first') flatAdd += 6000;
-  else if (policies.channel === 'paper_traditional') overheadMult *= 0.94;
-  return Math.max(0, Math.round(base * overheadMult + flatAdd));
+  return prof.baseRent + (activeDeskCount * prof.deskOverhead) + (extraCats * prof.catLicenceFee) + (unlockedSpecials * 2500);
 };
 
 export const generateClerkProfile = (usedNames = []) => {

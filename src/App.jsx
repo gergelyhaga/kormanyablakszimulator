@@ -8,6 +8,7 @@ import { InteractiveKeyboardGuide } from './components/InteractiveKeyboardGuide'
 import { ModeLoadingScreen } from './components/ModeLoadingScreen';
 import { OfficeProfileModal } from './components/OfficeProfileModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
+import { StaffEventModal } from './components/StaffEventModal';
 import { TutorialInactivityOverlay } from './components/TutorialPanel';
 import { WeeklyEvaluationModal } from './components/WeeklyEvaluationModal';
 import { ALL_CATEGORY_IDS, CATEGORIES, SPECIAL_CASES } from './data/categories';
@@ -119,11 +120,13 @@ function App() {
   const [pmLivePrompt, setPmLivePrompt] = useState(null);
   const [pmLiveGameOver, setPmLiveGameOver] = useState(null);
   const [activeDilemmaModal, setActiveDilemmaModal] = useState(null);
+  const [activeStaffEventModal, setActiveStaffEventModal] = useState(null);
   const [bonusTaskOfferModal, setBonusTaskOfferModal] = useState(null);
   const [weeklyEvalModal, setWeeklyEvalModal] = useState(null);
   const [careerRecords, setCareerRecords] = useState(() => loadCareerRecords());
   const pendingMorningOfferRef = useRef(null);
   const dilemmaPrevSpeedRef = useRef(60);
+  const staffEventPrevSpeedRef = useRef(60);
   const [achievementToastQueue, setAchievementToastQueue] = useState([]);
   const topAchievementToastKey = achievementToastQueue[0]?.key || null;
   useEffect(() => {
@@ -186,13 +189,13 @@ function App() {
   const [myActiveTicket, setMyActiveTicket] = useState(null);
 
   const [setupConfig, setSetupConfig] = useState({
-    openHour: 8,
-    closeHour: 16,
+    openHour: 10,
+    closeHour: 14,
     selectedOffice: REAL_OFFICES[0]
   });
 
   const [simState, setSimState] = useState({
-    time: 8 * 3600,
+    time: 10 * 3600,
     day: 1,
     money: 0,
     reputation: 82,
@@ -391,6 +394,7 @@ function App() {
     pmLivePrompt,
     pmLiveGameOver,
     activeDilemmaModal,
+    activeStaffEventModal,
     bonusTaskOfferModal,
     weeklyEvalModal
   };
@@ -742,7 +746,7 @@ function App() {
         st.diplomaModalOpen || st.officeProfileOpen || st.selectedNewsArticle || st.loginModalOpen ||
         st.exitModalOpen || st.ticketModalOpen || st.gameMenuOpen || st.mobileGreyMenuOpen ||
         st.dayTransition || st.modeLoading || st.pmLivePrompt || st.pmLiveGameOver ||
-        st.activeDilemmaModal || st.bonusTaskOfferModal || st.weeklyEvalModal
+        st.activeDilemmaModal || st.activeStaffEventModal || st.bonusTaskOfferModal || st.weeklyEvalModal
       );
 
       if (st.modeLoading) {
@@ -844,7 +848,7 @@ function App() {
             actionsRef.current.handleManualServerReboot?.();
             return;
           }
-          if (!e.repeat && lowerKey === 'j') {
+          if (!e.repeat && lowerKey === 'j' && st.gameMode !== 'normal') {
             e.preventDefault();
             actionsRef.current.handleRepairDamagedDesksShortcut?.();
             return;
@@ -2515,6 +2519,8 @@ function App() {
   const handleModeSelect = (mode) => {
     if (mode === 'challenge') {
       setSetupConfig(prev => ({ ...prev, openHour: 8, closeHour: 16 }));
+    } else if (mode === 'normal' || mode === 'sandbox') {
+      setSetupConfig(prev => ({ ...prev, openHour: 10, closeHour: 14 }));
     }
     setGameMode(mode);
     setLoginModalOpen(false);
@@ -2978,6 +2984,7 @@ function App() {
       resolvedDilemmaIds: [],
       lastDilemmaDay: 0,
       dilemmaShownToday: false,
+      staffEventShownToday: false,
       pendingConsequences: [],
       triggeredConsequencesToday: [],
       pendingStaffEvent: null,
@@ -4278,6 +4285,10 @@ function App() {
   };
 
   const handleRepairDamagedDesksShortcut = () => {
+    if (gameMode === 'normal' && gameState !== 'endOfDay') {
+      addNotification("Karrier módban az ablakok javítása a nap végén lehetséges.", "info");
+      return;
+    }
     const damaged = simState.desks
       .filter(d => d.condition < 100)
       .sort((a, b) => a.condition - b.condition);
@@ -4650,6 +4661,11 @@ function App() {
         setSpeed(0);
         playSfx('dingDong');
         setActiveDilemmaModal(ev.dilemma);
+      } else if (ev.type === 'staffEvent') {
+        staffEventPrevSpeedRef.current = speedRef.current > 0 ? speedRef.current : 60;
+        setSpeed(0);
+        playSfx('dingDong');
+        setActiveStaffEventModal(ev.staffEvent);
       } else if (ev.type === 'pmLivePrompt') {
         pmLivePrevSpeedRef.current = speedRef.current > 0 ? speedRef.current : 60;
         setSpeed(0);
@@ -4664,6 +4680,7 @@ function App() {
         setSpeed(0);
         setPmLivePrompt(null);
         setActiveDilemmaModal(null);
+        setActiveStaffEventModal(null);
         citizenWaitEventRef.current = null;
         setCitizenWaitEvent(null);
         if (ev.isCustomer) {
@@ -4744,7 +4761,7 @@ function App() {
   }, [simState]);
 
   useEffect(() => {
-    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || tutorialInactivityReminderOpen || pmLivePrompt || pmLiveGameOver || activeDilemmaModal || bonusTaskOfferModal || weeklyEvalModal || dayTransition || modeLoading) return;
+    if (gameState !== 'playing' || speed === 0 || tutorialBriefingOpen || tutorialInactivityReminderOpen || pmLivePrompt || pmLiveGameOver || activeDilemmaModal || activeStaffEventModal || bonusTaskOfferModal || weeklyEvalModal || dayTransition || modeLoading) return;
 
     const tickIntervalMs = gameMode === 'clerk' ? 1000 : 333;
     const gameSecondsPerTick = gameMode === 'clerk'
@@ -5073,10 +5090,6 @@ function App() {
               };
             });
 
-            const rolledStaffEvent = (gameMode === 'normal' && state.day >= 2 && !state.pendingStaffEvent && Math.random() < 0.45)
-              ? pickStaffEvent({ ...state, desks: updatedDesksEnd })
-              : (state.pendingStaffEvent || null);
-
             const forcedMapEnd = {};
             (state.pendingConsequences || []).forEach(c => {
               if (c && c.forcedEventId && c.triggerDay > state.day) forcedMapEnd[c.triggerDay] = c.forcedEventId;
@@ -5119,7 +5132,7 @@ function App() {
               lastDecreeDay: nextLastDecreeDay,
               activeBonusTask: null,
               lastBonusTaskOutcome: bonusTaskOutcome,
-              pendingStaffEvent: rolledStaffEvent,
+              pendingStaffEvent: null,
               calendarForecast: nextCalendarForecast,
               weeklyStats: nextWeeklyStats,
               lastWeeklyEval: weeklyEval || state.lastWeeklyEval,
@@ -5164,16 +5177,16 @@ function App() {
 
         newState.time += stepSeconds;
         const weekdayInfo = gameMode === 'normal' ? getWeekdayInfo(newState.day) : null;
-        const policyMods = (gameMode === 'normal' || gameMode === 'sandbox')
-          ? getEffectivePolicyModifiers(newState.officePolicies)
-          : getEffectivePolicyModifiers({});
+        const policyMods = getEffectivePolicyModifiers({});
+        const shiftStartSec = (cfg.openHour || 10) * 3600;
+        const shiftDurationSec = Math.max(7200, ((cfg.closeHour || 14) * 3600) - shiftStartSec);
 
         if (
           gameMode === 'normal' &&
           !newState.dilemmaShownToday &&
           newState.day >= Math.max(2, newState.nextDilemmaDay || 2) &&
-          newState.time >= (9 * 3600 + 45 * 60) &&
-          newState.time <= (10 * 3600 + 30 * 60) &&
+          newState.time >= (shiftStartSec + Math.round(shiftDurationSec * 0.15)) &&
+          newState.time <= (shiftStartSec + Math.round(shiftDurationSec * 0.45)) &&
           !isAfterClose
         ) {
           const nextDilemma = pickNextDilemma(newState.day, newState.resolvedDilemmaIds || []);
@@ -5182,6 +5195,23 @@ function App() {
             newState.lastDilemmaDay = newState.day;
             newState.nextDilemmaDay = newState.day + 1 + Math.floor(Math.random() * 3);
             tickEventsRef.current.push({ type: 'dilemma', dilemma: nextDilemma });
+          }
+        }
+
+        if (
+          gameMode === 'normal' &&
+          !newState.staffEventShownToday &&
+          newState.day >= 2 &&
+          newState.time >= (shiftStartSec + Math.round(shiftDurationSec * 0.62)) &&
+          newState.time <= (shiftStartSec + Math.round(shiftDurationSec * 0.85)) &&
+          !isAfterClose
+        ) {
+          newState.staffEventShownToday = true;
+          if (Math.random() < 0.50) {
+            const ev = pickStaffEvent(newState);
+            if (ev) {
+              tickEventsRef.current.push({ type: 'staffEvent', staffEvent: ev });
+            }
           }
         }
 
@@ -5343,7 +5373,8 @@ function App() {
         const startedBelowSoftCap = newState.queue.length <= softCap;
 
         let spawnChancePerSec = 0;
-        if (secondsLeft > (gameMode === 'clerk' ? 900 : gameMode === 'tutorial' ? 600 : 1800) && activeDesksCount > 0) {
+        if (secondsLeft > (gameMode === 'clerk' ? 900 : gameMode === 'tutorial' ? 600 : 120) && activeDesksCount > 0) {
+          const lateClosingBoost = (gameMode !== 'clerk' && gameMode !== 'tutorial' && secondsLeft <= 1500 && newState.day >= 2) ? 1.35 : 1.0;
           if (gameMode === 'customer') {
             spawnChancePerSec = newState.queue.length < activeDesksCount * 2 ? 0.055 : 0.015;
           } else if (gameMode === 'tutorial') {
@@ -5364,16 +5395,16 @@ function App() {
               ? 1.25
               : (newState.dailyEvent?.id === 'DIGITAL_CAMPAIGN' ? 0.88 : (newState.dailyEvent?.id === 'POSTAL_STRIKE' ? 1.18 : 1.0));
             const weekdayTrafficMult = gameMode === 'normal'
-              ? ((weekdayInfo?.spawnMult || 1.0) * (newState.time < 10.5 * 3600 ? (weekdayInfo?.morningSpawnMult || 1.0) : 1.0))
+              ? ((weekdayInfo?.spawnMult || 1.0) * (newState.time < (shiftStartSec + 1.5 * 3600) ? (weekdayInfo?.morningSpawnMult || 1.0) : 1.0))
               : 1.0;
             const challengeTrafficMult = activeChallengeSpec?.trafficMult || 1.0;
-            spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * (officeProfile ? officeProfile.trafficMult : 1.0) * onlineOutageMult * challengeTrafficMult * weekdayTrafficMult * (policyMods.spawnMult || 1.0);
+            spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * (officeProfile ? officeProfile.trafficMult : 1.0) * onlineOutageMult * challengeTrafficMult * weekdayTrafficMult * lateClosingBoost * (policyMods.spawnMult || 1.0);
           } else if (gameMode === 'clerk') {
             const baseRate = 0.004 + activeDesksCount * 0.0022;
             spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult;
           } else {
             const baseRate = 0.006 + activeDesksCount * 0.0032;
-            spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * sandboxMultRef.current * (policyMods.spawnMult || 1.0);
+            spawnChancePerSec = baseRate * newState.currentWave.mult * todProfile.mult * sandboxMultRef.current * lateClosingBoost * (policyMods.spawnMult || 1.0);
           }
 
           if (newState.queue.length > softCap) spawnChancePerSec *= 0.25;
@@ -6112,7 +6143,7 @@ function App() {
     }, tickIntervalMs);
 
     return () => clearInterval(interval);
-  }, [gameState, speed, gameMode, tutorialBriefingOpen, tutorialInactivityReminderOpen, pmLivePrompt, pmLiveGameOver, activeDilemmaModal, bonusTaskOfferModal, weeklyEvalModal, dayTransition, modeLoading]);
+  }, [gameState, speed, gameMode, tutorialBriefingOpen, tutorialInactivityReminderOpen, pmLivePrompt, pmLiveGameOver, activeDilemmaModal, activeStaffEventModal, bonusTaskOfferModal, weeklyEvalModal, dayTransition, modeLoading]);
 
   const getExpectedDailySalaries = (desks) => {
     return desks.reduce((sum, desk) => {
@@ -6539,6 +6570,7 @@ function App() {
         pendingConsequences: remainingConsequences,
         triggeredConsequencesToday: dueConsequences,
         dilemmaShownToday: false,
+        staffEventShownToday: false,
         hadBrokenDeskToday: false,
         activeBonusTask: null,
         lastBonusTaskOutcome: null,
@@ -6706,7 +6738,7 @@ function App() {
   };
 
   const handleResolveStaffEvent = (optionId) => {
-    const ev = simState.pendingStaffEvent;
+    const ev = activeStaffEventModal || simState.pendingStaffEvent;
     if (!ev) return;
     const opt = (ev.options || []).find(o => o.id === optionId);
     if (!opt) return;
@@ -6749,6 +6781,10 @@ function App() {
     });
     playSfx((opt.money || 0) < 0 ? 'purchase' : 'keyClick');
     addNotification(`${ev.title}: ${opt.resultText}`, 'success');
+    if (activeStaffEventModal) {
+      setActiveStaffEventModal(null);
+      setSpeed(staffEventPrevSpeedRef.current > 0 ? staffEventPrevSpeedRef.current : 60);
+    }
   };
 
   const openWeeklyEvalModal = () => {
@@ -8399,6 +8435,12 @@ function App() {
         dilemma={activeDilemmaModal}
         day={simState.day}
         onChoose={handleResolveDilemmaChoice}
+      />
+      <StaffEventModal
+        staffEvent={activeStaffEventModal}
+        money={simState.money}
+        gameMode={gameMode}
+        onChoose={handleResolveStaffEvent}
       />
       <DailyBonusTaskModal
         task={bonusTaskOfferModal?.task || null}

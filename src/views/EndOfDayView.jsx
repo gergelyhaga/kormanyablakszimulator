@@ -276,14 +276,6 @@ export default function EndOfDayView({
                         ? `${weekdayInfo.weekNumber}. hét, ${weekdayInfo.shortName} • ${simState.day}. Munkanap Zárása`
                         : `${simState.day}. Munkanap Zárása`}
                     </h2>
-                    {liveCampaignScore && (
-                      <span
-                        className={`text-[10px] font-black px-2 py-0.5 rounded border whitespace-nowrap ${liveCampaignScore.rankBadge}`}
-                        title={`Aktuális hivatali teljesítménypont: ${liveCampaignScore.score}/100 (${liveCampaignScore.rankTitle})`}
-                      >
-                        {liveCampaignScore.score}/100 ({liveCampaignScore.rank})
-                      </span>
-                    )}
                   </div>
                   <div className="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug mt-0.5">
                     <span className="truncate max-w-full">{setupConfig.selectedOffice?.name || 'Kormányablak'}</span>
@@ -458,17 +450,9 @@ export default function EndOfDayView({
                   {isUpgradeTutActive && (
                     <span className="sm:hidden w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   )}
-                  {(gameMode === 'normal' || gameMode === 'sandbox') && activePolicyCount > 0 && (
-                    <span className="sm:hidden font-mono text-[9px] bg-blue-100 text-mo-blue px-1 rounded leading-none py-0.5">{activePolicyCount}/4</span>
-                  )}
                 </span>
                 <span className="sm:hidden truncate max-w-full">Fejlesztés</span>
-                <span className="hidden sm:inline">Hivatal fejlesztése és szabályzatok</span>
-                {(gameMode === 'normal' || gameMode === 'sandbox') && (
-                  <span className="hidden lg:inline font-mono text-[9.5px] bg-blue-50 text-mo-blue border border-blue-200 px-1.5 py-0.5 rounded leading-none">
-                    {activePolicyCount}/4 szabályzat
-                  </span>
-                )}
+                <span className="hidden sm:inline">Hivatal fejlesztése</span>
                 {isUpgradeTutActive && (
                   <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 )}
@@ -513,20 +497,23 @@ export default function EndOfDayView({
                       {gameMode === 'sandbox' ? 'Korlátlan keret' : `Levonások: -${totalDailyCosts.toLocaleString()} Ft`}
                     </div>
                   </div>
-                  <div className={`border rounded-[3px] px-3 py-2.5 ${
+                  <div
+                    data-eod-usable-balance="true"
+                    className={`rounded-[3px] px-3 py-2.5 border-2 shadow-sm ${
                     (gameMode === 'normal' || gameMode === 'challenge') && projectedAfterWages < 0
-                      ? 'bg-red-50 border-red-400 border-t-2 border-t-red-600'
-                      : 'bg-white border-slate-300 border-t-2 border-t-emerald-700'
+                      ? 'bg-red-50 border-red-500'
+                      : 'bg-emerald-50/70 border-emerald-500'
                   }`}>
-                    <div className="text-[10px] font-bold uppercase tracking-wide text-slate-500">
-                      {gameMode !== 'sandbox' && gameMode !== 'customer' ? 'Várható záróegyenleg' : 'Tőkeállomány'}
+                    <div className="text-[10.5px] font-extrabold uppercase tracking-wide text-slate-700 flex items-center gap-1">
+                      <i className={`fa-solid fa-wallet ${projectedAfterWages < 0 ? 'text-red-600' : 'text-emerald-700'}`}></i>
+                      <span>{gameMode !== 'sandbox' && gameMode !== 'customer' ? 'Felhasználható egyenleg' : 'Tőkeállomány'}</span>
                     </div>
-                    <div className={`text-lg sm:text-xl font-mono font-extrabold mt-0.5 tabular-nums ${
+                    <div className={`text-xl sm:text-2xl font-mono font-black mt-0.5 tabular-nums leading-tight ${
                       gameMode === 'sandbox' ? 'text-mo-blue' : projectedAfterWages < 0 ? 'text-red-700' : 'text-emerald-700'
                     }`}>
                       {gameMode === 'sandbox' ? '∞ Ft' : `${(gameMode !== 'customer' ? projectedAfterWages : simState.money).toLocaleString()} Ft`}
                     </div>
-                    <div className="text-[10.5px] text-slate-500">
+                    <div className="text-[10.5px] text-slate-600 font-semibold mt-0.5">
                       {gameMode === 'normal' && (simState.insolvencyDays || 0) > 0
                         ? `Kincstári felügyelet: ${simState.insolvencyDays}/2`
                         : `Ablakok: ${hiredClerksCount}/${simState.desks.length} aktív`}
@@ -536,9 +523,10 @@ export default function EndOfDayView({
 
                 {/* 2. SÁV: KIEGYENSÚLYOZOTT 2 OSZLOPOS TARTALOM */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-                  {/* BAL (7/12): EGYSÉGES MÉRLEG ÉS RÉSZLETEZÉS */}
-                  <div className="lg:col-span-7 bg-white border border-slate-300 rounded-[3px] p-3.5 sm:p-4 space-y-3.5">
-                    <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                  {/* BAL (7/12): EGYSÉGES MÉRLEG, HETI ÁLLÁS ÉS NAPTÁR */}
+                  <div className="lg:col-span-7 space-y-3 min-w-0">
+                  <div className="bg-white border border-slate-300 rounded-[3px] p-3.5 sm:p-4 space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
                       <h3
                         className="text-xs sm:text-sm font-extrabold text-mo-blue uppercase flex items-center gap-1.5"
                         title="Itt látja a mai lezárt ügyeket, bevételeket, valamint a bérek és rezsi levonása után maradó egyenleget."
@@ -546,9 +534,20 @@ export default function EndOfDayView({
                         <i className="fa-solid fa-file-invoice-dollar text-mo-cyan"></i>
                         <span>Napi mérleg és részletezés</span>
                       </h3>
-                      <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">
-                        {simState.day}. nap
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {liveCampaignScore && (
+                          <span
+                            data-eod-campaign-score="true"
+                            className={`text-[10px] font-black px-2 py-0.5 rounded border whitespace-nowrap ${liveCampaignScore.rankBadge}`}
+                            title={`Aktuális hivatali teljesítménypont: ${liveCampaignScore.score}/100 (${liveCampaignScore.rankTitle})`}
+                          >
+                            Teljesítmény: {liveCampaignScore.score}/100 ({liveCampaignScore.rank})
+                          </span>
+                        )}
+                        <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">
+                          {simState.day}. nap
+                        </span>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -649,6 +648,95 @@ export default function EndOfDayView({
                             ? `A bérek és rezsi levonása után tartós marad a hiány (${projectedAfterWages.toLocaleString()} Ft) — ez már az utolsó figyelmeztetés lesz csődbiztos kirendelésével!`
                             : `Nem maradt elég fedezet a mai bér- és rezsiköltségre (${projectedAfterWages.toLocaleString()} Ft). Az Államkincstár első körben figyelmeztetést ad, de tartós hiány esetén csődbe jut a hivatal!`}
                         </p>
+                      </div>
+                    )}
+                  </div>
+
+                    {gameMode === 'normal' && weekdayInfo && (
+                      <div className="bg-white border border-slate-300 rounded-[3px] p-3 space-y-2.5 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
+                          <div className="font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
+                            <i className="fa-solid fa-calendar-week text-mo-cyan"></i>
+                            <span>{weekdayInfo.weekNumber}. hét állása (H–P)</span>
+                          </div>
+                          {(summary?.weeklyEval || simState.lastWeeklyEval) && openWeeklyEvalModal && (
+                            <button
+                              type="button"
+                              data-open-weekly-eval="true"
+                              onClick={openWeeklyEvalModal}
+                              className="bg-mo-blue hover:bg-blue-900 text-white font-extrabold text-[10px] px-2.5 py-1 rounded cursor-pointer"
+                            >
+                              <i className="fa-solid fa-award mr-1 text-amber-300"></i>
+                              Heti értékelés ({(summary?.weeklyEval || simState.lastWeeklyEval).rank})
+                            </button>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-5 gap-1.5 text-center">
+                          {['Hét', 'Kedd', 'Szer', 'Csüt', 'Pén'].map((label, idx) => {
+                            const doneEntry = (simState.weeklyStats?.days || []).find(d => ((d.day - 1) % 5) === idx);
+                            const isToday = weekdayInfo.dayInWeek === idx;
+                            return (
+                              <div
+                                key={label}
+                                className={`rounded border px-1 py-1.5 text-[10px] ${
+                                  doneEntry
+                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
+                                    : isToday
+                                    ? 'bg-blue-50 border-mo-blue text-mo-blue font-extrabold'
+                                    : 'bg-slate-50 border-slate-200 text-slate-400 font-semibold'
+                                }`}
+                              >
+                                <div className="uppercase">{label}</div>
+                                <div className="font-mono text-[10px] mt-0.5">
+                                  {doneEntry ? `${doneEntry.served} ügy` : idx === 4 ? 'Érték.' : '—'}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        {careerRecords?.bestWeeklyScore > 0 && (
+                          <div className="text-[10.5px] text-slate-500 flex items-center justify-between pt-0.5">
+                            <span>Legjobb heti értékelés rekord:</span>
+                            <strong className="text-slate-800">{careerRecords.bestWeeklyScore}/100 ({careerRecords.bestWeeklyRank})</strong>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* 3 napos Hivatali Naptár */}
+                    {gameMode === 'normal' && calendarDays.length > 0 && (
+                      <div data-eod-calendar="true" className="bg-white border border-slate-300 rounded-[3px] p-3 space-y-2 text-xs">
+                        <div className="font-extrabold text-mo-blue uppercase flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
+                          <i className="fa-solid fa-calendar-days text-amber-600"></i>
+                          <span>3 napos Hivatali Naptár (előrejelzés)</span>
+                        </div>
+                        <div className="space-y-1.5">
+                          {calendarDays.map(entry => {
+                            const wk = getWeekdayInfo(entry.day);
+                            const evObj = entry.eventId ? DAILY_EVENTS.find(e => e.id === entry.eventId) : null;
+                            return (
+                              <div key={entry.day} className={`rounded border px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] ${evObj ? 'bg-amber-50/60 border-amber-300' : 'bg-slate-50 border-slate-200'}`}>
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <i className={`fa-solid ${evObj?.icon || 'fa-sun'} ${evObj ? 'text-amber-700' : 'text-emerald-600'} shrink-0`}></i>
+                                  <div className="min-w-0">
+                                    <div className="font-extrabold text-slate-900 truncate">
+                                      {entry.day}. nap • {wk.name}
+                                      {wk.isWeeklyReviewDay && (
+                                        <span className="ml-1 text-[9px] bg-emerald-100 text-emerald-900 border border-emerald-300 px-1 rounded">Heti zárás</span>
+                                      )}
+                                      {entry.forced && (
+                                        <span className="ml-1 text-[9px] bg-rose-100 text-rose-900 border border-rose-300 px-1 rounded">Döntés hatása</span>
+                                      )}
+                                    </div>
+                                    <div className="text-[10px] text-slate-600 truncate">
+                                      {evObj ? evObj.title : 'Nyugodt ügyfélforgalom'}
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -918,95 +1006,6 @@ export default function EndOfDayView({
                             <strong className="text-mo-blue">{c.dilemmaTitle}:</strong> {c.text}
                           </div>
                         ))}
-                      </div>
-                    )}
-
-                    {/* Heti állás (H–P) & Pénteki Értékelés */}
-                    {gameMode === 'normal' && weekdayInfo && (
-                      <div className="bg-white border border-slate-300 rounded-[3px] p-3 space-y-2.5 text-xs">
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
-                          <div className="font-extrabold text-mo-blue uppercase flex items-center gap-1.5">
-                            <i className="fa-solid fa-calendar-week text-mo-cyan"></i>
-                            <span>{weekdayInfo.weekNumber}. hét állása (H–P)</span>
-                          </div>
-                          {(summary?.weeklyEval || simState.lastWeeklyEval) && openWeeklyEvalModal && (
-                            <button
-                              type="button"
-                              data-open-weekly-eval="true"
-                              onClick={openWeeklyEvalModal}
-                              className="bg-mo-blue hover:bg-blue-900 text-white font-extrabold text-[10px] px-2.5 py-1 rounded cursor-pointer"
-                            >
-                              <i className="fa-solid fa-award mr-1 text-amber-300"></i>
-                              Heti értékelés ({(summary?.weeklyEval || simState.lastWeeklyEval).rank})
-                            </button>
-                          )}
-                        </div>
-                        <div className="grid grid-cols-5 gap-1.5 text-center">
-                          {['Hét', 'Kedd', 'Szer', 'Csüt', 'Pén'].map((label, idx) => {
-                            const doneEntry = (simState.weeklyStats?.days || []).find(d => ((d.day - 1) % 5) === idx);
-                            const isToday = weekdayInfo.dayInWeek === idx;
-                            return (
-                              <div
-                                key={label}
-                                className={`rounded border px-1 py-1.5 text-[10px] ${
-                                  doneEntry
-                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
-                                    : isToday
-                                    ? 'bg-blue-50 border-mo-blue text-mo-blue font-extrabold'
-                                    : 'bg-slate-50 border-slate-200 text-slate-400 font-semibold'
-                                }`}
-                              >
-                                <div className="uppercase">{label}</div>
-                                <div className="font-mono text-[10px] mt-0.5">
-                                  {doneEntry ? `${doneEntry.served} ügy` : idx === 4 ? 'Érték.' : '—'}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                        {careerRecords?.bestWeeklyScore > 0 && (
-                          <div className="text-[10.5px] text-slate-500 flex items-center justify-between pt-0.5">
-                            <span>Legjobb heti értékelés rekord:</span>
-                            <strong className="text-slate-800">{careerRecords.bestWeeklyScore}/100 ({careerRecords.bestWeeklyRank})</strong>
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {/* 3 napos Hivatali Naptár */}
-                    {gameMode === 'normal' && calendarDays.length > 0 && (
-                      <div data-eod-calendar="true" className="bg-white border border-slate-300 rounded-[3px] p-3 space-y-2 text-xs">
-                        <div className="font-extrabold text-mo-blue uppercase flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
-                          <i className="fa-solid fa-calendar-days text-amber-600"></i>
-                          <span>3 napos Hivatali Naptár (előrejelzés)</span>
-                        </div>
-                        <div className="space-y-1.5">
-                          {calendarDays.map(entry => {
-                            const wk = getWeekdayInfo(entry.day);
-                            const evObj = entry.eventId ? DAILY_EVENTS.find(e => e.id === entry.eventId) : null;
-                            return (
-                              <div key={entry.day} className={`rounded border px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] ${evObj ? 'bg-amber-50/60 border-amber-300' : 'bg-slate-50 border-slate-200'}`}>
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <i className={`fa-solid ${evObj?.icon || 'fa-sun'} ${evObj ? 'text-amber-700' : 'text-emerald-600'} shrink-0`}></i>
-                                  <div className="min-w-0">
-                                    <div className="font-extrabold text-slate-900 truncate">
-                                      {entry.day}. nap • {wk.name}
-                                      {wk.isWeeklyReviewDay && (
-                                        <span className="ml-1 text-[9px] bg-emerald-100 text-emerald-900 border border-emerald-300 px-1 rounded">Heti zárás</span>
-                                      )}
-                                      {entry.forced && (
-                                        <span className="ml-1 text-[9px] bg-rose-100 text-rose-900 border border-rose-300 px-1 rounded">Döntés hatása</span>
-                                      )}
-                                    </div>
-                                    <div className="text-[10px] text-slate-600 truncate">
-                                      {evObj ? evObj.title : 'Nyugodt ügyfélforgalom'}
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
                       </div>
                     )}
 
@@ -1762,112 +1761,6 @@ export default function EndOfDayView({
                   </div>
                 );
               })()}
-
-              {/* HIVATALI HÁZIREND (KOMPROMISSZUMOS SZABÁLYZATOK) */}
-              {(gameMode === 'normal' || gameMode === 'sandbox') && (
-                <div data-office-policies="true" className="bg-white border border-slate-300 border-t-4 border-t-indigo-700 rounded shadow p-3 sm:p-4 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-extrabold text-indigo-900 uppercase flex items-center gap-1.5">
-                        <i className="fa-solid fa-book-bookmark text-indigo-700"></i>
-                        <span>Hivatali Házirend (Szabályzatok)</span>
-                      </h3>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
-                        Válasszon stílust a hivatalának — minden szabályzatnak valódi előnye és hátránya is van. Kattintson újra az aktív elemre a kikapcsoláshoz.
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-indigo-50 text-indigo-900 border border-indigo-300">
-                      Aktív: {activePolicyCount}/4
-                    </span>
-                  </div>
-
-                  {/* Élő módosító összefoglaló */}
-                  <div data-policy-summary="true" className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px]">
-                    <div className="bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5 flex items-center justify-between">
-                      <span className="text-slate-500 font-bold">Tempó</span>
-                      <strong className={`font-mono ${policyMods.speedMult > 1 ? 'text-emerald-700' : policyMods.speedMult < 1 ? 'text-rose-700' : 'text-slate-700'}`}>
-                        {Math.round(policyMods.speedMult * 100)}%
-                      </strong>
-                    </div>
-                    <div className="bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5 flex items-center justify-between">
-                      <span className="text-slate-500 font-bold">Bér</span>
-                      <strong className={`font-mono ${policyMods.salaryMult < 1 ? 'text-emerald-700' : policyMods.salaryMult > 1 ? 'text-rose-700' : 'text-slate-700'}`}>
-                        {Math.round(policyMods.salaryMult * 100)}%
-                      </strong>
-                    </div>
-                    <div className="bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5 flex items-center justify-between">
-                      <span className="text-slate-500 font-bold">Rezsi</span>
-                      <strong className={`font-mono ${policyMods.overheadMult < 1 && policyMods.flatOverheadAdd === 0 ? 'text-emerald-700' : policyMods.flatOverheadAdd > 0 ? 'text-rose-700' : 'text-slate-700'}`}>
-                        {Math.round(policyMods.overheadMult * 100)}%{policyMods.flatOverheadAdd > 0 ? ` +${(policyMods.flatOverheadAdd / 1000).toFixed(0)}e` : ''}
-                      </strong>
-                    </div>
-                    <div className="bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5 flex items-center justify-between">
-                      <span className="text-slate-500 font-bold">Türelemfogy.</span>
-                      <strong className={`font-mono ${policyMods.patienceDrainMult < 1 ? 'text-emerald-700' : policyMods.patienceDrainMult > 1 ? 'text-rose-700' : 'text-slate-700'}`}>
-                        {Math.round(policyMods.patienceDrainMult * 100)}%
-                      </strong>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    {OFFICE_POLICY_PAIRS.map(pair => {
-                      const selectedId = officePolicies[pair.id] || null;
-                      return (
-                        <div key={pair.id} className="border border-slate-200 rounded p-2.5 bg-slate-50/60 space-y-2">
-                          <div className="flex items-center gap-2">
-                            <i className={`fa-solid ${pair.icon} text-indigo-700 text-xs`}></i>
-                            <div className="min-w-0">
-                              <div className="text-xs font-extrabold text-slate-900">{pair.title}</div>
-                              <div className="text-[10px] text-slate-500">{pair.subtitle}</div>
-                            </div>
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {pair.options.map(opt => {
-                              const active = selectedId === opt.id;
-                              return (
-                                <button
-                                  key={opt.id}
-                                  type="button"
-                                  data-policy-option={`${pair.id}:${opt.id}`}
-                                  aria-pressed={active}
-                                  onClick={() => handleSelectOfficePolicy?.(pair.id, opt.id)}
-                                  className={`text-left p-2.5 rounded border-2 transition-colors cursor-pointer ${
-                                    active
-                                      ? 'bg-blue-50 border-mo-blue ring-1 ring-mo-blue/40'
-                                      : 'bg-white border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/30'
-                                  }`}
-                                >
-                                  <div className="flex items-center justify-between gap-2">
-                                    <span className={`text-xs font-extrabold flex items-center gap-1.5 ${active ? 'text-mo-blue' : 'text-slate-900'}`}>
-                                      <i className={`fa-solid ${opt.icon}`}></i>
-                                      <span>{opt.name}</span>
-                                    </span>
-                                    <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded border shrink-0 ${
-                                      active
-                                        ? 'bg-mo-blue text-white border-mo-blue'
-                                        : 'bg-slate-100 text-slate-600 border-slate-300'
-                                    }`}>
-                                      {active ? '✓ Aktív' : opt.tag}
-                                    </span>
-                                  </div>
-                                  <div className="mt-1.5 space-y-0.5 text-[10.5px] leading-snug">
-                                    <div className="text-emerald-800 font-semibold">
-                                      <i className="fa-solid fa-plus mr-1 text-[9px]"></i>{opt.pros}
-                                    </div>
-                                    <div className="text-rose-800 font-semibold">
-                                      <i className="fa-solid fa-minus mr-1 text-[9px]"></i>{opt.cons}
-                                    </div>
-                                  </div>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </div>

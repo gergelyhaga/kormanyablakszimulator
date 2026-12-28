@@ -201,10 +201,27 @@ export default function SetupView({
           {(gameMode === 'normal' || gameMode === 'sandbox') && (
             <div className="bg-slate-50 border border-slate-200 rounded p-3 sm:p-4">
               <div
-                className="text-xs font-extrabold text-slate-700 uppercase mb-2.5 sm:mb-3 flex items-center gap-1.5"
+                className="text-xs font-extrabold text-slate-700 uppercase mb-2.5 sm:mb-3 flex flex-wrap items-center justify-between gap-2"
                 title="A nyitás és zárás órája határozza meg a napi műszak hosszát — ügyeljen rá, hogy minden órában dolgozzon legalább egy ablak."
               >
-                <span>Napi Hivatali Nyitvatartás</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span>Napi Hivatali Nyitvatartás</span>
+                  <span className="text-[10px] font-bold normal-case bg-emerald-50 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded">
+                    Ajánlott: 10:00–14:00
+                  </span>
+                </div>
+                {(setupConfig.openHour !== 10 || setupConfig.closeHour !== 14) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleOpenHourChange(10);
+                      handleCloseHourChange(14);
+                    }}
+                    className="text-[10px] font-extrabold normal-case bg-white hover:bg-emerald-50 text-mo-blue border border-slate-300 px-2 py-0.5 rounded cursor-pointer"
+                  >
+                    Ajánlott visszaállítása (10–14)
+                  </button>
+                )}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="flex items-center justify-between bg-white border border-slate-300 rounded p-2.5 sm:p-3">

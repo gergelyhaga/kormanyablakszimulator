@@ -1007,9 +1007,9 @@ export const evaluateDailyBonusTask = (task, simState) => {
 
 export const CLERK_XP_RANKS = [
   { level: 0, title: 'Újonc', shortTitle: 'Új', minXp: 0, speedBonus: 0, mentorAura: 0, badge: 'bg-slate-100 text-slate-700 border-slate-300' },
-  { level: 1, title: 'Gyakorlott', shortTitle: 'Gyak.', minXp: 25, speedBonus: 0.06, mentorAura: 0, badge: 'bg-sky-50 text-sky-900 border-sky-300' },
-  { level: 2, title: 'Tapasztalt', shortTitle: 'Tap.', minXp: 65, speedBonus: 0.12, mentorAura: 0, badge: 'bg-indigo-50 text-indigo-900 border-indigo-300' },
-  { level: 3, title: 'Veterán Csoportvezető', shortTitle: 'Vet.', minXp: 120, speedBonus: 0.18, mentorAura: 0.08, badge: 'bg-amber-50 text-amber-950 border-amber-400' }
+  { level: 1, title: 'Gyakorlott', shortTitle: 'Gyak.', minXp: 110, speedBonus: 0.06, mentorAura: 0, badge: 'bg-sky-50 text-sky-900 border-sky-300' },
+  { level: 2, title: 'Tapasztalt', shortTitle: 'Tap.', minXp: 260, speedBonus: 0.12, mentorAura: 0, badge: 'bg-indigo-50 text-indigo-900 border-indigo-300' },
+  { level: 3, title: 'Veterán Csoportvezető', shortTitle: 'Vet.', minXp: 460, speedBonus: 0.18, mentorAura: 0.08, badge: 'bg-amber-50 text-amber-950 border-amber-400' }
 ];
 
 export const getClerkRankInfo = (xp = 0) => {

@@ -289,7 +289,7 @@ export default function PlayingView({
         const isTutorialMenuClosePrompt = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.id === 'pause_sim';
         return (
         <div role="dialog" aria-modal="true" className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2.5 sm:p-4 z-50">
-          <div className="modal-panel bg-white border-2 border-slate-500 border-t-4 border-t-mo-blue rounded-[2px] w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden">
+          <div className={`modal-panel bg-white border-2 border-slate-500 border-t-4 border-t-mo-blue rounded-[2px] w-full ${inGameGuideOpen ? 'max-w-2xl' : 'max-w-md'} max-h-[90dvh] flex flex-col overflow-hidden`}>
             <div className="px-4 py-3 bg-mo-blue text-white border-b border-mo-blue-dark flex justify-between items-center shrink-0">
               <div className="flex items-center gap-2.5">
                 <i className="fa-solid fa-bars text-blue-200"></i>
@@ -805,7 +805,7 @@ export default function PlayingView({
                     const wk = getWeekdayInfo(simState.day);
                     return (
                       <>
-                        <span className="font-extrabold text-mo-blue">{simState.day}.</span> nap <span className="text-slate-500">({wk.weekNumber}. hét, {wk.shortName})</span>
+                        <span className="font-extrabold text-mo-blue">{wk.weekNumber}. hét</span> • {wk.name}
                       </>
                     );
                   })() : (
@@ -1029,7 +1029,7 @@ export default function PlayingView({
                 {/* MOBIL KPI SOR */}
                 <div className="flex md:hidden items-center justify-between gap-2 text-[10.5px]">
                   <span className="font-extrabold whitespace-nowrap">
-                    {weekdayTag ? `${simState.day}. nap (${weekdayTag.weekNumber}.h, ${weekdayTag.shortName})` : `${simState.day}. nap`}
+                    {weekdayTag ? `${weekdayTag.weekNumber}. hét • ${weekdayTag.shortName}` : `${simState.day}. nap`}
                   </span>
                   <span
                     className={`font-mono font-extrabold tabular-nums flex items-center gap-1 whitespace-nowrap ${
@@ -1061,10 +1061,11 @@ export default function PlayingView({
                   )}
                   <span className="hidden xl:inline"><i className="fa-solid fa-calendar-check text-mo-cyan mr-1"></i>E-Időpont: <strong>{simState.stats.dailyAppointments}</strong></span>
                   <span><i className="fa-solid fa-person-walking-arrow-right text-amber-300 mr-1"></i>Távozott: <strong>{simState.stats.dailyWalkouts}</strong></span>
-                  <span className="hidden xl:inline"><i className="fa-solid fa-folder-plus text-mo-cyan mr-1"></i>Ügykör: <strong>{(simState.unlockedCategories || [1]).length >= CATEGORIES.length ? 'Összes megvan' : 'Bővíthető'}</strong></span>
                   <span><i className="fa-solid fa-shield-halved text-emerald-300 mr-1"></i>Őr: <strong>{simState.guards}</strong> | IT: <strong>{simState.itAdmins}</strong></span>
-                  <span className="font-mono text-blue-100 hidden lg:inline">
-                    {setupConfig.openHour}:00–{setupConfig.closeHour}:00 • <strong className="text-white">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong>
+                  <span className="text-blue-100 hidden lg:inline-flex items-center gap-1.5">
+                    <span><i className="fa-solid fa-door-open text-mo-cyan mr-1"></i>Nyitvatartás: <strong className="font-mono text-white">{String(setupConfig.openHour).padStart(2, '0')}:00–{String(setupConfig.closeHour).padStart(2, '0')}:00</strong></span>
+                    <span className="text-white/40">•</span>
+                    <span><i className="fa-solid fa-sack-dollar text-emerald-300 mr-1"></i>Napi bevétel: <strong className="font-mono text-white">{gameMode === 'sandbox' ? '∞' : `+${simState.stats.dailyIncome.toLocaleString()} Ft`}</strong></span>
                   </span>
                 </div>
 
@@ -1866,7 +1867,9 @@ export default function PlayingView({
                   <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">1/2/3</kbd> Tempó</span>
                   <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">K</kbd> Kávé</span>
                   <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">R</kbd> Szerver</span>
-                  <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">J</kbd> Javít</span>
+                  {gameMode !== 'normal' && (
+                    <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">J</kbd> Javít</span>
+                  )}
                   <span><kbd className="px-1 py-0.5 bg-white border border-slate-300 rounded font-mono font-bold text-slate-800">M</kbd> Némít</span>
                 </>
               )}
