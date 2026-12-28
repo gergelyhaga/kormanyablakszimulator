@@ -6553,24 +6553,11 @@ function App() {
     const beginnerArticle = PORTAL_BEGINNER_ARTICLE;
     const codexArticle = PORTAL_CODEX_ARTICLE;
     const iconGuideArticle = PORTAL_ICON_GUIDE_ARTICLE;
-    const hasEarnedDiploma = unlockedAchievements.includes('tutorial_graduate') || Boolean(managerDiploma);
 
     const handleSidebarHomeOrLogin = () => {
       if (gameState === 'menu') openKauLogin();
       else if (gameState === 'playing' || gameState === 'endOfDay') setExitModalOpen(true);
       else confirmExitToMenu();
-    };
-
-    const handleSidebarDiploma = () => {
-      if (hasEarnedDiploma) {
-        openDiplomaModal();
-      } else {
-        setSystemAlert({
-          title: 'Hivatalvezetői Oklevél',
-          message: 'A névre szóló, PNG/PDF-ben letölthető Hivatalvezetői Oklevél az Oktatási Központ Betanulás (Tutorial) módjának teljesítése után válik elérhetővé! Kattints a JÁTÉK INDÍTÁSA gombra, és indítsd el a Betanulást.',
-          type: 'info'
-        });
-      }
     };
 
     const greyBtnClass = (isActive) =>
@@ -6649,19 +6636,6 @@ function App() {
               <i className="fa-solid fa-keyboard text-xs"></i>
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={handleSidebarDiploma}
-            title={hasEarnedDiploma ? 'Hivatalvezetői Oklevél megnyitása (PNG/PDF)' : 'Hivatalvezetői Oklevél (Betanulás után feloldható)'}
-            aria-label="Hivatalvezetői Oklevél"
-            className={greyBtnClass(diplomaModalOpen)}
-          >
-            <i className="fa-solid fa-scroll text-xs"></i>
-            {hasEarnedDiploma && (
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-mo-gray-bar"></span>
-            )}
-          </button>
 
           <button
             type="button"
@@ -6848,19 +6822,6 @@ function App() {
       else confirmExitToMenu();
     };
 
-    const handleMobileDiploma = () => {
-      setMobileGreyMenuOpen(false);
-      if (hasEarnedDiploma) {
-        openDiplomaModal();
-      } else {
-        setSystemAlert({
-          title: 'Hivatalvezetői Oklevél',
-          message: 'A névre szóló, PNG/PDF-ben letölthető Hivatalvezetői Oklevél az Oktatási Központ Betanulás (Tutorial) módjának teljesítése után válik elérhetővé.',
-          type: 'info'
-        });
-      }
-    };
-
     return (
       <div
         role="dialog"
@@ -6902,22 +6863,6 @@ function App() {
                   <span>Díszterem</span>
                 </span>
                 <i className="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleMobileDiploma}
-                className="w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-2.5 rounded-[2px] flex items-center justify-between gap-2"
-              >
-                <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-scroll text-emerald-700 w-4 text-center"></i>
-                  <span>Hivatalvezetői Oklevél</span>
-                </span>
-                <span className={`font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] font-bold border ${
-                  hasEarnedDiploma ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-slate-100 text-slate-600 border-slate-300'
-                }`}>
-                  {hasEarnedDiploma ? 'PNG/PDF' : 'Betanulás után'}
-                </span>
               </button>
             </div>
 
@@ -7140,16 +7085,49 @@ function App() {
     );
   };
 
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    if (gameState !== 'menu') {
+      document.documentElement.style.setProperty('--szechenyi-bottom', '0px');
+      return;
+    }
+    let rafId = 0;
+    const updateBottomOffset = () => {
+      rafId = 0;
+      const footer = document.querySelector('[data-portal-footer="true"]');
+      if (!footer) {
+        document.documentElement.style.setProperty('--szechenyi-bottom', '0px');
+        return;
+      }
+      const rect = footer.getBoundingClientRect();
+      const overlap = Math.max(0, Math.round(window.innerHeight - rect.top));
+      document.documentElement.style.setProperty('--szechenyi-bottom', `${overlap}px`);
+    };
+    const scheduleUpdate = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateBottomOffset);
+    };
+    updateBottomOffset();
+    window.addEventListener('scroll', scheduleUpdate, { capture: true, passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate, { capture: true });
+      window.removeEventListener('resize', scheduleUpdate);
+      document.documentElement.style.setProperty('--szechenyi-bottom', '0px');
+    };
+  }, [gameState, szechenyiDismissed]);
+
   const renderSzechenyiBadge = () => {
     if (gameState === 'playing' && gameMode === 'challenge' && simState.challengeId === 'tv_marathon') {
       return null;
     }
     const hideBadgeOnMobile = gameState === 'playing' || gameState === 'endOfDay';
-    const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : gameState === 'endOfDay' ? 'bottom-16 md:bottom-2' : 'bottom-9';
+    const bottomOffset = gameState === 'playing' ? 'bottom-14 md:bottom-2' : gameState === 'endOfDay' ? 'bottom-16 md:bottom-2' : 'bottom-2';
     if (szechenyiDismissed) {
       return (
         <button
           onClick={() => setSzechenyiDismissed(false)}
+          style={gameState === 'menu' ? { bottom: 'calc(var(--szechenyi-bottom, 0px) + 8px)' } : undefined}
           className={`fixed ${bottomOffset} right-2 z-50 bg-mo-blue hover:bg-mo-blue-dark text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg border border-white/50 items-center gap-1 ${hideBadgeOnMobile ? 'hidden md:flex' : 'flex'}`}
         >
           <span>SZÉCHENYI 3000</span>

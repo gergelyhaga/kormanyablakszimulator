@@ -592,7 +592,7 @@ html.a11y-mode .diploma-watermark { opacity: 0.12 !important; }
 /* Széchenyi 3000 sarokív - mobilon és gépen is megjelenik, de leküldhető */
 .szechenyi-corner {
     position: fixed;
-    bottom: 0;
+    bottom: var(--szechenyi-bottom, 0px);
     right: 0;
     width: 310px;
     height: 175px;
