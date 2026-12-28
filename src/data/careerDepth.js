@@ -923,7 +923,122 @@ export const DAILY_BONUS_TASKS = [
   }
 ];
 
-export const pickDailyBonusTask = (simState, dailyEvent) => {
+export const buildDynamicBonusTask = (template, simState) => {
+  if (!template) return null;
+  const stats = simState?.stats || {};
+  const eod = simState?.endOfDaySummary || {};
+  const prevRevenue = Math.max(0, Math.round(Number(stats.dailyIncome ?? eod.income ?? 0)));
+  const prevServed = Math.max(0, Math.round(Number(stats.dailyServed ?? eod.served ?? 0)));
+  const prevLeft = Math.max(0, Math.round(Number(stats.dailyWalkouts ?? stats.dailyLeft ?? eod.walkouts ?? 0)));
+  const prevBeforeNoon = Math.max(0, Math.round(Number(stats.dailyServedBeforeNoon || 0)));
+  const prevDocAssists = Math.max(0, Math.round(Number(stats.dailyDocAssists || 0)));
+  const prevRep = Math.max(0, Math.min(100, Math.round(Number(simState?.reputation ?? 80))));
+  const desksOpen = Math.max(1, (simState?.desks || []).filter(d => d.clerk && !d.clerk.sickToday).length);
+
+  const task = { ...template };
+
+  switch (template.targetType) {
+    case 'min_revenue': {
+      if (prevRevenue > 0) {
+        const target = Math.max(10000, Math.round((prevRevenue * 1.2) / 1000) * 1000);
+        task.targetValue = target;
+        task.desc = `Termeljen az előző napi bevételhez (${prevRevenue.toLocaleString('hu-HU')} Ft) képest +20%-kal többet: legalább ${target.toLocaleString('hu-HU')} Ft napi bruttó illetékbevételt!`;
+      } else {
+        const target = Math.max(20000, Math.round((desksOpen * 12000) / 1000) * 1000);
+        task.targetValue = target;
+        task.desc = `Termeljen legalább ${target.toLocaleString('hu-HU')} Ft napi bruttó illetékbevételt!`;
+      }
+      break;
+    }
+    case 'min_served': {
+      if (prevServed > 0) {
+        const target = Math.max(prevServed + 2, Math.round(prevServed * 1.15));
+        task.targetValue = target;
+        task.desc = `Szolgáljon ki az előző naphoz (${prevServed} ügy) képest +15%-kal több ügyfelet: legalább ${target} lezárt ügyet a nap végéig!`;
+      } else {
+        const target = Math.max(8, desksOpen * 6);
+        task.targetValue = target;
+        task.desc = `Szolgáljon ki legalább ${target} ügyfelet a mai nap végéig!`;
+      }
+      break;
+    }
+    case 'served_before_noon': {
+      if (prevBeforeNoon > 0) {
+        const target = Math.max(prevBeforeNoon + 2, Math.round(prevBeforeNoon * 1.2));
+        task.targetValue = target;
+        task.desc = `Zárjon le déli 12:00 előtt az előző napi délelőtti eredményhez (${prevBeforeNoon} ügy) képest +20%-kal többet: legalább ${target} ügyet!`;
+      } else {
+        const target = Math.max(4, Math.round((prevServed || desksOpen * 6) * 0.45));
+        task.targetValue = target;
+        task.desc = `Zárjon le legalább ${target} ügyet déli 12:00 előtt!`;
+      }
+      break;
+    }
+    case 'min_rep': {
+      if (prevRep < 92) {
+        const target = Math.min(96, prevRep + 4);
+        task.targetValue = target;
+        task.desc = `Növelje a hivatali elégedettséget a jelenlegi ${prevRep}%-ról legalább ${target}%-ra (+${target - prevRep}%) a műszak végére!`;
+      } else {
+        const target = Math.min(96, Math.max(prevRep, 94));
+        task.targetValue = target;
+        task.desc = `Tartsa csúcsformában a hivatalt: zárja a műszakot legalább ${target}%-os elégedettséggel (jelenlegi: ${prevRep}%)!`;
+      }
+      break;
+    }
+    case 'max_left': {
+      if (prevLeft >= 3) {
+        const target = Math.max(0, Math.floor(prevLeft / 2));
+        task.targetValue = target;
+        task.desc = `Csökkentse legalább a felére a távozók számát az előző naphoz (${prevLeft} fő) képest: ma legfeljebb ${target} ügyfél távozhat dühösen!`;
+      } else if (prevLeft > 0) {
+        task.targetValue = 0;
+        task.desc = `Javítson az előző napi eredményen (${prevLeft} távozó): ma egyetlen ügyfél se távozzon dühösen (0 távozó)!`;
+      } else {
+        task.targetValue = 0;
+        task.desc = 'Ismételje meg a hibátlan sorozatot: ma se távozzon egyetlen ügyfél sem dühösen (0 távozó)!';
+      }
+      break;
+    }
+    case 'min_doc_assists': {
+      if (prevDocAssists > 0) {
+        const target = Math.min(8, prevDocAssists + 1);
+        task.targetValue = target;
+        task.desc = `Segítsen az előző napinál (${prevDocAssists} eset) legalább eggyel több hiányzó mellékletű ügyiratnál: összesen legalább ${target} alkalommal!`;
+      } else {
+        task.targetValue = 2;
+        task.desc = 'Segítsen legalább 2 hiányzó mellékletű ügyiratnál a helyszínen!';
+      }
+      break;
+    }
+    case 'served_and_max_left': {
+      const maxLeft = prevLeft >= 3 ? Math.max(1, Math.floor(prevLeft / 2)) : 1;
+      task.maxLeft = maxLeft;
+      if (prevServed > 0) {
+        const target = Math.max(prevServed + 4, Math.round(prevServed * 1.25));
+        task.targetValue = target;
+        task.desc = `Törjön csúcsra az előző naphoz (${prevServed} ügy) képest +25%-kal: zárjon le legalább ${target} ügyet úgy, hogy legfeljebb ${maxLeft} ügyfél távozik!`;
+      } else {
+        const target = Math.max(14, desksOpen * 7);
+        task.targetValue = target;
+        task.desc = `Zárjon le legalább ${target} ügyet úgy, hogy legfeljebb ${maxLeft} ügyfél távozik!`;
+      }
+      break;
+    }
+    case 'no_broken_desk': {
+      if (simState?.hadBrokenDeskToday) {
+        task.desc = 'Tegnap volt leállt ablak — ma javítson rajta: egyetlen ablak se hibásodjon meg napközben!';
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  return task;
+};
+
+export const pickDailyBonusTask = (simState, dailyEvent, openHour = 10) => {
   const desksOpen = (simState?.desks || []).filter(d => d.clerk && !d.clerk.sickToday).length;
   const eventId = dailyEvent?.id || null;
   let preferredIds = [];
@@ -933,17 +1048,21 @@ export const pickDailyBonusTask = (simState, dailyEvent) => {
   else if (eventId === 'ONLINE_OUTAGE') preferredIds = ['serve_20', 'profit_35k'];
 
   const pool = DAILY_BONUS_TASKS.filter(t => {
-    if (t.id === 'serve_28_strict' && desksOpen < 4) return false;
+    if (t.id === 'serve_28_strict' && desksOpen < 2) return false;
     if (t.id === 'serve_20' && desksOpen < 2) return false;
-    if (t.id === 'noon_sprint' && desksOpen < 2) return false;
+    if (t.id === 'noon_sprint' && (desksOpen < 2 || openHour >= 12)) return false;
     return true;
   });
 
+  let chosen = null;
   if (preferredIds.length > 0 && Math.random() < 0.65) {
     const pref = pool.filter(t => preferredIds.includes(t.id));
-    if (pref.length > 0) return pref[Math.floor(Math.random() * pref.length)];
+    if (pref.length > 0) chosen = pref[Math.floor(Math.random() * pref.length)];
   }
-  return pool[Math.floor(Math.random() * pool.length)] || DAILY_BONUS_TASKS[0];
+  if (!chosen) {
+    chosen = pool[Math.floor(Math.random() * pool.length)] || DAILY_BONUS_TASKS[0];
+  }
+  return buildDynamicBonusTask(chosen, simState);
 };
 
 export const evaluateDailyBonusTask = (task, simState) => {

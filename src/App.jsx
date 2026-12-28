@@ -6614,7 +6614,7 @@ function App() {
     });
 
     if (gameMode === 'normal' && nextDay >= 2 && Math.random() < 0.70) {
-      const task = pickDailyBonusTask(simState, nextDailyEvent);
+      const task = pickDailyBonusTask(simState, nextDailyEvent, nextOpen);
       if (task) {
         pendingMorningOfferRef.current = { task, day: nextDay, dailyEvent: nextDailyEvent };
       }
