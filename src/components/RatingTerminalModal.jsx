@@ -13,7 +13,8 @@ export const RatingTerminalModal = memo(({
   onStartClerk,
   onStartCareer,
   showPrologueJobOffer = false,
-  onOpenPrologueTransition
+  onOpenPrologueTransition,
+  storySessionActive = false
 }) => {
   if (!data) return null;
   const d = data;
@@ -202,7 +203,7 @@ export const RatingTerminalModal = memo(({
                   </div>
                 )}
 
-                {(onStartClerk || onStartCareer) && (
+                {!storySessionActive && (onStartClerk || onStartCareer) && (
                   <div className="pt-2 border-t border-slate-200 space-y-1.5">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       Próbálja ki a pult másik oldalát is:

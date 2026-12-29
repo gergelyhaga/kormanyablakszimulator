@@ -104,6 +104,7 @@ export default function PlayingView({
   pmLivePrompt,
   showPrologueJobOffer = false,
   onOpenPrologueTransition,
+  storySessionActive = false,
   privacyModalOpen,
   ratingTerminalData,
   redeemEAppointmentCb,
@@ -1936,6 +1937,7 @@ export default function PlayingView({
         onStartCareer={onStartCareerFromCitizen}
         showPrologueJobOffer={showPrologueJobOffer}
         onOpenPrologueTransition={onOpenPrologueTransition}
+        storySessionActive={storySessionActive}
       />
       <ShareStoryModal
         data={storyCardModalData}

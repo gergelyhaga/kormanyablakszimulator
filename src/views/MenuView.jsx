@@ -4,9 +4,9 @@ import logoHorizontalImg from '../../assets/images/logo_horizontal.png';
 import logoVerticalSvg from '../../assets/images/logo_vertical.svg';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
-import { StoryCareerTrack } from '../components/StoryCareerTrack';
 import { CATEGORIES } from '../data/categories';
 import { isIndie2GoHost, PORTAL_HIGHLIGHTS } from '../data/portal';
+import { getRecommendedChapter, STORY_CHAPTERS } from '../data/storyCampaign';
 
 export default function MenuView({
   acknowledgePrivacyCb,
@@ -27,10 +27,8 @@ export default function MenuView({
   lastAuthMethod,
   loginModalOpen,
   managerDiploma,
-  onOpenStoryIntro,
+  onOpenStoryHub,
   onSavePlayerName,
-  onStoryChapterLaunch,
-  onToggleStoryFreePlay,
   openAchievementsFromDiplomaCb,
   openImpresszumModal,
   openKauLogin,
@@ -290,17 +288,6 @@ export default function MenuView({
 
         {/* HÍREK ÉS KIEMELT SÁV */}
         <div className="flex-1 overflow-y-auto px-4 md:px-8 lg:px-10 pt-4 pb-40">
-          <div className="max-w-6xl mx-auto mb-5">
-            <StoryCareerTrack
-              layout="compact"
-              storyProgress={storyProgress}
-              completedChallengesCount={completedChallengesCount}
-              careerAutosave={careerAutosave}
-              onToggleFreePlay={onToggleStoryFreePlay}
-              onOpenIntro={onOpenStoryIntro}
-              onLaunchMode={onStoryChapterLaunch || handleModeSelect}
-            />
-          </div>
           <div className="max-w-6xl mx-auto grid grid-cols-1 xl:grid-cols-4 gap-8">
             {/* HÍREK RÁCS */}
             <div className="xl:col-span-3">
@@ -587,15 +574,186 @@ export default function MenuView({
                   </div>
                 </div>
               )}
-              <StoryCareerTrack
-                layout="modal"
-                storyProgress={storyProgress}
-                completedChallengesCount={completedChallengesCount}
-                careerAutosave={careerAutosave}
-                onToggleFreePlay={onToggleStoryFreePlay}
-                onOpenIntro={onOpenStoryIntro}
-                onLaunchMode={handleModeSelect}
-              />
+              {(() => {
+                const doneIds = Array.isArray(storyProgress?.completedChapters) ? storyProgress.completedChapters : [];
+                const doneCount = STORY_CHAPTERS.filter((c) => doneIds.includes(c.id)).length;
+                const currentCh = getRecommendedChapter(doneIds);
+                const allDone = doneCount >= STORY_CHAPTERS.length;
+                return (
+                  <button
+                    type="button"
+                    data-mode-card="story"
+                    onClick={() => onOpenStoryHub?.()}
+                    className="w-full bg-gradient-to-r from-[#0b2f5c] via-mo-blue to-sky-700 hover:from-[#082447] hover:to-sky-800 text-white border-2 border-mo-blue-dark rounded-[3px] p-3.5 sm:p-4 text-left shadow-md flex items-start gap-3 transition-colors"
+                  >
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[3px] bg-amber-400 text-slate-950 border border-amber-200 flex items-center justify-center shrink-0 text-base sm:text-lg mt-0.5 shadow-sm">
+                      <i className="fa-solid fa-route"></i>
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="font-extrabold text-[13.5px] sm:text-[15px] text-white leading-tight">
+                          Történet mód: A Sorszámtól a Főigazgatóig
+                        </span>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="text-[9.5px] font-black uppercase bg-amber-400 text-slate-950 px-2 py-0.5 rounded-[2px]">
+                            Új játékmód
+                          </span>
+                          <span className="text-[10px] font-mono font-extrabold bg-white/15 border border-white/30 text-white px-1.5 py-0.5 rounded-[2px]">
+                            {doneCount}/6 fejezet
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-[11px] sm:text-xs text-blue-100 leading-snug">
+                        Hat fejezetes, sorrendben teljesítendő szatirikus karrierút átvezető iratokkal, kisfilmmel és valódi fejezet-bónuszokkal.
+                      </p>
+                      <div className="text-[10.5px] font-bold text-amber-200 flex items-center gap-1.5 pt-0.5">
+                        <i className={`fa-solid ${allDone ? 'fa-crown' : 'fa-arrow-right'} text-[10px]`}></i>
+                        <span>
+                          {allDone
+                            ? 'Mind a 6 fejezet teljesítve — újrakezdés vagy újrajátszás'
+                            : `Aktuális: ${currentCh.chapterTag} — ${currentCh.title}`}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })()}
+
+              <div className="space-y-2.5 pt-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <i className="fa-solid fa-star text-mo-blue"></i>
+                  <span>Fő játékmódok (önálló)</span>
+                </div>
+
+                <button
+                  type="button"
+                  data-mode-card="tutorial"
+                  onClick={() => handleModeSelect('tutorial')}
+                  className="w-full bg-white hover:bg-emerald-50 border-2 border-emerald-500 rounded p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
+                >
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
+                    <i className="fa-solid fa-graduation-cap"></i>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+                      <span className="text-emerald-800 font-extrabold text-[13px] sm:text-sm">Oktatási Központ gyakorlati képzése (Tutorial)</span>
+                      <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full">
+                        Ajánlott kezdőknek
+                      </span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                      Pörgős képzés során sajátítsd el a hivatalvezetés minden csínját-bínját. A képzés végén zsebeld be az oklevelet!
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  data-mode-card="normal"
+                  onClick={() => handleModeSelect('normal')}
+                  className="w-full bg-white hover:bg-blue-50 border-2 border-mo-blue rounded p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
+                >
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-blue-100 text-mo-blue border border-blue-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
+                    <i className="fa-solid fa-briefcase"></i>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+                      <span className="text-mo-blue font-extrabold text-[13px] sm:text-sm">Hivatalvezetői Karrier</span>
+                      <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase bg-mo-blue text-white px-2 py-0.5 rounded-full a11y-invert">
+                        Fő játékmód
+                      </span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                      Teljes értékű költségvetési és személyzeti gazdálkodás: fokozatosan feloldható ügykörök, különleges K-9xx eljárások, váratlan események, tisztviselői tulajdonságok és kitüntetések.
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  data-mode-card="customer"
+                  onClick={() => handleModeSelect('customer')}
+                  className="w-full bg-white hover:bg-sky-50 border-2 border-mo-cyan rounded p-3 sm:p-4 text-left transition-colors shadow-sm flex items-start gap-2.5 sm:gap-3 group"
+                >
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-sky-100 text-sky-700 border border-sky-300 flex items-center justify-center shrink-0 text-sm sm:text-lg mt-0.5">
+                    <i className="fa-solid fa-ticket"></i>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+                      <span className="text-sky-800 font-extrabold text-[13px] sm:text-sm">Állampolgári Vizit</span>
+                      <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase bg-sky-100 text-sky-800 border border-sky-300 px-2 py-0.5 rounded-full">
+                        Látogatói élmény
+                      </span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                      Lépjen be ügyfélként bármelyik hazai Kormányablakba: foglaljon E-Időpontot, használja a sorszámhúzó Kioszkot, vigyen végig 3 ablakos ügyintézési láncokat, gyűjtsön Útlevél-pecséteket és értékeljen kilépéskor!
+                    </p>
+                  </div>
+                </button>
+              </div>
+
+              <div className="pt-2.5 border-t border-slate-200 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                    Kiegészítő / kísérleti módok
+                  </span>
+                  <span className="text-[10px] text-slate-400">
+                    Kisebb extrák és tesztmódok
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    data-mode-card="challenge"
+                    onClick={() => handleModeSelect('challenge')}
+                    className="sm:col-span-2 bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-300 rounded p-2.5 sm:p-3 text-left transition-colors flex items-center justify-between gap-2.5 sm:gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 text-xs font-extrabold text-amber-950 mb-0.5">
+                        <i className="fa-solid fa-trophy text-amber-600"></i>
+                        <span>Küldetések</span>
+                      </div>
+                      <p className="text-[11px] text-amber-900/80 leading-snug">
+                        Előre beállított válsághelyzetek és küldetések: Csőd szélén, Hőhullám, Élőben a hivatal és Influenzaszezon.
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-extrabold px-2 py-0.5 rounded border border-amber-400 bg-white text-amber-900 shrink-0">
+                      {completedChallengesCount}/4
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-mode-card="sandbox"
+                    onClick={() => handleModeSelect('sandbox')}
+                    className="bg-slate-50 hover:bg-white border border-slate-300 rounded p-2.5 sm:p-3 text-left transition-colors"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700 mb-1">
+                      <i className="fa-solid fa-sliders text-amber-600"></i>
+                      <span>Rendkívüli Hatáskör (Sandbox)</span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      Korlátlan tőke, azonnal nyitott ügykörök és szabadon tesztelhető forgalmi hullámok.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-mode-card="clerk"
+                    onClick={() => handleModeSelect('clerk')}
+                    className="bg-slate-50 hover:bg-white border border-slate-300 rounded p-2.5 sm:p-3 text-left transition-colors"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-slate-700 mb-1">
+                      <i className="fa-solid fa-stamp text-indigo-600"></i>
+                      <span>Ügyintézői Szolgálat (Hivatalnok)</span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      08:00–12:00-s pultos szolgálat az 1. ablaknál: valósághű személyi, jogosítvány, útlevél, feltételes lakcímkártya és egyedi ügylapok ellenőrzése.
+                    </p>
+                  </button>
+                </div>
+              </div>
 
               <div className="pt-2 border-t border-slate-200 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2">
                 <button

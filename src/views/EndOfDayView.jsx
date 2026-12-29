@@ -92,6 +92,9 @@ export default function EndOfDayView({
   simState,
   speed,
   storyCardModalData,
+  storySessionActive = false,
+  onStoryContinueFromTutorial,
+  onReturnToStoryHub,
   trainClerkSpecial,
   triggerFileLoadDialog,
   tutorialBriefingOpen,
@@ -258,6 +261,9 @@ export default function EndOfDayView({
               onOpenProfile={() => openOfficeProfile?.('career')}
               onFinishTutorial={handleNextDay}
               onOpenDiploma={openDiplomaModal}
+              storySessionActive={storySessionActive}
+              onStoryContinue={onStoryContinueFromTutorial}
+              onReturnToStoryHub={onReturnToStoryHub}
             />
           </div>
         )}
@@ -1874,8 +1880,19 @@ export default function EndOfDayView({
         onDownloadPng={downloadDiplomaPngCb}
         onDownloadPdf={downloadDiplomaPdfCb}
         onOpenAchievements={openAchievementsFromDiplomaCb}
-        canStartCareer={gameMode === 'tutorial' && simState.day >= 2}
+        canStartCareer={!storySessionActive && gameMode === 'tutorial' && simState.day >= 2}
         onStartCareer={handleStartCareerFromTutorial}
+        storyNextAction={
+          storySessionActive && gameMode === 'tutorial' && simState.day >= 2
+            ? {
+                label: '2. fejezet: Ügyintézői Szolgálat →',
+                onClick: () => {
+                  closeDiplomaModalCb();
+                  onStoryContinueFromTutorial?.();
+                }
+              }
+            : null
+        }
       />
       {renderCareerFinaleModal()}
       <PrivacyCookieModal

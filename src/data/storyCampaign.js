@@ -1,3 +1,6 @@
+export const STORY_TUTORIAL_GRADUATION_QUOTE =
+  'Gratulálok, kolléga! Hivatalosan is lepecsételtük a képzettségét — példányonként három aláírással, kék golyóstollal. Mielőtt egy egész hivatalt rábíznánk, jöhet az igazi tűzkeresztség: az 1-es ablak ügyintézői széke már várja!';
+
 export const STORY_CHAPTERS = [
   {
     id: 'prologue',
@@ -10,6 +13,7 @@ export const STORY_CHAPTERS = [
     badgeLabel: 'Látogatói élmény',
     storyLine: 'Átlagos ügyfélként ülsz a műanyag széken a váróban, és egyszer csak kiszúrsz egy megüresedett ablakos állást a faliújságon.',
     modeDesc: 'Foglalj E-Időpontot, húzz sorszámot a Kioszkban, vigyél végig többablakos ügyintézési láncokat és értékeld a kiszolgálást.',
+    goalLine: 'Teljesíts legalább 1 ügyintézést és add le az értékelésed a terminálon.',
     bonusShort: '+5% hírnév & +3 000 Ft jutalék Ügyintézőiben',
     bonusDetail: 'Állampolgári tapasztalat: az Ügyintézői Szolgálat +5% kezdő hírnévvel és +3 000 Ft hűségjutalékkal indul.',
     nextChapterId: 'chapter_1'
@@ -23,8 +27,9 @@ export const STORY_CHAPTERS = [
     icon: 'fa-graduation-cap',
     accent: 'emerald',
     badgeLabel: 'Alapképzés',
-    storyLine: 'Dr. Pecsétes Piroska keze alatt elsajátítod a pecsételés, a kávéfőzés és a válságkezelés szent művészetét.',
+    storyLine: 'Dr. Pecséthy Béla keze alatt elsajátítod a pecsételés, a kávéfőzés és a válságkezelés szent művészetét.',
     modeDesc: 'Interaktív gyakorlati képzés lépésről lépésre — a végén névre szóló Hivatalvezetői Oklevelet kapsz.',
+    goalLine: 'Végezd el mindkét gyakorlati napot Dr. Pecséthy Bélával és szerezd meg az oklevelet.',
     bonusShort: 'Oklevél + +25 000 Ft kezdőtőke Karrierben',
     bonusDetail: 'Oktatási ösztöndíj: megmarad a Hivatalvezetői Okleveled, és a Karrier mód +25 000 Ft kezdőtőkével indul.',
     nextChapterId: 'chapter_2'
@@ -40,6 +45,7 @@ export const STORY_CHAPTERS = [
     badgeLabel: 'Pult mögött',
     storyLine: 'Az 1-es ablak mögött kell bizonyítanod egy műszakon át a lejárt személyik, pecsétek és hangos ügyfelek tüzében.',
     modeDesc: '08:00–12:00-s szolgálat az 1. ablaknál: valósághű okmányok ellenőrzése, hiánypótlás, bélyegzés és termoszkávé.',
+    goalLine: 'Szolgálj ki legalább 3 ügyfelet az 1-es ablaknál (vagy vidd végig a 12:00-s műszakot).',
     bonusShort: '+50 000 Ft tőke & +3% elégedettség Karrierben',
     bonusDetail: 'Pult-rutin: a Hivatalvezetői Karrier további +50 000 Ft kezdőtőkével és +3% kezdő elégedettséggel indul.',
     nextChapterId: 'chapter_3'
@@ -55,6 +61,7 @@ export const STORY_CHAPTERS = [
     badgeLabel: 'Fő játékmód',
     storyLine: 'Kineveznek hivatalvezetőnek: két kis ablakból kell felépítened az ország legelismertebb Mintahivatalát.',
     modeDesc: 'Teljes költségvetési és személyzeti gazdálkodás, heti értékelések, vezetői dilemmák, csapat-események és a Főigazgatói Finálé.',
+    goalLine: 'Érd el a Főigazgatói Finálét (Országos Mintahivatal rang) Karrier módban.',
     bonusShort: '+10 000 Ft tartalék & +3% elégedettség Küldetésekben',
     bonusDetail: 'Vezetői tartalék: minden Küldetés +10 000 Ft vésztartalékkal és +3% kezdő elégedettséggel indul.',
     nextChapterId: 'chapter_4'
@@ -70,6 +77,7 @@ export const STORY_CHAPTERS = [
     badgeLabel: 'Válságstáb',
     storyLine: 'A minisztérium az ország legforróbb hivatalaiba küld tűzoltásra: csőd szélén, hőhullám, influenza és élő közvetítés.',
     modeDesc: '4 előre beállított válsághelyzet célkitűzésekkel és exkluzív kitüntetéssel (köztük az Élőben a hivatal).',
+    goalLine: 'Teljesíts sikeresen legalább 1 különleges küldetést a négy közül.',
     bonusShort: '100% elégedettség & ingyen kávégép Szabadjátékban',
     bonusDetail: 'Válságkezelő legenda: a Szabadjáték 100% elégedettséggel és automatikus kávégéppel nyílik meg.',
     nextChapterId: 'epilogue'
@@ -85,7 +93,8 @@ export const STORY_CHAPTERS = [
     badgeLabel: 'Jutalom mód',
     storyLine: 'Országos legendaként tiéd a korlátlan költségvetés és minden hatáskör — kísérletezz következmények nélkül!',
     modeDesc: 'Végtelen tőke, azonnal feloldott ügykörök és K-9xx rendszerek, szabadon állítható forgalmi hullámok.',
-    bonusShort: 'Teljes Karrierút (6/6) legendás pecsét',
+    goalLine: 'Lépj be Országos Legendaként a korlátlan Szabadjátékba.',
+    bonusShort: 'Teljes Történet mód (6/6) legendás pecsét',
     bonusDetail: 'Elérted a hivatali nirvánát: mind a 6 fejezet kipipálva a Sorszámtól egészen a Főigazgatói legendáig.',
     nextChapterId: null
   }
@@ -101,6 +110,23 @@ export const STORY_CHAPTER_BY_MODE = Object.fromEntries(
   STORY_CHAPTERS.map((c) => [c.mode, c])
 );
 
+export const isStoryChapterUnlocked = (chapterId, completedChapterIds = []) => {
+  const idx = STORY_CHAPTER_ORDER.indexOf(chapterId);
+  if (idx < 0) return false;
+  if (idx === 0) return true;
+  const doneSet = new Set(Array.isArray(completedChapterIds) ? completedChapterIds : []);
+  if (doneSet.has(chapterId)) return true;
+  return doneSet.has(STORY_CHAPTER_ORDER[idx - 1]);
+};
+
+export const getChapterLockReason = (chapterId, completedChapterIds = []) => {
+  const idx = STORY_CHAPTER_ORDER.indexOf(chapterId);
+  if (idx <= 0) return '';
+  if (isStoryChapterUnlocked(chapterId, completedChapterIds)) return '';
+  const prevChapter = STORY_CHAPTERS[idx - 1];
+  return `Előbb teljesítsd: ${prevChapter.chapterTag} — ${prevChapter.title}`;
+};
+
 export const STORY_TRANSITIONS = {
   prologue: {
     chapterId: 'prologue',
@@ -115,7 +141,7 @@ export const STORY_TRANSITIONS = {
     paragraphs: [
       'Miközben leadtad az értékelést, az egyik ügyintéző mélyet sóhajtott, letette a piros bélyegzőt, és közölte, hogy elmegy „méhésznek vagy digitális nomádnak”.',
       'A folyosói faliújságon frissen kifüggesztett, még ragasztószagú cetli szerint sürgősen keresnek valakit, aki már látott sorszámhúzót belülről is — és nem retten meg egy enyhén nyikorgó forgószéktől.',
-      'Következő állomás: az Oktatási Központ gyorstalpalója, ahol Dr. Pecsétes Piroska három órában összefoglalja, amit három évig szoktak tanítani.'
+      'Következő állomás: az Oktatási Központ gyorstalpalója, ahol Dr. Pecséthy Béla három órában összefoglalja, amit harminckét évig gyakorolt.'
     ],
     bonusUnlockedText: 'Aktív bónusz Ügyintézői Szolgálatban: +5% kezdő hírnév és +3 000 Ft hűségjutalék.',
     nextMode: 'tutorial',
@@ -130,12 +156,12 @@ export const STORY_TRANSITIONS = {
     stampColor: 'text-emerald-800 border-emerald-700 bg-emerald-50',
     accentBar: 'border-t-emerald-600',
     headerBg: 'bg-emerald-800',
-    sender: 'Dr. Pecsétes Piroska • Főosztályvezető-helyettes, Oktatási Központ',
+    sender: 'Dr. Pecséthy Béla • Főtanácsos, Oktatási Központ',
     headline: 'A képzést sikeresen abszolváltad — a kávégép is túlélte!',
     paragraphs: [
       'Hivatalos jegyzőkönyv szerint hibátlanul megkülönböztetted a sürgős ügyfelet a „csak egy gyors kérdésem van” típusú időutazótól, és még a KEK KH szervert is megkímélted a pánikszerű újraindításoktól.',
       'A névre szóló Hivatalvezetői Okleveledet rögzítettük a Díszteremben — két példányban, biztonsági okokból egy harmadikat pedig elrejtettünk a nagy pecsétnyomó alá.',
-      'Ideje élesben is kipróbálni magad a pult mögött: az 1-es ablak már bekapcsolva vár.'
+      'Mielőtt egy egész Kormányablak kulcsát rábíznánk, jöhet az igazi tűzkeresztség: az 1-es ablak ügyintézői széke már bekapcsolva vár!'
     ],
     bonusUnlockedText: 'Aktív jutalom: Hivatalvezetői Oklevél feloldva + +25 000 Ft kezdőtőke a Karrier módban.',
     nextMode: 'clerk',
@@ -204,7 +230,7 @@ export const STORY_TRANSITIONS = {
   },
   epilogue: {
     chapterId: 'epilogue',
-    docType: 'ORSZÁGOS LEGENDA • KARRIERÚT TELJESÍTVE',
+    docType: 'ORSZÁGOS LEGENDA • TÖRTÉNET MÓD TELJESÍTVE',
     registryCode: 'KA-FIN-2026/6-6',
     stampText: '6/6 TELJESÍTVE',
     stampColor: 'text-emerald-900 border-amber-500 bg-amber-50',
@@ -215,11 +241,11 @@ export const STORY_TRANSITIONS = {
     paragraphs: [
       'Egy összegyűrt helyszíni sorszámmal kezdted a váróterem sarkában, és mára végigjártad a teljes hivatali ranglétrát: betanulás, pultszolgálat, karrier, válságkezelő küldetések és korlátlan Szabadjáték.',
       'A nevedet három példányban, aranytintával és kék pecséttel rögzítettük a Díszteremben. A várótermi székek sosem voltak ilyen rendezettek — és a kávé sem volt még ilyen forró.',
-      'Bármikor visszatérhetsz új rekordokért, vagy a Díszteremben újraindíthatod a teljes sztorit!'
+      'Bármikor visszatérhetsz új rekordokért, vagy a Történet módban újraindíthatod a teljes sztorit!'
     ],
-    bonusUnlockedText: 'Teljes Karrierút (6/6) legendás pecsét rögzítve a profilodban.',
+    bonusUnlockedText: 'Teljes Történet mód (6/6) legendás pecsét rögzítve a profilodban.',
     nextMode: null,
-    nextCtaLabel: 'Vissza a főoldalra',
+    nextCtaLabel: 'Vissza a Történet módba',
     hasVideoPreview: false
   }
 };
@@ -227,10 +253,10 @@ export const STORY_TRANSITIONS = {
 export const STORY_INTRO_SCRIPTS = {
   opening: {
     id: 'opening',
-    badge: 'KARRIERÚT • BEVEZETŐ KISFILM',
+    badge: 'TÖRTÉNET MÓD • BEVEZETŐ KISFILM',
     title: 'A Sorszámtól a Főigazgatóig',
     subtitle: 'Hat fejezetnyi magyar hivatali eposz',
-    ctaLabel: 'Karrierút megnyitása →',
+    ctaLabel: 'Induljon a Prológus →',
     scenes: [
       {
         id: 'waiting_room',
@@ -244,7 +270,7 @@ export const STORY_INTRO_SCRIPTS = {
         durationMs: 4500,
         tag: '2 / 4 • KÉPZÉS & PULT',
         headline: 'Kávé, pecsét, éles szem a lejárt okmányokra.',
-        caption: 'Az Oktatási Központban megtanulod a fogásokat, az 1-es ablak mögött pedig élesben is bizonyítasz.'
+        caption: 'Dr. Pecséthy Bélával megtanulod a fogásokat, az 1-es ablak mögött pedig élesben is bizonyítasz.'
       },
       {
         id: 'manager_chair',
@@ -258,16 +284,16 @@ export const STORY_INTRO_SCRIPTS = {
         durationMs: 4500,
         tag: '4 / 4 • LEGENDA',
         headline: 'A sorszámtól a Főigazgatói Arany Oklevélig.',
-        caption: 'Minden mód szabadon játszható — de ha követed a sorrendet, valódi bónuszok várnak rád!'
+        caption: 'Lépésről lépésre, egyik fejezetből a másikba — minden teljesítés valódi bónuszt nyit meg!'
       }
     ]
   },
   prologue_to_career: {
     id: 'prologue_to_career',
-    badge: 'ÁTVEZETŐ KISFILM • PROLÓGUS → KARRIERÚT',
+    badge: 'ÁTVEZETŐ KISFILM • PROLÓGUS → 1. FEJEZET',
     title: 'Ügyfélből Hivatalnok',
     subtitle: 'Rendkívüli faliújságos állásajánlat',
-    ctaLabel: 'Tovább a következő fejezetre →',
+    ctaLabel: 'Tovább az 1. fejezetre →',
     scenes: [
       {
         id: 'board_notice',
@@ -281,7 +307,7 @@ export const STORY_INTRO_SCRIPTS = {
         durationMs: 4000,
         tag: '2 / 3 • HITELESÍTÉS',
         headline: 'Három példányban jóváhagyva.',
-        caption: 'Először rövid betanulás, majd éles pultszolgálat és végül a vezetői iroda kulcsa.'
+        caption: 'Először rövid betanulás Dr. Pecséthy Bélával, majd éles pultszolgálat és végül a vezetői iroda kulcsa.'
       },
       {
         id: 'behind_glass',

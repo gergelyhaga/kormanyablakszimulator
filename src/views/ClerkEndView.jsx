@@ -29,6 +29,9 @@ export default function ClerkEndView({
   onStartChallenges,
   onOpenProfile,
   onOpenStoryTransition,
+  onReturnToStoryHub,
+  storySessionActive = false,
+  storyChapter2Completed = false,
   unlockedAchievements,
 }) {
   const ev = simState.clerkEvaluation || {
@@ -50,7 +53,7 @@ export default function ClerkEndView({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
             <div>
               <span className="text-[10px] font-extrabold uppercase tracking-wider bg-sky-100 text-sky-900 border border-sky-300 px-2 py-0.5 rounded">
-                Ügyintézői Szolgálat • Műszak Lezárva
+                {storySessionActive ? 'Történet mód • 2. fejezet lezárva' : 'Ügyintézői Szolgálat • Műszak Lezárva'}
               </span>
               <h2 className="text-xl font-extrabold text-mo-blue mt-1.5">
                 Járási Hivatalvezetői Értékelőlap
@@ -100,64 +103,104 @@ export default function ClerkEndView({
             </div>
           </div>
 
-          <div className="space-y-3 pt-2 border-t border-slate-200">
-            <div className="flex flex-wrap justify-between items-center gap-2">
-              <div className="flex flex-wrap gap-2">
-                {onOpenProfile ? (
-                  <button
-                    type="button"
-                    onClick={onOpenProfile}
-                    className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
-                  >
-                    <i className="fa-solid fa-landmark text-slate-600"></i> Díszterem
-                  </button>
-                ) : null}
-                {onOpenStoryTransition ? (
-                  <button
-                    type="button"
-                    onClick={onOpenStoryTransition}
-                    className="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
-                  >
-                    <i className="fa-solid fa-file-signature text-indigo-600"></i> Kinevezés (3. fejezet)
-                  </button>
-                ) : null}
-              </div>
-              <button
-                type="button"
-                onClick={startGame}
-                className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-4 rounded shadow"
-              >
-                Új Ügyintézői Műszak →
-              </button>
+          {storySessionActive && !storyChapter2Completed && (
+            <div
+              data-clerk-story-incomplete="true"
+              className="bg-amber-50 border border-amber-400 border-l-4 border-l-amber-600 rounded-[2px] px-3.5 py-2.5 text-xs text-amber-950 flex items-start gap-2"
+            >
+              <i className="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
+              <span>
+                <strong>A 2. fejezet még nincs teljesítve:</strong> szolgálj ki legalább <strong>3 ügyfelet</strong> (vagy vidd végig a műszakot 12:00-ig legalább 1 üggyel) a 3. fejezet feloldásához!
+              </span>
             </div>
+          )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {onStartCareer && (
-                <button
-                  type="button"
-                  onClick={onStartCareer}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
-                >
-                  <i className="fa-solid fa-briefcase"></i> Hivatalvezetői Karrier →
-                </button>
-              )}
-              {onStartChallenges && (
-                <button
-                  type="button"
-                  onClick={onStartChallenges}
-                  className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
-                >
-                  <i className="fa-solid fa-trophy text-amber-600"></i> Küldetések
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={confirmExitToMenu}
-                className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2 px-3 rounded"
-              >
-                Vissza a főmenübe
-              </button>
-            </div>
+          <div className="space-y-3 pt-2 border-t border-slate-200">
+            {storySessionActive ? (
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-2">
+                  {onReturnToStoryHub && (
+                    <button
+                      type="button"
+                      onClick={onReturnToStoryHub}
+                      className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2 px-3 rounded"
+                    >
+                      ← Vissza a Történet módba
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={startGame}
+                    className="bg-white hover:bg-slate-100 text-mo-blue border border-mo-blue/40 font-bold text-xs py-2 px-3 rounded"
+                  >
+                    Új Ügyintézői Műszak →
+                  </button>
+                </div>
+
+                {storyChapter2Completed && onOpenStoryTransition && (
+                  <button
+                    type="button"
+                    data-clerk-open-appointment="true"
+                    onClick={onOpenStoryTransition}
+                    className="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2.5 px-4 rounded shadow flex items-center justify-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-file-signature"></i>
+                    <span>Minisztériumi kinevezés → 3. fejezet: Karrier</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <>
+                <div className="flex flex-wrap justify-between items-center gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    {onOpenProfile ? (
+                      <button
+                        type="button"
+                        onClick={onOpenProfile}
+                        className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                      >
+                        <i className="fa-solid fa-landmark text-slate-600"></i> Díszterem
+                      </button>
+                    ) : null}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={startGame}
+                    className="bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs py-2.5 px-4 rounded shadow"
+                  >
+                    Új Ügyintézői Műszak →
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {onStartCareer && (
+                    <button
+                      type="button"
+                      onClick={onStartCareer}
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-briefcase"></i> Hivatalvezetői Karrier →
+                    </button>
+                  )}
+                  {onStartChallenges && (
+                    <button
+                      type="button"
+                      onClick={onStartChallenges}
+                      className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded flex items-center justify-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-trophy text-amber-600"></i> Küldetések
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={confirmExitToMenu}
+                    className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2 px-3 rounded"
+                  >
+                    Vissza a főmenübe
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

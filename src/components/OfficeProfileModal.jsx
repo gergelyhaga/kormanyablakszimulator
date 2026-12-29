@@ -473,7 +473,7 @@ export const OfficeProfileModal = memo(({
                       <div className="flex items-center gap-2 min-w-0">
                         <i className="fa-solid fa-route text-emerald-700 shrink-0"></i>
                         <span className="text-xs font-extrabold text-slate-900 uppercase truncate">
-                          Karrierút — A Sorszámtól a Főigazgatóig
+                          Történet mód — A Sorszámtól a Főigazgatóig
                         </span>
                       </div>
                       <span

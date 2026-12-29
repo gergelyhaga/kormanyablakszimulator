@@ -11,7 +11,8 @@ export const ManagerDiplomaModal = memo(({
   onDownloadPdf,
   onOpenAchievements,
   canStartCareer = false,
-  onStartCareer
+  onStartCareer,
+  storyNextAction = null
 }) => {
   if (!isOpen || !diploma) return null;
   return (
@@ -171,7 +172,17 @@ export const ManagerDiplomaModal = memo(({
             </button>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:ml-auto">
-            {canStartCareer && onStartCareer && (
+            {storyNextAction ? (
+              <button
+                type="button"
+                data-diploma-story-next="true"
+                onClick={storyNextAction.onClick}
+                className="bg-[#00995d] hover:bg-[#007c4b] text-white font-extrabold text-xs py-2.5 sm:py-2 px-4 rounded shadow-sm flex items-center justify-center gap-1.5 a11y-invert"
+              >
+                <i className="fa-solid fa-stamp"></i>
+                <span>{storyNextAction.label}</span>
+              </button>
+            ) : canStartCareer && onStartCareer ? (
               <button
                 type="button"
                 onClick={onStartCareer}
@@ -180,7 +191,7 @@ export const ManagerDiplomaModal = memo(({
                 <i className="fa-solid fa-briefcase"></i>
                 <span>Indulhat a Hivatalvezetői Karrier! →</span>
               </button>
-            )}
+            ) : null}
             <button
               type="button"
               onClick={onClose}

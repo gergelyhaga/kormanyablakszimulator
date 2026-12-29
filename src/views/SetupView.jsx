@@ -53,6 +53,9 @@ export default function SetupView({
   setupConfig,
   startGame,
   storyProgress,
+  storySessionActive = false,
+  activeStoryChapter = null,
+  onReturnToStoryHub,
   tutorialBriefingOpen = false,
   tutorialCollapsed = false,
   tutorialStep = 0,
@@ -60,7 +63,7 @@ export default function SetupView({
 }) {
   const isTutorialSetup = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.phase === 'setup';
   const storyBonuses = computeStoryBonuses(storyProgress?.completedChapters || []);
-  const activeModeBonusLabels = storyBonuses.activeLabelsByMode?.[gameMode] || [];
+  const activeModeBonusLabels = storySessionActive ? (storyBonuses.activeLabelsByMode?.[gameMode] || []) : [];
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
       {renderHiddenFileInput()}
@@ -80,6 +83,25 @@ export default function SetupView({
         )}
         <div className="p-2 sm:p-4 md:p-8">
           <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6 animate-fade-in">
+            {storySessionActive && activeStoryChapter && (
+              <div
+                data-setup-story-banner="true"
+                className="bg-blue-50 border border-mo-blue/40 border-l-4 border-l-mo-blue rounded-[2px] px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+              >
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[9.5px] font-mono font-extrabold uppercase bg-mo-blue text-white px-1.5 py-0.5 rounded-[2px]">
+                      Történet mód • {activeStoryChapter.chapterTag}
+                    </span>
+                    <strong className="text-slate-900">{activeStoryChapter.title}</strong>
+                  </div>
+                  <div className="text-[11px] text-slate-700 leading-snug">
+                    <strong>Cél:</strong> {activeStoryChapter.goalLine}
+                  </div>
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
               <div className="min-w-0">
                 <h2
@@ -94,10 +116,11 @@ export default function SetupView({
               </div>
             <div className="flex items-center gap-2 shrink-0">
               <button
-                onClick={() => setGameState('menu')}
+                type="button"
+                onClick={() => (storySessionActive && onReturnToStoryHub ? onReturnToStoryHub() : setGameState('menu'))}
                 className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-2 sm:py-1.5 rounded"
               >
-                ← Vissza a portálra
+                {storySessionActive ? '← Vissza a Történet módba' : '← Vissza a portálra'}
               </button>
               {renderMobileMenuButton()}
             </div>

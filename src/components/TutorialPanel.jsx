@@ -1,4 +1,5 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { STORY_TUTORIAL_GRADUATION_QUOTE } from '../data/storyCampaign';
 import { TUTORIAL_CHARACTER, TUTORIAL_GRADUATION_QUOTE } from '../data/tutorial';
 import { OktatasiBagolyIcon } from './BrandIcons';
 import { BureaucratAvatar } from './BureaucratAvatar';
@@ -56,7 +57,10 @@ export const OktatasiTutorialPanel = memo(({
   onOpenDiploma,
   onOpenAchievements,
   onStartChallenges,
-  onOpenProfile
+  onOpenProfile,
+  storySessionActive = false,
+  onStoryContinue,
+  onReturnToStoryHub
 }) => {
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
 
@@ -181,7 +185,7 @@ export const OktatasiTutorialPanel = memo(({
                   Gratulálunk! Az Oktatási Központ minden gyakorlati feladatát teljesítette!
                 </div>
                 <p className="text-[11px] sm:text-xs text-slate-700 mt-1 leading-relaxed italic">
-                  „{TUTORIAL_GRADUATION_QUOTE}”
+                  „{storySessionActive ? STORY_TUTORIAL_GRADUATION_QUOTE : TUTORIAL_GRADUATION_QUOTE}”
                 </p>
               </div>
             </div>
@@ -231,35 +235,63 @@ export const OktatasiTutorialPanel = memo(({
                   <span>Hivatalvezetői Oklevél megtekintése</span>
                 </button>
               )}
-              {onStartCareer && (
-                <button
-                  type="button"
-                  onClick={onStartCareer}
-                  className="w-full sm:w-auto justify-center bg-[#00995d] hover:bg-[#007c4b] text-white border border-[#00643d] font-extrabold text-xs px-4 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5 a11y-invert"
-                >
-                  <i className="fa-solid fa-briefcase"></i>
-                  <span>Indulhat a Hivatalvezetői Karrier! →</span>
-                </button>
-              )}
-              {onStartChallenges && (
-                <button
-                  type="button"
-                  onClick={onStartChallenges}
-                  className="w-full sm:w-auto justify-center bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-xs px-3.5 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5"
-                >
-                  <i className="fa-solid fa-trophy text-amber-600"></i>
-                  <span>Küldetések kipróbálása</span>
-                </button>
-              )}
-              {onFinishTutorial && (
-                <button
-                  type="button"
-                  onClick={onFinishTutorial}
-                  className="w-full sm:w-auto justify-center bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] font-bold text-xs px-3.5 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5"
-                >
-                  <i className="fa-solid fa-check"></i>
-                  <span>Betanulás lezárása és Főmenü</span>
-                </button>
+              {storySessionActive ? (
+                <>
+                  {onStoryContinue && (
+                    <button
+                      type="button"
+                      data-tutorial-story-next="true"
+                      onClick={onStoryContinue}
+                      className="w-full sm:w-auto justify-center bg-[#00995d] hover:bg-[#007c4b] text-white border border-[#00643d] font-extrabold text-xs px-4 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5 a11y-invert"
+                    >
+                      <i className="fa-solid fa-stamp"></i>
+                      <span>Tovább a 2. fejezetre: Ügyintézői Szolgálat →</span>
+                    </button>
+                  )}
+                  {onReturnToStoryHub && (
+                    <button
+                      type="button"
+                      onClick={onReturnToStoryHub}
+                      className="w-full sm:w-auto justify-center bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] font-bold text-xs px-3.5 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-route"></i>
+                      <span>Vissza a Történet módba</span>
+                    </button>
+                  )}
+                </>
+              ) : (
+                <>
+                  {onStartCareer && (
+                    <button
+                      type="button"
+                      onClick={onStartCareer}
+                      className="w-full sm:w-auto justify-center bg-[#00995d] hover:bg-[#007c4b] text-white border border-[#00643d] font-extrabold text-xs px-4 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5 a11y-invert"
+                    >
+                      <i className="fa-solid fa-briefcase"></i>
+                      <span>Indulhat a Hivatalvezetői Karrier! →</span>
+                    </button>
+                  )}
+                  {onStartChallenges && (
+                    <button
+                      type="button"
+                      onClick={onStartChallenges}
+                      className="w-full sm:w-auto justify-center bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-xs px-3.5 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-trophy text-amber-600"></i>
+                      <span>Küldetések kipróbálása</span>
+                    </button>
+                  )}
+                  {onFinishTutorial && (
+                    <button
+                      type="button"
+                      onClick={onFinishTutorial}
+                      className="w-full sm:w-auto justify-center bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] font-bold text-xs px-3.5 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-check"></i>
+                      <span>Betanulás lezárása és Főmenü</span>
+                    </button>
+                  )}
+                </>
               )}
             </div>
           </div>

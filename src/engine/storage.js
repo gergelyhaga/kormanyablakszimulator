@@ -579,10 +579,9 @@ const VALID_STORY_CHAPTER_IDS = new Set([
 ]);
 
 export const createDefaultStoryProgress = () => ({
-  version: 1,
+  version: 2,
   completedChapters: [],
   shownTransitions: [],
-  freePlayMode: false,
   introSeen: false,
   prologueIntroSeen: false,
   resetAt: null,
@@ -599,10 +598,9 @@ export const normalizeStoryProgress = (raw) => {
     ? [...new Set(raw.shownTransitions.filter((id) => typeof id === 'string' && VALID_STORY_CHAPTER_IDS.has(id)))]
     : [];
   return {
-    version: 1,
+    version: 2,
     completedChapters,
     shownTransitions,
-    freePlayMode: Boolean(raw.freePlayMode),
     introSeen: Boolean(raw.introSeen),
     prologueIntroSeen: Boolean(raw.prologueIntroSeen),
     resetAt: typeof raw.resetAt === 'string' ? raw.resetAt : null,
@@ -644,10 +642,9 @@ export const mergeStoryProgress = (incoming) => {
   if (!incoming || typeof incoming !== 'object') return prev;
   const inc = normalizeStoryProgress(incoming);
   const merged = {
-    version: 1,
+    version: 2,
     completedChapters: [...new Set([...prev.completedChapters, ...inc.completedChapters])],
     shownTransitions: [...new Set([...prev.shownTransitions, ...inc.shownTransitions])],
-    freePlayMode: Boolean(prev.freePlayMode || inc.freePlayMode),
     introSeen: Boolean(prev.introSeen || inc.introSeen),
     prologueIntroSeen: Boolean(prev.prologueIntroSeen || inc.prologueIntroSeen),
     resetAt: prev.resetAt || inc.resetAt || null,
@@ -662,7 +659,8 @@ export const mergeStoryProgress = (incoming) => {
 export const resetStoryProgress = () => {
   const next = {
     ...createDefaultStoryProgress(),
-    introSeen: true,
+    introSeen: false,
+    prologueIntroSeen: false,
     resetAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
   };

@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { AltCoatOfArmsIcon } from './BrandIcons';
+import { BureaucratAvatar } from './BureaucratAvatar';
 import { STORY_TRANSITIONS } from '../data/storyCampaign';
 
 export const StoryTransitionModal = memo(({
@@ -10,6 +11,7 @@ export const StoryTransitionModal = memo(({
   onWatchPrologueIntro,
   onOpenDiploma,
   onOpenNextChallenge,
+  onReturnToStoryHub,
   onExitToMenu
 }) => {
   if (!chapterId) return null;
@@ -56,13 +58,20 @@ export const StoryTransitionModal = memo(({
 
         {/* Okirat törzsszöveg */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#f7f8fa] space-y-4 scrollbar-thin">
-          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-300 pb-3">
-            <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Feladó / Kiállító:
-              </div>
-              <div className="text-xs font-extrabold text-slate-900 mt-0.5 leading-snug">
-                {doc.sender}
+          <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-slate-300 pb-3">
+            <div className="flex items-center gap-2.5 min-w-0 flex-1">
+              {chapterId === 'chapter_1' && (
+                <div className="shrink-0" data-transition-pecsety-avatar="true">
+                  <BureaucratAvatar mood="celebrate" size="sm" />
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  Feladó / Kiállító:
+                </div>
+                <div className="text-xs font-extrabold text-slate-900 mt-0.5 leading-snug">
+                  {doc.sender}
+                </div>
               </div>
             </div>
             <span className={`inline-block px-2.5 py-1 border-2 font-mono font-black text-[10px] uppercase tracking-wider rounded-[2px] -rotate-2 shrink-0 ${doc.stampColor}`}>
@@ -129,10 +138,10 @@ export const StoryTransitionModal = memo(({
           <button
             type="button"
             data-story-transition-close="true"
-            onClick={doc.nextMode ? onClose : (onExitToMenu || onClose)}
+            onClick={doc.nextMode ? (onReturnToStoryHub || onClose) : (onReturnToStoryHub || onExitToMenu || onClose)}
             className="h-9 px-3.5 rounded-[2px] bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold text-xs inline-flex items-center justify-center whitespace-nowrap"
           >
-            {doc.nextMode ? 'Maradok itt' : 'Bezárás'}
+            {onReturnToStoryHub ? 'Vissza a Történet módba' : (doc.nextMode ? 'Maradok itt' : 'Bezárás')}
           </button>
 
           {doc.nextMode ? (
@@ -148,10 +157,10 @@ export const StoryTransitionModal = memo(({
             <button
               type="button"
               data-story-next-chapter="true"
-              onClick={onExitToMenu || onClose}
+              onClick={onReturnToStoryHub || onExitToMenu || onClose}
               className="h-9 px-4 rounded-[2px] bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
             >
-              <i className="fa-solid fa-house text-[11px]"></i>
+              <i className="fa-solid fa-route text-[11px]"></i>
               <span>{doc.nextCtaLabel}</span>
             </button>
           )}
