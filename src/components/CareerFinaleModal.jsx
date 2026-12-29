@@ -495,8 +495,8 @@ export const CareerFinaleModal = memo(({
                     onClick={onStoryContinueToChallenges}
                     className="h-9 px-4 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
                   >
-                    <i className="fa-solid fa-film text-xs leading-none shrink-0"></i>
-                    <span>Tovább a 4. fejezetre: Válságstáb →</span>
+                    <i className="fa-solid fa-crown text-xs leading-none shrink-0"></i>
+                    <span>Történet mód zárása: Főigazgatói Zárójelenet →</span>
                   </button>
                 ) : (
                   <>

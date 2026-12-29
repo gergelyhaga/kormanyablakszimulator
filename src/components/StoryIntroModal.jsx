@@ -263,7 +263,7 @@ const SceneArtwork = memo(({ sceneId, playerName, officeName }) => {
             HIVATALVEZETŐI KINEVEZÉS
           </text>
           <text x="170" y="45" textAnchor="middle" fill="#00356b" fontSize="14" fontWeight="900">
-            {(officeName || 'SAJÁT KORMÁNYABLAK').slice(0, 34)}
+            {(officeName || 'Választott Kormányablak').slice(0, 34)}
           </text>
         </g>
       </svg>
@@ -442,7 +442,7 @@ const SceneArtwork = memo(({ sceneId, playerName, officeName }) => {
         <line x1="65" y1="176" x2="145" y2="176" stroke="#64748b" strokeWidth="1.5" />
         <line x1="185" y1="176" x2="265" y2="176" stroke="#64748b" strokeWidth="1.5" />
         <circle cx="165" cy="182" r="24" fill="#dc2626" stroke="#991b1b" strokeWidth="3" />
-        <text x="165" y="186" textAnchor="middle" fill="#fef08a" fontSize="9" fontWeight="900">6 / 6</text>
+        <text x="165" y="186" textAnchor="middle" fill="#fef08a" fontSize="9" fontWeight="900">4 / 4</text>
       </g>
       <circle cx="92" cy="84" r="9" fill="#fbbf24" />
       <circle cx="546" cy="100" r="8" fill="#38bdf8" />

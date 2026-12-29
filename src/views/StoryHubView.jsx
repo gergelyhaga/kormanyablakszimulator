@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import {
+  CHAPTER_3_STORY_ACTS,
   computeStoryBonuses,
+  evaluateChapter3StoryProgress,
   getChapterLockReason,
   getRecommendedChapter,
   getStoryRankInfo,
@@ -26,14 +28,6 @@ const ACCENT_STYLES = {
   blue: {
     activeCard: 'border-mo-blue bg-blue-50/40',
     iconBg: 'bg-blue-100 text-mo-blue border-blue-300'
-  },
-  amber: {
-    activeCard: 'border-amber-600 bg-amber-50/40',
-    iconBg: 'bg-amber-100 text-amber-700 border-amber-300'
-  },
-  violet: {
-    activeCard: 'border-purple-600 bg-purple-50/40',
-    iconBg: 'bg-purple-100 text-purple-700 border-purple-300'
   }
 };
 
@@ -43,7 +37,6 @@ export default function StoryHubView({
   changeDiplomaHolderNameCb,
   closeDiplomaModalCb,
   closePrivacyModalCb,
-  completedChallengesCount = 0,
   diplomaModalOpen,
   downloadDiplomaPdfCb,
   downloadDiplomaPngCb,
@@ -85,7 +78,9 @@ export default function StoryHubView({
   );
   const showWelcomeIntroStrip = doneCount === 0;
   const hasStoryCareerAutosave = Boolean(careerAutosave?.isStorySession && careerAutosave?.simState);
-  const homeOfficeName = storyProgress?.homeOfficeName || '';
+  const ch3SaveProg = hasStoryCareerAutosave
+    ? evaluateChapter3StoryProgress(careerAutosave.simState)
+    : null;
 
   return (
     <div
@@ -109,23 +104,17 @@ export default function StoryHubView({
                     data-story-hub-count="true"
                     className="text-[10px] font-mono font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-[2px]"
                   >
-                    {doneCount}/6 fejezet teljesítve
+                    {doneCount}/{STORY_CHAPTERS.length} fejezet teljesítve
                   </span>
                   <span className="text-[10px] font-extrabold bg-amber-50 text-amber-950 border border-amber-300 px-2 py-0.5 rounded-[2px]">
                     Rang: {rankInfo.title}
                   </span>
-                  {homeOfficeName && (
-                    <span className="text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-[2px] inline-flex items-center gap-1 max-w-full truncate">
-                      <i className="fa-solid fa-building-columns text-[9px] text-slate-500"></i>
-                      <span className="truncate">{homeOfficeName}</span>
-                    </span>
-                  )}
                 </div>
                 <h1 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight leading-tight">
                   A Sorszámtól a Főigazgatóig
                 </h1>
                 <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                  Egységes, szatirikus karrierút hat fejezetben — minden fejezet kötelező átvezető jelenettel, saját Kormányablakoddal és valódi bónusszal kapcsolódik a következőhöz.
+                  Négy fejezet a váróteremtől az Országos Mintahivatalig — bármelyik Kormányablakot szabadon választhatod, minden fejezet kötelező animált átvezetővel és bónuszokkal épül egymásra.
                 </p>
               </div>
 
@@ -152,9 +141,9 @@ export default function StoryHubView({
               </div>
             </div>
 
-            {/* 6 szegmensű előrehaladás sáv */}
+            {/* 4 szegmensű előrehaladás sáv */}
             <div className="space-y-1.5 pt-1">
-              <div className="grid grid-cols-6 gap-1.5">
+              <div className="grid grid-cols-4 gap-1.5">
                 {STORY_CHAPTERS.map((ch) => {
                   const done = doneSet.has(ch.id);
                   const unlocked = isStoryChapterUnlocked(ch.id, completedIds);
@@ -179,10 +168,10 @@ export default function StoryHubView({
               <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-500">
                 <span>
                   {allDone
-                    ? '★ Gratulálunk, mind a 6 fejezetet végigvitted!'
+                    ? '★ Gratulálunk! Elérted az Országos Mintahivatalt — mind a 4 fejezet kész!'
                     : `Következő cél: ${currentChapter.chapterTag} — ${currentChapter.title}`}
                 </span>
-                <span>Szigorú sorrend • nem átugorható</span>
+                <span>Szabad hivatalválasztás • szigorú fejezetsorrend</span>
               </div>
             </div>
           </div>
@@ -198,7 +187,7 @@ export default function StoryHubView({
                   Új karrier kezdete • Bevezető jelenet + Prológus
                 </div>
                 <div className="text-sm font-extrabold leading-snug">
-                  Kezdd el az utadat a várótermi széktől a Főigazgatói székig!
+                  Kezdd el az utadat a várótermi széktől az Országos Mintahivatalig!
                 </div>
                 <p className="text-[11px] text-slate-300 leading-snug">
                   Indításkor automatikusan lejátszódik a bevezető kisfilm (bármikor átugorható vagy hangosítva nézhető), majd rögtön a Prológusba lépsz.
@@ -218,7 +207,7 @@ export default function StoryHubView({
             </div>
           )}
 
-          {/* A 6 fejezet szigorúan szekvenciális aktalistája */}
+          {/* A 4 fejezet szigorúan szekvenciális aktalistája */}
           <div className="space-y-2.5 sm:space-y-3">
             {STORY_CHAPTERS.map((ch) => {
               const done = doneSet.has(ch.id);
@@ -275,11 +264,6 @@ export default function StoryHubView({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                          {ch.mode === 'challenge' && unlocked && (
-                            <span className="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-[2px] border border-amber-400 bg-amber-50 text-amber-900">
-                              {completedChallengesCount}/4 küldetés
-                            </span>
-                          )}
                           {done ? (
                             <span className="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full">
                               ✓ Teljesítve
@@ -300,6 +284,37 @@ export default function StoryHubView({
                       <p className={`text-xs leading-relaxed italic ${unlocked ? 'text-slate-700' : 'text-slate-500'}`}>
                         „{ch.storyLine}”
                       </p>
+
+                      {ch.id === 'chapter_3' && (
+                        <div
+                          data-story-hub-ch3-acts="true"
+                          className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-0.5"
+                        >
+                          {CHAPTER_3_STORY_ACTS.map((act) => {
+                            const actDone = done || Boolean(ch3SaveProg?.doneMap?.[act.id]);
+                            const actActive = !done && Boolean(ch3SaveProg?.currentAct?.id === act.id);
+                            return (
+                              <div
+                                key={act.id}
+                                className={`rounded-[2px] border px-2 py-1.5 text-[10.5px] leading-tight ${
+                                  actDone
+                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                                    : actActive
+                                    ? 'bg-blue-50 border-mo-blue/60 text-mo-blue-dark'
+                                    : 'bg-slate-50 border-slate-200 text-slate-600'
+                                }`}
+                                title={act.goalSummary}
+                              >
+                                <div className="font-mono font-extrabold text-[9.5px] flex items-center justify-between gap-1">
+                                  <span>{act.tag}</span>
+                                  {actDone && <i className="fa-solid fa-check text-emerald-600 text-[9px]"></i>}
+                                </div>
+                                <div className="font-bold truncate mt-0.5">{act.shortLabel}</div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
 
                       {unlocked ? (
                         <div className="bg-slate-50 border border-slate-200 rounded-[2px] px-2.5 py-1.5 text-[11px] text-slate-700 flex items-start gap-2">
@@ -368,7 +383,7 @@ export default function StoryHubView({
                                 onClick={() => onLaunchChapter?.(ch.id)}
                                 className="h-9 px-4 rounded-[2px] bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-colors"
                               >
-                                <span>{ch.chapterTag} indítása →</span>
+                                <span>{ch.id === 'chapter_3' ? '3. fejezet indítása →' : `${ch.chapterTag} indítása →`}</span>
                               </button>
                             </>
                           ) : (
@@ -397,7 +412,7 @@ export default function StoryHubView({
             <div className="text-slate-700">
               <strong className="text-slate-900">Feloldott sztori-bónuszok:</strong>{' '}
               <span className="font-mono font-bold text-emerald-800">{unlockedBonusCount} db aktív</span>
-              <span className="text-slate-500"> • Az önálló játékmódok továbbra is külön, a főmenüből érhetők el.</span>
+              <span className="text-slate-500"> • A Küldetések és a Szabadjáték önálló módokként bármikor elérhetők a főmenüből.</span>
             </div>
 
             {onResetStoryProgress && (
@@ -412,7 +427,7 @@ export default function StoryHubView({
                 </button>
               ) : (
                 <div className="flex flex-wrap items-center gap-1.5 bg-red-50 border border-red-300 rounded-[2px] px-2.5 py-1.5 text-[11px] shrink-0">
-                  <span className="font-bold text-red-900">Biztosan nullázod (0/6)?</span>
+                  <span className="font-bold text-red-900">Biztosan nullázod (0/4)?</span>
                   <button
                     type="button"
                     data-story-hub-reset-confirm="true"

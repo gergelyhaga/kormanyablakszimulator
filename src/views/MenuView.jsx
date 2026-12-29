@@ -599,18 +599,18 @@ export default function MenuView({
                             Új játékmód
                           </span>
                           <span className="text-[10px] font-mono font-extrabold bg-white/15 border border-white/30 text-white px-1.5 py-0.5 rounded-[2px]">
-                            {doneCount}/6 fejezet
+                            {doneCount}/{STORY_CHAPTERS.length} fejezet
                           </span>
                         </div>
                       </div>
                       <p className="text-[11px] sm:text-xs text-blue-100 leading-snug">
-                        Hat fejezetes, sorrendben teljesítendő szatirikus karrierút átvezető iratokkal, kisfilmmel és valódi fejezet-bónuszokkal.
+                        Négy fejezetes, sorrendben teljesítendő szatirikus karrierút a sorszámtól az Országos Mintahivatalig — animált átvezetőkkel és valódi bónuszokkal.
                       </p>
                       <div className="text-[10.5px] font-bold text-amber-200 flex items-center gap-1.5 pt-0.5">
                         <i className={`fa-solid ${allDone ? 'fa-crown' : 'fa-arrow-right'} text-[10px]`}></i>
                         <span>
                           {allDone
-                            ? 'Mind a 6 fejezet teljesítve — újrakezdés vagy újrajátszás'
+                            ? 'Mind a 4 fejezet teljesítve — újrakezdés vagy újrajátszás'
                             : `Aktuális: ${currentCh.chapterTag} — ${currentCh.title}`}
                         </span>
                       </div>

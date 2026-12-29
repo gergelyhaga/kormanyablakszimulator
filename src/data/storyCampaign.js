@@ -1,5 +1,5 @@
 export const STORY_TUTORIAL_GRADUATION_QUOTE =
-  'Gratulálok, kolléga! Hivatalosan is lepecsételtük a vezetői alkalmasságát — példányonként három aláírással, kék golyóstollal. Az 1-es ablaknál már bizonyított, a képzésen is átment: most átadom a saját Kormányablaka kulcsait — indulhat a Hivatalvezetői Karrier!';
+  'Gratulálok, kolléga! Hivatalosan is lepecsételtük a vezetői alkalmasságát — példányonként három aláírással, kék golyóstollal. Az 1-es ablaknál már bizonyított, a képzésen is átment: válassza ki bármelyik Kormányablakot, és vigye fel az Országos Mintahivatal rangig!';
 
 export const STORY_CHAPTERS = [
   {
@@ -26,7 +26,7 @@ export const STORY_CHAPTERS = [
     chapterTag: '1. fejezet',
     title: 'Ügyintézői Szolgálat',
     shortTitle: 'Ügyintéző',
-    rankTitle: 'Ügyintéző gyakornok',
+    rankTitle: 'Ügyintéző',
     cutsceneVariant: 'transition_chapter_1',
     icon: 'fa-stamp',
     accent: 'indigo',
@@ -59,55 +59,19 @@ export const STORY_CHAPTERS = [
   {
     id: 'chapter_3',
     mode: 'normal',
-    chapterTag: '3. fejezet',
-    title: 'Hivatalvezetői Karrier',
-    shortTitle: 'Karrier',
+    chapterTag: '3. fejezet (Finálé)',
+    title: 'Hivatalvezetői Karrier — Út a Mintahivatalig',
+    shortTitle: 'Karrier (Finálé)',
     rankTitle: 'Hivatalvezető',
     cutsceneVariant: 'transition_chapter_3',
-    icon: 'fa-briefcase',
-    accent: 'blue',
-    badgeLabel: 'Fő játékmód',
-    storyLine: 'Kineveznek hivatalvezetőnek: a saját Kormányablakod élén két kis ablakból kell felépítened az ország legelismertebb Mintahivatalát.',
-    modeDesc: 'Teljes költségvetési és személyzeti gazdálkodás, heti értékelések, vezetői dilemmák, csapat-események és a Főigazgatói Finálé.',
-    goalLine: 'Érd el a Főigazgatói Finálét (Országos Mintahivatal rang) Karrier módban.',
-    bonusShort: '+10 000 Ft tartalék & +3% elégedettség Küldetésekben',
-    bonusDetail: 'Vezetői tartalék: minden Küldetés +10 000 Ft vésztartalékkal és +3% kezdő elégedettséggel indul.',
-    nextChapterId: 'chapter_4'
-  },
-  {
-    id: 'chapter_4',
-    mode: 'challenge',
-    chapterTag: '4. fejezet',
-    title: 'Küldetések (Különleges Bevetések)',
-    shortTitle: 'Küldetések',
-    rankTitle: 'Válságmenedzser',
-    cutsceneVariant: 'transition_chapter_4',
-    icon: 'fa-trophy',
-    accent: 'amber',
-    badgeLabel: 'Válságstáb',
-    storyLine: 'A minisztérium az ország legforróbb hivatalaiba küld tűzoltásra: csőd szélén, hőhullám, influenza és élő közvetítés.',
-    modeDesc: '4 előre beállított válsághelyzet célkitűzésekkel és exkluzív kitüntetéssel (köztük az Élőben a hivatal).',
-    goalLine: 'Teljesíts sikeresen legalább 1 különleges küldetést a négy közül.',
-    bonusShort: '100% elégedettség & ingyen kávégép Szabadjátékban',
-    bonusDetail: 'Válságkezelő legenda: a Szabadjáték 100% elégedettséggel és automatikus kávégéppel nyílik meg.',
-    nextChapterId: 'epilogue'
-  },
-  {
-    id: 'epilogue',
-    mode: 'sandbox',
-    chapterTag: 'Végső fejezet',
-    title: 'Szabadjáték (Országos Legenda)',
-    shortTitle: 'Szabadjáték',
-    rankTitle: 'Országos Legenda',
-    cutsceneVariant: 'transition_epilogue',
     icon: 'fa-crown',
-    accent: 'violet',
-    badgeLabel: 'Jutalom mód',
-    storyLine: 'Országos legendaként tiéd a korlátlan költségvetés és minden hatáskör — kísérletezz következmények nélkül!',
-    modeDesc: 'Végtelen tőke, azonnal feloldott ügykörök és K-9xx rendszerek, szabadon állítható forgalmi hullámok.',
-    goalLine: 'Lépj be Országos Legendaként a korlátlan Szabadjátékba.',
-    bonusShort: 'Teljes Történet mód (6/6) legendás pecsét',
-    bonusDetail: 'Elérted a hivatali nirvánát: mind a 6 fejezet kipipálva a Sorszámtól egészen a Főigazgatói legendáig.',
+    accent: 'blue',
+    badgeLabel: 'Fő fejezet • 4 felvonás',
+    storyLine: 'A történet fő, többhetes felvonása: vezess fel egy szabadon választott Kormányablakot négy sztori-felvonáson át egészen az Országos Mintahivatal rangig és a Főigazgatói kinevezésig!',
+    modeDesc: 'Négy történet-felvonás mérföldkő-jutalmakkal, heti értékelésekkel, vezetői dilemmákkal és a Főigazgatói Fináléval.',
+    goalLine: 'Érd el az Országos Mintahivatal rangot (Főigazgatói Finálé) bármelyik szabadon választott Kormányablakban.',
+    bonusShort: 'Főigazgatói Arany Díszoklevél & Történet mód (4/4) pecsét',
+    bonusDetail: 'Elérted az Országos Mintahivatal rangot — a Küldetések és a Szabadjáték önálló módként bármikor elérhetők a főmenüből.',
     nextChapterId: null
   }
 ];
@@ -121,6 +85,151 @@ export const STORY_CHAPTER_BY_ID = Object.fromEntries(
 export const STORY_CHAPTER_BY_MODE = Object.fromEntries(
   STORY_CHAPTERS.map((c) => [c.mode, c])
 );
+
+export const CHAPTER_3_STORY_ACTS = [
+  {
+    id: 'act_1',
+    tag: '3/I. felvonás',
+    title: 'Az Első Hét Tűzkeresztsége',
+    shortLabel: 'I. Első hét',
+    goalSummary: '3. naptól legalább 3 aktív ablak vagy 3 ügykör',
+    sender: 'Dr. Pecséthy Béla • Főtanácsos, Oktatási Központ',
+    stampText: 'ELSŐ HÉT KÉSZ',
+    headline: 'Túlélted az első hetet — a kávégép még egyben van!',
+    paragraphs: [
+      'A minisztériumi figyelők jelentése szerint az általad vezetett hivatal nem omlott össze az első hétfő reggeli roham alatt — sőt, a várótermi sorszámhívó is csak egyszer kért pihenőt.',
+      'A következő lépcsőfok: bővítsd tovább az ügyköröket, vegyél fel kollégákat és kényelmesítsd a várót, hogy a kerületi sajtó is felfigyeljen a munkádra!'
+    ],
+    moneyReward: 15000,
+    repReward: 0,
+    rewardLabel: '+15 000 Ft minisztériumi dicséret'
+  },
+  {
+    id: 'act_2',
+    tag: '3/II. felvonás',
+    title: 'A Hivatal Felépítése',
+    shortLabel: 'II. Növekedés',
+    goalSummary: '6. naptól min. 4 aktív ablak, 5 ügykör és 2 várótermi fejlesztés',
+    sender: 'Dr. Pecséthy Béla • Főtanácsos, Oktatási Központ',
+    stampText: 'MINTAHIVATAL-JELÖLT',
+    headline: 'Hivatalod felkerült a Mintahivatal-jelöltek listájára!',
+    paragraphs: [
+      'Négy működő ablak, bővülő ügykörök és láthatóan nyugodtabb váróterem: ilyen ütemű fejlődést legutóbb a faxgép bevezetésekor láttunk a főosztályon.',
+      'A minisztérium támogatást utalt ki a modernizációra — most jönnek a nagy K-9xx rendszerek és a teljes várótermi komfort!'
+    ],
+    moneyReward: 25000,
+    repReward: 2,
+    rewardLabel: '+25 000 Ft fejlesztési támogatás & +2% hírnév'
+  },
+  {
+    id: 'act_3',
+    tag: '3/III. felvonás',
+    title: 'K-9xx Modernizáció és Várótermi Csoda',
+    shortLabel: 'III. Modernizáció',
+    goalSummary: '9. naptól min. 5 aktív ablak, legalább 2 K-9xx rendszer és 4 várótermi fejlesztés',
+    sender: 'Dr. Pecséthy Béla • Főtanácsos, Oktatási Központ',
+    stampText: 'ZÁRÓSZEMLE KÖZELEG',
+    headline: 'Már csak az utolsó hajrá választ el a Főigazgatói széktől!',
+    paragraphs: [
+      'A K-9xx eljárások suhannak, a váróteremben már a nyugdíjasok is elégedetten kortyolgatják a vizet, és a helyi rádióban pozitív példaként emlegetik a hivatalodat.',
+      'Nincs már messze a zárószemle: érd el a 12. napot 6 aktív ablakkal, minden fejlesztéssel, stabil kasszával és legalább 85%-os hírnévvel — és tiéd az Országos Mintahivatal cím!'
+    ],
+    moneyReward: 30000,
+    repReward: 2,
+    rewardLabel: '+30 000 Ft záróhajrá-keret & +2% hírnév'
+  },
+  {
+    id: 'act_4',
+    tag: '3/IV. felvonás',
+    title: 'Országos Mintahivatal — A Finálé',
+    shortLabel: 'IV. Mintahivatal',
+    goalSummary: '12+ nap, 6 aktív ablak, minden ügykör/K-9xx/váróterem, ≥85% hírnév és stabil kassza',
+    sender: 'Dr. Pecséthy Béla & az Országos Főigazgatói Archívum',
+    stampText: 'MINTAHIVATAL',
+    headline: 'Országos Mintahivatal — Főigazgatói Zárószemle!',
+    paragraphs: [
+      'Minden feltétel összeállt a végső elismeréshez. A Főigazgatói Arany Díszoklevél már a pecsétnyomó alatt pihen.'
+    ],
+    moneyReward: 0,
+    repReward: 0,
+    rewardLabel: 'Főigazgatói Finálé & 4/4 Történet mód lezárása'
+  }
+];
+
+export const evaluateChapter3StoryProgress = (
+  simState,
+  totals = { categories: 7, specials: 4, waitingRoom: 6 }
+) => {
+  const s = simState || {};
+  const day = Number(s.day) || 1;
+  const desks = Array.isArray(s.desks) ? s.desks : [];
+  const hiredClerks = desks.filter((d) => Boolean(d?.clerk)).length;
+  const unlockedCats = Array.isArray(s.unlockedCategories) ? s.unlockedCategories.length : 1;
+  const unlockedSpecs = Array.isArray(s.unlockedSpecialDevs) ? s.unlockedSpecialDevs.length : 0;
+  const waitingRoomCount = Array.isArray(s.waitingRoomUpgrades) ? s.waitingRoomUpgrades.length : 0;
+  const rep = Number(s.reputation) || 0;
+  const finaleDone = Boolean(s.careerFinaleCompleted);
+
+  const act1Done = finaleDone || (day >= 3 && (hiredClerks >= 3 || unlockedCats >= 3));
+  const act2Done = finaleDone || (act1Done && day >= 6 && hiredClerks >= 4 && unlockedCats >= 5 && waitingRoomCount >= 2);
+  const act3Done = finaleDone || (act2Done && day >= 9 && hiredClerks >= 5 && unlockedSpecs >= 2 && waitingRoomCount >= 4);
+  const act4Done = finaleDone;
+
+  const doneMap = {
+    act_1: act1Done,
+    act_2: act2Done,
+    act_3: act3Done,
+    act_4: act4Done
+  };
+
+  const completedCount = Object.values(doneMap).filter(Boolean).length;
+  const currentAct = CHAPTER_3_STORY_ACTS.find((act) => !doneMap[act.id]) || CHAPTER_3_STORY_ACTS[3];
+
+  let liveGoalText = '';
+  if (finaleDone) {
+    liveGoalText = 'Országos Mintahivatal elérve — Finálé kész!';
+  } else if (currentAct.id === 'act_1') {
+    liveGoalText = `${day}/3. nap • Ablak: ${hiredClerks}/3 • Ügykör: ${unlockedCats}/3`;
+  } else if (currentAct.id === 'act_2') {
+    liveGoalText = `${day}/6. nap • Ablak: ${hiredClerks}/4 • Ügykör: ${unlockedCats}/5 • Váró: ${waitingRoomCount}/2`;
+  } else if (currentAct.id === 'act_3') {
+    liveGoalText = `${day}/9. nap • Ablak: ${hiredClerks}/5 • K-9xx: ${unlockedSpecs}/2 • Váró: ${waitingRoomCount}/4`;
+  } else {
+    liveGoalText = `${day}/12. nap • Ablak: ${hiredClerks}/6 • Ügykör: ${unlockedCats}/${totals.categories} • Váró: ${waitingRoomCount}/${totals.waitingRoom} • ${rep}%`;
+  }
+
+  return {
+    acts: CHAPTER_3_STORY_ACTS.map((act) => ({
+      ...act,
+      done: Boolean(doneMap[act.id]),
+      active: !finaleDone && act.id === currentAct.id
+    })),
+    doneMap,
+    currentAct,
+    completedCount,
+    liveGoalText,
+    finaleDone
+  };
+};
+
+export const getNextPendingChapter3Milestone = (
+  simState,
+  claimedIds = [],
+  totals = { categories: 7, specials: 4, waitingRoom: 6 }
+) => {
+  const claimedSet = new Set(Array.isArray(claimedIds) ? claimedIds : []);
+  const prog = evaluateChapter3StoryProgress(simState, totals);
+  for (const act of CHAPTER_3_STORY_ACTS) {
+    if (act.id === 'act_4') continue;
+    if (prog.doneMap[act.id] && !claimedSet.has(act.id)) {
+      return {
+        ...act,
+        nextAct: CHAPTER_3_STORY_ACTS[CHAPTER_3_STORY_ACTS.findIndex((a) => a.id === act.id) + 1] || null
+      };
+    }
+  }
+  return null;
+};
 
 export const isStoryChapterUnlocked = (chapterId, completedChapterIds = []) => {
   const idx = STORY_CHAPTER_ORDER.indexOf(chapterId);
@@ -149,8 +258,8 @@ export const getStoryRankInfo = (completedChapterIds = [], activeChapterId = nul
       level: STORY_CHAPTER_ORDER.indexOf(activeChapterId) + 1
     };
   }
-  if (doneSet.has('epilogue')) {
-    return { title: 'Országos Legenda', chapterTag: '6/6', level: 6 };
+  if (doneSet.has('chapter_3')) {
+    return { title: 'Főigazgató (Mintahivatal)', chapterTag: '4/4', level: 4 };
   }
   let highestIdx = 0;
   for (let i = 0; i < STORY_CHAPTER_ORDER.length; i++) {
@@ -180,7 +289,7 @@ export const STORY_TRANSITIONS = {
     paragraphs: [
       'Miközben leadtad az értékelést, az egyik ügyintéző mélyet sóhajtott, letette a piros bélyegzőt, és közölte, hogy elmegy „méhésznek vagy digitális nomádnak”.',
       'A folyosói faliújságon frissen kifüggesztett, még ragasztószagú cetli szerint sürgősen keresnek valakit az 1-es ablak mögé — olyat, aki már látott sorszámhúzót belülről is, és nem retten meg egy enyhén nyikorgó forgószéktől.',
-      'Nincs idő habozni: azonnal megkapod a nyakba akasztót, és kezdődik a délelőtti műszak a saját Kormányablakodban!'
+      'Válassz bármelyik Kormányablakot, vedd át a nyakba akasztót, és kezdődik a délelőtti műszak!'
     ],
     bonusUnlockedText: 'Aktív bónusz az 1. fejezetben (Ügyintézői Szolgálat): +5% kezdő hírnév és +3 000 Ft hűségjutalék.',
     nextMode: 'clerk',
@@ -199,7 +308,7 @@ export const STORY_TRANSITIONS = {
     headline: 'A pult hősét kinéztük hivatalvezetőnek — irány a vezetőképző!',
     paragraphs: [
       'Minden lejárt személyin átrágtad magad, nem borítottad fel a sorszámhívó monitort, és a termoszkávét is stratégiai tartalékként kezelted. Ilyen önfegyelemre még a háromszoros aláírású iktatókönyvek is felkapták a fejüket.',
-      'Mielőtt azonban a saját Kormányablakod teljes kulcscsomóját és költségvetését a kezedbe adnánk, be kell ülnöd két gyakorlati napra az Oktatási Központba.',
+      'Mielőtt azonban egy Kormányablak teljes kulcscsomóját és költségvetését a kezedbe adnánk, be kell ülnöd két gyakorlati napra az Oktatási Központba.',
       'Készítsd elő a kék golyóstollat — megtanuljuk a műszakbeosztást, a várótermi fejlesztéseket és azt, mit teszünk, ha péntek délben megáll a KEK KH szerver!'
     ],
     bonusUnlockedText: 'Aktív bónusz a 3. fejezetre (Karrier): +50 000 Ft pult-rutin kezdőtőke és +3% kezdő elégedettség félretéve.',
@@ -216,11 +325,11 @@ export const STORY_TRANSITIONS = {
     accentBar: 'border-t-mo-blue',
     headerBg: 'bg-mo-blue',
     sender: 'Dr. Pecséthy Béla • Főtanácsos, Oktatási Központ',
-    headline: 'Megszerezted az Oklevelet — kapsz saját kulcsot a fénymásolóhoz!',
+    headline: 'Megszerezted az Oklevelet — indulhat a nagy út a Mintahivatalig!',
     paragraphs: [
       'Hivatalos jegyzőkönyv szerint hibátlanul megkülönböztetted a sürgős ügyfelet a „csak egy gyors kérdésem van” típusú időutazótól, és még a KEK KH szervert is megkímélted a pánikszerű újraindításoktól.',
       'A névre szóló Hivatalvezetői Okleveledet rögzítettük a Díszteremben — két példányban, biztonsági okokból egy harmadikat pedig elrejtettünk a nagy pecsétnyomó alá.',
-      'Ezen okirat erejénél fogva kinevezünk a saját Kormányablakod élére. Mostantól egyszerre használhatod a pult-rutinodat és a vezetői ösztöndíjadat!'
+      'A 3. fejezetben bármelyik Kormányablakot átveheted: négy izgalmas sztori-felvonáson és három minisztériumi mérföldkövön át vezetheted el egészen az Országos Mintahivatal rangig!'
     ],
     bonusUnlockedText: 'Összesített bónusz a 3. fejezetben (Karrier): +75 000 Ft kezdőtőke (+50 000 Ft rutin + +25 000 Ft ösztöndíj) és +3% kezdő elégedettség!',
     nextMode: 'normal',
@@ -229,63 +338,23 @@ export const STORY_TRANSITIONS = {
   },
   chapter_3: {
     chapterId: 'chapter_3',
-    docType: 'TITKOSÍTOTT MINISZTÉRIUMI FELKÉRÉS • VÁLSÁGSTÁB',
-    registryCode: 'KIM-VÁLSÁG-2026/911',
-    stampText: 'KÜLÖNLEGES BEVETÉS',
-    stampColor: 'text-amber-900 border-amber-700 bg-amber-50',
-    accentBar: 'border-t-amber-600',
-    headerBg: 'bg-amber-800',
-    sender: 'Rendkívüli Közigazgatási Bevetési Osztály',
-    headline: 'Az Arany Díszoklevél után nincs nyugdíj — hív a válságstáb!',
-    paragraphs: [
-      'Híre ment az országban, hogy képes vagy pozitív egyenleggel és ép idegrendszerrel zárni egy péntek délutánt. Ez a minisztériumi folyosókon már-már legendaszámba megy.',
-      'Négy rendkívül kényes hivatal vár rád: csőd szélén billegő járás, 40 fokos kánikula klíma nélkül, influenzaszezon fél létszámmal, és egy olyan nap, amikor élő közvetítés kamerái szegeződnek a pultra.',
-      'Csomagold be a pótbélyegzőt — ezúttal vészhelyzeti tartalékot is utaltunk mellé!'
-    ],
-    bonusUnlockedText: 'Aktív bónusz Küldetésekben: +10 000 Ft vésztartalék és +3% kezdő elégedettség minden bevetésen.',
-    nextMode: 'challenge',
-    nextCtaLabel: '4. fejezet indítása: Válságstáb →',
-    cutsceneVariant: 'transition_chapter_3'
-  },
-  chapter_4: {
-    chapterId: 'chapter_4',
-    docType: 'ORSZÁGOS KÖZIGAZGATÁSI EMLÉKLAP',
-    registryCode: 'KA-LEG-2026/MAX',
-    stampText: 'ORSZÁGOS LEGENDA',
-    stampColor: 'text-purple-900 border-purple-700 bg-purple-50',
-    accentBar: 'border-t-purple-700',
-    headerBg: 'bg-slate-900',
-    sender: 'A Kormányablakok Országos Tanácsa',
-    headline: 'Különleges bevetés teljesítve — feloldódott a VIP Szabadjáték!',
-    paragraphs: [
-      'Akár a kánikulában tartottad meg a mosolyt, akár a mínuszos kasszából varázsoltál zöld számokat, egy dolog biztos: a hazai bürokrácia megtalálta a nagymesterét.',
-      'Hálánk jeléül megnyitjuk számodra a Szabadjáték (Rendkívüli Hatáskör) végső fejezetét: korlátlan tőke, azonnal elérhető összes ügykör és K-9xx rendszer, ráadásul 100%-os elégedettséggel és ingyen automata kávégéppel!',
-      'Tedd próbára a határokat, indíts buszrohamot, és építsd meg álmaid szuperhivatalát.'
-    ],
-    bonusUnlockedText: 'Aktív jutalom Szabadjátékban: 100% kezdő elégedettség és ingyenes automata kávégép.',
-    nextMode: 'sandbox',
-    nextCtaLabel: 'Végső fejezet indítása: Országos Legenda →',
-    cutsceneVariant: 'transition_chapter_4'
-  },
-  epilogue: {
-    chapterId: 'epilogue',
-    docType: 'ORSZÁGOS LEGENDA • TÖRTÉNET MÓD TELJESÍTVE',
-    registryCode: 'KA-FIN-2026/6-6',
-    stampText: '6/6 TELJESÍTVE',
+    docType: 'ORSZÁGOS MINTAHIVATAL • TÖRTÉNET MÓD TELJESÍTVE (4/4)',
+    registryCode: 'KA-FŐIG-2026/4-4',
+    stampText: '4/4 FŐIGAZGATÓ',
     stampColor: 'text-emerald-900 border-amber-500 bg-amber-50',
     accentBar: 'border-t-amber-500',
     headerBg: 'bg-mo-blue-dark',
-    sender: 'Országos Főigazgatói Archívum',
-    headline: 'A sorszámtól egészen a legendás Főigazgatói székig jutottál!',
+    sender: 'Dr. Pecséthy Béla & az Országos Főigazgatói Archívum',
+    headline: 'A 042-es sorszámtól az Országos Mintahivatalig — Főigazgató lettél!',
     paragraphs: [
-      'Egy összegyűrt helyszíni sorszámmal kezdted a váróterem sarkában, és mára végigjártad a teljes hivatali ranglétrát: pultszolgálat, Dr. Pecséthy Béla vezetőképzője, karrier, válságkezelő küldetések és korlátlan Szabadjáték.',
-      'A nevedet három példányban, aranytintával és kék pecséttel rögzítettük a Díszteremben. A várótermi székek sosem voltak ilyen rendezettek — és a kávé sem volt még ilyen forró.',
-      'Bármikor visszatérhetsz új rekordokért, vagy a Történet módban újraindíthatod a teljes sztorit!'
+      'Egy összegyűrt helyszíni sorszámmal kezdted a váróterem sarkában, bizonyítottál az 1-es ablaknál, elvégezted Dr. Pecséthy Béla vezetőképzőjét, majd négy egész sztori-felvonáson át építetted fel az ország egyik legelismertebb Mintahivatalát.',
+      'A nevedet és a Főigazgatói Arany Díszokleveledet három példányban, aranytintával és kék pecséttel rögzítettük a Díszteremben. A várótermi székek sosem voltak ilyen rendezettek — és a kávé sem volt még ilyen forró.',
+      'A Történet mód ezzel méltó véget ért! Ha további kihívásokra vágysz, a főmenüből bármikor elérhetők az önálló Küldetések (köztük az Élőben a hivatal) és a korlátlan Szabadjáték is.'
     ],
-    bonusUnlockedText: 'Teljes Történet mód (6/6) legendás pecsét rögzítve a profilodban.',
+    bonusUnlockedText: 'Teljes Történet mód (4/4) Főigazgatói Arany Pecsét rögzítve a profilodban.',
     nextMode: null,
     nextCtaLabel: 'Történet mód áttekintése',
-    cutsceneVariant: 'transition_epilogue'
+    cutsceneVariant: 'transition_chapter_3'
   }
 };
 
@@ -294,7 +363,7 @@ export const STORY_INTRO_SCRIPTS = {
     id: 'opening',
     badge: 'TÖRTÉNET MÓD • BEVEZETŐ KISFILM',
     title: 'A Sorszámtól a Főigazgatóig',
-    subtitle: 'Hat fejezetnyi magyar hivatali eposz',
+    subtitle: 'Négy fejezetnyi magyar hivatali eposz',
     ctaLabel: 'Induljon a Prológus →',
     scenes: [
       {
@@ -314,16 +383,16 @@ export const STORY_INTRO_SCRIPTS = {
       {
         id: 'manager_chair',
         durationMs: 4000,
-        tag: '3 / 4 • KARRIER & VÁLSÁGSTÁB',
-        headline: 'Mostantól te vezeted a hivatalt.',
-        caption: 'Bővíts ügyköröket, élj túl hőhullámot, csődszéli reggelt és élő közvetítést is!'
+        tag: '3 / 4 • 4 FELVONÁSOS KARRIER',
+        headline: 'Válassz bármelyik Kormányablakot, és építsd fel!',
+        caption: 'Négy sztori-felvonás, minisztériumi mérföldkövek és folyamatos támogatás a Mintahivatal felé.'
       },
       {
         id: 'grand_finale',
         durationMs: 4000,
-        tag: '4 / 4 • ORSZÁGOS LEGENDA',
+        tag: '4 / 4 • ORSZÁGOS MINTAHIVATAL',
         headline: 'A sorszámtól a Főigazgatói Arany Oklevélig.',
-        caption: 'Hat összefüggő fejezet, egy saját Kormányablak — minden állomás valódi bónuszt nyit meg!'
+        caption: 'Amint eléred az Országos Mintahivatal rangot, lezárul a Történet mód 4/4-es diadalútja!'
       }
     ]
   },
@@ -353,7 +422,7 @@ export const STORY_INTRO_SCRIPTS = {
         durationMs: 3600,
         tag: '3 / 3 • 1-ES ABLAK',
         headline: 'Mostantól te nyomod meg a hívógombot.',
-        caption: 'Köszöntsd a következő sorszámot — kezdődik az 1. fejezet!'
+        caption: 'Válassz egy Kormányablakot — kezdődik az 1. fejezet!'
       }
     ]
   },
@@ -376,7 +445,7 @@ export const STORY_INTRO_SCRIPTS = {
         durationMs: 3600,
         tag: '2 / 3 • DR. PECSÉTHY BÉLA',
         headline: '„Kiváló munka! Most megtanítjuk hivatalt vezetni.”',
-        caption: 'A Főtanácsos szerint mielőtt saját kulcscsomót kapsz, két nap alatt elsajátítod a vezetés művészetét.'
+        caption: 'A Főtanácsos szerint mielőtt egy hivatal kulcsát átveszed, két nap alatt elsajátítod a vezetés művészetét.'
       },
       {
         id: 'academy_gates',
@@ -391,7 +460,7 @@ export const STORY_INTRO_SCRIPTS = {
     id: 'transition_chapter_2',
     badge: 'ÁTVEZETŐ JELENET • 2. FEJEZET → 3. FEJEZET',
     title: 'Hivatalvezetői Kinevezés',
-    subtitle: 'Sikeres vizsga • saját kulcscsomó',
+    subtitle: 'Sikeres vizsga • indul a fő fejezet',
     ctaLabel: 'Tovább a kinevezési okirathoz →',
     scenes: [
       {
@@ -404,106 +473,53 @@ export const STORY_INTRO_SCRIPTS = {
       {
         id: 'office_keys',
         durationMs: 3600,
-        tag: '2 / 3 • A KULCSCSOMÓ',
-        headline: 'Átveheted a saját Kormányablakod irányítását!',
-        caption: 'Összesen +75 000 Ft kezdőtőke és +3% elégedettség vár az első munkanapon.'
+        tag: '2 / 3 • SZABAD VÁLASZTÁS',
+        headline: 'Bármelyik Kormányablak vezetését átveheted!',
+        caption: 'Összesen +75 000 Ft kezdőtőke és +3% elégedettség vár a 3. fejezet első munkanapján.'
       },
       {
         id: 'manager_chair',
         durationMs: 3600,
-        tag: '3 / 3 • 3. FEJEZET: KARRIER',
-        headline: 'Építsd fel az ország Mintahivatalát!',
-        caption: 'Két kis ablakból egészen a Főigazgatói Fináléig — rajtad a sor!'
+        tag: '3 / 3 • 3. FEJEZET: 4 FELVONÁS',
+        headline: 'Építsd fel az Országos Mintahivatalt!',
+        caption: 'Négy sztori-felvonás egészen a Főigazgatói kinevezésig — rajtad a sor!'
       }
     ]
   },
   transition_chapter_3: {
     id: 'transition_chapter_3',
-    badge: 'ÁTVEZETŐ JELENET • 3. FEJEZET → 4. FEJEZET',
-    title: 'Hív a Válságstáb!',
-    subtitle: 'A legforróbb hivatalok várnak rád',
-    ctaLabel: 'Tovább a válságstáb felkéréséhez →',
-    scenes: [
-      {
-        id: 'gold_fame',
-        durationMs: 3600,
-        tag: '1 / 3 • ORSZÁGOS HÍRNÉV',
-        headline: 'Megszerezted az Arany Díszoklevelet!',
-        caption: 'Minden minisztériumi folyosón arról suttognak, hogy képes vagy káoszból Mintahivatalt csinálni.'
-      },
-      {
-        id: 'crisis_phone',
-        durationMs: 3600,
-        tag: '2 / 3 • VÖRÖS FORRÓDRÓT',
-        headline: 'Csőd, 40°C hőség, influenza és élő adás!',
-        caption: 'Négy különleges bevetésre riasztott a Rendkívüli Közigazgatási Bevetési Osztály.'
-      },
-      {
-        id: 'crisis_briefcase',
-        durationMs: 3600,
-        tag: '3 / 3 • VÁLSÁGBEVETÉS',
-        headline: 'Pótbélyegző bepakolva, +10 000 Ft tartalék utalva.',
-        caption: 'Legalább 1 sikeres küldetéssel kiérdemled az Országos Legenda státuszt!'
-      }
-    ]
-  },
-  transition_chapter_4: {
-    id: 'transition_chapter_4',
-    badge: 'ÁTVEZETŐ JELENET • 4. FEJEZET → VÉGSŐ FEJEZET',
-    title: 'Országos Legenda Státusz',
-    subtitle: 'Megnyílt a korlátlan Szabadjáték',
-    ctaLabel: 'Tovább az Országos Legenda emléklaphoz →',
-    scenes: [
-      {
-        id: 'crisis_cleared',
-        durationMs: 3600,
-        tag: '1 / 3 • TŰZOLTÁS KÉSZ',
-        headline: 'A legkeményebb válságot is túlélted!',
-        caption: 'A vörös riasztások sorra zöldre váltottak — tapsvihar a váróteremben.'
-      },
-      {
-        id: 'legend_mandate',
-        durationMs: 3600,
-        tag: '2 / 3 • VÉGTELEN MANDÁTUM',
-        headline: 'Korlátlan költségvetés és automata kávégép!',
-        caption: '100%-os elégedettséggel, minden ügykörrel és K-9xx rendszerrel kísérletezhetsz.'
-      },
-      {
-        id: 'grand_finale',
-        durationMs: 3600,
-        tag: '3 / 3 • VÉGSŐ FEJEZET',
-        headline: 'Építsd meg álmaid szuperhivatalát!',
-        caption: 'Lépj be Országos Legendaként — nincs több költségvetési korlát.'
-      }
-    ]
-  },
-  transition_epilogue: {
-    id: 'transition_epilogue',
-    badge: 'ZÁRÓ JELENET • 6 / 6 TELJESÍTVE',
-    title: 'A Sorszámtól a Legendáig',
-    subtitle: 'Teljes történet mód teljesítve',
-    ctaLabel: 'Tovább a 6/6 záróokirathoz →',
+    badge: 'ZÁRÓ JELENET • 4 / 4 TÖRTÉNET MÓD TELJESÍTVE',
+    title: 'A Sorszámtól a Főigazgatóig — Finálé',
+    subtitle: 'Elérted az Országos Mintahivatal rangot!',
+    ctaLabel: 'Tovább a 4/4 Főigazgatói okirathoz →',
     scenes: [
       {
         id: 'waiting_room',
         durationMs: 3600,
-        tag: '1 / 3 • A KEZDETEK',
+        tag: '1 / 4 • A KEZDETEK',
         headline: 'Emlékszel még a 042-es sorszámra?',
-        caption: 'Egy műanyag széken ültél a váróban, és csak egy lakcímkártyát akartál.'
+        caption: 'Egy műanyag széken ültél a váróban, és csak egy gyors lakcímkártyát akartál.'
       },
       {
-        id: 'manager_chair',
+        id: 'clerk_hero',
         durationMs: 3600,
-        tag: '2 / 3 • A RANGLÉTRA',
-        headline: 'Pult, képzés, kinevezés, válságstáb.',
-        caption: 'Minden állomáson bizonyítottál — Dr. Pecséthy Béla könnyekig büszke rád.'
+        tag: '2 / 4 • A PULT MÖGÖTT',
+        headline: 'Előbb az 1-es ablaknál bizonyítottál.',
+        caption: 'Lejárt személyik, hiánypótlások és rengeteg bélyegzőpárna között lettél profi.'
+      },
+      {
+        id: 'diploma_stamp',
+        durationMs: 3600,
+        tag: '3 / 4 • MINTAHIVATAL',
+        headline: 'Dr. Pecséthy Béla könnyekig büszke rád!',
+        caption: 'Négy felvonáson át építetted fel az ország legrendezettebb Kormányablakát.'
       },
       {
         id: 'grand_finale',
-        durationMs: 3600,
-        tag: '3 / 3 • 6 / 6 LEGENDA',
+        durationMs: 4200,
+        tag: '4 / 4 • FŐIGAZGATÓ',
         headline: 'Neved aranytintával került az archívumba!',
-        caption: 'Köszönjük a szolgálatot, Országos Legenda!'
+        caption: 'Köszönjük a szolgálatot, Főigazgató! A Küldetések és a Szabadjáték továbbra is nyitva áll.'
       }
     ]
   }
@@ -522,10 +538,6 @@ export const computeStoryBonuses = (completedChapterIds = []) => {
     (doneSet.has('chapter_1') ? 50000 : 0) +
     (doneSet.has('chapter_2') ? 25000 : 0);
   const careerStartRepBonus = doneSet.has('chapter_1') ? 3 : 0;
-  const challengeStartMoneyBonus = doneSet.has('chapter_3') ? 10000 : 0;
-  const challengeStartRepBonus = doneSet.has('chapter_3') ? 3 : 0;
-  const sandboxFullRep = doneSet.has('chapter_4');
-  const sandboxAutoCoffee = doneSet.has('chapter_4');
 
   const activeLabelsByMode = {
     customer: [],
@@ -547,24 +559,16 @@ export const computeStoryBonuses = (completedChapterIds = []) => {
   if (doneSet.has('chapter_2')) {
     activeLabelsByMode.normal.push('+25 000 Ft ösztöndíj (2. fejezet)');
   }
-  if (doneSet.has('chapter_3')) {
-    activeLabelsByMode.challenge.push('+10 000 Ft vésztartalék (3. fejezet)');
-    activeLabelsByMode.challenge.push('+3% elégedettség (3. fejezet)');
-  }
-  if (doneSet.has('chapter_4')) {
-    activeLabelsByMode.sandbox.push('100% kezdő elégedettség (4. fejezet)');
-    activeLabelsByMode.sandbox.push('Ingyenes automata kávégép (4. fejezet)');
-  }
 
   return {
     clerkStartRepBonus,
     clerkStartCommissionBonus,
     careerStartMoneyBonus,
     careerStartRepBonus,
-    challengeStartMoneyBonus,
-    challengeStartRepBonus,
-    sandboxFullRep,
-    sandboxAutoCoffee,
+    challengeStartMoneyBonus: 0,
+    challengeStartRepBonus: 0,
+    sandboxFullRep: false,
+    sandboxAutoCoffee: false,
     activeLabelsByMode
   };
 };
@@ -575,14 +579,12 @@ export const detectLegacyCompletedChapters = (signals = {}) => {
     managerDiploma = null,
     careerDiploma = null,
     clerkRecord = null,
-    completedChallenges = [],
     unlockedAchievements = [],
     careerRecords = null,
     careerAutosave = null
   } = signals || {};
 
   const ach = Array.isArray(unlockedAchievements) ? unlockedAchievements : [];
-  const chDone = Array.isArray(completedChallenges) ? completedChallenges : [];
   const completedIds = [];
 
   if (
@@ -604,13 +606,6 @@ export const detectLegacyCompletedChapters = (signals = {}) => {
     (careerRecords?.campaignsCompleted || 0) >= 1
   ) {
     completedIds.push('chapter_3');
-  }
-  if (
-    chDone.length >= 1 ||
-    ach.includes('challenge_victor') ||
-    ach.includes('pm_live_hero')
-  ) {
-    completedIds.push('chapter_4');
   }
 
   const hasAnyLegacyProgress =

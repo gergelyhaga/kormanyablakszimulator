@@ -57,7 +57,7 @@ export default function ClerkEndView({
           <StoryChapterBanner
             activeChapter={activeStoryChapter}
             completedChapterIds={completedStoryChapters}
-            homeOfficeName={homeOfficeName || setupConfig.selectedOffice?.name || ''}
+            officeName={setupConfig.selectedOffice?.name || ''}
             liveGoalText={
               storyClerkChapterCompleted
                 ? '1. fejezet teljesítve — Dr. Pecséthy Béla behívója vár!'

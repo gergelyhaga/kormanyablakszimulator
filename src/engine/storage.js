@@ -573,19 +573,15 @@ const VALID_STORY_CHAPTER_IDS = new Set([
   'prologue',
   'chapter_1',
   'chapter_2',
-  'chapter_3',
-  'chapter_4',
-  'epilogue'
+  'chapter_3'
 ]);
 
 export const createDefaultStoryProgress = () => ({
-  version: 3,
+  version: 4,
   completedChapters: [],
   shownTransitions: [],
   introSeen: false,
   prologueIntroSeen: false,
-  homeOfficeId: null,
-  homeOfficeName: null,
   resetAt: null,
   updatedAt: null
 });
@@ -601,20 +597,18 @@ export const normalizeStoryProgress = (raw) => {
     ? [...new Set(raw.shownTransitions.filter((id) => typeof id === 'string' && VALID_STORY_CHAPTER_IDS.has(id)))]
     : [];
   // v3-ban az 1. fejezet (Ügyintéző) és a 2. fejezet (Betanulás) helyet cserélt.
-  // Ha régi mentésben csak a régi chapter_1 (Betanulás) volt kész, chapter_2 (Ügyintéző) nélkül,
+  // Ha régi v1/v2 mentésben csak a régi chapter_1 (Betanulás) volt kész, chapter_2 (Ügyintéző) nélkül,
   // távolítsuk el chapter_1-et, hogy a játékos tiszta sorrendben haladhasson.
   if (rawVersion < 3 && completedChapters.includes('chapter_1') && !completedChapters.includes('chapter_2')) {
     completedChapters = completedChapters.filter((id) => id !== 'chapter_1');
     shownTransitions = shownTransitions.filter((id) => id !== 'chapter_1');
   }
   return {
-    version: 3,
+    version: 4,
     completedChapters,
     shownTransitions,
     introSeen: Boolean(raw.introSeen),
     prologueIntroSeen: Boolean(raw.prologueIntroSeen),
-    homeOfficeId: typeof raw.homeOfficeId === 'string' && raw.homeOfficeId.trim() ? raw.homeOfficeId.trim() : null,
-    homeOfficeName: typeof raw.homeOfficeName === 'string' && raw.homeOfficeName.trim() ? raw.homeOfficeName.trim() : null,
     resetAt: typeof raw.resetAt === 'string' ? raw.resetAt : null,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null
   };
@@ -654,13 +648,11 @@ export const mergeStoryProgress = (incoming) => {
   if (!incoming || typeof incoming !== 'object') return prev;
   const inc = normalizeStoryProgress(incoming);
   const merged = {
-    version: 3,
+    version: 4,
     completedChapters: [...new Set([...prev.completedChapters, ...inc.completedChapters])],
     shownTransitions: [...new Set([...prev.shownTransitions, ...inc.shownTransitions])],
     introSeen: Boolean(prev.introSeen || inc.introSeen),
     prologueIntroSeen: Boolean(prev.prologueIntroSeen || inc.prologueIntroSeen),
-    homeOfficeId: prev.homeOfficeId || inc.homeOfficeId || null,
-    homeOfficeName: prev.homeOfficeName || inc.homeOfficeName || null,
     resetAt: prev.resetAt || inc.resetAt || null,
     updatedAt: new Date().toISOString()
   };
@@ -675,8 +667,6 @@ export const resetStoryProgress = () => {
     ...createDefaultStoryProgress(),
     introSeen: false,
     prologueIntroSeen: false,
-    homeOfficeId: null,
-    homeOfficeName: null,
     resetAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
   };

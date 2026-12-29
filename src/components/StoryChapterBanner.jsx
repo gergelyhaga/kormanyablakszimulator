@@ -4,7 +4,7 @@ import { STORY_CHAPTERS } from '../data/storyCampaign';
 export const StoryChapterBanner = memo(({
   activeChapter,
   completedChapterIds = [],
-  homeOfficeName = '',
+  officeName = '',
   liveGoalText = '',
   goalDone = false,
   compact = false
@@ -29,10 +29,10 @@ export const StoryChapterBanner = memo(({
             {activeChapter.rankTitle}
           </span>
         )}
-        {homeOfficeName && (
-          <span className="hidden md:inline text-slate-400 border-l border-slate-700 pl-2 truncate max-w-[200px]" title={homeOfficeName}>
+        {officeName && (
+          <span className="hidden md:inline text-slate-400 border-l border-slate-700 pl-2 truncate max-w-[200px]" title={officeName}>
             <i className="fa-solid fa-building-columns text-[9px] mr-1 text-slate-500"></i>
-            {homeOfficeName}
+            {officeName}
           </span>
         )}
       </div>
@@ -40,7 +40,7 @@ export const StoryChapterBanner = memo(({
       <div className="flex items-center gap-2 min-w-0 ml-auto">
         {liveGoalText && (
           <span
-            className={`truncate max-w-[230px] sm:max-w-[340px] font-semibold ${
+            className={`truncate max-w-[230px] sm:max-w-[360px] font-semibold ${
               goalDone ? 'text-emerald-300' : 'text-sky-200'
             }`}
             title={liveGoalText}
@@ -49,7 +49,7 @@ export const StoryChapterBanner = memo(({
             {liveGoalText}
           </span>
         )}
-        <div className="hidden sm:flex items-center gap-1 shrink-0" aria-label={`${doneSet.size}/6 fejezet kész`}>
+        <div className="hidden sm:flex items-center gap-1 shrink-0" aria-label={`${doneSet.size}/${STORY_CHAPTERS.length} fejezet kész`}>
           {STORY_CHAPTERS.map((ch) => {
             const done = doneSet.has(ch.id);
             const current = ch.id === activeChapter.id;

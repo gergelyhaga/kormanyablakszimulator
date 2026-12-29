@@ -5,20 +5,17 @@ import { STORY_TRANSITIONS } from '../data/storyCampaign';
 
 export const StoryTransitionModal = memo(({
   chapterId,
-  homeOfficeName = '',
-  nextChallenge = null,
   onClose,
   onStartNextChapter,
   onReplayCutscene,
   onOpenDiploma,
-  onOpenNextChallenge,
   onReturnToStoryHub,
   onExitToMenu
 }) => {
   if (!chapterId) return null;
   const doc = STORY_TRANSITIONS[chapterId];
   if (!doc) return null;
-  const showPecsetyAvatar = chapterId === 'chapter_1' || chapterId === 'chapter_2';
+  const showPecsetyAvatar = chapterId === 'chapter_1' || chapterId === 'chapter_2' || chapterId === 'chapter_3';
 
   return (
     <div
@@ -74,11 +71,6 @@ export const StoryTransitionModal = memo(({
                 <div className="text-xs font-extrabold text-slate-900 mt-0.5 leading-snug">
                   {doc.sender}
                 </div>
-                {homeOfficeName && (
-                  <div className="text-[10.5px] font-semibold text-slate-500 mt-0.5 truncate">
-                    Kirendeltség: <span className="text-slate-700">{homeOfficeName}</span>
-                  </div>
-                )}
               </div>
             </div>
             <span className={`inline-block px-2.5 py-1 border-2 font-mono font-black text-[10px] uppercase tracking-wider rounded-[2px] -rotate-2 shrink-0 ${doc.stampColor}`}>
@@ -102,7 +94,7 @@ export const StoryTransitionModal = memo(({
             <span className="font-bold leading-snug">{doc.bonusUnlockedText}</span>
           </div>
 
-          {/* Extra gyors gombok (animáció újranézése, oklevél, következő bevetés) */}
+          {/* Extra gyors gombok */}
           <div className="flex flex-wrap gap-2">
             {onReplayCutscene && (
               <button
@@ -125,16 +117,6 @@ export const StoryTransitionModal = memo(({
                 <span>Oklevél megtekintése</span>
               </button>
             )}
-            {chapterId === 'chapter_4' && nextChallenge && onOpenNextChallenge && (
-              <button
-                type="button"
-                onClick={() => onOpenNextChallenge(nextChallenge.id)}
-                className="h-9 px-3 rounded-[2px] bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-400 font-bold text-xs inline-flex items-center gap-1.5 whitespace-nowrap"
-              >
-                <i className={`fa-solid ${nextChallenge.icon || 'fa-trophy'} text-amber-600 text-[11px]`}></i>
-                <span>Következő bevetés: {nextChallenge.title}</span>
-              </button>
-            )}
           </div>
         </div>
 
@@ -146,7 +128,7 @@ export const StoryTransitionModal = memo(({
             onClick={doc.nextMode ? (onReturnToStoryHub || onClose) : (onReturnToStoryHub || onExitToMenu || onClose)}
             className="h-9 px-3.5 rounded-[2px] bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold text-xs inline-flex items-center justify-center whitespace-nowrap"
           >
-            {onReturnToStoryHub ? 'Fejezet-áttekintő' : (doc.nextMode ? 'Bezárás' : 'Bezárás')}
+            {onReturnToStoryHub ? 'Fejezet-áttekintő' : 'Bezárás'}
           </button>
 
           {doc.nextMode ? (

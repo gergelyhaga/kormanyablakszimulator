@@ -14,13 +14,14 @@ import { StoryChapterBanner } from '../components/StoryChapterBanner';
 import { TicketKioskModal } from '../components/TicketKioskModal';
 import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { TvDisplayPanel } from '../components/TvDisplayPanel';
-import { CATEGORIES } from '../data/categories';
+import { CATEGORIES, SPECIAL_CASES } from '../data/categories';
 import { getWeekdayInfo } from '../data/careerDepth';
 import { evaluateChallengeProgress, getChallengeById } from '../data/challenges';
 import { CITIZEN_CASE_CHAINS } from '../data/citizenMode';
 import { CLERK_REF_DATE_LABEL } from '../data/clerkMode';
 import { COSTS, MAX_DESKS, WAITING_ROOM_UPGRADES } from '../data/gameplay';
 import { ICON_GUIDE_ITEMS, PORTAL_NEWS } from '../data/portal';
+import { evaluateChapter3StoryProgress } from '../data/storyCampaign';
 import { TUTORIAL_STEPS } from '../data/tutorial';
 import { formatElapsedTime, formatTime, getTimeOfDayTrafficProfile } from '../engine/simulation';
 
@@ -1030,7 +1031,6 @@ export default function PlayingView({
 
         {storySessionActive && activeStoryChapter && (() => {
           const servedClerk = simState.clerkStats?.served || 0;
-          const chal = gameMode === 'challenge' ? getChallengeById(simState.challengeId) : null;
           let liveGoal = activeStoryChapter.goalLine;
           let goalDone = false;
           if (gameMode === 'customer') {
@@ -1048,22 +1048,22 @@ export default function PlayingView({
             liveGoal = `Vezetőképzés • ${simState.day}/2. nap`;
             goalDone = simState.day >= 2;
           } else if (gameMode === 'normal') {
-            liveGoal = simState.careerFinaleCompleted
-              ? 'Főigazgatói Finálé teljesítve!'
-              : `Főigazgatói Finálé • ${simState.day}/12. nap`;
-            goalDone = Boolean(simState.careerFinaleCompleted);
-          } else if (gameMode === 'challenge') {
-            liveGoal = `Válságküldetés • ${simState.day}/${chal?.targetDays || 1}. nap`;
-          } else if (gameMode === 'sandbox') {
-            liveGoal = 'Országos Legenda • Szabad mandátum';
-            goalDone = true;
+            const ch3Prog = evaluateChapter3StoryProgress(simState, {
+              categories: CATEGORIES.length,
+              specials: SPECIAL_CASES.length,
+              waitingRoom: WAITING_ROOM_UPGRADES.length
+            });
+            liveGoal = ch3Prog.finaleDone
+              ? ch3Prog.liveGoalText
+              : `${ch3Prog.currentAct.tag}: ${ch3Prog.liveGoalText}`;
+            goalDone = ch3Prog.finaleDone;
           }
           return (
             <StoryChapterBanner
               compact={true}
               activeChapter={activeStoryChapter}
               completedChapterIds={completedStoryChapters}
-              homeOfficeName={homeOfficeName || setupConfig.selectedOffice?.name || ''}
+              officeName={setupConfig.selectedOffice?.name || ''}
               liveGoalText={liveGoal}
               goalDone={goalDone}
             />

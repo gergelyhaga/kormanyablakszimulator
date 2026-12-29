@@ -17,6 +17,7 @@ import {
 import { evaluateChallengeProgress, getChallengeById } from '../data/challenges';
 import { CLERK_TRAITS, COSTS, DAILY_EVENTS, MAX_DESKS, WAITING_ROOM_UPGRADES } from '../data/gameplay';
 import { CAREER_FINALE_CONFIG } from '../data/offices';
+import { evaluateChapter3StoryProgress } from '../data/storyCampaign';
 import { TUTORIAL_STEPS } from '../data/tutorial';
 import { getOfficeCareerProfile, getUncoveredOfficeIntervals } from '../engine/simulation';
 import { isStoryMilestoneDay } from '../engine/storyCard';
@@ -234,6 +235,14 @@ export default function EndOfDayView({
     ? 'Küldetés Kiértékelése ✓'
     : 'Következő Munkanap →';
 
+  const ch3StoryProg = (storySessionActive && gameMode === 'normal')
+    ? evaluateChapter3StoryProgress(simState, {
+        categories: CATEGORIES.length,
+        specials: SPECIAL_CASES.length,
+        waitingRoom: WAITING_ROOM_UPGRADES.length
+      })
+    : null;
+
   const eodStoryLiveGoal = (() => {
     if (!storySessionActive || !activeStoryChapter) return '';
     if (gameMode === 'tutorial') {
@@ -241,20 +250,16 @@ export default function EndOfDayView({
         ? '2/2. nap kész — jöhet a kinevezés!'
         : `Vezetőképzés Dr. Pecséthy Bélával (${simState.day}/2. nap)`;
     }
-    if (gameMode === 'normal') {
-      return simState.careerFinaleCompleted
-        ? 'Főigazgatói Finálé teljesítve!'
-        : `Főigazgatói Finálé • ${simState.day}/12. nap (${simState.reputation}%)`;
+    if (ch3StoryProg) {
+      return ch3StoryProg.finaleDone
+        ? ch3StoryProg.liveGoalText
+        : `${ch3StoryProg.currentAct.tag}: ${ch3StoryProg.liveGoalText}`;
     }
-    if (gameMode === 'challenge') {
-      return `Válságküldetés • ${simState.day}/${currentChallengeScenario?.targetDays || 1}. nap`;
-    }
-    return 'Országos Legenda • Szabad mandátum';
+    return activeStoryChapter.goalLine;
   })();
   const eodStoryGoalDone = Boolean(
     (gameMode === 'tutorial' && simState.day >= 2) ||
-    (gameMode === 'normal' && simState.careerFinaleCompleted) ||
-    gameMode === 'sandbox'
+    ch3StoryProg?.finaleDone
   );
 
   return (
@@ -303,7 +308,7 @@ export default function EndOfDayView({
               <StoryChapterBanner
                 activeChapter={activeStoryChapter}
                 completedChapterIds={completedStoryChapters}
-                homeOfficeName={homeOfficeName || setupConfig.selectedOffice?.name || ''}
+                officeName={setupConfig.selectedOffice?.name || ''}
                 liveGoalText={eodStoryLiveGoal}
                 goalDone={eodStoryGoalDone}
               />
@@ -579,6 +584,52 @@ export default function EndOfDayView({
                     </div>
                   </div>
                 </div>
+
+                {ch3StoryProg && (
+                  <div
+                    data-story-ch3-acts-card="true"
+                    className="bg-white border border-slate-300 border-l-4 border-l-mo-blue rounded-[3px] p-3 sm:p-3.5 space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-mono font-extrabold text-[9.5px] uppercase bg-mo-blue text-white px-1.5 py-0.5 rounded-[2px] shrink-0">
+                          3. fejezet
+                        </span>
+                        <span className="text-xs font-extrabold text-slate-900 truncate">
+                          Sztori-felvonások az Országos Mintahivatalig
+                        </span>
+                      </div>
+                      <span className="text-[10.5px] font-mono font-bold text-mo-blue-dark bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-[2px] shrink-0">
+                        {ch3StoryProg.completedCount}/4 felvonás
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                      {ch3StoryProg.acts.map((act) => (
+                        <div
+                          key={act.id}
+                          className={`rounded-[2px] border p-2 text-[11px] space-y-0.5 ${
+                            act.done
+                              ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                              : act.active
+                              ? 'bg-blue-50 border-2 border-mo-blue text-slate-900'
+                              : 'bg-slate-50 border-slate-200 text-slate-600'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1 font-mono text-[9.5px] font-extrabold">
+                            <span>{act.tag}</span>
+                            {act.done ? (
+                              <i className="fa-solid fa-circle-check text-emerald-600"></i>
+                            ) : act.active ? (
+                              <span className="text-mo-blue">AKTÍV</span>
+                            ) : null}
+                          </div>
+                          <div className="font-extrabold leading-tight">{act.shortLabel}</div>
+                          <div className="text-[10px] leading-snug opacity-90">{act.goalSummary}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* 2. SÁV: KIEGYENSÚLYOZOTT 2 OSZLOPOS TARTALOM */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">

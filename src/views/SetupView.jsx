@@ -56,7 +56,6 @@ export default function SetupView({
   storyProgress,
   storySessionActive = false,
   activeStoryChapter = null,
-  homeOfficeName = '',
   completedStoryChapters = [],
   onReturnToStoryHub,
   tutorialBriefingOpen = false,
@@ -66,7 +65,8 @@ export default function SetupView({
 }) {
   const isTutorialSetup = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.phase === 'setup';
   const storyBonuses = computeStoryBonuses(storyProgress?.completedChapters || []);
-  const activeModeBonusLabels = storySessionActive ? (storyBonuses.activeLabelsByMode?.[gameMode] || []) : [];
+  const activeModeBonusLabels = storySessionActive ? (storyBonuses.activeLabelsByMode[gameMode] || []) : [];
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
       {renderHiddenFileInput()}
@@ -90,7 +90,7 @@ export default function SetupView({
               <StoryChapterBanner
                 activeChapter={activeStoryChapter}
                 completedChapterIds={completedStoryChapters}
-                homeOfficeName={homeOfficeName || ''}
+                officeName={setupConfig.selectedOffice?.name || ''}
                 liveGoalText={activeStoryChapter.goalLine}
               />
             )}
@@ -109,12 +109,10 @@ export default function SetupView({
                   <div className="text-[11px] text-slate-700 leading-snug">
                     <strong>Cél:</strong> {activeStoryChapter.goalLine}
                   </div>
-                  {homeOfficeName && gameMode !== 'challenge' && gameMode !== 'customer' && (
-                    <div className="text-[10.5px] font-semibold text-mo-blue-dark flex items-center gap-1.5 pt-0.5">
-                      <i className="fa-solid fa-building-columns text-[10px]"></i>
-                      <span>A saját történet-hivatalod előre kijelölve: <strong>{homeOfficeName}</strong></span>
-                    </div>
-                  )}
+                  <div className="text-[10.5px] font-semibold text-mo-blue-dark flex items-center gap-1.5 pt-0.5">
+                    <i className="fa-solid fa-shuffle text-[10px]"></i>
+                    <span>Bármelyik Kormányablakot szabadon választhatod — a fejezetek között is nyugodtan válthatsz hivatalt.</span>
+                  </div>
                 </div>
               )}
 
@@ -127,13 +125,13 @@ export default function SetupView({
                     <span>
                       {storySessionActive && activeStoryChapter
                         ? (gameMode === 'customer'
-                            ? 'Prológus — Saját Kormányablak kiválasztása'
+                            ? 'Prológus — Állampolgári Vizit'
+                            : gameMode === 'clerk'
+                            ? '1. fejezet — Ügyintézői Szolgálat (1-es ablak)'
                             : gameMode === 'tutorial'
                             ? '2. fejezet — Oktatási Központ (Dr. Pecséthy Béla)'
                             : gameMode === 'normal'
-                            ? '3. fejezet — Hivatalvezetői Beiktatás'
-                            : gameMode === 'challenge'
-                            ? '4. fejezet — Minisztériumi Válságstáb Bevetés'
+                            ? '3. fejezet — Hivatalvezetői Karrier: Út a Mintahivatalig'
                             : activeStoryChapter.title)
                         : 'Hivatali Helyszín és Működési Rend'}
                     </span>

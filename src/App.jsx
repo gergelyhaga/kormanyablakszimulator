@@ -11,6 +11,7 @@ import { OfficeProfileModal } from './components/OfficeProfileModal';
 import { PrivacyCookieModal } from './components/PrivacyCookieModal';
 import { StaffEventModal } from './components/StaffEventModal';
 import { StoryIntroModal } from './components/StoryIntroModal';
+import { StoryMilestoneModal } from './components/StoryMilestoneModal';
 import { StoryTransitionModal } from './components/StoryTransitionModal';
 import { TutorialInactivityOverlay } from './components/TutorialPanel';
 import { WeeklyEvaluationModal } from './components/WeeklyEvaluationModal';
@@ -37,7 +38,7 @@ import { createLoadingSessionConfig } from './data/loadingPosters';
 import { CAREER_FINALE_CONFIG, REAL_OFFICES } from './data/offices';
 import { isIndie2GoHost, PORTAL_BEGINNER_ARTICLE, PORTAL_CODEX_ARTICLE, PORTAL_ICON_GUIDE_ARTICLE, PORTAL_NEWS } from './data/portal';
 import { createInitialPmLiveState, pickPmLiveScenario, PM_LIVE_REACTIONS } from './data/pmLive';
-import { computeStoryBonuses, detectLegacyCompletedChapters, getRecommendedChapter, isStoryChapterUnlocked, STORY_CHAPTER_BY_ID, STORY_CHAPTER_BY_MODE, STORY_CHAPTER_ORDER } from './data/storyCampaign';
+import { computeStoryBonuses, detectLegacyCompletedChapters, getNextPendingChapter3Milestone, getRecommendedChapter, isStoryChapterUnlocked, STORY_CHAPTER_BY_ID, STORY_CHAPTER_BY_MODE, STORY_CHAPTER_ORDER } from './data/storyCampaign';
 import { getTutorialStepIndex, TUTORIAL_STEPS } from './data/tutorial';
 import { playAchievementFanfare, playClosingBell, playCoffeeSteam, playDingDong, playKeyClick, playPurchaseChime, playServerAlarm, playServerOk, playStampThud, playStoryIntroCue, playWalkoutSad, startCeremonyAnthem } from './engine/audio';
 import { buildSinglePageJpegPdfBytes, renderCareerDiplomaToCanvas, renderDiplomaToCanvas } from './engine/diplomaExport';
@@ -189,6 +190,8 @@ function App() {
   const [activeStoryChapterId, setActiveStoryChapterId] = useState(null);
   const [storyIntroModal, setStoryIntroModal] = useState(null);
   const [storyTransitionChapterId, setStoryTransitionChapterId] = useState(null);
+  const [storyCareerMilestoneModal, setStoryCareerMilestoneModal] = useState(null);
+  const pendingStoryMilestoneRef = useRef(null);
   const lastCompletedChallengeRef = useRef(null);
 
   const commitStoryProgress = useCallback((updater) => {
@@ -274,9 +277,11 @@ function App() {
     setStoryProgress(fresh);
     setStoryTransitionChapterId(null);
     setStoryIntroModal(null);
+    setStoryCareerMilestoneModal(null);
+    pendingStoryMilestoneRef.current = null;
     setStorySessionActive(false);
     setActiveStoryChapterId(null);
-    addNotification('A Történet mód előrehaladása nullázva (0/6 fejezet). Az önálló okleveleid és kitüntetéseid megmaradtak!', 'info');
+    addNotification('A Történet mód előrehaladása nullázva (0/4 fejezet). Az önálló okleveleid és kitüntetéseid megmaradtak!', 'info');
   }, []);
 
   const [citizenSetupConfig, setCitizenSetupConfig] = useState(() => ({
@@ -507,6 +512,7 @@ function App() {
     pmLiveGameOver,
     storyIntroModal,
     storyTransitionChapterId,
+    storyCareerMilestoneModal,
     activeDilemmaModal,
     activeStaffEventModal,
     activeMoraleEvent,
@@ -984,6 +990,7 @@ function App() {
       if (st.pmLivePrompt || st.pmLiveGameOver) return;
       if (st.storyIntroModal) { actionsRef.current.handleStoryIntroAdvance?.(); return; }
       if (st.storyTransitionChapterId) { setStoryTransitionChapterId(null); return; }
+      if (st.storyCareerMilestoneModal) { setStoryCareerMilestoneModal(null); return; }
       if (st.audioMixerOpen) { setAudioMixerOpen(false); return; }
       if (st.systemAlert) {
         const cancelCb = st.systemAlert.onCancel;
@@ -2421,6 +2428,7 @@ function App() {
       challengeOutcome: s.challengeOutcome || null,
       hitZeroReputationToday: !!s.hitZeroReputationToday,
       lastSickLeaveDay: typeof s.lastSickLeaveDay === 'number' ? s.lastSickLeaveDay : 0,
+      storyCareerMilestones: Array.isArray(s.storyCareerMilestones) ? s.storyCareerMilestones : [],
       pmLive: s.pmLive
         ? { ...createInitialPmLiveState(cfg.openHour || 8), ...s.pmLive }
         : (parsed.gameMode === 'challenge' && s.challengeId === 'tv_marathon'
@@ -2827,12 +2835,6 @@ function App() {
     setGameState('storyHub');
   };
 
-  const resolveStoryHomeOffice = useCallback(() => {
-    const homeId = storyProgressRef.current?.homeOfficeId;
-    if (!homeId) return null;
-    return REAL_OFFICES.find((o) => o.id === homeId) || null;
-  }, []);
-
   const launchStoryChapterDirectOrSetup = useCallback((chapterId, opts = {}) => {
     const ch = STORY_CHAPTER_BY_ID[chapterId];
     if (!ch) return;
@@ -2855,39 +2857,11 @@ function App() {
       return;
     }
 
-    const homeOffice = resolveStoryHomeOffice();
     setStorySessionActive(true);
     storySessionActiveRef.current = true;
     setActiveStoryChapterId(ch.id);
-
-    if (homeOffice && ch.mode !== 'challenge') {
-      const nextHours = ch.mode === 'clerk'
-        ? { openHour: 8, closeHour: 12 }
-        : ch.mode === 'customer'
-        ? { openHour: 8, closeHour: 16 }
-        : { openHour: 10, closeHour: 14 };
-      const nextCfg = { ...setupConfigRef.current, selectedOffice: homeOffice, ...nextHours };
-      setupConfigRef.current = nextCfg;
-      setSetupConfig(nextCfg);
-    }
-
-    // Zökkenőmentes közvetlen indítás: 1. fejezet (Ügyintéző) és Végső fejezet (Szabadjáték)
-    // már ismert saját hivatal esetén nem dob vissza az általános előkészítőre!
-    if ((chapterId === 'chapter_1' || chapterId === 'epilogue') && homeOffice) {
-      const directMode = ch.mode;
-      const openHour = directMode === 'clerk' ? 8 : 10;
-      const closeHour = directMode === 'clerk' ? 12 : 14;
-      setGameMode(directMode);
-      gameModeRef.current = directMode;
-      const directCfg = { ...setupConfigRef.current, selectedOffice: homeOffice, openHour, closeHour };
-      setupConfigRef.current = directCfg;
-      setSetupConfig(directCfg);
-      actionsRef.current.startGame?.({ mode: directMode, office: homeOffice, openHour, closeHour });
-      return;
-    }
-
     handleModeSelect(ch.mode, { keepStorySession: true });
-  }, [commitStoryProgress, resolveStoryHomeOffice]);
+  }, [commitStoryProgress]);
 
   const handleLaunchStoryChapter = (chapterId) => {
     launchStoryChapterDirectOrSetup(chapterId);
@@ -2988,18 +2962,6 @@ function App() {
     setCareerFinaleModalOpen(false);
     const activeMode = overrideOpts?.mode || gameModeRef.current || gameMode;
     const office = overrideOpts?.office || setupConfigRef.current?.selectedOffice || setupConfig.selectedOffice || REAL_OFFICES[0];
-
-    // Saját történet-hivatal rögzítése a folyamatos kampányélményért
-    if (storySessionActiveRef.current && office?.id && activeMode !== 'challenge') {
-      const prevStory = storyProgressRef.current || loadStoryProgress();
-      if (!prevStory.homeOfficeId || activeMode === 'customer') {
-        commitStoryProgress({
-          ...prevStory,
-          homeOfficeId: String(office.id),
-          homeOfficeName: office.name || 'Kormányablak'
-        });
-      }
-    }
 
     if (activeMode === 'customer') {
       const desksCount = office.defaultDesks || 6;
@@ -3355,14 +3317,6 @@ function App() {
     const startAutoCoffee = activeMode === 'sandbox' && Boolean(storyBonuses.sandboxAutoCoffee);
     const startInsolvencyDays = challengeScenario ? (challengeScenario.startInsolvencyDays || 0) : 0;
 
-    if (
-      activeMode === 'sandbox' &&
-      storySessionActiveRef.current &&
-      isStoryChapterUnlocked('epilogue', storyProgressRef.current?.completedChapters || [])
-    ) {
-      markStoryChapterCompleted('epilogue', { showTransition: true });
-    }
-
     let initialQueue = [];
     if (activeMode === 'tutorial') {
       initialQueue = [
@@ -3417,6 +3371,7 @@ function App() {
       challengeOutcome: null,
       hitZeroReputationToday: startRep <= 0,
       lastSickLeaveDay: initialSickDesk ? 1 : 0,
+      storyCareerMilestones: [],
       pmLive: challengeScenario?.isPmLiveChallenge ? createInitialPmLiveState(effectiveOpen) : null,
       calendarForecast: gameMode === 'normal' ? ensureCalendarForecast([], 1, initialDailyEvent?.id || null) : [],
       officePolicies: {},
@@ -5184,8 +5139,31 @@ function App() {
             }
             setGameState('endOfDay');
             const finaleUnlocked = modeSnap === 'normal' && evaluateCareerFinaleUnlock(daySnap, cfgSnap);
+            let milestoneToShow = null;
+            if (modeSnap === 'normal' && storySessionActiveRef.current && !finaleUnlocked) {
+              milestoneToShow = getNextPendingChapter3Milestone(
+                daySnap,
+                daySnap.storyCareerMilestones || [],
+                {
+                  categories: CATEGORIES.length,
+                  specials: SPECIAL_CASES.length,
+                  waitingRoom: WAITING_ROOM_UPGRADES.length
+                }
+              );
+              if (milestoneToShow) {
+                setSimState((prev) => ({
+                  ...prev,
+                  money: prev.money + (milestoneToShow.moneyReward || 0),
+                  reputation: Math.min(100, (prev.reputation || 0) + (milestoneToShow.repReward || 0)),
+                  storyCareerMilestones: [...new Set([...(prev.storyCareerMilestones || []), milestoneToShow.id])]
+                }));
+              }
+            }
             if (weeklyEvalSnap && !finaleUnlocked) {
+              if (milestoneToShow) pendingStoryMilestoneRef.current = milestoneToShow;
               setWeeklyEvalModal(weeklyEvalSnap);
+            } else if (milestoneToShow) {
+              setStoryCareerMilestoneModal(milestoneToShow);
             } else if (
               (modeSnap === 'normal' || modeSnap === 'sandbox') &&
               isStoryMilestoneDay(daySnap.day) &&
@@ -6843,14 +6821,6 @@ function App() {
           playSfx('stamp');
           const nextChallenge = CHALLENGE_SCENARIOS.find(c => !nextDone.includes(c.id));
           lastCompletedChallengeRef.current = { scenarioId: scenario.id, nextChallenge: nextChallenge || null };
-          if (storySessionActiveRef.current) {
-            const prevShownCh4 = storyProgressRef.current?.shownTransitions || [];
-            if (!prevShownCh4.includes('chapter_4')) {
-              markStoryChapterCompleted('chapter_4', { showTransition: true });
-              return;
-            }
-            markStoryChapterCompleted('chapter_4', { showTransition: false });
-          }
           const pmLiveSummarySuffix = scenario.isPmLiveChallenge && simState.pmLive
             ? ` • Live elégedettség: ${Math.round(simState.pmLive.satisfaction)}% • Exkluzív kitüntetés feloldva: Abszolút Kormányablak!`
             : '';
@@ -8822,7 +8792,6 @@ function App() {
         storyProgress={storyProgress}
         storySessionActive={storySessionActive}
         activeStoryChapter={activeStoryChapterId ? (STORY_CHAPTER_BY_ID[activeStoryChapterId] || null) : null}
-        homeOfficeName={storyProgress?.homeOfficeName || ''}
         completedStoryChapters={storyProgress?.completedChapters || []}
         onReturnToStoryHub={handleReturnToStoryHub}
         tutorialBriefingOpen={tutorialBriefingOpen}
@@ -8900,7 +8869,6 @@ function App() {
         storySessionActive={storySessionActive}
         activeStoryChapter={activeStoryChapterId ? (STORY_CHAPTER_BY_ID[activeStoryChapterId] || null) : null}
         completedStoryChapters={storyProgress?.completedChapters || []}
-        homeOfficeName={storyProgress?.homeOfficeName || ''}
         onOpenOfficeMenu={() => setMobileGreyMenuOpen(true)}
         onStoryContinueFromTutorial={handleStoryContinueFromTutorial}
         onReturnToStoryHub={handleReturnToStoryHub}
@@ -8945,7 +8913,6 @@ function App() {
         onOpenOfficeMenu={() => setMobileGreyMenuOpen(true)}
         activeStoryChapter={activeStoryChapterId ? (STORY_CHAPTER_BY_ID[activeStoryChapterId] || null) : null}
         completedStoryChapters={storyProgress?.completedChapters || []}
-        homeOfficeName={storyProgress?.homeOfficeName || ''}
         storySessionActive={storySessionActive}
         storyClerkChapterCompleted={(storyProgress?.completedChapters || []).includes('chapter_1')}
         onStartCareer={() => launchModeSetup('normal')}
@@ -9113,7 +9080,6 @@ function App() {
       storySessionActive={storySessionActive}
       activeStoryChapter={activeStoryChapterId ? (STORY_CHAPTER_BY_ID[activeStoryChapterId] || null) : null}
       completedStoryChapters={storyProgress?.completedChapters || []}
-      homeOfficeName={storyProgress?.homeOfficeName || ''}
       onReturnToStoryHub={handleReturnToStoryHub}
       loadingSecretUnlocked={effectiveLoadingSecretUnlocked}
       loadingScreensDisabled={loadingScreensDisabled}
@@ -9188,7 +9154,14 @@ function App() {
         evaluation={weeklyEvalModal}
         careerRecords={careerRecords}
         officeName={setupConfig.selectedOffice?.name}
-        onClose={() => setWeeklyEvalModal(null)}
+        onClose={() => {
+          setWeeklyEvalModal(null);
+          const pending = pendingStoryMilestoneRef.current;
+          if (pending) {
+            pendingStoryMilestoneRef.current = null;
+            setStoryCareerMilestoneModal(pending);
+          }
+        }}
       />
       <TutorialInactivityOverlay
         isOpen={tutorialInactivityReminderOpen}
@@ -9281,14 +9254,12 @@ function App() {
           </div>
         </div>
       )}
+      <StoryMilestoneModal
+        milestone={storyCareerMilestoneModal}
+        onClose={() => setStoryCareerMilestoneModal(null)}
+      />
       <StoryTransitionModal
         chapterId={storyTransitionChapterId}
-        homeOfficeName={storyProgress?.homeOfficeName || ''}
-        nextChallenge={
-          lastCompletedChallengeRef.current?.nextChallenge ||
-          CHALLENGE_SCENARIOS.find((c) => !completedChallenges.includes(c.id)) ||
-          null
-        }
         onClose={() => setStoryTransitionChapterId(null)}
         onStartNextChapter={(mode) => {
           setStoryTransitionChapterId(null);
@@ -9301,12 +9272,6 @@ function App() {
         onOpenDiploma={() => {
           setStoryTransitionChapterId(null);
           openDiplomaModal();
-        }}
-        onOpenNextChallenge={(challengeId) => {
-          setStoryTransitionChapterId(null);
-          setStorySessionActive(true);
-          setActiveStoryChapterId('chapter_4');
-          launchModeSetup('challenge', challengeId);
         }}
         onReturnToStoryHub={() => {
           setStoryTransitionChapterId(null);
@@ -9321,7 +9286,7 @@ function App() {
         isOpen={Boolean(storyIntroModal)}
         variant={storyIntroModal?.variant || 'opening'}
         playerName={playerName}
-        officeName={storyProgress?.homeOfficeName || setupConfig.selectedOffice?.name || ''}
+        officeName={setupConfig.selectedOffice?.name || ''}
         autoAdvanceOnEnd={Boolean(storyIntroModal?.autoAdvanceOnEnd)}
         recommendedChapterTitle={
           getRecommendedChapter(storyProgress?.completedChapters || []).shortTitle

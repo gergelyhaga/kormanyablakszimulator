@@ -480,11 +480,11 @@ export const OfficeProfileModal = memo(({
                         data-profile-story-count="true"
                         className="text-[10px] font-mono font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-[2px] shrink-0"
                       >
-                        {storyDoneCount}/6 fejezet
+                        {storyDoneCount}/{STORY_CHAPTERS.length} fejezet
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px]">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
                       {STORY_CHAPTERS.map((ch) => {
                         const done = storyDoneSet.has(ch.id);
                         return (
