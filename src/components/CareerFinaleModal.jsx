@@ -26,6 +26,8 @@ export const CareerFinaleModal = memo(({
   onContinueEndless,
   onStartChallenges,
   onOpenProfile,
+  storySessionActive = false,
+  onStoryContinueToChallenges,
   onClose
 }) => {
   const [act, setAct] = useState(initialAct);
@@ -486,33 +488,47 @@ export const CareerFinaleModal = memo(({
               </div>
 
               <div className="grid grid-cols-1 sm:flex sm:flex-row items-stretch sm:items-center gap-2 sm:ml-auto">
-                {onStartChallenges && (
+                {storySessionActive && !isReplayOnly && onStoryContinueToChallenges ? (
                   <button
                     type="button"
-                    onClick={onStartChallenges}
-                    className="h-9 px-3.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
+                    data-finale-story-next="true"
+                    onClick={onStoryContinueToChallenges}
+                    className="h-9 px-4 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
                   >
-                    <i className="fa-solid fa-trophy text-xs leading-none shrink-0"></i>
-                    <span>Küldetések →</span>
+                    <i className="fa-solid fa-film text-xs leading-none shrink-0"></i>
+                    <span>Tovább a 4. fejezetre: Válságstáb →</span>
                   </button>
+                ) : (
+                  <>
+                    {onStartChallenges && (
+                      <button
+                        type="button"
+                        onClick={onStartChallenges}
+                        className="h-9 px-3.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
+                      >
+                        <i className="fa-solid fa-trophy text-xs leading-none shrink-0"></i>
+                        <span>Küldetések →</span>
+                      </button>
+                    )}
+                    <a
+                      href={GITHUB_REPO_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-9 px-3.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
+                    >
+                      <i className="fa-brands fa-github text-sm leading-none shrink-0"></i>
+                      <span>GitHub projekt</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onFinishToMenu}
+                      className="h-9 px-4 rounded bg-mo-blue hover:bg-mo-blue-dark text-white font-black text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
+                    >
+                      <i className="fa-solid fa-house text-xs leading-none shrink-0"></i>
+                      <span>Főmenü</span>
+                    </button>
+                  </>
                 )}
-                <a
-                  href={GITHUB_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-9 px-3.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
-                >
-                  <i className="fa-brands fa-github text-sm leading-none shrink-0"></i>
-                  <span>GitHub projekt</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={onFinishToMenu}
-                  className="h-9 px-4 rounded bg-mo-blue hover:bg-mo-blue-dark text-white font-black text-xs uppercase tracking-wide shadow-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap leading-none transition-colors a11y-invert"
-                >
-                  <i className="fa-solid fa-house text-xs leading-none shrink-0"></i>
-                  <span>Főmenü</span>
-                </button>
               </div>
             </div>
           </>

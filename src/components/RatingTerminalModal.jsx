@@ -154,7 +154,7 @@ export const RatingTerminalModal = memo(({
                   </button>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className={`grid grid-cols-1 ${storySessionActive ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-2`}>
                   <button
                     onClick={onOpenPassport}
                     className="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs py-2 px-3 rounded"
@@ -170,12 +170,14 @@ export const RatingTerminalModal = memo(({
                     <span>{officeClosed ? 'A hivatal bezárt' : 'Újabb ügy'}</span>
                     {!officeClosed && <kbd className="desktop-shortcut-hint hidden md:inline px-1 py-0 text-[8.5px] font-mono bg-black/20 rounded">Enter</kbd>}
                   </button>
-                  <button
-                    onClick={onExitToMenu}
-                    className="bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs py-2 px-3 rounded"
-                  >
-                    <i className="fa-solid fa-door-open mr-1"></i> Kilépés
-                  </button>
+                  {!storySessionActive && (
+                    <button
+                      onClick={onExitToMenu}
+                      className="bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs py-2 px-3 rounded"
+                    >
+                      <i className="fa-solid fa-door-open mr-1"></i> Kilépés
+                    </button>
+                  )}
                 </div>
 
                 {showPrologueJobOffer && onOpenPrologueTransition && (
@@ -187,7 +189,7 @@ export const RatingTerminalModal = memo(({
                           Faliújság-értesítő • Prológus teljesítve
                         </div>
                         <div className="text-xs font-extrabold text-slate-900 leading-snug">
-                          Megüresedett egy ablakos hely — állásajánlat érkezett!
+                          Megüresedett az 1-es ablak — állásajánlat érkezett!
                         </div>
                       </div>
                     </div>
@@ -197,8 +199,8 @@ export const RatingTerminalModal = memo(({
                       onClick={onOpenPrologueTransition}
                       className="w-full h-9 bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-xs rounded-[2px] flex items-center justify-center gap-1.5"
                     >
-                      <i className="fa-solid fa-envelope-open-text text-[11px]"></i>
-                      <span>Állásajánlat megtekintése →</span>
+                      <i className="fa-solid fa-film text-amber-300 text-[11px]"></i>
+                      <span>Átvezető jelenet & 1. fejezet: Ügyintézői Szolgálat →</span>
                     </button>
                   </div>
                 )}

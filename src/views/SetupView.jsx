@@ -1,6 +1,7 @@
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { OfficeSelectorList } from '../components/OfficeSelectorList';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
+import { StoryChapterBanner } from '../components/StoryChapterBanner';
 import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { CATEGORIES } from '../data/categories';
 import { CHALLENGE_SCENARIOS } from '../data/challenges';
@@ -55,6 +56,8 @@ export default function SetupView({
   storyProgress,
   storySessionActive = false,
   activeStoryChapter = null,
+  homeOfficeName = '',
+  completedStoryChapters = [],
   onReturnToStoryHub,
   tutorialBriefingOpen = false,
   tutorialCollapsed = false,
@@ -82,13 +85,21 @@ export default function SetupView({
           />
         )}
         <div className="p-2 sm:p-4 md:p-8">
-          <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6 animate-fade-in">
+          <div className="max-w-4xl mx-auto bg-white border-t-4 border-mo-blue rounded shadow-lg overflow-hidden animate-fade-in">
             {storySessionActive && activeStoryChapter && (
-              <div
-                data-setup-story-banner="true"
-                className="bg-blue-50 border border-mo-blue/40 border-l-4 border-l-mo-blue rounded-[2px] px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-              >
-                <div className="min-w-0 space-y-0.5">
+              <StoryChapterBanner
+                activeChapter={activeStoryChapter}
+                completedChapterIds={completedStoryChapters}
+                homeOfficeName={homeOfficeName || ''}
+                liveGoalText={activeStoryChapter.goalLine}
+              />
+            )}
+            <div className="p-3 sm:p-5 md:p-7 space-y-4 sm:space-y-6">
+              {storySessionActive && activeStoryChapter && (
+                <div
+                  data-setup-story-banner="true"
+                  className="bg-blue-50 border border-mo-blue/40 border-l-4 border-l-mo-blue rounded-[2px] px-3 py-2.5 text-xs space-y-1"
+                >
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-[9.5px] font-mono font-extrabold uppercase bg-mo-blue text-white px-1.5 py-0.5 rounded-[2px]">
                       Történet mód • {activeStoryChapter.chapterTag}
@@ -98,33 +109,52 @@ export default function SetupView({
                   <div className="text-[11px] text-slate-700 leading-snug">
                     <strong>Cél:</strong> {activeStoryChapter.goalLine}
                   </div>
+                  {homeOfficeName && gameMode !== 'challenge' && gameMode !== 'customer' && (
+                    <div className="text-[10.5px] font-semibold text-mo-blue-dark flex items-center gap-1.5 pt-0.5">
+                      <i className="fa-solid fa-building-columns text-[10px]"></i>
+                      <span>A saját történet-hivatalod előre kijelölve: <strong>{homeOfficeName}</strong></span>
+                    </div>
+                  )}
                 </div>
-              </div>
-            )}
+              )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
-              <div className="min-w-0">
-                <h2
-                  className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight flex items-center gap-2"
-                  title="Válassza ki, melyik Kormányablakban szeretne játszani; a hivatal mérete meghatározza a kezdő tőkét és a forgalmat."
+              <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3 sm:pb-4">
+                <div className="min-w-0">
+                  <h2
+                    className="text-lg sm:text-xl font-extrabold text-mo-blue leading-tight flex items-center gap-2"
+                    title="Válassza ki, melyik Kormányablakban szeretne játszani; a hivatal mérete meghatározza a kezdő tőkét és a forgalmat."
+                  >
+                    <span>
+                      {storySessionActive && activeStoryChapter
+                        ? (gameMode === 'customer'
+                            ? 'Prológus — Saját Kormányablak kiválasztása'
+                            : gameMode === 'tutorial'
+                            ? '2. fejezet — Oktatási Központ (Dr. Pecséthy Béla)'
+                            : gameMode === 'normal'
+                            ? '3. fejezet — Hivatalvezetői Beiktatás'
+                            : gameMode === 'challenge'
+                            ? '4. fejezet — Minisztériumi Válságstáb Bevetés'
+                            : activeStoryChapter.title)
+                        : 'Hivatali Helyszín és Működési Rend'}
+                    </span>
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    {storySessionActive && activeStoryChapter
+                      ? activeStoryChapter.storyLine
+                      : `Válassza ki a ${REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!`}
+                  </p>
+                </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => (storySessionActive && onReturnToStoryHub ? onReturnToStoryHub() : setGameState('menu'))}
+                  className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-2 sm:py-1.5 rounded"
                 >
-                  <span>Hivatali Helyszín és Működési Rend</span>
-                </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Válassza ki a {REAL_OFFICES.length} valós magyarországi Kormányablak egyikét!
-                </p>
+                  {storySessionActive ? '← Fejezetek' : '← Vissza a portálra'}
+                </button>
+                {renderMobileMenuButton()}
               </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => (storySessionActive && onReturnToStoryHub ? onReturnToStoryHub() : setGameState('menu'))}
-                className="text-xs font-bold text-slate-600 hover:text-mo-blue border border-slate-300 px-3 py-2 sm:py-1.5 rounded"
-              >
-                {storySessionActive ? '← Vissza a Történet módba' : '← Vissza a portálra'}
-              </button>
-              {renderMobileMenuButton()}
             </div>
-          </div>
 
           {gameMode === 'challenge' && (
             <div className="bg-amber-50/70 border border-amber-300 rounded p-3 sm:p-3.5 space-y-2.5">
@@ -497,6 +527,7 @@ export default function SetupView({
                 : 'Hivatal Megnyitása →'}
             </button>
           </div>
+            </div>
           </div>
         </div>
       </div>

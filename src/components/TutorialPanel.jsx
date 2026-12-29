@@ -244,18 +244,8 @@ export const OktatasiTutorialPanel = memo(({
                       onClick={onStoryContinue}
                       className="w-full sm:w-auto justify-center bg-[#00995d] hover:bg-[#007c4b] text-white border border-[#00643d] font-extrabold text-xs px-4 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5 a11y-invert"
                     >
-                      <i className="fa-solid fa-stamp"></i>
-                      <span>Tovább a 2. fejezetre: Ügyintézői Szolgálat →</span>
-                    </button>
-                  )}
-                  {onReturnToStoryHub && (
-                    <button
-                      type="button"
-                      onClick={onReturnToStoryHub}
-                      className="w-full sm:w-auto justify-center bg-white hover:bg-[#edf5f0] text-[#007c4b] border border-[#00995d] font-bold text-xs px-3.5 py-2.5 sm:py-2 rounded-[2px] flex items-center gap-1.5"
-                    >
-                      <i className="fa-solid fa-route"></i>
-                      <span>Vissza a Történet módba</span>
+                      <i className="fa-solid fa-briefcase"></i>
+                      <span>Tovább a 3. fejezetre: Hivatalvezetői Karrier →</span>
                     </button>
                   )}
                 </>

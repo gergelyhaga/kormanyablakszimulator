@@ -5,6 +5,7 @@ import {
   computeStoryBonuses,
   getChapterLockReason,
   getRecommendedChapter,
+  getStoryRankInfo,
   isStoryChapterUnlocked,
   STORY_CHAPTERS
 } from '../data/storyCampaign';
@@ -76,13 +77,15 @@ export default function StoryHubView({
   const doneCount = STORY_CHAPTERS.filter((c) => doneSet.has(c.id)).length;
   const allDone = doneCount >= STORY_CHAPTERS.length;
   const currentChapter = getRecommendedChapter(completedIds);
+  const rankInfo = getStoryRankInfo(completedIds);
   const storyBonuses = computeStoryBonuses(completedIds);
   const unlockedBonusCount = Object.values(storyBonuses.activeLabelsByMode).reduce(
     (sum, arr) => sum + arr.length,
     0
   );
-  const showWelcomeIntroStrip = doneCount === 0 && !storyProgress?.introSeen;
+  const showWelcomeIntroStrip = doneCount === 0;
   const hasStoryCareerAutosave = Boolean(careerAutosave?.isStorySession && careerAutosave?.simState);
+  const homeOfficeName = storyProgress?.homeOfficeName || '';
 
   return (
     <div
@@ -108,12 +111,21 @@ export default function StoryHubView({
                   >
                     {doneCount}/6 fejezet teljesítve
                   </span>
+                  <span className="text-[10px] font-extrabold bg-amber-50 text-amber-950 border border-amber-300 px-2 py-0.5 rounded-[2px]">
+                    Rang: {rankInfo.title}
+                  </span>
+                  {homeOfficeName && (
+                    <span className="text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-[2px] inline-flex items-center gap-1 max-w-full truncate">
+                      <i className="fa-solid fa-building-columns text-[9px] text-slate-500"></i>
+                      <span className="truncate">{homeOfficeName}</span>
+                    </span>
+                  )}
                 </div>
                 <h1 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight leading-tight">
                   A Sorszámtól a Főigazgatóig
                 </h1>
                 <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                  Összefüggő, szatirikus karrierút hat fejezetben — minden fejezetet sorrendben, teljesítéssel lehet feloldani, és minden lezárt állomás valódi bónuszt ad a következőhöz.
+                  Egységes, szatirikus karrierút hat fejezetben — minden fejezet kötelező átvezető jelenettel, saját Kormányablakoddal és valódi bónusszal kapcsolódik a következőhöz.
                 </p>
               </div>
 
@@ -175,7 +187,7 @@ export default function StoryHubView({
             </div>
           </div>
 
-          {/* Üdvözlő intró sáv (csak első indításkor, nem ugrik fel magától az oldalon) */}
+          {/* Új történet indító kártya */}
           {showWelcomeIntroStrip && (
             <div
               data-story-welcome-intro="true"
@@ -183,30 +195,24 @@ export default function StoryHubView({
             >
               <div className="space-y-1 min-w-0">
                 <div className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-amber-300">
-                  Új karrier kezdete • 18 másodperces kisfilm
+                  Új karrier kezdete • Bevezető jelenet + Prológus
                 </div>
                 <div className="text-sm font-extrabold leading-snug">
-                  Nézd meg a bevezető kisfilmet, mielőtt behúzod az első sorszámot!
+                  Kezdd el az utadat a várótermi széktől a Főigazgatói székig!
                 </div>
                 <p className="text-[11px] text-slate-300 leading-snug">
-                  Némítva indul mobilon is, bekapcsolható Web Audio effektekkel — vagy indíthatod rögtön a Prológust.
+                  Indításkor automatikusan lejátszódik a bevezető kisfilm (bármikor átugorható vagy hangosítva nézhető), majd rögtön a Prológusba lépsz.
                 </p>
               </div>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+              <div className="flex items-stretch sm:items-center shrink-0">
                 <button
                   type="button"
-                  onClick={() => onOpenStoryIntro?.('opening')}
-                  className="h-9 px-3.5 rounded-[2px] bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  data-story-start-campaign="true"
+                  onClick={() => onLaunchChapter?.('prologue')}
+                  className="h-10 px-5 rounded-[2px] bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm"
                 >
                   <i className="fa-solid fa-play text-[10px]"></i>
-                  <span>Bevezető kisfilm</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onLaunchChapter?.('prologue')}
-                  className="h-9 px-3.5 rounded-[2px] bg-mo-blue hover:bg-mo-blue-dark text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 whitespace-nowrap border border-blue-400/40"
-                >
-                  <span>Prológus indítása →</span>
+                  <span>Történet indítása →</span>
                 </button>
               </div>
             </div>
@@ -329,8 +335,8 @@ export default function StoryHubView({
                                   onClick={() => onViewTransition(ch.id)}
                                   className="h-9 px-3 rounded-[2px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs inline-flex items-center gap-1.5 whitespace-nowrap"
                                 >
-                                  <i className="fa-solid fa-file-lines text-slate-500 text-[11px]"></i>
-                                  <span>Átvezető irat</span>
+                                  <i className="fa-solid fa-film text-mo-blue text-[11px]"></i>
+                                  <span>Átvezető jelenet</span>
                                 </button>
                               )}
                               <button

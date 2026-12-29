@@ -10,6 +10,7 @@ import { PmLiveInterruptionModal } from '../components/PmLiveInterruptionModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { RatingTerminalModal } from '../components/RatingTerminalModal';
 import { ShareStoryModal } from '../components/ShareStoryModal';
+import { StoryChapterBanner } from '../components/StoryChapterBanner';
 import { TicketKioskModal } from '../components/TicketKioskModal';
 import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { TvDisplayPanel } from '../components/TvDisplayPanel';
@@ -105,6 +106,10 @@ export default function PlayingView({
   showPrologueJobOffer = false,
   onOpenPrologueTransition,
   storySessionActive = false,
+  activeStoryChapter = null,
+  completedStoryChapters = [],
+  homeOfficeName = '',
+  onReturnToStoryHub,
   privacyModalOpen,
   ratingTerminalData,
   redeemEAppointmentCb,
@@ -590,12 +595,23 @@ export default function PlayingView({
                     <i className="fa-solid fa-shield-halved text-mo-blue w-4 text-center"></i>
                     <span>Cookie- és adatkezelési tájékoztató</span>
                   </button>
+                  {storySessionActive && onReturnToStoryHub && (
+                    <button
+                      type="button"
+                      data-menu-return-story-hub="true"
+                      onClick={() => { setGameMenuOpen(false); onReturnToStoryHub(); }}
+                      className="w-full bg-mo-blue hover:bg-mo-blue-dark text-white border border-mo-blue-dark font-bold text-xs py-2 px-3 rounded-[2px] flex items-center justify-center gap-2"
+                    >
+                      <i className="fa-solid fa-route"></i>
+                      <span>Vissza a Történet módba</span>
+                    </button>
+                  )}
                   <button
                     onClick={() => { setGameMenuOpen(false); setExitModalOpen(true); }}
                     className="w-full bg-red-700 hover:bg-red-800 text-white border border-red-900 font-bold text-xs py-2 px-3 rounded-[2px] flex items-center justify-center gap-2"
                   >
                     <i className="fa-solid fa-right-from-bracket"></i>
-                    <span>Kilépés a főmenübe</span>
+                    <span>{storySessionActive ? 'Kilépés a főportálra' : 'Kilépés a főmenübe'}</span>
                   </button>
                 </div>
               </div>
@@ -1011,6 +1027,48 @@ export default function PlayingView({
             </div>
           </div>
         </header>
+
+        {storySessionActive && activeStoryChapter && (() => {
+          const servedClerk = simState.clerkStats?.served || 0;
+          const chal = gameMode === 'challenge' ? getChallengeById(simState.challengeId) : null;
+          let liveGoal = activeStoryChapter.goalLine;
+          let goalDone = false;
+          if (gameMode === 'customer') {
+            const donePrologue = completedStoryChapters.includes('prologue');
+            liveGoal = donePrologue
+              ? 'Prológus kész — nézd meg az állásajánlatot!'
+              : 'Húzz sorszámot, intézz 1 ügyet és értékelj!';
+            goalDone = donePrologue;
+          } else if (gameMode === 'clerk') {
+            liveGoal = servedClerk >= 3
+              ? `1. fejezet kész (${servedClerk} ügy)! Zárhatod a műszakot.`
+              : `1-es ablak cél: ${servedClerk}/3 ügyfél (vagy 12:00)`;
+            goalDone = servedClerk >= 3;
+          } else if (gameMode === 'tutorial') {
+            liveGoal = `Vezetőképzés • ${simState.day}/2. nap`;
+            goalDone = simState.day >= 2;
+          } else if (gameMode === 'normal') {
+            liveGoal = simState.careerFinaleCompleted
+              ? 'Főigazgatói Finálé teljesítve!'
+              : `Főigazgatói Finálé • ${simState.day}/12. nap`;
+            goalDone = Boolean(simState.careerFinaleCompleted);
+          } else if (gameMode === 'challenge') {
+            liveGoal = `Válságküldetés • ${simState.day}/${chal?.targetDays || 1}. nap`;
+          } else if (gameMode === 'sandbox') {
+            liveGoal = 'Országos Legenda • Szabad mandátum';
+            goalDone = true;
+          }
+          return (
+            <StoryChapterBanner
+              compact={true}
+              activeChapter={activeStoryChapter}
+              completedChapterIds={completedStoryChapters}
+              homeOfficeName={homeOfficeName || setupConfig.selectedOffice?.name || ''}
+              liveGoalText={liveGoal}
+              goalDone={goalDone}
+            />
+          );
+        })()}
 
         {/* EGYESÍTETT 2. ÁLLAPOT- ÉS ESEMÉNYSÁV (max. 2 sáv összesen a képernyő tetején) */}
         {gameMode !== 'customer' && gameMode !== 'clerk' && (() => {

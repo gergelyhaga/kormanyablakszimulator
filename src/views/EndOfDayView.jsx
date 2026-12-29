@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ManagerDiplomaModal } from '../components/ManagerDiplomaModal';
 import { PrivacyCookieModal } from '../components/PrivacyCookieModal';
 import { ShareStoryModal } from '../components/ShareStoryModal';
+import { StoryChapterBanner } from '../components/StoryChapterBanner';
 import { OktatasiTutorialPanel, TutorialBriefingModal } from '../components/TutorialPanel';
 import { CATEGORIES, SPECIAL_CASES } from '../data/categories';
 import {
@@ -93,6 +94,10 @@ export default function EndOfDayView({
   speed,
   storyCardModalData,
   storySessionActive = false,
+  activeStoryChapter = null,
+  completedStoryChapters = [],
+  homeOfficeName = '',
+  onOpenOfficeMenu,
   onStoryContinueFromTutorial,
   onReturnToStoryHub,
   trainClerkSpecial,
@@ -222,12 +227,35 @@ export default function EndOfDayView({
   const isDeskTutActive = currentTutId === 'eod_upgrade_desk';
 
   const nextDayLabel = gameMode === 'tutorial' && simState.day >= 2
-    ? 'Betanulás Befejezése ✓'
+    ? (storySessionActive ? '2. fejezet lezárása →' : 'Betanulás Befejezése ✓')
     : gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
     ? `Következő nap (${eodPendingCount} feladat)`
     : gameMode === 'challenge' && currentChallengeScenario && simState.day >= currentChallengeScenario.targetDays
     ? 'Küldetés Kiértékelése ✓'
     : 'Következő Munkanap →';
+
+  const eodStoryLiveGoal = (() => {
+    if (!storySessionActive || !activeStoryChapter) return '';
+    if (gameMode === 'tutorial') {
+      return simState.day >= 2
+        ? '2/2. nap kész — jöhet a kinevezés!'
+        : `Vezetőképzés Dr. Pecséthy Bélával (${simState.day}/2. nap)`;
+    }
+    if (gameMode === 'normal') {
+      return simState.careerFinaleCompleted
+        ? 'Főigazgatói Finálé teljesítve!'
+        : `Főigazgatói Finálé • ${simState.day}/12. nap (${simState.reputation}%)`;
+    }
+    if (gameMode === 'challenge') {
+      return `Válságküldetés • ${simState.day}/${currentChallengeScenario?.targetDays || 1}. nap`;
+    }
+    return 'Országos Legenda • Szabad mandátum';
+  })();
+  const eodStoryGoalDone = Boolean(
+    (gameMode === 'tutorial' && simState.day >= 2) ||
+    (gameMode === 'normal' && simState.careerFinaleCompleted) ||
+    gameMode === 'sandbox'
+  );
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
@@ -271,6 +299,15 @@ export default function EndOfDayView({
         <div className="max-w-6xl mx-auto space-y-3 animate-fade-in">
           {/* KÖZÖS FEJLÉC ÉS 3 FÜL */}
           <div className="bg-white border border-slate-300 border-t-4 border-t-mo-blue rounded shadow overflow-hidden lg:sticky lg:top-0 lg:z-20">
+            {storySessionActive && activeStoryChapter && (
+              <StoryChapterBanner
+                activeChapter={activeStoryChapter}
+                completedChapterIds={completedStoryChapters}
+                homeOfficeName={homeOfficeName || setupConfig.selectedOffice?.name || ''}
+                liveGoalText={eodStoryLiveGoal}
+                goalDone={eodStoryGoalDone}
+              />
+            )}
             <div className="p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
               <div className="flex items-center justify-between gap-2 min-w-0">
                 <div className="min-w-0">
@@ -327,15 +364,29 @@ export default function EndOfDayView({
                   <i className="fa-solid fa-folder-open text-mo-blue"></i>
                   <span className="hidden xl:inline">Betöltés</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setExitModalOpen(true)}
-                  title="Visszalépés a Főmenübe"
-                  className="bg-white hover:bg-red-50 border border-slate-300 hover:border-red-300 text-slate-700 hover:text-red-700 font-bold text-xs px-2.5 py-1.5 rounded inline-flex items-center gap-1"
-                >
-                  <i className="fa-solid fa-house"></i>
-                  <span className="hidden xl:inline">Főmenü</span>
-                </button>
+                {storySessionActive ? (
+                  <button
+                    type="button"
+                    data-eod-office-menu="true"
+                    onClick={onOpenOfficeMenu}
+                    title="Hivatali Menü (kilépés, Díszterem, súgó) [Esc]"
+                    className="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs px-2.5 py-1.5 rounded inline-flex items-center gap-1"
+                  >
+                    <i className="fa-solid fa-bars text-mo-blue"></i>
+                    <span className="hidden xl:inline">Hivatali Menü</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-eod-exit-btn="true"
+                    onClick={() => setExitModalOpen(true)}
+                    title="Visszalépés a Főmenübe"
+                    className="bg-white hover:bg-red-50 border border-slate-300 hover:border-red-300 text-slate-700 hover:text-red-700 font-bold text-xs px-2.5 py-1.5 rounded inline-flex items-center gap-1"
+                  >
+                    <i className="fa-solid fa-house"></i>
+                    <span className="hidden xl:inline">Főmenü</span>
+                  </button>
+                )}
                 <button
                   id="tutorial-eod-nextday"
                   type="button"
@@ -1045,9 +1096,11 @@ export default function EndOfDayView({
                           <i className="fa-solid fa-folder-open mr-1"></i> Betöltés
                         </button>
                       </div>
-                      <button onClick={() => setExitModalOpen(true)} className="w-full bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 font-bold py-2 rounded-[2px] text-xs">
-                        Visszalépés a Főmenübe
-                      </button>
+                      {!storySessionActive && (
+                        <button onClick={() => setExitModalOpen(true)} className="w-full bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 font-bold py-2 rounded-[2px] text-xs">
+                          Visszalépés a Főmenübe
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1885,7 +1938,7 @@ export default function EndOfDayView({
         storyNextAction={
           storySessionActive && gameMode === 'tutorial' && simState.day >= 2
             ? {
-                label: '2. fejezet: Ügyintézői Szolgálat →',
+                label: '3. fejezet: Hivatalvezetői Karrier →',
                 onClick: () => {
                   closeDiplomaModalCb();
                   onStoryContinueFromTutorial?.();
@@ -1942,7 +1995,7 @@ export default function EndOfDayView({
           }`}
         >
           {gameMode === 'tutorial' && simState.day >= 2
-            ? 'Betanulás vége ✓'
+            ? (storySessionActive ? '2. fejezet lezárása →' : 'Betanulás vége ✓')
             : gameMode === 'tutorial' && simState.day === 1 && !tutEodDone
             ? `Még ${eodPendingCount} feladat`
             : gameMode === 'challenge' && currentChallengeScenario && simState.day >= currentChallengeScenario.targetDays
