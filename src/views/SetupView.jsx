@@ -7,6 +7,7 @@ import { CHALLENGE_SCENARIOS } from '../data/challenges';
 import { CITIZEN_CASE_CHAINS, CITIZEN_E_APPOINTMENT_SLOTS, CITIZEN_WALKIN_PRESETS } from '../data/citizenMode';
 import { ALL_REGIONS, REAL_OFFICES } from '../data/offices';
 import { TUTORIAL_STEPS } from '../data/tutorial';
+import { computeStoryBonuses } from '../data/storyCampaign';
 import { generateBookingPin, getOfficeCareerProfile } from '../engine/simulation';
 import { getSavedOfficeReputation } from '../engine/storage';
 
@@ -51,12 +52,15 @@ export default function SetupView({
   setTutorialCollapsed,
   setupConfig,
   startGame,
+  storyProgress,
   tutorialBriefingOpen = false,
   tutorialCollapsed = false,
   tutorialStep = 0,
   unlockedAchievements,
 }) {
   const isTutorialSetup = gameMode === 'tutorial' && TUTORIAL_STEPS[tutorialStep]?.phase === 'setup';
+  const storyBonuses = computeStoryBonuses(storyProgress?.completedChapters || []);
+  const activeModeBonusLabels = storyBonuses.activeLabelsByMode?.[gameMode] || [];
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-mo-bg text-slate-800">
       {renderHiddenFileInput()}
@@ -432,6 +436,28 @@ export default function SetupView({
               </div>
             );
           })()}
+
+          {activeModeBonusLabels.length > 0 && (
+            <div
+              data-setup-story-bonuses="true"
+              className="bg-emerald-50 border border-emerald-300 border-l-4 border-l-emerald-600 rounded-[2px] px-3 py-2.5 text-xs text-emerald-950 space-y-1"
+            >
+              <div className="font-extrabold flex items-center gap-1.5">
+                <i className="fa-solid fa-gift text-emerald-700"></i>
+                <span>Aktív Karrierút-bónuszok erre a módra:</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {activeModeBonusLabels.map((label, idx) => (
+                  <span
+                    key={idx}
+                    className="bg-white border border-emerald-300 text-emerald-900 font-bold text-[10.5px] px-2 py-0.5 rounded-[2px]"
+                  >
+                    ✓ {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="flex justify-end gap-3 pt-2">
             <button

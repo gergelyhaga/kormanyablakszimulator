@@ -28,6 +28,7 @@ export default function ClerkEndView({
   onStartCareer,
   onStartChallenges,
   onOpenProfile,
+  onOpenStoryTransition,
   unlockedAchievements,
 }) {
   const ev = simState.clerkEvaluation || {
@@ -109,6 +110,15 @@ export default function ClerkEndView({
                     className="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
                   >
                     <i className="fa-solid fa-landmark text-slate-600"></i> Díszterem
+                  </button>
+                ) : null}
+                {onOpenStoryTransition ? (
+                  <button
+                    type="button"
+                    onClick={onOpenStoryTransition}
+                    className="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 font-bold text-xs py-2 px-3 rounded flex items-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-file-signature text-indigo-600"></i> Kinevezés (3. fejezet)
                   </button>
                 ) : null}
               </div>

@@ -1,6 +1,20 @@
 import { memo } from 'react';
 
-export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClose, onSubmitRating, onOpenPassport, onNextTicket, onExitToMenu, onOpenStoryCard, onStartClerk, onStartCareer }) => {
+export const RatingTerminalModal = memo(({
+  data,
+  reputation,
+  officeClosed,
+  onClose,
+  onSubmitRating,
+  onOpenPassport,
+  onNextTicket,
+  onExitToMenu,
+  onOpenStoryCard,
+  onStartClerk,
+  onStartCareer,
+  showPrologueJobOffer = false,
+  onOpenPrologueTransition
+}) => {
   if (!data) return null;
   const d = data;
   const isChainFinished = Array.isArray(d.chainSteps) && d.chainSteps.length >= 2;
@@ -162,6 +176,31 @@ export const RatingTerminalModal = memo(({ data, reputation, officeClosed, onClo
                     <i className="fa-solid fa-door-open mr-1"></i> Kilépés
                   </button>
                 </div>
+
+                {showPrologueJobOffer && onOpenPrologueTransition && (
+                  <div className="bg-sky-50 border-2 border-sky-400 rounded-[3px] p-3 text-left space-y-2">
+                    <div className="flex items-start gap-2">
+                      <i className="fa-solid fa-thumbtack text-red-600 mt-0.5 shrink-0"></i>
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-mono font-extrabold uppercase text-sky-800">
+                          Faliújság-értesítő • Prológus teljesítve
+                        </div>
+                        <div className="text-xs font-extrabold text-slate-900 leading-snug">
+                          Megüresedett egy ablakos hely — állásajánlat érkezett!
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      data-rating-open-prologue="true"
+                      onClick={onOpenPrologueTransition}
+                      className="w-full h-9 bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-xs rounded-[2px] flex items-center justify-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-envelope-open-text text-[11px]"></i>
+                      <span>Állásajánlat megtekintése →</span>
+                    </button>
+                  </div>
+                )}
 
                 {(onStartClerk || onStartCareer) && (
                   <div className="pt-2 border-t border-slate-200 space-y-1.5">

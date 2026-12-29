@@ -297,3 +297,31 @@ export const playClosingBell = (ctx, volumeScale = 1) => {
   playTone(ctx, { freq: 523.25, type: 'sine', startOffset: 0.36, dur: 0.56, peakGain: 0.2 * s });
 };
 
+// Rövid, hangulatfestő Web Audio effektek a Karrierút intró jeleneteihez
+export const playStoryIntroCue = (ctx, sceneIndex = 0, volumeScale = 1) => {
+  const s = clampScale(volumeScale);
+  const idx = Math.max(0, Math.floor(Number(sceneIndex) || 0)) % 4;
+  if (idx === 0) {
+    // Várótermi lágy ding-dong (E5 -> C5)
+    playTone(ctx, { freq: 659.25, type: 'sine', startOffset: 0, dur: 0.24, peakGain: 0.14 * s });
+    playTone(ctx, { freq: 523.25, type: 'sine', startOffset: 0.2, dur: 0.38, peakGain: 0.15 * s });
+  } else if (idx === 1) {
+    // Pecsét-ütés + halk billentyű-kattanás
+    playTone(ctx, { freq: 165, endFreq: 58, type: 'triangle', startOffset: 0, dur: 0.11, peakGain: 0.2 * s });
+    playNoiseBurst(ctx, { startOffset: 0.01, dur: 0.06, peakGain: 0.1 * s, filterType: 'bandpass', filterHz: 950, q: 1.4, attack: 0.005 });
+    playNoiseBurst(ctx, { startOffset: 0.16, dur: 0.03, peakGain: 0.09 * s, filterType: 'highpass', filterHz: 2400, q: 0.8, attack: 0.003 });
+  } else if (idx === 2) {
+    // Lendületes bürokratikus arpeggió (C4 -> E4 -> G4)
+    playTone(ctx, { freq: 261.63, type: 'triangle', startOffset: 0, dur: 0.16, peakGain: 0.14 * s });
+    playTone(ctx, { freq: 329.63, type: 'triangle', startOffset: 0.1, dur: 0.18, peakGain: 0.14 * s });
+    playTone(ctx, { freq: 392.0, type: 'triangle', startOffset: 0.2, dur: 0.32, peakGain: 0.15 * s });
+  } else {
+    // Ünnepélyes záróakkord (C4 + G4 + C5 + E5)
+    playTone(ctx, { freq: 261.63, type: 'triangle', startOffset: 0, dur: 0.72, peakGain: 0.11 * s });
+    playTone(ctx, { freq: 392.0, type: 'triangle', startOffset: 0.04, dur: 0.7, peakGain: 0.1 * s });
+    playTone(ctx, { freq: 523.25, type: 'sine', startOffset: 0.08, dur: 0.74, peakGain: 0.12 * s });
+    playTone(ctx, { freq: 659.25, type: 'sine', startOffset: 0.14, dur: 0.76, peakGain: 0.1 * s });
+  }
+};
+
+

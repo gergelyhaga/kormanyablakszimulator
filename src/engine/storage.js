@@ -566,3 +566,109 @@ export const saveMoraleMinigameCount = (count) => {
   } catch (err) {}
   return safe;
 };
+
+export const STORY_PROGRESS_KEY = 'kormanyablak_story_progress_v1';
+
+const VALID_STORY_CHAPTER_IDS = new Set([
+  'prologue',
+  'chapter_1',
+  'chapter_2',
+  'chapter_3',
+  'chapter_4',
+  'epilogue'
+]);
+
+export const createDefaultStoryProgress = () => ({
+  version: 1,
+  completedChapters: [],
+  shownTransitions: [],
+  freePlayMode: false,
+  introSeen: false,
+  prologueIntroSeen: false,
+  resetAt: null,
+  updatedAt: null
+});
+
+export const normalizeStoryProgress = (raw) => {
+  const base = createDefaultStoryProgress();
+  if (!raw || typeof raw !== 'object') return base;
+  const completedChapters = Array.isArray(raw.completedChapters)
+    ? [...new Set(raw.completedChapters.filter((id) => typeof id === 'string' && VALID_STORY_CHAPTER_IDS.has(id)))]
+    : [];
+  const shownTransitions = Array.isArray(raw.shownTransitions)
+    ? [...new Set(raw.shownTransitions.filter((id) => typeof id === 'string' && VALID_STORY_CHAPTER_IDS.has(id)))]
+    : [];
+  return {
+    version: 1,
+    completedChapters,
+    shownTransitions,
+    freePlayMode: Boolean(raw.freePlayMode),
+    introSeen: Boolean(raw.introSeen),
+    prologueIntroSeen: Boolean(raw.prologueIntroSeen),
+    resetAt: typeof raw.resetAt === 'string' ? raw.resetAt : null,
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null
+  };
+};
+
+export const hasStoredStoryProgress = () => {
+  try {
+    return localStorage.getItem(STORY_PROGRESS_KEY) !== null;
+  } catch (err) {
+    return false;
+  }
+};
+
+export const loadStoryProgress = () => {
+  try {
+    const raw = localStorage.getItem(STORY_PROGRESS_KEY);
+    if (!raw) return createDefaultStoryProgress();
+    return normalizeStoryProgress(JSON.parse(raw));
+  } catch (err) {
+    return createDefaultStoryProgress();
+  }
+};
+
+export const saveStoryProgress = (progress) => {
+  const normalized = {
+    ...normalizeStoryProgress(progress),
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(STORY_PROGRESS_KEY, JSON.stringify(normalized));
+  } catch (err) {}
+  return normalized;
+};
+
+export const mergeStoryProgress = (incoming) => {
+  const prev = loadStoryProgress();
+  if (!incoming || typeof incoming !== 'object') return prev;
+  const inc = normalizeStoryProgress(incoming);
+  const merged = {
+    version: 1,
+    completedChapters: [...new Set([...prev.completedChapters, ...inc.completedChapters])],
+    shownTransitions: [...new Set([...prev.shownTransitions, ...inc.shownTransitions])],
+    freePlayMode: Boolean(prev.freePlayMode || inc.freePlayMode),
+    introSeen: Boolean(prev.introSeen || inc.introSeen),
+    prologueIntroSeen: Boolean(prev.prologueIntroSeen || inc.prologueIntroSeen),
+    resetAt: prev.resetAt || inc.resetAt || null,
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(STORY_PROGRESS_KEY, JSON.stringify(merged));
+  } catch (err) {}
+  return merged;
+};
+
+export const resetStoryProgress = () => {
+  const next = {
+    ...createDefaultStoryProgress(),
+    introSeen: true,
+    resetAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(STORY_PROGRESS_KEY, JSON.stringify(next));
+  } catch (err) {}
+  return next;
+};
+

@@ -102,6 +102,8 @@ export default function PlayingView({
   playUiClickSoundCb,
   pmLiveGameOver,
   pmLivePrompt,
+  showPrologueJobOffer = false,
+  onOpenPrologueTransition,
   privacyModalOpen,
   ratingTerminalData,
   redeemEAppointmentCb,
@@ -1932,6 +1934,8 @@ export default function PlayingView({
         onOpenStoryCard={openCitizenStoryCardCb}
         onStartClerk={onStartClerkFromCitizen}
         onStartCareer={onStartCareerFromCitizen}
+        showPrologueJobOffer={showPrologueJobOffer}
+        onOpenPrologueTransition={onOpenPrologueTransition}
       />
       <ShareStoryModal
         data={storyCardModalData}

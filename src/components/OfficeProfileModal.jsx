@@ -5,6 +5,7 @@ import { CHALLENGE_SCENARIOS } from '../data/challenges';
 import { CITIZEN_STAMP_META, CITIZEN_TROPHIES, TOTAL_CITIZEN_STAMPS } from '../data/citizenMode';
 import { ACHIEVEMENTS, WAITING_ROOM_UPGRADES } from '../data/gameplay';
 import { CAREER_FINALE_CONFIG } from '../data/offices';
+import { STORY_CHAPTERS } from '../data/storyCampaign';
 import { CLERK_RANK_ORDER } from '../engine/storage';
 
 const PROFILE_TABS = [
@@ -26,6 +27,7 @@ export const OfficeProfileModal = memo(({
   careerRecords = null,
   careerAutosave = null,
   completedChallenges = [],
+  storyProgress = null,
   liveSimState = null,
   liveGameMode = null,
   liveOffice = null,
@@ -33,12 +35,15 @@ export const OfficeProfileModal = memo(({
   onChangePlayerName,
   onOpenTutorialDiploma,
   onOpenCareerDiploma,
+  onOpenStoryIntro,
+  onResetStoryProgress,
   onChangePassportHolderName,
   onExportPassportJson,
   onTriggerPassportImport
 }) => {
   const effectiveName = playerName || citizenPassport?.holderName || '';
   const [activeTab, setActiveTab] = useState(initialTab || 'overview');
+  const [confirmResetStory, setConfirmResetStory] = useState(false);
   const [nameDraft, setNameDraft] = useState(effectiveName);
   const nameDraftRef = useRef(effectiveName);
   const dirtyNameRef = useRef(false);
@@ -77,6 +82,7 @@ export const OfficeProfileModal = memo(({
   if (!isOpen) return null;
 
   const handleClose = () => {
+    setConfirmResetStory(false);
     flushNameSave();
     onClose();
   };
@@ -452,6 +458,103 @@ export const OfficeProfileModal = memo(({
                   Részletek →
                 </button>
               </div>
+
+              {/* 6. Karrierút (A Sorszámtól a Főigazgatóig) */}
+              {(() => {
+                const storyDoneIds = Array.isArray(storyProgress?.completedChapters) ? storyProgress.completedChapters : [];
+                const storyDoneSet = new Set(storyDoneIds);
+                const storyDoneCount = STORY_CHAPTERS.filter((c) => storyDoneSet.has(c.id)).length;
+                return (
+                  <div
+                    data-profile-story-card="true"
+                    className="md:col-span-2 bg-white border border-slate-300 border-l-4 border-l-emerald-600 rounded-[2px] p-3.5 space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <i className="fa-solid fa-route text-emerald-700 shrink-0"></i>
+                        <span className="text-xs font-extrabold text-slate-900 uppercase truncate">
+                          Karrierút — A Sorszámtól a Főigazgatóig
+                        </span>
+                      </div>
+                      <span
+                        data-profile-story-count="true"
+                        className="text-[10px] font-mono font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-[2px] shrink-0"
+                      >
+                        {storyDoneCount}/6 fejezet
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px]">
+                      {STORY_CHAPTERS.map((ch) => {
+                        const done = storyDoneSet.has(ch.id);
+                        return (
+                          <div
+                            key={ch.id}
+                            className={`px-2 py-1.5 rounded-[2px] border flex items-center justify-between gap-1.5 min-w-0 ${
+                              done
+                                ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                                : 'bg-slate-50 border-slate-200 text-slate-500 font-semibold'
+                            }`}
+                          >
+                            <span className="truncate">{ch.shortTitle}</span>
+                            <i className={`fa-solid ${done ? 'fa-circle-check text-emerald-600' : 'fa-circle text-slate-300 text-[9px]'} shrink-0`}></i>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {onOpenStoryIntro && (
+                          <button
+                            type="button"
+                            onClick={() => { handleClose(); onOpenStoryIntro('opening'); }}
+                            className="h-8 px-2.5 rounded-[2px] bg-blue-50 hover:bg-blue-100 text-mo-blue border border-mo-blue/30 text-[11px] font-bold inline-flex items-center gap-1.5"
+                          >
+                            <i className="fa-solid fa-film text-[10px]"></i>
+                            <span>Intró újranézése</span>
+                          </button>
+                        )}
+                      </div>
+
+                      {onResetStoryProgress && (
+                        !confirmResetStory ? (
+                          <button
+                            type="button"
+                            data-profile-story-reset="true"
+                            onClick={() => setConfirmResetStory(true)}
+                            className="text-[10.5px] font-bold text-slate-500 hover:text-red-700 underline transition-colors"
+                          >
+                            Sztori előrehaladás nullázása
+                          </button>
+                        ) : (
+                          <div className="flex flex-wrap items-center gap-1.5 bg-red-50 border border-red-300 rounded-[2px] px-2 py-1 text-[10.5px]">
+                            <span className="font-bold text-red-900">Biztosan nullázod?</span>
+                            <button
+                              type="button"
+                              data-profile-story-reset-confirm="true"
+                              onClick={() => {
+                                onResetStoryProgress();
+                                setConfirmResetStory(false);
+                              }}
+                              className="px-2 py-0.5 rounded-[2px] bg-red-700 hover:bg-red-800 text-white font-bold"
+                            >
+                              Igen
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmResetStory(false)}
+                              className="px-2 py-0.5 rounded-[2px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold"
+                            >
+                              Mégse
+                            </button>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           )}
 
